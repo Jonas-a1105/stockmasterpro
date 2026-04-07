@@ -49,7 +49,7 @@
   "plugins": {
     "updater": {
       "endpoints": [
-        "https://example.com/update/{{target}}/{{current_version}}"
+        "https://github.com/Jonas-a1105/stockmasterpro/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDRCRjE3RTQ5NzlFQTM5NDUKUldSRk9lcDVTWDd4U3hYMXdPN1ZYMnFHSW9zYlFZRVMrVVRBNFZqa1Y1bUxzTEs4d1A3ZFIrYXIK"
     }
