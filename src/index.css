@@ -1,0 +1,454 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  font-family: var(--font-primary) !important;
+  background-color: #f8fafc;
+  color: #1e293b;
+}
+
+:root {
+  /* --- TYPOGRAPHY TOKENS --- */
+  --font-primary: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* --- RADIUS TOKENS --- */
+  --radius-system-card: 24px;
+  --radius-system-button: 12px;
+  --radius-system-input: 12px;
+  --radius-pill: 12px;
+  --radius-badge: 12px;
+  --radius-chart-bar: 12px;
+
+  /* --- BRAND TOKENS --- */
+  --color-brand: #00c07f;
+  --color-brand-hover: #00a06a;
+
+  /* KPI & Chart Tokens */
+  --color-chart-bar: #e2e8f0;
+  --color-chart-fill: #cbd5e1;
+  --color-chart-active: var(--color-brand);
+  --color-chart-active-glow: rgba(0, 192, 127, 0.2);
+
+  /* Badge Tokens - Matte BI Standard */
+  --color-badge-bg: rgba(0, 192, 127, 0.1);
+  --color-badge-text: var(--color-brand);
+  --color-badge-border: rgba(0, 192, 127, 0.2);
+
+  /* --- SIDEBAR TOKENS --- */
+  --sidebar-item-radius: 24px;
+  --sidebar-icon-radius: 12px;
+  --sidebar-active-bg: rgba(0, 192, 127, 0.2);
+  --sidebar-active-icon-bg: #ffffff;
+  --sidebar-active-text: #00c07f;
+  --sidebar-item-hover-bg: #f8fafc;
+  --sidebar-label-font: var(--font-primary);
+
+  scrollbar-gutter: stable both-edges;
+  font-family: var(--font-primary);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.custom-scrollbar {
+  scrollbar-gutter: stable both-edges !important;
+  overflow-y: scroll !important;
+  /* Force scrollbar to be always present to avoid width shifts */
+}
+
+@layer components {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+  }
+
+  /* Glassmorphism utility */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+
+  /* Input focus styles */
+  .input-standard {
+    @apply w-full bg-slate-50 border border-slate-200 rounded-system-input p-2.5 outline-none transition-all text-slate-800 text-sm ring-brand/0 focus:ring-2 focus:ring-brand/50 focus:bg-white;
+  }
+
+  .rounded-chart-bar {
+    border-radius: var(--radius-chart-bar);
+  }
+
+  /* Matte BI Standard Badge - Refined to match Socios estratégicos reference */
+  /* Matte BI Header Indicator (Compact for Dashboards/Meta) */
+  .matte-header-badge {
+    @apply flex items-center justify-center gap-1.5 transition-all;
+    background-color: var(--badge-bg, theme('colors.slate.100'));
+    color: var(--badge-text, theme('colors.slate.600'));
+    border: 1px solid var(--badge-border, transparent);
+    border-radius: var(--radius-badge);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    /* text-transform: Removed uppercase to follow Title Case standard */
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  /* List-level Status Badge (Clients, Inventory) - Refined per user feedback */
+  .matte-badge {
+    --badge-bg: var(--color-badge-bg, theme('colors.slate.200'));
+    --badge-text: var(--color-badge-text, theme('colors.slate.600'));
+    --badge-border: var(--color-badge-border, transparent);
+
+    background-color: var(--badge-bg);
+    color: var(--badge-text);
+    border: none;
+    border-radius: var(--radius-badge);
+    /* Optimized Padding: Sleek but not too large */
+    padding: 0.1875rem 0.625rem;
+    /* font-size: Moderate prominence for visibility without bulk */
+    font-size: 13px;
+    font-weight: 600;
+    /* Explicitly removed uppercase for Title Case aesthetics */
+    text-transform: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1.1;
+    transition: all 0.2s ease;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply px-5 py-2.5 bg-brand hover:bg-brand-dark text-white text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2;
+    border-radius: var(--radius-system-button);
+    font-family: var(--font-display);
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2;
+    border-radius: var(--radius-system-button);
+    font-family: var(--font-display);
+  }
+
+  .btn-danger {
+    @apply px-5 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-100 text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2;
+    border-radius: var(--radius-system-button);
+    font-family: var(--font-display);
+  }
+
+  /* Universal Filter Tokens (Capsule Style) */
+  .matte-tabs-group {
+    @apply inline-flex items-center gap-1 p-1 bg-slate-100/80 rounded-full border border-slate-200/50;
+  }
+
+  .matte-tab-item {
+    @apply px-5 py-1.5 text-sm font-medium rounded-full;
+  }
+
+  .matte-tab-item-active {
+    @apply bg-slate-900 text-white shadow-md border-transparent;
+  }
+
+  .matte-tab-item-inactive {
+    @apply text-slate-500 hover:text-slate-800 hover:bg-slate-200/50;
+  }
+
+  /* Universal Chart Filter Tokens (More compact) */
+  .matte-chart-tabs {
+    @apply inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg border border-slate-200/50;
+  }
+
+  .matte-chart-tab {
+    @apply px-3 py-1 text-xs font-bold rounded-md transition-none;
+  }
+
+  .matte-chart-tab-active {
+    @apply bg-slate-900 text-white shadow-sm;
+  }
+
+  .matte-chart-tab-inactive {
+    @apply text-slate-500 hover:bg-white/50;
+  }
+
+  /* Quick action drawer/card components */
+  /* Universal View Toggle (Grid/List) */
+  .view-toggle-container {
+    @apply hidden sm:flex bg-white border border-slate-200 p-1.5 rounded-system-card gap-1 shadow-sm items-center h-11 xl:h-12;
+  }
+
+  .view-toggle-btn {
+    @apply p-2 rounded-system-card h-full aspect-square flex items-center justify-center;
+  }
+
+  .view-toggle-btn-active {
+    @apply text-brand bg-brand-light shadow-sm active:scale-95;
+  }
+
+  .view-toggle-btn-inactive {
+    @apply text-slate-400 hover:text-slate-800 hover:bg-slate-50 active:scale-95;
+  }
+
+  .view-toggle-divider {
+    @apply w-[1px] h-4 bg-slate-100 mx-0.5;
+  }
+
+  .quick-action-card {
+    @apply bg-white rounded-system-card p-6 border border-slate-200 shadow-sm;
+  }
+
+  .quick-action-item {
+    @apply flex items-center justify-between gap-3 p-3 rounded-system-card transition-all border border-slate-100 bg-slate-50/50 hover:bg-white hover:border-brand hover:shadow-sm w-full text-left;
+  }
+
+  .quick-action-item:hover .quick-action-icon {
+    @apply text-brand;
+  }
+
+  .quick-action-item:hover .quick-action-text {
+    @apply text-slate-900;
+  }
+
+  .quick-action-icon {
+    @apply bg-slate-100 p-2 rounded-system-card transition-all text-slate-400;
+  }
+
+  .quick-action-text {
+    @apply text-sm text-slate-600 transition-colors;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+  }
+
+  .matte-label {
+    @apply text-slate-800 px-1;
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  .matte-card-title {
+    @apply font-semibold text-slate-800 text-sm xl:text-base leading-tight truncate px-1;
+    font-family: var(--font-display);
+  }
+
+  .quick-action-chevron {
+    @apply text-slate-400 group-hover:text-slate-900 transition-colors ml-auto flex-shrink-0;
+  }
+
+  /* Universal Back Button Token - Matte BI Standard */
+  .matte-btn-back {
+    @apply flex items-center justify-center w-11 h-11 bg-white border border-slate-200 text-slate-400 rounded-full transition-all shadow-sm hover:bg-slate-50 hover:text-brand active:scale-95 flex-shrink-0;
+  }
+
+  .matte-btn-back-icon {
+    @apply transition-transform;
+  }
+
+  /* Handle hover animation without 'group' in JSX */
+  .matte-btn-back:hover .matte-btn-back-icon {
+    @apply -translate-x-1;
+  }
+
+  /* Universal Action Pill Buttons - Matte BI Standard */
+  .matte-btn-pill {
+    @apply flex items-center justify-center gap-2.5 px-6 py-2.5 font-semibold transition-all shadow-sm active:scale-95 whitespace-nowrap;
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 13.5px;
+  }
+
+  .matte-btn-pill-primary {
+    @apply bg-brand text-white hover:bg-brand-dark shadow-lg shadow-brand/20;
+  }
+
+  .matte-btn-pill-secondary {
+    @apply bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 hover:border-slate-300;
+  }
+
+  /* --- SIDEBAR COMPONENTS --- */
+  .matte-sidebar-nav-item {
+    @apply w-full flex items-center justify-between p-3.5;
+    border-radius: var(--sidebar-item-radius);
+  }
+
+  .matte-sidebar-item-active {
+    background-color: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+    box-shadow: 0 1px 2px 0 rgba(0, 192, 127, 0.1);
+  }
+
+  .matte-sidebar-item-inactive {
+    @apply text-slate-500 hover:text-slate-900;
+  }
+
+  .matte-sidebar-item-inactive:hover {
+    background-color: var(--sidebar-item-hover-bg);
+  }
+
+  .matte-sidebar-icon-container {
+    @apply p-2 flex items-center justify-center;
+    border-radius: var(--sidebar-icon-radius);
+  }
+
+  .matte-sidebar-icon-active {
+    background-color: var(--sidebar-active-icon-bg);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), inset 0 0 0 1px rgba(0, 192, 127, 0.15);
+  }
+
+  .matte-sidebar-icon-inactive {
+    @apply bg-transparent group-hover:bg-white group-hover:shadow-sm;
+    border-radius: var(--sidebar-icon-radius);
+  }
+
+  .matte-sidebar-nav-label {
+    @apply text-sm font-semibold;
+    font-family: var(--sidebar-label-font);
+  }
+}
+
+@layer utilities {
+  .animate-in {
+    animation-duration: 150ms;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+    animation-fill-mode: forwards;
+    will-change: transform, opacity;
+  }
+
+  /* Scroll optimization */
+  .no-smooth-scroll {
+    scroll-behavior: auto !important;
+  }
+
+  .gpu-scroll {
+    -webkit-overflow-scrolling: touch;
+    will-change: scroll-position;
+    transform: translateZ(0);
+    /* Force hardware acceleration */
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes dropdownIn {
+  from {
+    transform: translateY(-2px) scale(0.99);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Print Styles */
+@media print {
+
+  aside,
+  nav,
+  button,
+  .no-print,
+  .search-bar,
+  .time-filters {
+    display: none !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .max-w-7xl {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .bg-white {
+    background: white !important;
+  }
+
+  .shadow-sm,
+  .shadow-md,
+  .shadow-lg,
+  .shadow-xl {
+    box-shadow: none !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Instant-feeling animations (100-150ms) */
+.fade-in {
+  animation: fadeIn 0.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.slide-in-from-top-2 {
+  animation: slideInFromTop 0.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.zoom-in-95 {
+  animation: zoomIn 0.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.animate-dropdown-in {
+  animation: dropdownIn 0.1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  transform-origin: top;
+}

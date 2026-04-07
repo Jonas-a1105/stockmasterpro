@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+target/
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/
+
+# Security Keys
+*.key
+*.pub
+src-tauri/.tauri/
+
+# Database
+*.db
+*.sqlite
+stockmaster.db
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Misc
+server.log
+tmp/
+.env
