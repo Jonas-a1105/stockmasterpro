@@ -135,7 +135,7 @@ export const NotificationCard = ({
           <Check className={styles.checkIcon} size={16} />
         ) : (
           <div className="flex items-center">
-            {!isPile && onRead && (
+            {onRead && (
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -146,11 +146,6 @@ export const NotificationCard = ({
               >
                 <Check size={16} />
               </button>
-            )}
-            {isPile && isFirst && (
-              <div className="text-slate-400 p-1">
-                <Check size={16} />
-              </div>
             )}
           </div>
         )}

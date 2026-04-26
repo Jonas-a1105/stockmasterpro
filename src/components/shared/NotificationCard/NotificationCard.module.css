@@ -145,17 +145,16 @@
   border-radius: 12px;
   color: var(--slate-400);
   transition: all 0.2s ease;
-  border: 1px solid transparent;
+  border: none; /* Remove border */
   background: transparent;
   cursor: pointer;
-  opacity: 0.6; /* More visible by default */
+  opacity: 0.6;
 }
 
 .actionButton:hover {
   opacity: 1;
-  color: #059669; /* Stronger green */
+  color: #059669;
   background-color: #ecfdf5;
-  border-color: #10b981;
 }
 
 .actionButtonHidden {
