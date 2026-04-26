@@ -6,31 +6,31 @@
 
 /* Island floating effect */
 .main-island {
-    /* Fondo premium multi-tonal solicitado: Azulado claro, Gris, Negro (acento), Amarillo, Naranja, Rojo, Blanco */
+    /* Fondo Metálico Premium de Alto Contraste */
     background: 
-        radial-gradient(circle at 0% 0%, rgba(224, 242, 254, 0.8) 0%, transparent 50%), /* Azulado claro */
-        radial-gradient(circle at 100% 0%, rgba(255, 243, 199, 0.6) 0%, transparent 50%), /* Amarillento */
-        radial-gradient(circle at 100% 100%, rgba(254, 226, 226, 0.5) 0%, transparent 50%), /* Rojizo */
-        radial-gradient(circle at 0% 100%, rgba(255, 237, 213, 0.6) 0%, transparent 50%), /* Anaranjado */
         linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.95) 0%,
-            rgba(248, 250, 252, 0.8) 40%, /* Grisáceo */
-            rgba(15, 23, 42, 0.03) 70%,   /* Toque de Negro/Charcoal profundo */
-            rgba(255, 255, 255, 0.9) 100%
+            165deg,
+            rgba(255, 255, 255, 0.99) 0%,
+            rgba(241, 245, 249, 0.96) 35%,
+            rgba(226, 232, 240, 0.93) 50%,
+            rgba(241, 245, 249, 0.96) 65%,
+            rgba(255, 255, 255, 0.99) 100%
         ) !important;
     
-    backdrop-filter: blur(25px) saturate(200%);
-    -webkit-backdrop-filter: blur(25px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    backdrop-filter: blur(30px) saturate(160%);
+    -webkit-backdrop-filter: blur(30px) saturate(160%);
+    
+    /* Borde de Alto Contraste (Efecto 'Stroke' Metálico) */
+    border: 1px solid rgba(255, 255, 255, 0.9) !important;
     box-shadow: 
-        0 20px 50px rgba(0, 0, 0, 0.05),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        0 30px 70px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+        inset 0 0 20px rgba(255, 255, 255, 0.2) !important;
+    
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
-
 /* Global Entrance Animation */
 @keyframes entranceFade {
     from {
@@ -136,20 +136,20 @@ h1,
     --sb-transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
     --sb-transition-fast: all 200ms ease;
 
-    /* Background Design Tokens (CREXTIO Absolute Parity v4 - Metallic Studio) */
-    --db-bg-base: #a5a1a1;
+    /* Background Design Tokens (Metallic Studio Contrast) */
+    --db-bg-base: #e2e8f0;
     /* Base Gris Metálico Sólida */
-    --db-bg-warm-glow: rgba(230, 230, 230, 0.473);
-    /* Luz Naranja/Amarilla Cálida */
-    --db-bg-warm-glow-alt: rgba(241, 199, 58, 0.25);
-    /* Relleno Cálido Expansivo */
-    --db-bg-cool-glow: rgba(230, 240, 255, 0.6);
-    /* Luz de Relleno Fría */
-    --db-bg-white-glow: rgba(255, 255, 255, 0.98);
-    /* Foco Metálico Central */
-    /* Card system */
-    --db-card-bg: rgba(255, 255, 255, 0.55);
-    --db-card-border: rgba(255, 255, 255, 0.4);
+    --db-bg-warm-glow: rgba(255, 255, 255, 0.8);
+    /* Brillo de Superficie */
+    --db-bg-warm-glow-alt: rgba(226, 232, 240, 0.4);
+    /* Sombra Metálica */
+    --db-bg-cool-glow: rgba(255, 255, 255, 0.9);
+    /* Reflejo Superior */
+    --db-bg-white-glow: rgba(255, 255, 255, 1);
+    /* Foco de Luz Directa */
+    /* Card system - More solid for contrast */
+    --db-card-bg: rgba(255, 255, 255, 0.85);
+    --db-card-border: rgba(255, 255, 255, 0.9);
     /* Premium Shadow System (Synchronized with Dashboard Gold Standard) */
     --h-shadow-card: none;
     --h-shadow-card-single: none;

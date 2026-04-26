@@ -70,11 +70,25 @@
   background-color: #fff7ed;
 }
 
-.iconSuccess { color: #10b981; }
-.iconAlert { color: #eab308; }
-.iconError { color: #dc2626; }
-.iconInfo { color: #f97316; }
-.iconMail { color: #6b7280; }
+.iconSuccess {
+  color: #10b981;
+}
+
+.iconAlert {
+  color: #eab308;
+}
+
+.iconError {
+  color: #dc2626;
+}
+
+.iconInfo {
+  color: #f97316;
+}
+
+.iconMail {
+  color: #6b7280;
+}
 
 /* Content area */
 .content {
@@ -136,7 +150,8 @@
 }
 
 .checkIcon {
-  color: #059669; /* Stronger green */
+  color: #07aa76;
+  /* Stronger green */
   opacity: 1;
 }
 
@@ -145,15 +160,16 @@
   border-radius: 12px;
   color: var(--slate-400);
   transition: all 0.2s ease;
-  border: none; /* Remove border */
+  border: none;
+  /* Remove border */
   background: transparent;
   cursor: pointer;
-  opacity: 0.6;
+  opacity: 1;
 }
 
 .actionButton:hover {
   opacity: 1;
-  color: #059669;
+  color: #046848;
   background-color: #ecfdf5;
 }
 
@@ -214,6 +230,7 @@
     transform: translateY(1rem);
     opacity: 0;
   }
+
   to {
     transform: translateY(0);
     opacity: 1;
@@ -225,6 +242,7 @@
     transform: translateY(0);
     opacity: 1;
   }
+
   to {
     transform: translateY(0.5rem);
     opacity: 0;
