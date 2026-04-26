@@ -89,9 +89,9 @@ function Layout({ children }) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="flex h-[100dvh] w-full bg-slate-50 lg:bg-[#1e1b1a] text-slate-800 font-sans lg:p-3 lg:gap-3 overflow-hidden" onClick={handleGlobalClick}>
+    <div className="flex h-[100dvh] w-full bg-slate-50 lg:bg-[#1e1b1a] text-slate-800 font-sans lg:p-0 lg:gap-0 overflow-hidden" onClick={handleGlobalClick}>
       <Sidebar />
-      <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[32px] relative" style={{ zIndex: 10 }}>
+      <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-l-[50px] lg:rounded-r-none relative" style={{ zIndex: 10 }}>
         <NotificationSystem />
 
         {/* ═══ GLOBAL HEADER BAR ═══ */}
