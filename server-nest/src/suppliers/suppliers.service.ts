@@ -1,0 +1,152 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { CommonService } from '../common/common.service';
+import { CreateSupplierDto } from './dto/create-supplier.dto';
+import { UpdateSupplierDto } from './dto/update-supplier.dto';
+import { CreatePaymentDto } from './dto/create-payment.dto';
+import { Decimal } from 'decimal.js';
+
+@Injectable()
+export class SuppliersService {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly common: CommonService,
+  ) {}
+
+  async findAll(search?: string) {
+    const where: any = {};
+    if (search) {
+      where.OR = [
+        { nombre: { contains: search } },
+        { rif: { contains: search } },
+      ];
+    }
+
+    return this.prisma.suppliers.findMany({
+      where,
+      orderBy: { id: 'desc' },
+    });
+  }
+
+  async findOne(id: number) {
+    const supplier = await this.prisma.suppliers.findUnique({
+      where: { id },
+      include: {
+        supplier_transactions: {
+          orderBy: { id: 'desc' },
+          take: 50,
+        },
+      },
+    });
+
+    if (!supplier) throw new NotFoundException('Proveedor no encontrado');
+    return supplier;
+  }
+
+  async create(dto: CreateSupplierDto, tx?: any) {
+    const prisma = tx || this.prisma;
+    const supplier = await prisma.suppliers.create({
+      data: {
+        ...dto,
+        createdAt: new Date().toISOString(),
+      },
+    });
+
+    await this.common.logAudit(
+      null,
+      'CREACIÓN_PROVEEDOR',
+      'PROVEEDORES',
+      {
+        nombre: dto.nombre,
+        rif: dto.rif,
+      },
+      tx,
+    );
+    return supplier;
+  }
+
+  async update(id: number, dto: UpdateSupplierDto, tx?: any) {
+    const prisma = tx || this.prisma;
+    const updated = await prisma.suppliers.update({
+      where: { id },
+      data: dto,
+    });
+
+    await this.common.logAudit(
+      null,
+      'EDICIÓN_PROVEEDOR',
+      'PROVEEDORES',
+      {
+        id,
+        nombre: updated.nombre,
+      },
+      tx,
+    );
+    return updated;
+  }
+
+  async remove(id: number, tx?: any) {
+    const prisma = tx || this.prisma;
+    await prisma.suppliers.delete({ where: { id } });
+    await this.common.logAudit(null, 'ELIMINACIÓN_PROVEEDOR', 'PROVEEDORES', { id }, tx);
+    return { success: true };
+  }
+
+  async getTransactions(id: number) {
+    const supplier = await this.prisma.suppliers.findUnique({ where: { id } });
+    if (!supplier) throw new NotFoundException('Proveedor no encontrado');
+
+    return this.prisma.supplier_transactions.findMany({
+      where: { supplierId: id },
+      orderBy: { id: 'desc' },
+      take: 50,
+    });
+  }
+
+  async createPayment(supplierId: number, dto: CreatePaymentDto, tx?: any) {
+    const executeAction = async (prismaTx: any) => {
+      const supplier = await prismaTx.suppliers.findUnique({
+        where: { id: supplierId },
+      });
+      if (!supplier) throw new NotFoundException('Proveedor no encontrado');
+
+      const monto = new Decimal(dto.monto);
+
+      // Create transaction record
+      const transaction = await prismaTx.supplier_transactions.create({
+        data: {
+          supplierId,
+          monto: monto.toNumber(),
+          tipo: 'PAGO',
+          descripcion:
+            dto.notas ||
+            `Pago: ${dto.metodoPago || 'N/A'} - Ref: ${dto.referencia || 'N/A'}`,
+          fecha: dto.fecha || new Date().toISOString(),
+          saldoResultante: 0,
+        },
+      });
+
+      await this.common.logAudit(
+        null,
+        'PAGO_PROVEEDOR',
+        'FINANZAS',
+        {
+          supplierId,
+          monto: dto.monto,
+          metodoPago: dto.metodoPago,
+          referencia: dto.referencia,
+        },
+        prismaTx,
+      );
+
+      return { success: true, transaction };
+    };
+
+    if (tx) {
+      return executeAction(tx);
+    } else {
+      return this.prisma.$transaction((prismaTx) => executeAction(prismaTx));
+    }
+  }
+
+}

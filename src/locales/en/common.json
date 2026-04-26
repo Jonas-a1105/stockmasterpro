@@ -1,0 +1,1277 @@
+{
+  "auth": {
+    "errors": {
+      "invalid_credentials": "Invalid credentials",
+      "missing_fields": "Please complete all fields",
+      "password_mismatch": "Passwords do not match"
+    },
+    "footer_links": {
+      "help": "Help",
+      "privacy": "Privacy",
+      "terms": "Terms"
+    },
+    "google_btn": "Continue with Google",
+    "login": {
+      "create_account": "Create Account",
+      "description_lg": "The ultimate business management platform. Track metrics, automate orders and protect your operational assets with the gold standard in BI.",
+      "email_label": "Email Address",
+      "email_placeholder": "name@company.com",
+      "forgot_password": "Forgot your password?",
+      "google_btn": "Continue with Google",
+      "google_login": "Continue with Google",
+      "no_account": "Don't have an account?",
+      "password_label": "Password",
+      "password_placeholder": "••••••••",
+      "remember_device": "Remember this device",
+      "security_card_text": "End-to-end encryption",
+      "security_card_title": "Enterprise Grade Security",
+      "submit": "Enter Dashboard",
+      "subtitle": "Enter your access credentials to continue",
+      "title": "Welcome back",
+      "title_lg_1": "Manage your",
+      "title_lg_2": "inventory",
+      "title_lg_3": "with precision."
+    },
+    "messages": {
+      "welcome": "Welcome back!"
+    },
+    "or_continue_with": "Or continue with",
+    "register": {
+      "already_have_account": "Already have an account?",
+      "confirm_password_label": "Confirm Password",
+      "description_lg": "Start your journey with the most robust management infrastructure on the market. Designed to scale with your ambition.",
+      "google_btn": "Register with Google",
+      "login_link": "Sign In",
+      "name_label": "Full Name",
+      "name_placeholder": "e.g. John Doe",
+      "security_card_text": "Bank-level data protection",
+      "security_card_title": "Secure Infrastructure",
+      "submit": "Create Corporate Account",
+      "subtitle": "Complete the data to register your company",
+      "terms": "I accept the Terms of Service and Corporate Privacy Policy.",
+      "title": "Create Account",
+      "title_lg_1": "Join the",
+      "title_lg_2": "future of total control",
+      "title_lg_3": "business."
+    }
+  },
+  "clients": {
+    "actions": {
+      "account_statement": "Account Statement",
+      "delete": "Delete",
+      "delete_confirm_msg": "Are you sure you want to delete \"{{name}}\"? Data will be permanently removed.",
+      "delete_confirm_title": "Delete Client",
+      "edit_client": "Edit Client",
+      "register_payment": "Register Payment",
+      "view_profile": "View Profile"
+    },
+    "add_client": "New Client",
+    "badge": "Client Relations",
+    "detail": {
+      "address_label": "Tax Address",
+      "avg_days": "Avg. payment days",
+      "behavior_title": "Behavior",
+      "billed_label": "Total Billed",
+      "btn_edit": "Edit",
+      "btn_export": "Export",
+      "btn_payment": "Register Payment",
+      "btn_print": "Print",
+      "btn_print_history": "Print History",
+      "btn_statement": "Account statement",
+      "contact_title": "Contact",
+      "credit_limit": "Credit Limit",
+      "days_passed": "Days elapsed",
+      "days_unit": "Days",
+      "efficiency": "Efficiency",
+      "email_label": "Email Address",
+      "empty_movements": "No movements recorded",
+      "finance_title": "Finance",
+      "last_op_title": "Last Operation",
+      "loading": "Loading client...",
+      "movements_desc": "Latest invoices and payment receipts",
+      "movements_title": "Account Movements",
+      "payment_freq": "Payment Frequency",
+      "phone_label": "Primary Phone",
+      "receivable_label": "Accounts Receivable",
+      "th_amount": "Amount",
+      "th_balance": "Partial Balance",
+      "th_date": "Date",
+      "th_doc": "Document / Ref",
+      "title_label": "Client Profile"
+    },
+    "empty": {
+      "subtitle": "Try with another search term",
+      "title": "No clients found"
+    },
+    "quick_actions": {
+      "account_statements": "Account Statements",
+      "export_list": "Export List",
+      "title": "Quick Actions"
+    },
+    "search_placeholder": "Search by name, RIF or email...",
+    "subtitle": "Manage your client portfolio and accounts receivable",
+    "summary": {
+      "growth": "Growth",
+      "growth_subtitle": "Visualize collection performance in the analytical panel.",
+      "growth_total": "{{count}} Total",
+      "pending_count": "{{count}} Clients",
+      "pending_subtitle": "with pending balance",
+      "receivable": "Accounts Receivable",
+      "title": "Summary",
+      "view_reports": "View Charts"
+    },
+    "tabs": {
+      "all": "All",
+      "pending": "Pending",
+      "up_to_date": "Up to date"
+    },
+    "title": "Clients"
+  },
+  "common": {
+    "switch_camera": "Switch Camera",
+    "action": "Action",
+    "add": "Add",
+    "admin": "Administrator",
+    "all_year": "All year",
+    "auth": {
+      "branding": "Intelligent Inventory Management",
+      "footer_links": {
+        "help": "Help",
+        "privacy": "Privacy",
+        "terms": "Terms"
+      }
+    },
+    "cancel": "Cancel",
+    "cargando": "Loading...",
+    "close": "Close",
+    "confirm": "Confirm",
+    "day": "Day",
+    "delete": "Delete",
+    "disabled": "Disabled",
+    "edit": "Edit",
+    "enabled": "Enabled",
+    "error_generic": "An unexpected error occurred",
+    "export": "Export",
+    "export_excel": "Export Excel",
+    "export_pdf": "Export PDF",
+    "exports": {
+      "columns": {
+        "category": "Category",
+        "client": "Client",
+        "cost": "Cost",
+        "date": "Date",
+        "id": "ID",
+        "method": "Method",
+        "min_stock": "Min. Stock",
+        "month": "Month",
+        "name": "Name",
+        "price": "Price",
+        "purchases": "Purchases",
+        "sales": "Sales",
+        "sku": "SKU",
+        "stock": "Stock",
+        "supplier": "Supplier",
+        "total": "Total",
+        "valuation": "Valuation"
+      },
+      "filenames": {
+        "inventory": "inventory-report",
+        "overview": "general-overview",
+        "purchases": "purchases-report",
+        "sales": "sales-report"
+      },
+      "labels": {
+        "detail": "Record Details",
+        "final_consumer": "Final Consumer",
+        "value": "Value"
+      }
+    },
+    "hours_ago": "{{count}} hr ago",
+    "just_now": "Just updated",
+    "labels": {
+      "amount": "Amount",
+      "balance": "Balance",
+      "category": "Category",
+      "contact": "Contact",
+      "email": "Email",
+      "id": "ID",
+      "last": "Last",
+      "last_purchase": "Last Purchase",
+      "location": "Location",
+      "name": "Name",
+      "phone": "Phone",
+      "records_detail": "Record Details",
+      "rif": "Tax ID",
+      "supplied": "Supplied",
+      "supplier": "Supplier",
+      "total": "Total"
+    },
+    "loading": "Loading system...",
+    "minutes_ago": "{{count}} min ago",
+    "month": "Month",
+    "months": {
+      "month_0": "January",
+      "month_1": "February",
+      "month_2": "March",
+      "month_3": "April",
+      "month_4": "May",
+      "month_5": "June",
+      "month_6": "July",
+      "month_7": "August",
+      "month_8": "September",
+      "month_9": "October",
+      "month_10": "November",
+      "month_11": "December"
+    },
+    "never": "Never",
+    "no_data": "No data recorded",
+    "no_records": "No records",
+    "not_registered": "Not registered",
+    "order_statuses": {
+      "PENDIENTE": "PENDING",
+      "RECIBIDO": "RECEIVED"
+    },
+    "payment_methods": {
+      "cash": "Cash",
+      "credit": "Credit",
+      "percentage_of_total": "{{percentage}}% of total",
+      "records_count": "{{count}} INVS",
+      "transfer": "Transfer"
+    },
+    "preparing": "Preparing...",
+    "prepositions": {
+      "from": "from",
+      "to": "to"
+    },
+    "print": "Print",
+    "processing": "Processing...",
+    "product_detail": {
+      "header": {
+        "editar": "Edit",
+        "etiqueta": "Label",
+        "merma": "Adjustment"
+      },
+      "inventory_path": "Inventory",
+      "sections": {
+        "category": "Category",
+        "company": "Company",
+        "contact": "Contact",
+        "conversion": "Conversion",
+        "costs_taxes": "Costs & Taxes",
+        "current_stock": "Current Stock",
+        "activity": "Activity",
+        "unit_price": "Unit Price",
+        "expiration": "Expiration",
+        "expiring_soon": "Expiring soon",
+        "final_price": "Final Price",
+        "full_kardex": "Full Kardex",
+        "location": "Location",
+        "margin": "Margin",
+        "no_movements": "No movements recorded for this product.",
+        "no_variations": "Does not apply",
+        "recent_movements": "Recent Movements",
+        "supplier": "Supplier",
+        "variations": "Recorded Variations",
+        "warehouse": "Warehouse & Presentations"
+      },
+      "table": {
+        "amount": "Qty",
+        "date": "Date",
+        "no_reason": "No reason",
+        "reason": "Reason",
+        "type": "Type"
+      }
+    },
+    "save": "Save",
+    "save_changes": "Save Changes",
+    "saving": "Saving...",
+    "search": {
+      "results_found": "Found {{count}} results"
+    },
+    "status": "Status",
+    "status_labels": {
+      "pending_balance": "Pending Balance",
+      "registered": "Registered"
+    },
+    "summary": "Summary",
+    "today": "Today",
+    "top": "Top",
+    "total": "Total",
+    "transaction_types": {
+      "AJUSTE": "ADJUSTMENT",
+      "CORRECCION_RESTA": "STOCK CORRECTION (-)",
+      "CORRECCION_SUMA": "STOCK CORRECTION (+)",
+      "ENTRADA": "STOCK ENTRY",
+      "SALIDA": "STOCK EXIT",
+      "ajuste": "ADJUSTMENT",
+      "compra": "PURCHASE",
+      "devolucion": "RETURN",
+      "pago": "PAYMENT",
+      "venta": "SALE"
+    },
+    "version": "v2026",
+    "days_short": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "week": "Week",
+    "year": "Year"
+  },
+  "dashboard": {
+    "active": "Active",
+    "alerts": {
+      "critical_stock": "Critical Stock",
+      "healthy": "Healthy",
+      "inventory_status": "Inventory Status",
+      "label": "Critical stock",
+      "low": "Low",
+      "manage": "Manage Inventory",
+      "more": "+{{count}} More alerts",
+      "restock": "Restock",
+      "title": "Critical Alerts"
+    },
+    "corporate_summary": "Corporate Summary",
+    "critical_alerts": "Critical Alerts",
+    "greeting": "Hello!",
+    "greeting_afternoon": "Good Afternoon",
+    "greeting_morning": "Good Morning",
+    "greeting_night": "Good Evening",
+    "inventory_value": "Inventory Value",
+    "label_operations": "Operations",
+    "label_products": "Products",
+    "low_stock": "Low Stock",
+    "metrics": {
+      "available": "Available",
+      "average": "Average",
+      "growth": "Growth",
+      "ideal_stock": "Ideal Stock",
+      "in_use": "In Use",
+      "occupied": "Occupied",
+      "today": "Today",
+      "todays_goal": "Today's Goal",
+      "warehouse_capacity": "Warehouse Capacity"
+    },
+    "no_sales": "No sales",
+    "quick_actions": {
+      "addProduct": "Add Product",
+      "clients": "Manage Clients",
+      "history": "Operation History",
+      "profitability": "Profitability Report",
+      "settings": "System Settings",
+      "title": "Quick Access"
+    },
+    "revenue_accumulated": "Sales Revenue",
+    "stock_critical": "The system currently has <0>{{count}} items</0> with critical stock.",
+    "syncing": "Syncing real-time operations...",
+    "tabs": {
+      "sales": "Sales",
+      "stock": "Stock"
+    },
+    "this_month": "This month",
+    "today_sales": "Today's Sales",
+    "trend_subtitle": "Daily operation volume (7 days)",
+    "trend_title": "Movement Trend"
+  },
+  "exports": {
+    "columns": {
+      "amount": "Amount",
+      "balance": "Balance",
+      "category": "Category",
+      "client": "Client",
+      "cost": "Cost",
+      "date": "Date",
+      "email": "Email",
+      "id": "ID",
+      "method": "Method",
+      "min_stock": "Min. Stock",
+      "month": "Month",
+      "name": "Name",
+      "phone": "Phone",
+      "price": "Price",
+      "purchases": "Purchases",
+      "rif": "Tax ID",
+      "sales": "Sales",
+      "sku": "SKU",
+      "stock": "Stock",
+      "supplier": "Supplier",
+      "total": "Total",
+      "valuation": "Valuation"
+    },
+    "filenames": {
+      "clients": "clients",
+      "inventory": "inventory_report",
+      "overview": "overview_report",
+      "purchases": "purchases_report",
+      "sales": "sales_report",
+      "suppliers": "suppliers_report"
+    },
+    "labels": {
+      "detail": "Detail",
+      "final_consumer": "Final Consumer",
+      "total": "Total",
+      "value": "Value"
+    }
+  },
+  "inventory": {
+    "actions": {
+      "adjust_stock": "Adjust Stock",
+      "delete": "Delete",
+      "delete_confirm_msg": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone.",
+      "delete_confirm_title": "Delete Product",
+      "edit_product": "Edit Product",
+      "print_label": "Print Label",
+      "view_details": "View Details"
+    },
+    "add_product": "Add Product",
+    "alert_critical": "{{count}} Critical items",
+    "alerts": {
+      "critical": "Critical Alert: {{count}} items out of stock",
+      "optimized": "Optimal: System resources are balanced"
+    },
+    "badge": "Inventory Summary",
+    "empty": {
+      "subtitle": "Try adjusting your search filters",
+      "title": "No products found"
+    },
+    "expiring_soon": "Expiring Soon",
+    "highlights": {
+      "stable": "Stable / High Rotation",
+      "title": "Stock Highlights",
+      "updated": "Recently updated item"
+    },
+    "kpis": {
+      "active": "Active Products",
+      "critical": "Critical Stock",
+      "critical_level": "The system has reached a critical stock level. Immediate restocking is recommended.",
+      "inventory_value": "Inventory Value",
+      "items": "Items",
+      "loading": "Cargando sistema...",
+      "low_stock": "Stock Bajo",
+      "required_action": "Required Action",
+      "total_products": "Total Products",
+      "valuation": "Inventory Valuation",
+      "view_supply_report": "View Supply Report"
+    },
+    "optimized": "System Optimized",
+    "pagination": {
+      "of": "of",
+      "products": "products",
+      "scroll": "Infinite Scroll",
+      "showing": "Showing",
+      "standard": "Pagination",
+      "title": "View Mode"
+    },
+    "price": "Price",
+    "quick_actions": {
+      "export_excel": "Export to Excel",
+      "monthly_report": "Monthly Report",
+      "title": "Quick Actions"
+    },
+    "search_placeholder": "Search by name, SKU or category...",
+    "status": {
+      "active": "Active",
+      "critical": "Critical",
+      "low_stock": "Low Stock",
+      "out_of_stock": "Out of Stock",
+      "pending": "Pending",
+      "stable": "Stable",
+      "up_to_date": "Up to date"
+    },
+    "stock": "Stock",
+    "subtitle": "Real-time stock control and valuation",
+    "tabs": {
+      "all": "All",
+      "in_stock": "In Stock",
+      "low_stock": "Low Stock"
+    },
+    "title": "Inventory Management",
+    "units": {
+      "default": "units",
+      "und": "Unit",
+      "uds": "Units",
+      "kg": "kg",
+      "gr": "gr",
+      "l": "L",
+      "ml": "ml",
+      "cja": "Box",
+      "blt": "Bulto",
+      "pza": "Piece",
+      "service": "Service",
+      "percentage": "%",
+      "times": "x"
+    }
+  },
+  "modals": {
+    "adjustment_modal": {
+      "btn_cancel": "Cancel",
+      "btn_save": "Save Adjustment",
+      "cantidad_label": "Quantity to Adjust ({{unit}})",
+      "cantidad_placeholder": "Ex: 2",
+      "current_stock": "Current stock",
+      "default_motivo": "Manual adjustment",
+      "motivo_label": "Reason or Observation",
+      "motivo_placeholder": "Ex: Product broken in the aisle...",
+      "notif_error_desc": "Could not process inventory adjustment.",
+      "notif_error_title": "Adjustment Error",
+      "notif_success_desc": "Inventory adjustment processed successfully.",
+      "notif_valid_desc": "Enter a valid quantity",
+      "notif_valid_title": "Validation Error",
+      "title": "Stock Adjustment / Wastage",
+      "type_label": "Movement Type",
+      "types": {
+        "consumo": "Internal Consumption",
+        "correccion_resta": "Correction (Subtract)",
+        "correccion_suma": "Correction (Add)",
+        "merma": "Exit due to Wastage / Damage"
+      }
+    },
+    "client_form": {
+      "accordion_credit": "Commercial Terms",
+      "accordion_info": "Client Information",
+      "accordion_location": "Address & Location",
+      "accordion_notes": "Notes & Observations",
+      "credit_15": "15 days",
+      "credit_30": "30 days",
+      "credit_45": "45 days",
+      "credit_7": "7 days",
+      "credit_cash": "Cash (0 days)",
+      "label_address": "Physical Address",
+      "label_city": "City",
+      "label_credit_days": "Credit Days",
+      "label_credit_limit": "Credit Limit ($)",
+      "label_email": "Email Address",
+      "label_name": "Name or Company Name",
+      "label_phone": "Phone",
+      "label_rif": "Tax ID / ID",
+      "label_tax_exempt_desc": "Tax exempt taxpayer?",
+      "label_tax_exempt_title": "Exemption Status",
+      "label_zip": "Zip Code",
+      "notif_create_success": "Client registered successfully.",
+      "notif_error": "Could not save client.",
+      "notif_update_success": "Client updated successfully.",
+      "placeholder_address": "Street, Building, Local...",
+      "placeholder_city": "Caracas",
+      "placeholder_email": "client@example.com",
+      "placeholder_name": "e.g. Los Andes CA Distribution",
+      "placeholder_notes": "Additional information about the client...",
+      "placeholder_phone": "+58 412 0000000",
+      "placeholder_rif": "J-00000000-0",
+      "placeholder_zip": "1010",
+      "submit_edit": "Update Information",
+      "submit_new": "Register Client",
+      "subtitle": "Client Directory",
+      "title_edit": "Edit Client",
+      "title_new": "New Client"
+    },
+    "client_statement": {
+      "btn_pdf": "PDF",
+      "btn_print": "Print",
+      "footer": {
+        "generated_by": "Automatically generated by",
+        "legend_invoices": "Invoices",
+        "legend_payments": "Payments"
+      },
+      "summary": {
+        "final_balance": "Ending Balance",
+        "payments_received": "Payments Received",
+        "total_billed": "Total Billed"
+      },
+      "title": "Statement of Account",
+      "transactions": {
+        "col_amount": "Amount",
+        "col_date": "Date",
+        "col_desc": "Description",
+        "col_partial_balance": "Running Balance",
+        "col_type": "Type",
+        "empty": "No records found",
+        "title": "Recorded Movements",
+        "type_invoice": "Invoice",
+        "type_payment": "Payment"
+      }
+    },
+    "confirm": {
+      "cancel_btn": "Cancel",
+      "confirm_btn": "Confirm Action",
+      "message_default": "Are you sure you want to perform this action?",
+      "title_default": "Confirm Action"
+    },
+    "generic": {
+      "cancel": "Cancel",
+      "check_fields": "Please check the fields marked in red.",
+      "confirm": "Confirm",
+      "error": "Error",
+      "invalid_data": "Invalid Data",
+      "loading": "Loading...",
+      "save": "Save",
+      "server_error": "An unexpected error occurred while connecting to the server.",
+      "success": "Success"
+    },
+    "kardex_modal": {
+      "btn_export": "Export",
+      "col_date": "Date",
+      "col_quantity": "Quantity",
+      "col_reason": "Reason",
+      "col_type": "Movement Type",
+      "col_user": "User",
+      "empty_movements": "No recorded movements found.",
+      "label_since": "Since:",
+      "loading_more": "Loading more movements...",
+      "pagination_info": "Page <1>{{current}}</1> of <3>{{total}}</3>",
+      "placeholder_search": "Search history...",
+      "reason_empty": "No reason",
+      "tab_pagination": "Pagination",
+      "tab_scroll": "Infinite Scroll",
+      "title": "Full Kardex History",
+      "tooltip_next": "Next",
+      "tooltip_prev": "Previous",
+      "type_ajuste": "ADJUSTMENT",
+      "type_compra": "PURCHASE",
+      "type_correccion_resta": "CORRECTION (-)",
+      "type_correccion_suma": "CORRECTION (+)",
+      "type_entrada": "ENTRY",
+      "type_salida": "EXIT",
+      "type_unknown": "UNKNOWN",
+      "type_venta": "SALE"
+    },
+    "label_modal": {
+      "btn_close": "Close",
+      "btn_print": "Print",
+      "notif_print_desc": "Sending to print queue...",
+      "notif_print_title": "Printing",
+      "title": "Label Preview"
+    },
+    "order_form": {
+      "col_cost": "Unit cost ($)",
+      "col_quantity": "Quantity",
+      "col_subtotal": "Subtotal",
+      "empty_items_desc": "Search above to get started.",
+      "empty_items_title": "You haven't added products yet.",
+      "footer_warning": "The order will be registered as <1>COMPLETED</1> and will update the available stock.",
+      "label_items": "Products in order",
+      "label_method": "Payment method",
+      "label_notes": "Comments / notes",
+      "label_ref": "Reference / invoice no.",
+      "label_search": "Search products",
+      "label_supplier": "Supplier",
+      "method_cash": "Cash ($)",
+      "method_credit": "Credit / Accounts Payable",
+      "method_pm": "Mobile Payment (Bs)",
+      "method_transfer": "Transfer / Zelle",
+      "notif_error": "Could not generate order.",
+      "notif_success": "Purchase order generated successfully.",
+      "payment_details": "Payment details",
+      "placeholder_notes": "Additional instructions...",
+      "placeholder_ref": "Ref. 0000",
+      "placeholder_search": "Name, SKU or code...",
+      "placeholder_supplier": "Select Supplier...",
+      "submit_btn": "Confirm and Generate Order",
+      "summary_iva": "IVA (16%)",
+      "summary_subtotal": "Subtotal",
+      "summary_total": "Order total",
+      "title": "New Purchase Order"
+    },
+    "payment_modal": {
+      "btn_cancel": "Cancel",
+      "btn_confirm": "Confirm Payment",
+      "btn_processing": "Processing...",
+      "client_title": "Register Payment",
+      "fecha_label": "Operation Date",
+      "methods": {
+        "cash_usd": "USD (Cash)",
+        "pago_movil": "Mobile Payment",
+        "pos": "Point of Sale",
+        "transfer": "Transfer",
+        "zelle": "Zelle"
+      },
+      "metodo_label": "Payment Method",
+      "monto_client_label": "Amount to Receive",
+      "monto_placeholder": "0.00",
+      "monto_supplier_label": "Payment Amount ($)",
+      "nuevo_saldo": "New balance",
+      "obs_client_label": "Internal Observations",
+      "obs_client_placeholder": "Additional payment details...",
+      "obs_supplier_label": "Additional Notes",
+      "obs_supplier_placeholder": "Details about the payment to supplier...",
+      "ref_label": "Reference / Voucher",
+      "ref_placeholder": "Confirmation number or reference",
+      "saldo_client": "Current balance",
+      "saldo_supplier": "Pending balance",
+      "supplier_title": "Register Supplier Payment"
+    },
+    "product_form": {
+      "accordion_prices": "Pricing & Profitability",
+      "accordion_principal": "Primary Information",
+      "accordion_stock": "Inventory Status",
+      "accordion_image": "Product Image",
+      "no_image": "No image assigned",
+      "button_upload": "Upload File",
+      "button_camera": "Camera",
+      "button_capture": "Capture Photo",
+      "is_uploading": "Uploading file...",
+      "upload_error": "Error uploading image",
+      "camera_error": "Could not access camera",
+      "cancel": "Cancel",
+      "change_image": "Change Image",
+      "button_ai_generate": "Generate with AI (Beta)",
+      "button_search_images": "Visual Assistant",
+      "label_suggestions": "Smart Suggestions",
+      "searching_msg": "Searching for best images...",
+      "generating_msg": "The AI is creating your image...",
+      "ai_source": "AI Generated images in real-time",
+      "gen_success": "Image generated successfully!",
+      "search_error": "Error searching for real images",
+      "gen_error": "Error during AI generation",
+      "security_persistence": "External images will be saved locally for maximum stability.",
+      "no_suggestions": "Type a name to see suggestions",
+      "label_category": "Category",
+      "label_cost": "Unit Cost ($)",
+      "label_expiry": "Expiry Date",
+      "label_location": "Location",
+      "label_margin": "Profit Margin (%)",
+      "label_name": "Product Name",
+      "label_net_profit": "Net profit",
+      "label_sku": "Code / SKU",
+      "label_stock_initial": "Initial Stock",
+      "label_stock_min": "Min Stock (Alert)",
+      "label_suggested_price": "Suggested selling price",
+      "label_supplier": "Supplier Company",
+      "label_tax": "Tax Status / VAT",
+      "label_tax_amount": "Tax amount",
+      "label_tax_base": "Taxable base",
+      "label_unit": "Unit of Measure",
+      "no_category": "No Category",
+      "notif_create_success": "Product registered successfully.",
+      "notif_error": "Could not save product information.",
+      "notif_update_success": "Product updated successfully.",
+      "placeholder_location": "Aisle A, Shelf 1",
+      "placeholder_name": "e.g. Vegetable Oil 1L",
+      "placeholder_select": "Select...",
+      "placeholder_sku": "SKU-0000",
+      "placeholder_supplier": "e.g. CA Food Distributors",
+      "submit_edit": "Update Information",
+      "submit_new": "Register Product",
+      "subtitle": "Inventory module",
+      "tax_exempt": "Exempt (0%)",
+      "tax_general": "General (16%)",
+      "tax_reduced": "Reduced (8%)",
+      "title_edit": "Edit Product",
+      "title_new": "New Product",
+      "button_scan": "Scan Barcode",
+      "scanner_title": "Barcode Scanner",
+      "scanner_error": "Failed to start scanner",
+      "scanner_detecting": "Ready to scan"
+    },
+    "supplier_form": {
+      "accordion_info": "Supplier Information",
+      "accordion_location": "Location & Category",
+      "accordion_notes": "Internal Notes",
+      "category_cleaning": "Cleaning",
+      "category_drinks": "Drinks",
+      "category_electronics": "Electronics",
+      "category_foods": "Foods",
+      "category_general": "General",
+      "label_address": "Headquarters Address",
+      "label_category": "Supply Category",
+      "label_email": "Order Email",
+      "label_name": "Company Name",
+      "label_phone": "Contact Phone",
+      "label_rif": "Tax ID / RIF",
+      "label_status": "Status",
+      "notif_create_success": "Supplier registered successfully.",
+      "notif_error": "Could not save supplier information.",
+      "notif_update_success": "Supplier updated successfully.",
+      "placeholder_address": "Street, Building, Local...",
+      "placeholder_email": "sales@supplier.com",
+      "placeholder_name": "e.g. Polar Distribution CA",
+      "placeholder_notes": "e.g. Deliveries on Tuesdays, requires previous purchase order...",
+      "placeholder_phone": "+58 412 0000000",
+      "placeholder_rif": "J-00000000-0",
+      "status_active": "Active",
+      "status_inactive": "Inactive",
+      "submit_edit": "Update Information",
+      "submit_new": "Register Supplier",
+      "submit_saving": "Saving...",
+      "subtitle": "Supplier directory",
+      "title_edit": "Edit Supplier",
+      "title_new": "New Supplier"
+    },
+    "update": {
+      "btn_dismiss": "Later",
+      "btn_later": "Close and try later",
+      "btn_upgrade": "Update Now",
+      "completed": "Completed",
+      "default_body": "This update includes performance improvements and general bug fixes for a better user experience.",
+      "download_speed": "Download speed",
+      "downloading": "Downloading...",
+      "error_message": "Could not complete the update. Please check your internet connection and try again.",
+      "finalizing": "Finalizing...",
+      "relaunch_subtitle": "All progress will be saved automatically",
+      "relaunch_title": "Restarting application",
+      "release_notes": "What's new",
+      "subtitle_available": "Version {{version}} ready to install",
+      "subtitle_downloading": "Downloading optimization packages",
+      "subtitle_error": "There was a problem processing the files",
+      "subtitle_relaunching": "Almost ready to begin",
+      "title_available": "New Version Available",
+      "title_downloading": "Downloading Update",
+      "title_error": "Update Error",
+      "title_relaunching": "System Restarting",
+      "unexpected_error": "Unexpected Error"
+    }
+  },
+  "months": {
+    "april": "April",
+    "august": "August",
+    "december": "December",
+    "february": "February",
+    "january": "January",
+    "july": "July",
+    "june": "June",
+    "march": "March",
+    "may": "May",
+    "november": "November",
+    "october": "October",
+    "september": "September"
+  },
+  "movements": {
+    "badge": "Total Traceability",
+    "empty": {
+      "subtitle": "The operations you perform will appear here",
+      "title": "No recorded movements"
+    },
+    "export_xlsx": "Export Excel",
+    "pdf": {
+      "filename": "Movements_Report",
+      "of": "of",
+      "page": "Page"
+    },
+    "search_placeholder": "Search by ID, product or reference...",
+    "subtitle": "Chronological record of movements and cash flow",
+    "summary": {
+      "balance": "Period Balance",
+      "net_cash": "Net Cash Flow",
+      "title": "Summary",
+      "transactions": "Operations",
+      "transactions_subtitle": "processed this month"
+    },
+    "table": {
+      "th_amount": "Amount",
+      "th_date": "Date",
+      "th_product": "Product",
+      "th_ref": "Reference",
+      "th_type": "Type",
+      "types": {
+        "adjustment": "Adjustment",
+        "purchase": "Purchase",
+        "return": "Return",
+        "sale": "Sale"
+      }
+    },
+    "tabs": {
+      "adjustments": "Adjustments",
+      "all": "All",
+      "purchases": "Purchases",
+      "sales": "Sales"
+    },
+    "title": "Operation History"
+  },
+  "notifications": {
+    "error_generic": "Error updating settings",
+    "settings_updated": "Settings updated successfully"
+  },
+  "purchases": {
+    "actions": {
+      "new_order": "New order"
+    },
+    "badge": {
+      "orders_count": "{{count}} orders",
+      "supply_mgmt": "Supply management",
+      "total_investment": "total investment"
+    },
+    "empty": {
+      "subtitle": "The orders you generate will appear here",
+      "title": "No purchase orders"
+    },
+    "list": {
+      "amount": "Total amount",
+      "status_completed": "Completed"
+    },
+    "pro_tip": {
+      "text": "Purchase orders automatically update your product stock and transaction history with the supplier.",
+      "title": "Pro tip"
+    },
+    "search_placeholder": "Search by order, supplier or product...",
+    "side": {
+      "export_xlsx": "Export XLSX",
+      "investment_report": "Investment report",
+      "quick_access": "Quick access"
+    },
+    "stats": {
+      "active_suppliers": "Active suppliers",
+      "orders_generated": "Orders generated",
+      "total_investment": "Total investment"
+    },
+    "subtitle": "Supply control and supplier orders",
+    "table": {
+      "cost": "Cost",
+      "product": "Product",
+      "qty": "Qty.",
+      "subtotal": "Subtotal"
+    },
+    "tabs": {
+      "all": "All",
+      "cash": "Cash",
+      "credit": "Credit",
+      "transfer": "Transfer"
+    },
+    "title": "Purchase Management"
+  },
+  "reports": {
+    "badge_analytics": "Analytics & BI",
+    "badge_strategic": "Strategic Mode",
+    "bi": {
+      "avg_ticket": "Avg. Ticket",
+      "avg_ticket_val": "$42.5",
+      "goal": "Monthly Goal",
+      "goal_val": "82%",
+      "growth": "Growth",
+      "growth_val": "+14.2%",
+      "margin": "BI Margin",
+      "margin_val": "24.8%"
+    },
+    "distribution": {
+      "badge": "Key Metric",
+      "no_categories": "No categories registered",
+      "subtitle": "Portfolio Analysis",
+      "title": "Distribution"
+    },
+    "export_excel": "Export Excel",
+    "export_pdf": "Export PDF",
+    "inventory_health": {
+      "min_label": "Min. {{count}}",
+      "subtitle": "Items requiring attention",
+      "th_current": "Current",
+      "th_name": "Product",
+      "th_threshold": "Min.",
+      "title": "Inventory Health"
+    },
+    "inventory_stats": {
+      "assets": "Active Assets",
+      "low_stock": "Low Stock Items",
+      "turnover": "Turnover Rate",
+      "turnover_val": "12.4x",
+      "value": "Inventory Value"
+    },
+    "kpi": {
+      "avg_ticket": "Average Ticket",
+      "expenses": "Expenses (Purchases)",
+      "expenses_subtitle": "Supply investment",
+      "inventory_value": "Inventory Value",
+      "inventory_value_subtitle": "Stock valuation",
+      "pdf_filename_prefix": "strategic-report",
+      "pdf_footer": "Generated automatically by StockMaster Pro BI Engine",
+      "pdf_of_label": "of",
+      "pdf_page_label": "Page",
+      "profit_margin": "Profit Margin",
+      "profit_margin_subtitle": "Profitability on sales",
+      "total_sales": "Total Sales",
+      "total_sales_subtitle": "Accumulated gross revenue"
+    },
+    "pdf_filename_prefix": "strategic-report",
+    "pdf_footer": "Generated automatically by StockMaster Pro BI Engine",
+    "pdf_of_label": "of",
+    "pdf_page_label": "Page",
+    "pdf_page_of": "Page {{page}} of {{total}}",
+    "preparing_pdf": "Preparing...",
+    "purchase_stats": {
+      "items_received": "Items Received",
+      "orders": "Orders",
+      "suppliers": "Suppliers",
+      "total_investment": "Total Investment"
+    },
+    "purchases": "Purchases",
+    "sales_stats": {
+      "avg_ticket": "Average Ticket",
+      "loyalty": "Loyalty",
+      "loyalty_val": "84%",
+      "transactions": "Transactions",
+      "transactions_val": "1,240"
+    },
+    "subtitle": "Strategic Dashboard - StockMaster Pro",
+    "tabs": {
+      "general": "Overview",
+      "inventory": "Inventory",
+      "purchases": "Purchases",
+      "sales": "Sales"
+    },
+    "time_ranges": {
+      "1M": "1M",
+      "1Y": "1Y",
+      "3M": "3M",
+      "6M": "6M"
+    },
+    "title": "Business Intelligence",
+    "trends": {
+      "expenses": "Expenses",
+      "income": "Income",
+      "no_data": "No data for the selected period",
+      "subtitle": "Last {{count}} months history",
+      "title": "Business Trend"
+    }
+  },
+  "sales": {
+    "actions": {
+      "add": "Add",
+      "add_to_cart": "Add to Cart",
+      "out_of_stock": "Out of stock",
+      "scan": "Scan",
+      "scanning_active": "SCAN MODE ACTIVE",
+      "scan_with_camera": "Camera"
+    },
+    "badge": {
+      "sale_unit": "Sales unit",
+      "today_sales": "Today: {{count}} sales made"
+    },
+    "billing_today": "Billing today",
+    "checkout": {
+      "empty_cart": "Your cart is empty.\nSelect products.",
+      "empty_cart_button": "Clear",
+      "finish_sale": "Finish sale",
+      "label_client": "Client",
+      "label_method": "Method",
+      "summary": {
+        "subtotal": "Subtotal",
+        "tax": "VAT (16%)",
+        "total": "Final total"
+      },
+      "title": "Billing"
+    },
+    "confirm": {
+      "empty_cart_msg": "Are you sure you want to remove all selected products?",
+      "empty_cart_title": "Clear Cart",
+      "process_sale_msg": "Do you want to process the sale for a total of ${{total}} to client {{client}}?",
+      "process_sale_title": "Confirm Sale"
+    },
+    "list": {
+      "stock": "Stock",
+      "stock_short": "Exis."
+    },
+    "notifications": {
+      "client_required": "Client Required",
+      "client_required_msg": "You must select a client for the sale.",
+      "empty_cart": "Empty Cart",
+      "empty_cart_msg": "Add products before processing the sale.",
+      "error_title": "Error",
+      "invalid_client": "The selected client is invalid.",
+      "warning_title": "Warning"
+    },
+    "search_placeholder": "Search by name, SKU or category...",
+    "subtitle": "Real-time transaction and billing management",
+    "tabs": {
+      "alimentos": "Food",
+      "all": "All",
+      "general": "General",
+      "limpieza": "Cleaning"
+    },
+    "title": "Sales",
+    "page_title": "Sales & Checkout"
+  },
+  "settings": {
+    "badge": "System configuration",
+    "calculator": {
+      "input_hint": "Input",
+      "label_usd": "Input (USD)",
+      "label_ves": "Result (VES)",
+      "manual_warning": "Note: Calculator uses your manual rate of {{rate}} Bs.",
+      "result_hint": "Result",
+      "title": "Conversion Calculator"
+    },
+    "exchange": {
+      "auto_switch": "Automatic Update (BCV)",
+      "manual_label": "Manual value (Bs.)",
+      "mode_auto": "Synchronized",
+      "mode_manual": "Manual",
+      "title": "Exchange Rate"
+    },
+    "notifications": {
+      "switch_label": "System Alertas",
+      "title": "Notifications"
+    },
+    "preferences": {
+      "language_label": "System Language",
+      "languages": {
+        "en": "English",
+        "es": "Spanish"
+      },
+      "subtitle": "Personalization & Region",
+      "title": "General Preferences"
+    },
+    "status": {
+      "currency_status": "Currency status",
+      "info_footer": "Automatic rate updates inventory in real-time to protect profit margin.",
+      "last_fetch": "Last fetch",
+      "official_rate": "Official rate (BCV)",
+      "sync_active": "Active and automated",
+      "sync_label": "Synchronization",
+      "sync_manual": "Manual mode",
+      "system_impact": "System impact"
+    },
+    "status_label": "System Status",
+    "status_optimal": "Optimal",
+    "subtitle": "System Management & Financial Parameters",
+    "title": "System Settings"
+  },
+  "sidebar": {
+    "admin_role": "System Administrator",
+    "clients": "Clients",
+    "dashboard": "Dashboard",
+    "default_initials": "AD",
+    "help": "Help",
+    "help_maintenance": "Help center is under maintenance.",
+    "inventory": "Inventory",
+    "lang_changed": "Language changed to English",
+    "language": "Language",
+    "logout": "Sign Out",
+    "movements": "Movements",
+    "purchases": "Purchases",
+    "reports": "Reports",
+    "sales": "Sales",
+    "sections": {
+      "general": "GENERAL",
+      "contacts": "CONTACTOS",
+      "support": "SOPORTE"
+    },
+    "settings": "Settings",
+    "suppliers": "Suppliers",
+    "support": "Support",
+    "overview": "Overview",
+    "cta_title": "Let's Get Started!",
+    "cta_desc": "Managing your inventory has never been easier",
+    "cta_action": "New Product"
+  },
+  "suppliers": {
+    "actions": {
+      "delete": "Delete",
+      "delete_confirm_msg": "Are you sure you want to delete \"{{name}}\"? This action is irreversible.",
+      "delete_confirm_title": "Delete Supplier",
+      "edit_supplier": "Edit Supplier",
+      "view_profile": "View Profile"
+    },
+    "add_supplier": "New Supplier",
+    "badge": "Supply Chain",
+    "detail": {
+      "badge_preferential": "Preferential",
+      "badge_solvent": "Solvent",
+      "btn_new_order": "New Order",
+      "btn_payment": "Register Payment",
+      "btn_tech_sheet": "View Technical Sheet",
+      "category_title": "Supply Category",
+      "col_id_date": "Id / Date",
+      "col_items": "Items",
+      "commercial_status": "Commercial Status",
+      "contact_address": "Main Address",
+      "contact_email": "Ordering Email",
+      "contact_phone": "Local Phone",
+      "contact_title": "Sales Contact",
+      "empty_history": "No recent purchases recorded",
+      "history_desc": "Latest orders and supplies received",
+      "history_title": "Purchase History",
+      "loading": "Loading supplier...",
+      "loading_history": "Loading history...",
+      "no_notes": "No additional notes on this supplier.",
+      "reg_date": "Registration date",
+      "reg_title": "System Registration",
+      "title_label": "Supplier data sheet"
+    },
+    "empty": {
+      "notif_no_suppliers": "No suppliers found.",
+      "subtitle": "Try with another search term",
+      "title": "No suppliers found"
+    },
+    "quick_actions": {
+      "export_list": "Export List",
+      "new_order": "Generate Order",
+      "title": "Quick Access"
+    },
+    "search_placeholder": "Search by name, RIF or category...",
+    "subtitle": "Strategic partner and supply chain management",
+    "summary": {
+      "active_count": "{{count}} Suppliers",
+      "active_subtitle": "currently operating",
+      "reliability": "Reliability",
+      "reliability_level": "Optimal Level",
+      "reliability_subtitle": "Analysis based on delivery times and quality.",
+      "title": "Summary",
+      "total_orders": "Total Orders",
+      "view_history": "View History"
+    },
+    "tabs": {
+      "active": "Active",
+      "all": "All",
+      "inactive": "Inactive"
+    },
+    "title": "Suppliers"
+  },
+  "system_notifications": {
+    "empty_inbox": "Empty inbox",
+    "mark_all_read": "Read all",
+    "mark_read_hint": "Click to mark as read",
+    "new_count": "{{count}} new",
+    "new_count_simple": "new",
+    "title": "Notifications"
+  },
+  "ui": {
+    "pagination": {
+      "next": "Next",
+      "of": "of",
+      "prev": "Previous",
+      "records": "records",
+      "showing": "Showing"
+    },
+    "select": {
+      "no_options": "No options",
+      "placeholder": "Select..."
+    }
+  },
+  "categories": {
+    "alimentos": "Food",
+    "limpieza": "Cleaning",
+    "general": "General",
+    "unspecified": "Unspecified"
+  },
+  "sidebar": {
+    "admin_role": "System Administrator",
+    "clients": "Clients",
+    "dashboard": "Dashboard",
+    "default_initials": "AD",
+    "help": "Help",
+    "inventory": "Inventory",
+    "logout": "Logout",
+    "movements": "Movements",
+    "salary": "Salary",
+    "purchases": "Purchases",
+    "reports": "Reports",
+    "sales": "Sales",
+    "sections": {
+      "general": "GENERAL",
+      "contacts": "CONTACTS",
+      "support": "SUPPORT"
+    },
+    "settings": "Settings",
+    "suppliers": "Suppliers",
+    "overview": "Overview",
+    "cta_title": "Let's Get Started!",
+    "cta_desc": "Managing your inventory has never been easier",
+    "cta_action": "New Product",
+    "search_placeholder": "Search member..."
+  },
+  "common": {
+    "admin": "Administrator",
+    "today": "Today"
+  }
+}

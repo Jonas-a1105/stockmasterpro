@@ -1,0 +1,858 @@
+/* SalaryDashboard styles - migrated from main.css */
+
+.root {
+    position: relative;
+    padding: 0;
+}
+
+.pageContainer {
+    width: 100%;
+    max-width: var(--db-layout-max-width);
+    margin: 0 auto;
+    position: relative;
+    padding: 0;
+}
+
+@media (max-width: 768px) {
+    .pageContainer {
+        padding: 0 0 120px;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+.mainGrid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+.heading {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 768px) {
+    .heading {
+        margin-bottom: 4px;
+    }
+}
+
+.toolbarFloating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    position: absolute;
+    z-index: 1000;
+    padding: 12px 16px;
+    border-radius: 9999px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.toolbarBtnGroup {
+    display: flex;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 9999px;
+    padding: 4px;
+    box-shadow: none;
+}
+
+.toolbarBtnMain {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    border-radius: 9999px;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.toolbarBtnMain:hover {
+    background: #f3f4f6;
+}
+
+.toolbarDivider {
+    width: 1px;
+    height: 1.5rem;
+    background: #e5e7eb;
+    margin: 0 2px;
+}
+
+.toolbarSearch {
+    flex: 1;
+    position: relative;
+    margin-left: 0px;
+    margin-right: 4px;
+}
+
+.searchIcon {
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    color: #9ca3af;
+}
+
+.toolbarInput {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 9999px;
+    padding: 0.75rem 1rem 0.75rem 2.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    box-shadow: none;
+    color: #6b7280;
+    border: none;
+    outline: none;
+    margin-left: 2px;
+}
+
+.toolbarInput::placeholder {
+    color: #9ca3af;
+}
+
+.actionBtns {
+    display: flex;
+    gap: 2px;
+}
+
+.actionBtnMain {
+    width: 2.25rem;
+    height: 2.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 9999px;
+    box-shadow: none;
+    color: #6b7280;
+    border: none;
+    cursor: pointer;
+}
+
+.actionBtnMain:hover {
+    background: #f3f4f6;
+}
+
+/* Columns */
+.left {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+    margin-top: 0;
+}
+
+.leftContainer {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-right: -1px;
+    position: relative;
+    z-index: 1;
+    height: 100%;
+}
+
+.center {
+    grid-column: span 6;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    min-height: 600px;
+    margin-top: 3rem;
+    padding-top: 1rem;
+    background: #ffffff;
+    border-radius: 1.5rem;
+    box-shadow: none;
+}
+
+.centerContainer {
+    background: white;
+    border-radius: 0;
+    padding: 4rem 1.5rem 1.5rem;
+    box-shadow: none;
+    flex: 1;
+    position: relative;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-right: -1px;
+    z-index: 1;
+    margin-top: -0.8rem;
+}
+
+.right {
+    grid-column: span 3;
+}
+
+.rightContainer {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: none;
+    height: 100%;
+    position: relative;
+}
+
+/* User Card */
+.userCardMain {
+    background: white;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: none;
+    margin-bottom: 1rem;
+}
+
+.userCardRow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.avatarUser {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.textUserName {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.textUserRole {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-top: 0.125rem;
+}
+
+/* Progress */
+.progressMain {
+    height: 0.375rem;
+    width: 100%;
+    background: #f3f4f6;
+    border-radius: 9999px;
+    overflow: hidden;
+    display: flex;
+}
+
+.progressFillYellow {
+    height: 100%;
+    background: #fbbf24;
+}
+
+.progressFillDark {
+    height: 100%;
+    background: #1f2937;
+}
+
+.progressDotted {
+    height: 100%;
+    background-image: radial-gradient(#9ca3af 1px, transparent 1px);
+    background-size: 4px 4px;
+}
+
+.flex1 {
+    flex: 1;
+}
+
+/* Team List */
+.teamList {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    border-radius: 1.5rem;
+    padding: 1rem;
+    box-shadow: none;
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 1rem;
+}
+
+.teamMembers {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.memberItem {
+    padding: 0.75rem;
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.memberItem:hover {
+    background: #f3f4f6;
+}
+
+.memberCardRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.avatarMember {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.textMemberName {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.memberItem:hover .textMemberName {
+    color: #111827;
+}
+
+.textMemberRole {
+    font-size: 0.625rem;
+    color: #9ca3af;
+}
+
+.memberProgress {
+    height: 0.25rem;
+    width: 100%;
+    background: #f3f4f6;
+    border-radius: 9999px;
+    overflow: hidden;
+    display: flex;
+}
+
+.memberBar {
+    height: 100%;
+    background: #fbbf24;
+    transition: width 0.5s ease;
+}
+
+.memberItem:hover .memberBar {
+    width: 75% !important;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.pageButton {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    border: none;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.pageNum {
+    font-size: 0.875rem;
+    color: #6b7280;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.pageNum:hover {
+    color: #111827;
+}
+
+.pageNumActive {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: #fbbf24;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.pageEllipsis {
+    color: #9ca3af;
+    font-size: 0.875rem;
+}
+
+/* KPI */
+.kpiRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 0.5rem;
+}
+
+.textKpi {
+    font-size: 2rem;
+    font-weight: 300;
+    color: #1f2937;
+}
+
+.textKpiVal {
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.textKpiSep {
+    color: #d1d5db;
+    font-weight: 300;
+    margin: 0 0.25rem;
+}
+
+.textKpiUnit {
+    color: #6b7280;
+    font-weight: 400;
+}
+
+.dropdownMonth {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 9999px;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    box-shadow: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+}
+
+.dropdownIcon {
+    color: #9ca3af;
+}
+
+/* Legend */
+.legendRow {
+    display: flex;
+    gap: 1rem;
+    padding: 0 0.5rem;
+}
+
+.legendCol {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.legendColSm {
+    width: 8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.textLegendLabel {
+    font-size: 0.6875rem;
+    color: #6b7280;
+    margin-left: 0.5rem;
+}
+
+.legendPillWork {
+    background: #fbbf24;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    color: #374151;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.legendPillDark {
+    background: #1f2937;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+.legendPillGray {
+    background: #9ca3af;
+    border-radius: 9999px;
+    padding: 0.25rem 0.75rem;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: none;
+}
+
+/* Calendar */
+.calendarContainer {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(4px);
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.calendarHeaders {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #9ca3af;
+}
+
+.weekend {
+    color: #f87171 !important;
+}
+
+.calendarGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    position: relative;
+    font-size: 0.875rem;
+}
+
+.calCell {
+    aspect-ratio: 1;
+    border-radius: 0.75rem;
+    background: #e9e9e9;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0.5rem;
+    box-shadow: none;
+    color: #374151;
+}
+
+.calCellOutside {
+    background-image: repeating-linear-gradient(45deg, #e9e9e9, #e9e9e9 5px, rgba(255, 255, 255, 0.5) 5px, rgba(255, 255, 255, 0.5) 10px);
+    color: #9b9b9b;
+    border-radius: 0.75rem;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 0.5rem;
+}
+
+.calCellHighlight {
+    background: #fbbf24;
+    border-radius: 0.75rem;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0.5rem;
+    box-shadow: none;
+    color: #1f2937;
+}
+
+.calCellDate {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.calCellIcon {
+    width: 1.5rem;
+    height: 1.5rem;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calCellEvent {
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Event Pills */
+.eventPill {
+    position: absolute;
+    height: 2rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(4px);
+    border-radius: 9999px;
+    box-shadow: none;
+    border: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0.75rem;
+    font-size: 0.6875rem;
+    z-index: 10;
+}
+
+.eventRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.eventDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.eventVac {
+    background: #9ca3af;
+}
+
+.eventWork {
+    background: #fbbf24;
+}
+
+.eventSick {
+    background: #1f2937;
+}
+
+.eventLabelText {
+    font-weight: 500;
+    color: #374151;
+}
+
+.eventDates {
+    color: #9ca3af;
+}
+
+/* Profile Card */
+.profileCard {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: none;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.profileHeader {
+    height: 8rem;
+    background: #1f2937;
+    position: relative;
+}
+
+.profileGlow {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    background: linear-gradient(to right, #f59e0b, #f97316, #f59e0b);
+    filter: blur(20px);
+}
+
+.profileAvatarWrap {
+    position: absolute;
+    bottom: -2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.profileAvatar {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: none;
+}
+
+.profileContent {
+    flex: 1;
+    padding: 2.5rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.profileName {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1f2937;
+    text-align: center;
+}
+
+.profileRole {
+    font-size: 0.875rem;
+    color: #9ca3af;
+    text-align: center;
+    margin-top: 0.25rem;
+}
+
+/* Info Section */
+.infoSection {
+    margin-bottom: 2rem;
+}
+
+.textSection {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1f2937;
+    margin-bottom: 1rem;
+}
+
+.infoContent {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.infoRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.infoLabel {
+    font-size: 0.75rem;
+    color: #9ca3af;
+    flex-shrink: 0;
+}
+
+.infoDotted {
+    flex: 1;
+    border-bottom: 2px dotted #d1d5db;
+    margin-top: 2px;
+}
+
+.infoValue {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+/* Documents */
+.docsSection {
+    margin-bottom: 2rem;
+}
+
+.docCard {
+    background: #f3f4f6;
+    border-radius: 0.75rem;
+    padding: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    margin-bottom: 0.75rem;
+}
+
+.docCard:hover {
+    background: #e5e7eb;
+}
+
+.docCardRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.docIconBlue {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: #dbeafe;
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.docIconOrange {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: #fed7aa;
+    color: #9a3412;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.docName {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.docSize {
+    font-size: 0.6875rem;
+    color: #9ca3af;
+}
+
+/* Curva Editor */
+.curvaEditor {
+    position: fixed;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    background: #1f2937;
+    padding: 16px;
+    border-radius: 12px 0 0 12px;
+    z-index: 1000;
+    box-shadow: none;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    width: 200px;
+}
+
+.curvaEditorTitle {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.curvaEditorControl {
+    margin-bottom: 12px;
+}
+
+.curvaEditorControlHeader {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 2px;
+}
+
+.curvaEditorControlValue {
+    color: #9ca3af;
+    font-family: monospace;
+}
+
+.curvaEditorSlider {
+    width: 100%;
+    cursor: pointer;
+    height: 4px;
+}

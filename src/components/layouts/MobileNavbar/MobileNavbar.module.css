@@ -1,0 +1,196 @@
+.navbarContainer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0 16px 24px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.navbarWrapper {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--db-card-bg);
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+/* Expanded Menu */
+.expandedMenu {
+  display: grid;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menuGridOverflow {
+  overflow: hidden;
+}
+
+.menuGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.menuItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 16px;
+  transition: all 0.2s ease;
+  background: transparent;
+  border: none;
+  color: var(--tx-dimmed);
+}
+
+.menuItem:active {
+  background: rgba(255, 255, 255, 0.05);
+  transform: scale(0.95);
+}
+
+.activeItem {
+  color: #ffffff;
+  background: var(--sb-accent);
+  box-shadow: none;
+}
+
+.logoutItem {
+  color: #ff4d4f;
+}
+
+.logoutItem .iconWrapper {
+  border-color: rgba(255, 77, 79, 0.2);
+  background: rgba(255, 77, 79, 0.05);
+  color: #ff4d4f;
+}
+
+.logoutItem:active {
+  background: rgba(255, 77, 79, 0.1);
+}
+
+
+.iconWrapper {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  color: var(--sb-text-muted);
+}
+
+.activeItem .iconWrapper {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.itemLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--db-text-secondary);
+}
+
+.activeItem .itemLabel {
+  color: #ffffff;
+}
+
+/* Main Tab Bar */
+.tabBar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 72px;
+  padding: 0 8px;
+}
+
+.tabButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--db-text-secondary);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.activeTab {
+  color: var(--sb-accent);
+}
+
+.tabButton svg {
+  transition: transform 0.3s ease;
+}
+
+.activeTab svg {
+  transform: translateY(-2px);
+}
+
+.tabButton::after {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--sb-accent);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.activeTab::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tabLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.expandIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--sb-accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rotated {
+  transform: rotate(135deg);
+  background: #333;
+}
+
+.activeExpand {
+  color: var(--sb-text-main);
+}
+
+
+/* Safe Area Inset */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  .navbarContainer {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
+  }
+}

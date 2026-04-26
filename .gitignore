@@ -26,3 +26,15 @@ Thumbs.db
 server.log
 tmp/
 .env
+
+# Claude & Debugging
+.claude/
+logs/
+uploads/
+scratch/
+*.txt
+*.ps1
+desing new/
+
+# Terminal Paste Image folder
+.cp-images/

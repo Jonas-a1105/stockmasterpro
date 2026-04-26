@@ -1,0 +1,275 @@
+/* ── SUPPLIER CARD ── */
+
+.card {
+    background: white;
+    border-radius: 20px;
+    border: none !important;
+    box-shadow: var(--premium-shadow) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.4s ease-out;
+}
+
+.card:hover {
+    border-color: rgba(14, 165, 164, 0.3);
+    transform: translateY(-4px);
+    box-shadow: none;
+}
+
+.cardOpen {
+    z-index: 50;
+    border-color: rgba(14, 165, 164, 0.4);
+    box-shadow: none;
+}
+
+/* ── GRID VIEW ── */
+.gridHeader {
+    height: 128px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    color: #94a3b8;
+    font-size: 2.25rem;
+    font-weight: 800;
+    border-bottom: 1px solid #f1f5f9;
+    transition: all 0.5s ease;
+    position: relative;
+}
+
+.card:hover .gridHeader {
+    background: rgba(14, 165, 164, 0.05);
+    color: var(--color-brand, #0ea5a4);
+}
+
+.gridStatus {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+}
+
+.gridContent {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.gridInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 0.5rem;
+}
+
+.gridNameSection {
+    flex: 1;
+    padding-right: 0.5rem;
+    min-width: 0;
+}
+
+.gridTitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gridSubtitle {
+    font-size: 10px;
+    font-weight: 600;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color: #94a3b8;
+    transition: color 0.3s;
+}
+
+.card:hover .gridSubtitle {
+    color: #64748b;
+}
+
+.gridFooter {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.statItem {
+    display: flex;
+    flex-direction: column;
+}
+
+.statLabel {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.statValue {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+/* ── LIST VIEW ── */
+.listContainer {
+    background: white;
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: var(--premium-shadow) !important;
+    border: none !important;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    animation: fadeIn 0.4s ease-out;
+}
+
+.listContainer:hover {
+    border-color: rgba(14, 165, 164, 0.3);
+    transform: translateY(-2px);
+}
+
+.listContainerOpen {
+    z-index: 50;
+    border-color: rgba(14, 165, 164, 0.4);
+}
+
+.listAvatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: var(--radius-system-card, 25px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(14, 165, 164, 0.05);
+    color: var(--color-brand, #0ea5a4);
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.5s ease;
+}
+
+@media (min-width: 640px) {
+    .listAvatar {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+.listContainer:hover .listAvatar {
+    transform: scale(1.05);
+}
+
+.listMainInfo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.listTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+}
+
+.listBadgeRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #cbd5e1;
+    transition: background 0.3s;
+}
+
+.listContainer:hover .dot {
+    background: rgba(14, 165, 164, 0.4);
+}
+
+.listContact,
+.listStats {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    padding: 0 1rem;
+    border-right: 1px solid #f1f5f9;
+}
+
+@media (min-width: 768px) {
+    .listContact {
+        display: flex;
+    }
+}
+
+@media (min-width: 1024px) {
+    .listStats {
+        display: flex;
+        padding-right: 1.5rem;
+        border-right: none;
+    }
+}
+
+.listActionsSection {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.moreBtn {
+    color: #cbd5e1;
+    padding: 0.25rem;
+    border-radius: var(--radius-system-card, 25px);
+    transition: all 0.2s;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.moreBtn:hover {
+    color: #475569;
+    background: #f8fafc;
+}
+
+.moreBtnActive {
+    color: var(--color-brand, #0ea5a4);
+    background: rgba(14, 165, 164, 0.05);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

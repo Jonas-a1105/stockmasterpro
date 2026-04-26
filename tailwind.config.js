@@ -22,6 +22,9 @@ export default {
       },
       animation: {
         'fade-in': 'fadeIn 0.2s ease-out',
+        'fade-in-backdrop': 'fadeIn 0.3s ease-out',
+        'modal-entry': 'modalEntry 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'scan-line': 'scanLine 2s linear infinite',
         'slide-in-from-top': 'slideInFromTop 0.2s ease-out',
         'slide-in-from-right': 'slideInFromRight 0.3s ease-out',
         'zoom-in': 'zoomIn 0.1s ease-out',
@@ -30,6 +33,15 @@ export default {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
+        },
+        modalEntry: {
+          '0%': { transform: 'scale(0.9) translateY(10px)', opacity: '0' },
+          '100%': { transform: 'scale(1) translateY(0)', opacity: '1' },
+        },
+        scanLine: {
+          '0%': { top: '0%' },
+          '50%': { top: '100%' },
+          '100%': { top: '0%' },
         },
         slideInFromTop: {
           '0%': { transform: 'translateY(-0.5rem)', opacity: '0' },

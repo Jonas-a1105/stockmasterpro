@@ -336,8 +336,26 @@ app.post('/api/products/adjust', (req, res) => {
 // 📋 Products - Basic CRUD
 app.get('/api/products', (req, res) => {
   console.log('✅ Matched GET /api/products');
+  const { search = '', status = '', page = 1, limit = 50 } = req.query;
+  const offset = (page - 1) * limit;
+
   try {
-    const products = db.prepare('SELECT * FROM products').all();
+    let whereClause = 'WHERE 1=1';
+    const params = [];
+
+    if (search) {
+      whereClause += ' AND (nombre LIKE ? OR sku LIKE ?)';
+      params.push(`%${search}%`, `%${search}%`);
+    }
+
+    if (status) {
+      whereClause += ' AND estado = ?';
+      params.push(status);
+    }
+
+    const products = db.prepare(`SELECT * FROM products ${whereClause} LIMIT ? OFFSET ?`).all(...params, limit, offset);
+    const total = db.prepare(`SELECT COUNT(*) as count FROM products ${whereClause}`).get(...params).count;
+
     const parsed = products.map(p => {
       // Sincronización proactiva de estado si es NULL
       let finalEstado = p.estado;
@@ -354,8 +372,18 @@ app.get('/api/products', (req, res) => {
         historial: (p.historial && p.historial !== "") ? JSON.parse(p.historial) : []
       };
     });
-    res.json(parsed);
+
+    res.json({
+      data: parsed,
+      pagination: {
+        total,
+        page: Number(page),
+        limit: Number(limit),
+        totalPages: Math.ceil(total / limit)
+      }
+    });
   } catch (err) {
+    console.error('❌ Products Fetch Error:', err.message);
     res.status(500).json({ error: err.message });
   }
 });
@@ -714,64 +742,6 @@ app.post('/api/sales', (req, res) => {
   }
 });
 
-// 📊 Purchases
-app.get('/api/purchases', (req, res) => {
-  try {
-    const purchases = db.prepare(`
-      SELECT p.*, s.nombre AS supplierNombre
-      FROM purchases p
-      LEFT JOIN suppliers s ON p.supplier_id = s.id
-      ORDER BY p.id DESC
-      LIMIT 100
-    `).all();
-
-    const getItems = db.prepare(`
-      SELECT pi.*, pr.nombre AS productoNombre, pr.sku
-      FROM purchase_items pi
-      JOIN products pr ON pi.product_id = pr.id
-      WHERE pi.purchase_id = ?
-    `);
-
-    for (const purchase of purchases) {
-      purchase.items = getItems.all(purchase.id);
-    }
-
-    res.json(purchases);
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-// ⚙️ Settings
-app.get('/api/settings', (req, res) => {
-  try {
-    const settings = db.prepare('SELECT * FROM settings WHERE id = 1').get();
-    if (settings) {
-      // Map 0/1 back to boolean for the frontend
-      settings.notificationsEnabled = !!settings.notificationsEnabled;
-    }
-    res.json(settings || {});
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
-
-app.put('/api/settings', (req, res) => {
-  const { exchangeRateMode, manualExchangeRate, automaticExchangeRate, notificationsEnabled } = req.body;
-  try {
-    db.prepare(`
-      UPDATE settings 
-      SET exchangeRateMode = ?, 
-          manualExchangeRate = ?, 
-          notificationsEnabled = ?,
-          lastUpdated = ?
-      WHERE id = 1
-    `).run(exchangeRateMode, manualExchangeRate, notificationsEnabled ? 1 : 0, new Date().toISOString());
-    res.json({ success: true });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
-  }
-});
 
 // 📊 Movements (Unified Kardex)
 app.get('/api/movements', (req, res) => {

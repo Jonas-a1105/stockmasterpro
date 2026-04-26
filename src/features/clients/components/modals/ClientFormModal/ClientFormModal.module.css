@@ -1,0 +1,296 @@
+/* ClientFormModal styles */
+
+.form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.accordion {
+    border: none;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    background: white;
+    box-shadow: none;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.accordionError {
+    border-color: #fca5a5;
+    box-shadow: none;
+}
+
+.accordionExpanded {
+    z-index: 20;
+    overflow: visible;
+}
+
+.accordionCollapsed {
+    z-index: 0;
+    overflow: hidden;
+}
+
+.accordion:hover {
+    background: #f8fafc;
+}
+
+.accordionHeader {
+    width: 100%;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border: none;
+    background: transparent;
+}
+
+.accordionHeader:hover {
+    background: #f8fafc;
+}
+
+.accordionHeaderExpanded {
+    background: rgba(248, 250, 252, 0.5);
+}
+
+.accordionHeaderContent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.accordionIcon {
+    padding: 8px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accordionIconError {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.accordionIconExpanded {
+    background: rgba(14, 165, 233, 0.1);
+    color: #0ea5e9;
+}
+
+.accordionIconDefault {
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+.accordionLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.accordionLabelError {
+    color: #dc2626;
+    font-weight: 700;
+}
+
+.accordionLabelExpanded {
+    color: #0f172a;
+}
+
+.accordionLabelDefault {
+    color: #64748b;
+}
+
+.accordionErrorBadge {
+    margin-left: 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    background: #ef4444;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+}
+
+.accordionChevron {
+    color: #cbd5e1;
+}
+
+.accordionContent {
+    padding: 24px;
+    padding-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.accordionContentExpanded {
+    display: block;
+}
+
+.accordionContentCollapsed {
+    display: none;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .formGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.formGridFull {
+    grid-column: 1 / -1;
+}
+
+.formRow {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+    .formRow {
+        grid-column: span 1;
+    }
+}
+
+.formRowStart {
+    align-items: flex-start;
+}
+
+.formFieldSmall {
+    width: 110px;
+    flex-shrink: 0;
+}
+
+.formFieldLarge {
+    flex: 1;
+}
+
+.creditToggleCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: var(--input-bg);
+    border-radius: 12px;
+    border: 1px solid transparent;
+    grid-column: 1 / -1;
+}
+
+.creditToggleContent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.creditToggleIcon {
+    padding: 8px;
+    background: #d1fae5;
+    color: #059669;
+    border-radius: 10px;
+}
+
+.creditToggleText {
+    display: flex;
+    flex-direction: column;
+}
+
+.creditToggleTitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.creditToggleDesc {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.toggleSwitch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggleInput {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggleTrack {
+    width: 44px;
+    height: 24px;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.toggleInput:focus + .toggleTrack {
+    outline: none;
+    box-shadow: none;
+}
+
+.toggleInput:checked + .toggleTrack {
+    background: #10b981;
+}
+
+.toggleThumb {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 50%;
+    transition: all 0.15s ease;
+}
+
+.toggleInput:checked + .toggleTrack .toggleThumb {
+    transform: translateX(20px);
+    border-color: white;
+}
+
+.notesContainer {
+    position: relative;
+}
+
+.notesTextarea {
+    width: 100%;
+    height: 128px;
+    padding: 16px;
+    background: var(--input-bg);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--input-color);
+    resize: none;
+    transition: all 0.15s ease;
+    outline: none;
+}
+
+.notesTextarea:focus {
+    border-color: var(--input-focus-border);
+    box-shadow: none;
+}
+
+.notesTextarea:hover {
+    background: white;
+}

@@ -1,0 +1,1368 @@
+{
+  "auth": {
+    "errors": {
+      "invalid_credentials": "Credenciales inválidas",
+      "missing_fields": "Por favor complete todos los campos",
+      "password_mismatch": "Las contraseñas no coinciden"
+    },
+    "footer_links": {
+      "help": "Ayuda",
+      "privacy": "Privacidad",
+      "terms": "Términos"
+    },
+    "google_btn": "Continuar con Google",
+    "login": {
+      "create_account": "Registrarse",
+      "description_lg": "La plataforma de gestión empresarial definitiva. Rastree métricas, automatice órdenes y proteja sus activos operativos con el estándar de oro en BI.",
+      "email_label": "Correo Electrónico",
+      "email_placeholder": "nombre@empresa.com",
+      "forgot_password": "¿Olvidó su contraseña?",
+      "google_btn": "Continuar con Google",
+      "google_login": "Continuar con Google",
+      "no_account": "¿No tiene una cuenta?",
+      "password_label": "Contraseña",
+      "password_placeholder": "••••••••",
+      "remember_device": "Recordar este dispositivo",
+      "security_card_text": "Cifrado de extremo a extremo",
+      "security_card_title": "Seguridad de Grado Corporativo",
+      "submit": "Entrar al Panel",
+      "subtitle": "Ingrese sus credenciales de acceso para continuar",
+      "title": "Bienvenido de nuevo",
+      "title_lg_1": "Gestione su",
+      "title_lg_2": "inventario",
+      "title_lg_3": "con precisión."
+    },
+    "messages": {
+      "welcome": "¡Bienvenido de nuevo!"
+    },
+    "or_continue_with": "O continuar con",
+    "register": {
+      "already_have_account": "¿Ya tiene una cuenta?",
+      "confirm_password_label": "Confirmar Contraseña",
+      "description_lg": "Comience su viaje con la infraestructura de gestión más robusta del mercado. Diseñada para escalar con su ambición.",
+      "google_btn": "Registrarse con Google",
+      "login_link": "Iniciar Sesión",
+      "name_label": "Nombre Completo",
+      "name_placeholder": "Ej. Juan Pérez",
+      "security_card_text": "Protección de datos nivel bancario",
+      "security_card_title": "Infraestructura Segura",
+      "submit": "Crear Cuenta Corporativa",
+      "subtitle": "Complete los datos para registrar su empresa",
+      "terms": "Acepto los Términos de Servicio y la Política de Privacidad Corporativa.",
+      "title": "Crear Cuenta",
+      "title_lg_1": "Únase al",
+      "title_lg_2": "futuro del control total",
+      "title_lg_3": "empresarial."
+    }
+  },
+  "clients": {
+    "actions": {
+      "account_statement": "Estado de Cuenta",
+      "delete": "Eliminar",
+      "delete_confirm_msg": "¿Estás seguro de que deseas eliminar a \"{{name}}\"? Se borrarán sus datos permanentemente.",
+      "delete_confirm_title": "Eliminar Cliente",
+      "edit_client": "Editar Cliente",
+      "register_payment": "Registrar Pago",
+      "view_profile": "Ver Ficha"
+    },
+    "add_client": "Nuevo Cliente",
+    "badge": "Relaciones con clientes",
+    "detail": {
+      "address_label": "Dirección Fiscal",
+      "avg_days": "Días promedio de pago",
+      "behavior_title": "Comportamiento",
+      "billed_label": "Total Facturado",
+      "btn_edit": "Editar",
+      "btn_export": "Exportar",
+      "btn_payment": "Registrar Pago",
+      "btn_print": "Imprimir",
+      "btn_print_history": "Imprimir Historial",
+      "btn_statement": "Estado de cuenta",
+      "contact_title": "Contacto",
+      "credit_limit": "Límite Crédito",
+      "days_passed": "Días transcurridos",
+      "days_unit": "Días",
+      "efficiency": "Eficiencia",
+      "email_label": "Email Electrónico",
+      "empty_movements": "Sin movimientos registrados",
+      "finance_title": "Finanzas",
+      "last_op_title": "Última Operación",
+      "loading": "Cargando cliente...",
+      "movements_desc": "Últimas facturas y recibos de pago",
+      "movements_title": "Movimientos de Cuenta",
+      "payment_freq": "Frecuencia de Pagos",
+      "phone_label": "Teléfono Principal",
+      "receivable_label": "Saldo por Cobrar",
+      "th_amount": "Monto",
+      "th_balance": "Saldo Parcial",
+      "th_date": "Fecha",
+      "th_doc": "Documento / Ref",
+      "title_label": "Ficha de Cliente"
+    },
+    "empty": {
+      "subtitle": "Intenta con otro término de búsqueda",
+      "title": "No se encontraron clientes"
+    },
+    "quick_actions": {
+      "account_statements": "Estados de Cuenta",
+      "export_list": "Exportar Listado",
+      "title": "Accesos Rápidos"
+    },
+    "search_placeholder": "Buscar por nombre, RIF o email...",
+    "subtitle": "Administra tu cartera de clientes y cuentas por cobrar",
+    "summary": {
+      "growth": "Crecimiento",
+      "growth_subtitle": "Visualiza el rendimiento de cobranzas en el panel analítico.",
+      "growth_total": "{{count}} Totales",
+      "pending_count": "{{count}} Clientes",
+      "pending_subtitle": "con saldo pendiente",
+      "receivable": "Cuentas por cobrar",
+      "title": "Resumen",
+      "view_reports": "Ver Gráficas"
+    },
+    "tabs": {
+      "all": "Todos",
+      "pending": "Pendientes",
+      "up_to_date": "Al día"
+    },
+    "title": "Gestión de Clientes"
+  },
+  "common": {
+    "switch_camera": "Girar Cámara",
+    "action": "Acción",
+    "add": "Agregar",
+    "admin": "Administrador",
+    "all_year": "Todo el año",
+    "auth": {
+      "branding": "Gestión Inteligente de Inventarios",
+      "footer_links": {
+        "help": "Ayuda",
+        "privacy": "Privacidad",
+        "terms": "Términos"
+      }
+    },
+    "cancel": "Cancelar",
+    "cargando": "Cargando...",
+    "close": "Cerrar",
+    "items": "artículos",
+    "confirm": "Confirmar",
+    "save_changes": "Guardar Cambios",
+    "payment_methods": {
+      "cash": "Efectivo",
+      "debit": "Débito",
+      "credit": "Crédito",
+      "transfer": "Transferencia",
+      "pago_movil": "Pago Móvil",
+      "zelle": "Zelle"
+    },
+    "day": "Día",
+    "delete": "Eliminar",
+    "disabled": "Desactivado",
+    "edit": "Editar",
+    "enabled": "Activado",
+    "error_generic": "Ocurrió un error inesperado",
+    "actions": {
+      "export": "Exportar"
+    },
+    "export": "Exportar",
+    "export_excel": "Exportar Excel",
+    "export_pdf": "Exportar PDF",
+    "exports": {
+      "columns": {
+        "category": "Categoría",
+        "client": "Cliente",
+        "cost": "Costo",
+        "date": "Fecha",
+        "id": "ID",
+        "method": "Método",
+        "min_stock": "Mín. Stock",
+        "month": "Mes",
+        "name": "Nombre",
+        "price": "Precio",
+        "purchases": "Compras",
+        "sales": "Ventas",
+        "sku": "SKU",
+        "stock": "Stock",
+        "supplier": "Proveedor",
+        "total": "Total",
+        "valuation": "Valoración"
+      },
+      "filenames": {
+        "inventory": "reporte-inventario",
+        "overview": "resumen-general",
+        "purchases": "reporte-compras",
+        "sales": "reporte-ventas"
+      },
+      "labels": {
+        "detail": "Detalle de Registros",
+        "final_consumer": "Consumidor Final",
+        "value": "Valor"
+      }
+    },
+    "hours_ago": "Hace {{count}} h",
+    "just_now": "Recién actualizado",
+    "labels": {
+      "actions": "Acciones",
+      "amount": "Monto",
+      "balance": "Saldo",
+      "category": "Categoría",
+      "contact": "Contacto",
+      "email": "Correo",
+      "id": "ID",
+      "last": "Última",
+      "last_purchase": "Última compra",
+      "location": "Ubicación",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "records_detail": "Detalle de Registros",
+      "rif": "RIF",
+      "status": "Estado",
+      "status_labels": {
+        "pending": "Pendiente",
+        "up_to_date": "Al día",
+        "late": "Atrasado"
+      },
+      "search": "Buscar",
+      "search_placeholder": "Buscar...",
+      "identification_types": {
+        "label": "Tipo",
+        "RIF": "RIF",
+        "CI": "Cédula",
+        "PAS": "Pasaporte",
+        "OTR": "Otro",
+        "NA": "N/A"
+      },
+      "supplied": "Suministrado",
+      "supplier": "Proveedor",
+      "total": "Total"
+    },
+    "loading": "Cargando sistema...",
+    "minutes_ago": "Hace {{count}} min",
+    "month": "Mes",
+    "months": {
+      "month_0": "Enero",
+      "month_1": "Febrero",
+      "month_2": "Marzo",
+      "month_3": "Abril",
+      "month_4": "Mayo",
+      "month_5": "Junio",
+      "month_6": "Julio",
+      "month_7": "Agosto",
+      "month_8": "Septiembre",
+      "month_9": "Octubre",
+      "month_10": "Noviembre",
+      "month_11": "Diciembre"
+    },
+    "never": "Nunca",
+    "no_data": "No hay datos registrados",
+    "no_records": "Sin registros",
+    "not_registered": "Sin registrar",
+    "order_statuses": {
+      "PENDIENTE": "PENDIENTE",
+      "RECIBIDO": "RECIBIDO"
+    },
+    "payment_methods": {
+      "cash": "Efectivo",
+      "credit": "Crédito",
+      "percentage_of_total": "{{percentage}}% del total",
+      "records_count": "{{count}} FACTS",
+      "transfer": "Transferencia"
+    },
+    "preparing": "Preparando...",
+    "prepositions": {
+      "from": "de",
+      "to": "a"
+    },
+    "print": "Imprimir",
+    "processing": "Procesando...",
+    "product_detail": {
+      "header": {
+        "editar": "Editar",
+        "etiqueta": "Etiqueta",
+        "merma": "Merma/Ajuste"
+      },
+      "inventory_path": "Inventario",
+      "sections": {
+        "category": "Categoría",
+        "company": "Empresa",
+        "contact": "Contacto",
+        "conversion": "Conversión",
+        "costs_taxes": "Costos e Impuestos",
+        "current_stock": "Stock actual",
+        "activity": "Actividad",
+        "unit_price": "Precio Unitario",
+        "description": "Descripción ampliada",
+        "expiration": "Vencimiento",
+        "expiring_soon": "Vence pronto",
+        "final_price": "Precio final",
+        "full_kardex": "Kárdex completo",
+        "location": "Ubicación",
+        "margin": "Margen",
+        "no_movements": "No hay movimientos registrados para este producto.",
+        "no_variations": "No aplica",
+        "brand": "Marca",
+        "reorder_point": "Punto de reorden",
+        "recent_movements": "Movimientos Recientes",
+        "stock_min": "Stock mínimo",
+        "supplier": "Proveedor",
+        "variations": "Variaciones registradas",
+        "warehouse": "Almacén y Presentaciones"
+      },
+      "table": {
+        "amount": "Cant",
+        "date": "Fecha",
+        "no_reason": "Sin motivo",
+        "reason": "Motivo",
+        "type": "Tipo"
+      }
+    },
+    "save": "Guardar",
+    "save_changes": "Guardar Cambios",
+    "saving": "Guardando...",
+    "search": {
+      "results_found": "Se encontraron {{count}} resultados"
+    },
+    "status": {
+      "active": "Sistema Activo",
+      "inactive": "Sistema Inactivo"
+    },
+    "summary": "Resumen",
+    "today": "Hoy",
+    "top": "Top",
+    "total": "Total",
+    "transaction_types": {
+      "AJUSTE": "AJUSTE",
+      "CORRECCION_RESTA": "CORRECCIÓN (-)",
+      "CORRECCION_SUMA": "CORRECCIÓN (+)",
+      "ENTRADA": "ENTRADA STOCK",
+      "SALIDA": "SALIDA STOCK",
+      "ajuste": "AJUSTE",
+      "compra": "COMPRA",
+      "devolucion": "DEVOLUCIÓN",
+      "pago": "PAGO",
+      "venta": "VENTA"
+    },
+    "version": "v2026",
+    "days_short": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "week": "Semana",
+    "year": "Año"
+  },
+  "dashboard": {
+    "active": "Activo",
+    "alerts": {
+      "critical_stock": "Stock Crítico",
+      "healthy": "Saludable",
+      "inventory_status": "Estado Inventario",
+      "label": "Stock crítico",
+      "low": "Bajo",
+      "manage": "Gestionar Inventario",
+      "more": "+{{count}} Más alertas",
+      "restock": "Reponer",
+      "title": "Alertas Críticas"
+    },
+    "corporate_summary": "Resumen Corporativo",
+    "critical_alerts": "Alertas Críticas",
+    "greeting": "¡Hola!",
+    "greeting_afternoon": "Buenas Tardes",
+    "greeting_morning": "Buenos Días",
+    "greeting_night": "Buenas Noches",
+    "inventory_value": "Valor de Inventario",
+    "label_operations": "Operaciones",
+    "label_products": "Productos",
+    "low_stock": "Bajo Stock",
+    "metrics": {
+      "available": "Disponible",
+      "average": "Promedio",
+      "growth": "Crecimiento",
+      "ideal_stock": "Stock Ideal",
+      "in_use": "En Uso",
+      "occupied": "Ocupado",
+      "today": "Hoy",
+      "todays_goal": "Meta de Hoy",
+      "warehouse_capacity": "Capacidad Almacén"
+    },
+    "no_sales": "Sin ventas",
+    "quick_actions": {
+      "addProduct": "Añadir Producto",
+      "clients": "Gestionar Clientes",
+      "history": "Historial de Operaciones",
+      "profitability": "Reporte de Rentabilidad",
+      "settings": "Ajustes del Sistema",
+      "title": "Accesos Rápidos"
+    },
+    "revenue_accumulated": "Ingresos por Ventas",
+    "stock_critical": "El sistema tiene actualmente <0>{{count}} artículos</0> en stock crítico.",
+    "syncing": "Sincronizando operaciones en tiempo real...",
+    "tabs": {
+      "sales": "Ventas",
+      "stock": "Stock"
+    },
+    "this_month": "Este mes",
+    "today_sales": "Ventas de Hoy",
+    "trend_subtitle": "Volumen de operaciones diarias (7 días)",
+    "trend_title": "Tendencia de Movimientos"
+  },
+  "exports": {
+    "actions": {
+      "cancel": "Cancelar",
+      "confirm": "Confirmar",
+      "delete": "Eliminar",
+      "edit": "Editar",
+      "export": "Exportar",
+      "history": "Ver Historial",
+      "save": "Guardar"
+    },
+    "columns": {
+      "amount": "Monto",
+      "balance": "Saldo",
+      "category": "Categoría",
+      "client": "Cliente",
+      "cost": "Costo",
+      "date": "Fecha",
+      "email": "Email",
+      "id": "ID",
+      "method": "Método",
+      "min_stock": "Stock Mín.",
+      "month": "Mes",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "price": "Precio",
+      "purchases": "Compras",
+      "rif": "RIF",
+      "sales": "Ventas",
+      "sku": "SKU",
+      "stock": "Stock",
+      "supplier": "Proveedor",
+      "total": "Total",
+      "valuation": "Evaluación"
+    },
+    "filenames": {
+      "clients": "clientes",
+      "inventory": "reporte_inventario",
+      "overview": "reporte_general",
+      "purchases": "reporte_compras",
+      "sales": "reporte_ventas",
+      "suppliers": "reporte_proveedores"
+    },
+    "labels": {
+      "detail": "Detalle",
+      "final_consumer": "Consumidor Final",
+      "total": "Total",
+      "value": "Valor"
+    }
+  },
+  "inventory": {
+    "actions": {
+      "adjust_stock": "Ajustar Stock",
+      "delete": "Eliminar",
+      "delete_confirm_msg": "¿Está seguro de que desea eliminar \"{{name}}\"? Esta acción no se puede deshacer.",
+      "delete_confirm_title": "Eliminar Producto",
+      "edit_product": "Editar Producto",
+      "print_label": "Imprimir Etiqueta",
+      "view_details": "Ver Detalles"
+    },
+    "quick_actions": {
+      "monthly_report": "Reporte Mensual",
+      "export_excel": "Exportar Excel"
+    },
+    "add_product": "Añadir Producto",
+    "alert_critical": "{{count}} Ítems críticos",
+    "alerts": {
+      "critical": "Alerta Crítica: {{count}} artículos sin stock",
+      "optimized": "Óptimo: Recursos del sistema equilibrados"
+    },
+    "badge": "Resumen de Inventario",
+    "code": "Código",
+    "empty": {
+      "subtitle": "Intenta ajustar tus filtros de búsqueda",
+      "title": "No se encontraron productos"
+    },
+    "expiring_soon": "Próximo a Vencer",
+    "highlights": {
+      "stable": "Estable / Alta Rotación",
+      "title": "Resumen de Inventario",
+      "updated": "Artículo actualizado recientemente"
+    },
+    "kpis": {
+      "active": "Productos Activos",
+      "critical": "Stock Crítico",
+      "critical_level": "El sistema ha alcanzado un nivel de stock crítico. Se recomienda reponer existencias de inmediato.",
+      "inventory_value": "Valor del Inventario",
+      "items": "Artículos",
+      "loading": "Cargando sistema...",
+      "low_stock": "Stock Bajo",
+      "required_action": "Acción Requerida",
+      "total_products": "Total de Productos",
+      "valuation": "Valoración de Inventario",
+      "view_supply_report": "Ver Reporte de Suministro"
+    },
+    "optimized": "Sistema Optimizado",
+    "pagination": {
+      "of": "de",
+      "products": "productos",
+      "scroll": "Scroll Infinito",
+      "showing": "Mostrando",
+      "standard": "Paginación",
+      "title": "Modo de Vista"
+    },
+    "price": "Precio",
+    "filters": {
+      "category": "Filtrar por Categoría",
+      "title": "Filtros"
+    },
+    "search_placeholder": "Buscar por nombre, SKU o categoría...",
+    "status": {
+      "active": "Activo",
+      "critical": "Crítico",
+      "low_stock": "Stock Bajo",
+      "out_of_stock": "Sin Stock",
+      "pending": "Pendiente",
+      "stable": "Estable",
+      "up_to_date": "Actualizado"
+    },
+    "stock": "Existencia",
+    "subtitle": "Control de existencia y valoración en tiempo real",
+    "table": {
+      "category": "Categoría",
+      "identity": "Identidad",
+      "image": "Imagen",
+      "location": "Ubicación",
+      "pricing": "Precios",
+      "stock": "Stock"
+    },
+    "tabs": {
+      "all": "Todos",
+      "in_stock": "Disponibles",
+      "low_stock": "Stock Bajo",
+      "out_of_stock": "Sin Stock"
+    },
+    "title": "Gestión de Inventario",
+    "units": {
+      "default": "unidades",
+      "und": "Unid.",
+      "uds": "Unid.",
+      "kg": "kg",
+      "gr": "gr",
+      "l": "L",
+      "L": "L",
+      "ml": "ml",
+      "UND": "Unid.",
+      "KG": "kg",
+      "cja": "Caja",
+      "blt": "Bulto",
+      "pza": "Pza.",
+      "service": "Servicio",
+      "percentage": "%",
+      "times": "x"
+    }
+  },
+  "modals": {
+    "adjustment_modal": {
+      "btn_cancel": "Cancelar",
+      "btn_save": "Guardar Ajuste",
+      "cantidad_label": "Cantidad a Ajustar ({{unit}})",
+      "cantidad_placeholder": "Ej: 2",
+      "current_stock": "Stock actual",
+      "default_motivo": "Ajuste manual",
+      "motivo_label": "Motivo u Observación",
+      "motivo_placeholder": "Ej: Producto roto en el pasillo...",
+      "notif_error_desc": "No se pudo procesar el ajuste de inventario.",
+      "notif_error_title": "Error de Ajuste",
+      "notif_success_desc": "Ajuste de inventario procesado correctamente.",
+      "notif_valid_desc": "Ingrese una cantidad válida",
+      "notif_valid_title": "Error de Validación",
+      "title": "Ajuste de Stock / Merma",
+      "type_label": "Tipo de Movimiento",
+      "types": {
+        "consumo": "Consumo Interno",
+        "correccion_resta": "Corrección (Restar)",
+        "correccion_suma": "Corrección (Sumar)",
+        "merma": "Salida por Merma / Daño"
+      }
+    },
+    "client_form": {
+      "accordion_credit": "Condiciones Comerciales",
+      "accordion_info": "Información del Cliente",
+      "accordion_location": "Dirección y Ubicación",
+      "accordion_notes": "Notas y Observaciones",
+      "credit_15": "15 días",
+      "credit_30": "30 días",
+      "credit_45": "45 días",
+      "credit_7": "7 días",
+      "credit_cash": "Contado (0 días)",
+      "label_address": "Dirección Física",
+      "label_city": "Ciudad",
+      "label_credit_days": "Días de Crédito",
+      "label_credit_limit": "Límite de Crédito ($)",
+      "label_email": "Correo Electrónico",
+      "label_name": "Nombre o Razón Social",
+      "label_phone": "Teléfono",
+      "label_rif": "RIF / Identificación Fiscal",
+      "label_tax_exempt_desc": "¿Contribuyente exento de IVA?",
+      "label_tax_exempt_title": "Estatus de Exención",
+      "label_zip": "Código Postal",
+      "notif_create_success": "Cliente registrado correctamente.",
+      "notif_error": "No se pudo guardar el cliente.",
+      "notif_update_success": "Cliente actualizado correctamente.",
+      "placeholder_address": "Calle, Edificio, Local...",
+      "placeholder_city": "Caracas",
+      "placeholder_email": "cliente@ejemplo.com",
+      "placeholder_name": "Ej. Distribuidora Los Andes CA",
+      "placeholder_notes": "Información adicional sobre el cliente...",
+      "placeholder_phone": "+58 412 0000000",
+      "placeholder_rif": "J-00000000-0",
+      "placeholder_zip": "1010",
+      "submit_edit": "Actualizar Información",
+      "submit_new": "Registrar Cliente",
+      "subtitle": "Directorio de Clientes",
+      "title_edit": "Editar Cliente",
+      "title_new": "Nuevo Cliente"
+    },
+    "client_statement": {
+      "btn_pdf": "PDF",
+      "btn_print": "Imprimir",
+      "footer": {
+        "generated_by": "Generado automáticamente por",
+        "legend_invoices": "Facturas",
+        "legend_payments": "Pagos"
+      },
+      "summary": {
+        "final_balance": "Saldo Final",
+        "payments_received": "Pagos Recibidos",
+        "total_billed": "Total Facturado"
+      },
+      "title": "Estado de Cuenta",
+      "transactions": {
+        "col_amount": "Monto",
+        "col_date": "Fecha",
+        "col_desc": "Descripción",
+        "col_partial_balance": "Saldo Parcial",
+        "col_type": "Tipo",
+        "empty": "No hay movimientos registrados",
+        "title": "Movimientos Registrados",
+        "type_invoice": "Factura",
+        "type_payment": "Pago"
+      }
+    },
+    "confirm": {
+      "cancel_btn": "Cancelar",
+      "confirm_btn": "Confirmar Acción",
+      "message_default": "¿Está seguro de que desea realizar esta acción?",
+      "title_default": "Confirmar Acción"
+    },
+    "generic": {
+      "cancel": "Cancelar",
+      "check_fields": "Por favor revise los campos marcados en rojo.",
+      "confirm": "Confirmar",
+      "error": "Error",
+      "invalid_data": "Datos Inválidos",
+      "loading": "Cargando...",
+      "save": "Guardar",
+      "server_error": "Ocurrió un error inesperado al conectar con el servidor.",
+      "success": "Éxito"
+    },
+    "kardex_modal": {
+      "btn_export": "Exportar",
+      "col_date": "Fecha",
+      "col_quantity": "Cantidad",
+      "col_reason": "Motivo",
+      "col_type": "Tipo Movimiento",
+      "col_user": "Usuario",
+      "empty_movements": "No se encontraron movimientos registrados.",
+      "label_since": "Desde:",
+      "loading_more": "Cargando más movimientos...",
+      "pagination_info": "Página <1>{{current}}</1> de <3>{{total}}</3>",
+      "placeholder_search": "Buscar en historial...",
+      "reason_empty": "Sin motivo",
+      "tab_pagination": "Paginación",
+      "tab_scroll": "Scroll",
+      "title": "Historial Kárdex Completo",
+      "tooltip_next": "Siguiente",
+      "tooltip_prev": "Anterior",
+      "type_ajuste": "AJUSTE",
+      "type_compra": "COMPRA",
+      "type_correccion_resta": "CORRECCIÓN (-)",
+      "type_correccion_suma": "CORRECCIÓN (+)",
+      "type_entrada": "ENTRADA",
+      "type_salida": "SALIDA",
+      "type_unknown": "DESCONOCIDO",
+      "type_venta": "VENTA"
+    },
+    "label_modal": {
+      "btn_close": "Cerrar",
+      "btn_print": "Imprimir",
+      "notif_print_desc": "Enviando a la cola de impresión...",
+      "notif_print_title": "Impresión",
+      "title": "Vista Previa de Etiqueta"
+    },
+    "order_form": {
+      "col_cost": "Costo unit. ($)",
+      "col_quantity": "Cantidad",
+      "col_subtotal": "Subtotal",
+      "empty_items_desc": "Busca arriba para comenzar.",
+      "empty_items_title": "No has añadido productos aún.",
+      "footer_warning": "La orden se registrará como <1>COMPLETADA</1> y actualizará el stock disponible.",
+      "label_items": "Productos en la orden",
+      "label_method": "Método de pago",
+      "label_notes": "Comentarios / notas",
+      "label_ref": "Referencia / no. factura",
+      "label_search": "Buscar productos",
+      "label_supplier": "Proveedor",
+      "method_cash": "Efectivo ($)",
+      "method_credit": "Crédito / CxP",
+      "method_pm": "Pago Móvil (Bs)",
+      "method_transfer": "Transferencia / Zelle",
+      "notif_error": "No se pudo generar la orden.",
+      "notif_success": "Orden de compra generada correctamente.",
+      "payment_details": "Detalles de pago",
+      "placeholder_notes": "Instrucciones adicionales...",
+      "placeholder_ref": "Ref. 0000",
+      "placeholder_search": "Nombre, SKU o código...",
+      "placeholder_supplier": "Seleccionar Proveedor...",
+      "submit_btn": "Confirmar y Generar Orden",
+      "summary_iva": "IVA (16%)",
+      "summary_subtotal": "Subtotal",
+      "summary_total": "Total orden",
+      "title": "Nueva Orden de Compra"
+    },
+    "payment_modal": {
+      "btn_cancel": "Cancelar",
+      "btn_confirm": "Confirmar Pago",
+      "btn_processing": "Procesando...",
+      "client_title": "Registrar Pago",
+      "fecha_label": "Fecha de Operación",
+      "methods": {
+        "cash_usd": "Divisas (Efectivo)",
+        "pago_movil": "Pago Móvil",
+        "pos": "Punto de Venta",
+        "transfer": "Transferencia",
+        "zelle": "Zelle"
+      },
+      "metodo_label": "Método de Pago",
+      "monto_client_label": "Monto a Recibir",
+      "monto_placeholder": "0.00",
+      "monto_supplier_label": "Monto del Pago ($)",
+      "nuevo_saldo": "Nuevo saldo",
+      "obs_client_label": "Observaciones Internas",
+      "obs_client_placeholder": "Detalles adicionales del pago...",
+      "obs_supplier_label": "Notas Adicionales",
+      "obs_supplier_placeholder": "Detalles sobre el pago al proveedor...",
+      "ref_label": "Referencia / Comprobante",
+      "ref_placeholder": "Nº de confirmación o referencia",
+      "saldo_client": "Saldo actual",
+      "saldo_supplier": "Saldo pendiente",
+      "supplier_title": "Registrar Pago a Proveedor"
+    },
+    "product_form": {
+      "accordion_prices": "Precios y Costos",
+      "accordion_principal": "Información Principal",
+      "accordion_stock": "Estado de Inventario",
+      "accordion_image": "Imagen del Producto",
+      "no_image": "Sin imagen asignada",
+      "button_upload": "Subir Archivo",
+      "button_camera": "Cámara",
+      "button_capture": "Capturar Foto",
+      "is_uploading": "Subiendo archivo...",
+      "upload_error": "Error al subir la imagen",
+      "camera_error": "No se pudo acceder a la cámara",
+      "cancel": "Cancelar",
+      "change_image": "Cambiar Imagen",
+      "button_ai_generate": "Generar con IA (Beta)",
+      "button_search_images": "Asistente Visual",
+      "label_suggestions": "Sugerencias inteligentes",
+      "searching_msg": "Buscando las mejores imágenes...",
+      "generating_msg": "La IA está creando tu imagen...",
+      "ai_source": "Imágenes generadas en tiempo real por IA",
+      "gen_success": "¡Imagen generada con éxito!",
+      "search_error": "Error al buscar imágenes reales",
+      "gen_error": "Error en la generación de IA",
+      "security_persistence": "Las imágenes externas se guardarán localmente para máxima estabilidad.",
+      "no_suggestions": "Escribe un nombre para ver sugerencias",
+      "label_category": "Categoría",
+      "label_cost": "Costo Unitario ($)",
+      "label_expiry": "Fecha de Vencimiento",
+      "label_location": "Ubicación",
+      "label_margin": "Margen de Ganancia (%)",
+      "label_name": "Nombre del Producto",
+      "label_net_profit": "Ganancia neta",
+      "label_sku": "Código / SKU",
+      "label_stock_initial": "Stock Inicial",
+      "label_stock_min": "Stock Mínimo (Alerta)",
+      "label_suggested_price": "Precio de venta sugerido",
+      "label_supplier": "Empresa Proveedora",
+      "label_tax": "Estatus Fiscal / IVA",
+      "label_tax_amount": "Monto IVA",
+      "label_tax_base": "Base imponible",
+      "label_unit": "Unidad de Medida",
+      "label_subcategory": "Subcategoría",
+      "label_brand": "Marca",
+      "label_description_extended": "Descripción Ampliada",
+      "label_reorder_point": "Punto de Reorden",
+      "no_category": "Sin Categoría",
+      "notif_create_success": "Producto registrado correctamente.",
+      "notif_error": "No se pudo guardar la información del producto.",
+      "notif_update_success": "Producto actualizado correctamente.",
+      "placeholder_location": "Pasillo A, Estante 1",
+      "placeholder_name": "Ej. Aceite Vegetal 1L",
+      "placeholder_select": "Seleccionar...",
+      "placeholder_sku": "SKU-0000",
+      "placeholder_supplier": "Ej. Distribuidora Alimentos CA",
+      "submit_edit": "Actualizar Información",
+      "submit_new": "Registrar Producto",
+      "subtitle": "Módulo de inventario",
+      "tax_exempt": "Exento (0%)",
+      "tax_general": "General (16%)",
+      "tax_reduced": "Reducido (8%)",
+      "title_edit": "Editar Producto",
+      "title_new": "Nuevo Producto",
+      "button_scan": "Escanear Código",
+      "label_min_price": "Precio Mínimo de Venta ($)",
+      "label_security_margin": "Margen de Seguridad (%)",
+      "suggested_min_price": "Sugerido: ${{price}} (Costo + Empv + Margen)",
+      "button_suggest": "Sugerir",
+      "assistant_title": "Asistente de Costo Unitario",
+      "invoice_amount": "Monto de Factura ($)",
+      "shipping_costs": "Flete / Logística ($)",
+      "total_units": "Cantidad de Unidades",
+      "calculate": "Calcular e Inyectar",
+      "scanner_title": "Escáner de Código de Barras",
+      "scanner_error": "Error al iniciar el escáner",
+      "scanner_error_title": "Ops, algo salió mal",
+      "scanner_retry": "Reintentar Cámara",
+      "scanner_instruction": "Encuadre el código de barras aquí",
+      "scanner_detecting": "Listo para escanear",
+      "label_sale_price": "Precio de Venta Final ($)",
+      "custom_price_toggle_title": "Habilitar Precio Personalizado",
+      "custom_price_toggle_desc": "Permite editar manualmente el precio de venta estratégico.",
+      "warning_below_min": "ADVERTENCIA: Precio por debajo del mínimo",
+      "auto_price_enabled": "Precio calculado automáticamente (Modo Seguro)",
+      "custom_price_enabled": "Precio manual habilitado (Flexibilidad Total)",
+      "accordion_wholesale": "Configuración de Mayoreo",
+      "label_wholesale_price": "Precio de Mayoreo ($)",
+      "label_wholesale_margin": "Margen de Mayoreo (%)",
+      "label_wholesale_min_qty": "Cantidad Mínima Mayoreo",
+      "wholesale_info": "Define un precio especial para ventas por volumen.",
+      "error_wholesale_unsafe": "ERROR: Precio inferior al mínimo de seguridad",
+      "error_wholesale_higher_than_retail": "ADVERTENCIA: Precio de mayoreo mayor al detal",
+      "wholesale_auto_enabled": "Precio de mayoreo automático (Sync activado)",
+      "wholesale_custom_enabled": "Precio de mayoreo manual (Override activado)",
+      "info_security_floor_reached": "LÍMITE DE SEGURIDAD ALCANZADO"
+    },
+    "supplier_form": {
+      "accordion_info": "Información del Proveedor",
+      "accordion_location": "Localización y Categoría",
+      "accordion_notes": "Notas Internas",
+      "category_cleaning": "Limpieza",
+      "category_drinks": "Bebidas",
+      "category_electronics": "Electrónica",
+      "category_foods": "Alimentos",
+      "category_general": "General",
+      "label_address": "Dirección de Sede",
+      "label_category": "Categoría de Suministro",
+      "label_email": "Correo de Pedidos",
+      "label_name": "Razón Social",
+      "label_phone": "Teléfono de Contacto",
+      "label_rif": "RIF / Identificación Fiscal",
+      "label_status": "Estatus",
+      "notif_create_success": "Proveedor registrado correctamente.",
+      "notif_error": "No se pudo guardar la información del proveedor.",
+      "notif_update_success": "Proveedor actualizado correctamente.",
+      "placeholder_address": "Calle, Edificio, Local...",
+      "placeholder_email": "ventas@proveedor.com",
+      "placeholder_name": "Ej. Distribuidora Polar CA",
+      "placeholder_notes": "Ej: Solo entregan los martes, requiere orden de compra previa...",
+      "placeholder_phone": "+58 412 0000000",
+      "placeholder_rif": "J-00000000-0",
+      "status_active": "Activo",
+      "status_inactive": "Inactivo",
+      "submit_edit": "Actualizar Información",
+      "submit_new": "Registrar Proveedor",
+      "submit_saving": "Guardando...",
+      "subtitle": "Directorio de proveedores",
+      "title_edit": "Editar Proveedor",
+      "title_new": "Nuevo Proveedor"
+    },
+    "update": {
+      "btn_dismiss": "Después",
+      "btn_later": "Cerrar e intentar luego",
+      "btn_upgrade": "Actualizar Ahora",
+      "completed": "Completado",
+      "default_body": "Esta actualización incluye mejoras de rendimiento y correcciones de errores generales para una mejor experiencia de usuario.",
+      "download_speed": "Velocidad de descarga",
+      "downloading": "Descargando...",
+      "error_message": "No se pudo completar la actualización. Por favor, verifica tu conexión a internet e inténtalo de nuevo.",
+      "finalizing": "Finalizando...",
+      "relaunch_subtitle": "Todo el progreso se guardará automáticamente",
+      "relaunch_title": "Reiniciando la aplicación",
+      "release_notes": "Novedades de la versión",
+      "subtitle_available": "Versión {{version}} lista para instalar",
+      "subtitle_downloading": "Descargando paquetes de optimización",
+      "subtitle_error": "Hubo un problema al procesar los archivos",
+      "subtitle_relaunching": "Casi listo para comenzar",
+      "title_available": "Nueva Versión Disponible",
+      "title_downloading": "Descargando Actualización",
+      "title_error": "Error de Actualización",
+      "title_relaunching": "Reiniciando Sistema",
+      "unexpected_error": "Error Inesperado"
+    }
+  },
+  "months": {
+    "april": "Abril",
+    "august": "Agosto",
+    "december": "Diciembre",
+    "february": "Febrero",
+    "january": "Enero",
+    "july": "Julio",
+    "june": "Junio",
+    "march": "Marzo",
+    "may": "Mayo",
+    "november": "Noviembre",
+    "october": "Octubre",
+    "september": "Septiembre"
+  },
+  "movements": {
+    "badge": "Trazabilidad Total",
+    "empty": {
+      "subtitle": "Las operaciones que realices aparecerán aquí",
+      "title": "Sin movimientos registrados"
+    },
+    "export_xlsx": "Exportar Excel",
+    "pdf": {
+      "filename": "Reporte_Movimientos",
+      "of": "de",
+      "page": "Página"
+    },
+    "search_placeholder": "Buscar por ID, producto o referencia...",
+    "subtitle": "Registro cronológico de movimientos y flujo de caja",
+    "summary": {
+      "balance": "Balance del Período",
+      "net_cash": "Flujo de Caja Neto",
+      "title": "Resumen",
+      "transactions": "Operaciones",
+      "transactions_subtitle": "procesadas este mes"
+    },
+    "table": {
+      "th_amount": "Monto",
+      "th_date": "Fecha",
+      "th_product": "Producto",
+      "th_ref": "Referencia",
+      "th_type": "Tipo",
+      "types": {
+        "adjustment": "Ajuste",
+        "purchase": "Compra",
+        "return": "Devolución",
+        "sale": "Venta"
+      }
+    },
+    "tabs": {
+      "adjustments": "Ajustes",
+      "all": "Todos",
+      "purchases": "Compras",
+      "sales": "Ventas"
+    },
+    "title": "Historial de Operaciones"
+  },
+  "notifications": {
+    "error_generic": "Error al actualizar la configuración",
+    "settings_updated": "Configuración actualizada con éxito"
+  },
+  "purchases": {
+    "actions": {
+      "new_order": "Nuevo pedido"
+    },
+    "badge": {
+      "orders_count": "{{count}} pedidos",
+      "supply_mgmt": "Gestión de suministros",
+      "total_investment": "inversión total"
+    },
+    "empty": {
+      "subtitle": "Las órdenes que generes aparecerán aquí",
+      "title": "No hay órdenes de compra"
+    },
+    "list": {
+      "amount": "Monto total",
+      "status_completed": "Completado"
+    },
+    "pro_tip": {
+      "text": "Las órdenes de compra actualizan automáticamente el stock de tus productos y el historial de transacciones con el proveedor.",
+      "title": "Consejo Pro"
+    },
+    "search_placeholder": "Buscar por pedido, proveedor o producto...",
+    "side": {
+      "export_xlsx": "Exportar XLSX",
+      "investment_report": "Reporte de inversión",
+      "quick_access": "Acceso rápido"
+    },
+    "stats": {
+      "active_suppliers": "Proveedores activos",
+      "orders_generated": "Pedidos generados",
+      "total_investment": "Inversión total"
+    },
+    "subtitle": "Control de suministros y pedidos a proveedores",
+    "table": {
+      "cost": "Costo",
+      "product": "Producto",
+      "qty": "Cant.",
+      "subtotal": "Subtotal"
+    },
+    "tabs": {
+      "all": "Todo",
+      "cash": "Efectivo",
+      "credit": "Crédito",
+      "transfer": "Transferencia"
+    },
+    "title": "Gestión de Compras"
+  },
+  "reports": {
+    "badge_analytics": "Analítica y BI",
+    "badge_strategic": "Modo Estratégico",
+    "bi": {
+      "avg_ticket": "Ticket Promedio",
+      "avg_ticket_val": "$42.5",
+      "goal": "Meta Mensual",
+      "goal_val": "82%",
+      "growth": "Crecimiento",
+      "growth_val": "+14.2%",
+      "margin": "Margen BI",
+      "margin_val": "24.8%"
+    },
+    "distribution": {
+      "badge": "Métrica Clave",
+      "no_categories": "Sin categorías registradas",
+      "subtitle": "Análisis de Cartera",
+      "title": "Distribución"
+    },
+    "export_excel": "Exportar Excel",
+    "export_pdf": "Exportar PDF",
+    "inventory_health": {
+      "min_label": "Mín. {{count}}",
+      "subtitle": "Artículos que requieren atención",
+      "th_current": "Actual",
+      "th_name": "Producto",
+      "th_threshold": "Mín.",
+      "title": "Salud de Inventario"
+    },
+    "inventory_stats": {
+      "assets": "Activos Registrados",
+      "low_stock": "Items en Stock Bajo",
+      "turnover": "Tasa de Rotación",
+      "turnover_val": "12.4x",
+      "value": "Valor Inventario"
+    },
+    "kpi": {
+      "avg_ticket": "Ticket Promedio",
+      "expenses": "Gastos (Compras)",
+      "expenses_subtitle": "Inversión en suministros",
+      "inventory_value": "Valor Inventario",
+      "inventory_value_subtitle": "Valoración de existencias",
+      "pdf_filename_prefix": "reporte-estrategico",
+      "pdf_footer": "Generado automáticamente por StockMaster Pro BI Engine",
+      "pdf_of_label": "de",
+      "pdf_page_label": "Página",
+      "profit_margin": "Margen de Ganancia",
+      "profit_margin_subtitle": "Rentabilidad sobre ventas",
+      "total_sales": "Ventas Totales",
+      "total_sales_subtitle": "Ingresos brutos acumulados"
+    },
+    "pdf_filename_prefix": "reporte-estrategico",
+    "pdf_footer": "Generado automáticamente por StockMaster Pro BI Engine",
+    "pdf_of_label": "de",
+    "pdf_page_label": "Página",
+    "pdf_page_of": "Página {{page}} de {{total}}",
+    "preparing_pdf": "Preparando...",
+    "purchase_stats": {
+      "items_received": "Items Recibidos",
+      "orders": "Pedidos",
+      "suppliers": "Proveedores",
+      "total_investment": "Inversión Total"
+    },
+    "purchases": "Compras",
+    "sales_stats": {
+      "avg_ticket": "Ticket Promedio",
+      "loyalty": "Fidelización",
+      "loyalty_val": "84%",
+      "transactions": "Transacciones",
+      "transactions_val": "1,240"
+    },
+    "bi": {
+      "recent_activity": "Actividad Reciente",
+      "avg_ticket": "Ticket Promedio",
+      "margin": "Margen Bruto"
+    },
+    "subtitle": "Panel Estratégico - StockMaster Pro",
+    "tabs": {
+      "general": "General",
+      "inventory": "Inventario",
+      "purchases": "Compras",
+      "sales": "Ventas"
+    },
+    "time_ranges": {
+      "1M": "1M",
+      "1Y": "1A",
+      "3M": "3M",
+      "6M": "6M"
+    },
+    "title": "Gestión de Reportes",
+    "trends": {
+      "expenses": "Gastos",
+      "income": "Ingresos",
+      "no_data": "No hay datos para el período seleccionado",
+      "subtitle": "Historial últimos {{count}} meses",
+      "title": "Tendencia de Negocio"
+    }
+  },
+  "sales": {
+    "actions": {
+      "add": "Añadir",
+      "add_to_cart": "Añadir al Carrito",
+      "out_of_stock": "Sin stock",
+      "scan": "Escanear",
+      "scanning_active": "ESCANEO ACTIVO",
+      "scan_with_camera": "Cámara",
+      "start_scan": "Iniciar Escaneo",
+      "stop_scan": "Detener Escaneo",
+      "cashier_open": "Apertura de Caja",
+      "sale_history": "Historial de Ventas",
+      "title": "Centro de Operaciones"
+    },
+    "badge": {
+      "sale_unit": "Unidad de ventas",
+      "today_sales": "Hoy: {{count}} ventas realizadas"
+    },
+    "billing_today": "Facturación hoy",
+    "kpis": {
+      "daily_revenue": "Facturación Hoy",
+      "daily_target": "Meta Diaria",
+      "conversion_roi": "Conversión / ROI",
+      "avg_ticket": "Ticket Promedio"
+    },
+    "checkout": {
+      "empty_cart": "El carrito está vacío.\nSeleccione productos.",
+      "empty_cart_button": "Limpiar",
+      "finish_sale": "Finalizar venta",
+      "label_client": "Cliente",
+      "label_method": "Método",
+      "summary": {
+        "subtotal": "Subtotal",
+        "tax": "IVA",
+        "tax_rate": "{{rate}}",
+        "total": "Total final"
+      },
+      "title": "Facturación"
+    },
+    "confirm": {
+      "empty_cart_msg": "¿Está seguro de que desea eliminar todos los productos seleccionados?",
+      "empty_cart_title": "Limpiar Carrito",
+      "process_sale_msg": "¿Desea procesar la venta por un total de ${{total}} al cliente {{client}}?",
+      "process_sale_title": "Confirmar Venta"
+    },
+    "list": {
+      "stock": "Existencia",
+      "stock_short": "Exis."
+    },
+    "notifications": {
+      "client_required": "Cliente Requerido",
+      "client_required_msg": "Debe seleccionar un cliente para la venta.",
+      "empty_cart": "Carrito Vacío",
+      "empty_cart_msg": "Añada productos antes de procesar la venta.",
+      "error_title": "Error",
+      "invalid_client": "El cliente seleccionado es inválido.",
+      "warning_title": "Advertencia",
+      "added_to_cart": "Producto añadido: {{name}}",
+      "scanner_ready": "Modo Escáner Activo",
+      "not_found": "Producto no encontrado"
+    },
+    "search_placeholder": "Buscar por nombre, SKU o categoría...",
+    "subtitle": "Gestión de transacciones y facturación en tiempo real",
+    "tabs": {
+      "alimentos": "Alimentos",
+      "all": "Todo",
+      "general": "General",
+      "limpieza": "Limpieza"
+    },
+    "title": "Gestión de Ventas",
+    "page_title": "Ventas y Caja"
+  },
+  "settings": {
+    "badge": "Configuración del sistema",
+    "calculator": {
+      "input_hint": "Entrada",
+      "label_usd": "Entrada (USD)",
+      "label_ves": "Resultado (VES)",
+      "manual_warning": "Nota: La calculadora usa su tasa manual de {{rate}} Bs.",
+      "result_hint": "Resultado",
+      "title": "Calculadora de Conversión"
+    },
+    "exchange": {
+      "auto_switch": "Actualización Automática (BCV)",
+      "manual_label": "Valor manual (Bs.)",
+      "mode_auto": "Sincronizado",
+      "mode_manual": "Manual",
+      "title": "Tipo de Cambio"
+    },
+    "notifications": {
+      "switch_label": "Alertas del Sistema",
+      "title": "Notificaciones"
+    },
+    "preferences": {
+      "language_label": "Idioma del Sistema",
+      "languages": {
+        "en": "English",
+        "es": "Español"
+      },
+      "subtitle": "Personalización y Región",
+      "title": "Preferencias Generales"
+    },
+    "status": {
+      "currency_status": "Estado de divisa",
+      "info_footer": "La tasa se actualiza automáticamente y ajusta inventarios en tiempo real para proteger el margen.",
+      "last_fetch": "Última consulta",
+      "official_rate": "Tasa oficial (BCV)",
+      "sync_active": "Activa y automatizada",
+      "sync_label": "Sincronización",
+      "sync_manual": "Modo manual",
+      "system_impact": "Impacto en sistema"
+    },
+    "status_label": "Estado del Sistema",
+    "status_optimal": "Óptimo",
+    "subtitle": "Gestión de Sistema y Parámetros Financieros",
+    "title": "Configuración del Sistema"
+  },
+  "sidebar": {
+    "admin_role": "Administrador del Sistema",
+    "clients": "Clientes",
+    "dashboard": "Panel Control",
+    "default_initials": "AD",
+    "help": "Ayuda",
+    "help_maintenance": "El centro de ayuda está en mantenimiento.",
+    "inventory": "Inventario",
+    "lang_changed": "Idioma cambiado a Español",
+    "language": "Idioma",
+    "logout": "Cerrar Sesión",
+    "movements": "Movimientos",
+    "salary": "Salarios",
+    "purchases": "Compras",
+    "reports": "Reportes",
+    "sales": "Ventas",
+    "sections": {
+      "general": "GENERAL",
+      "contacts": "CONTACTOS",
+      "support": "SOPORTE"
+    },
+    "settings": "Configuración",
+    "suppliers": "Proveedores",
+    "support": "Soporte",
+    "overview": "Vista General",
+    "cta_title": "¡Empecemos!",
+    "cta_desc": "Gestionar tu inventario nunca fue tan sencillo",
+    "cta_action": "Nuevo Producto"
+  },
+  "suppliers": {
+    "actions": {
+      "delete": "Eliminar",
+      "delete_confirm_msg": "¿Estás seguro de que deseas eliminar a \"{{name}}\"? Esta acción es irreversible.",
+      "delete_confirm_title": "Eliminar Proveedor",
+      "edit_supplier": "Editar Proveedor",
+      "view_profile": "Ver Ficha"
+    },
+    "add_supplier": "Nuevo Proveedor",
+    "badge": "Cadena de Suministro",
+    "detail": {
+      "badge_preferential": "Preferencial",
+      "badge_solvent": "Solvente",
+      "btn_new_order": "Nueva Orden",
+      "btn_payment": "Registrar Pago",
+      "btn_tech_sheet": "Ver Ficha Técnica",
+      "category_title": "Categoría de Suministro",
+      "col_id_date": "Id / fecha",
+      "col_items": "Artículos",
+      "commercial_status": "Estatus comercial",
+      "contact_address": "Dirección principal",
+      "contact_email": "Email de pedidos",
+      "contact_phone": "Teléfono local",
+      "contact_title": "Contacto de ventas",
+      "empty_history": "Sin compras recientes registradas",
+      "history_desc": "Últimas órdenes y suministros recibidos",
+      "history_title": "Historial de Compras",
+      "loading": "Cargando proveedor...",
+      "loading_history": "Cargando historial...",
+      "no_notes": "Sin notas adicionales sobre este proveedor.",
+      "reg_date": "Fecha de alta",
+      "reg_title": "Registro en Sistema",
+      "title_label": "Ficha de proveedor"
+    },
+    "empty": {
+      "notif_no_suppliers": "No se encontraron proveedores.",
+      "subtitle": "Intenta con otro término de búsqueda",
+      "title": "No se encontraron proveedores"
+    },
+    "labels": {
+      "actions": "Acciones",
+      "address": "Dirección",
+      "all": "Todos",
+      "inactive": "Inactivos"
+    },
+    "quick_actions": {
+      "export_list": "Exportar Listado",
+      "new_order": "Generar Pedido",
+      "title": "Accesos Rápidos"
+    },
+    "search_placeholder": "Buscar por nombre, RIF o rubro...",
+    "subtitle": "Gestión de aliados estratégicos y cadena de suministro",
+    "summary": {
+      "active_count": "{{count}} Proveedores",
+      "active_subtitle": "operando actualmente",
+      "reliability": "Confiabilidad",
+      "reliability_level": "Nivel Óptimo",
+      "reliability_subtitle": "Análisis basado en tiempos de entrega y calidad.",
+      "title": "Resumen",
+      "total_orders": "Órdenes Totales",
+      "view_history": "Ver Historial"
+    },
+    "tabs": {
+      "active": "Activos",
+      "all": "Todos",
+      "inactive": "Inactivos"
+    },
+    "title": "Proveedores"
+  },
+  "system_notifications": {
+    "empty_inbox": "Bandeja vacía",
+    "mark_all_read": "Leer todas",
+    "mark_read_hint": "Click para marcar como leída",
+    "new_count": "{{count}} nuevas",
+    "new_count_simple": "nuevas",
+    "title": "Notificaciones"
+  },
+  "ui": {
+    "pagination": {
+      "next": "Siguiente",
+      "of": "de",
+      "prev": "Anterior",
+      "records": "registros",
+      "showing": "Mostrando"
+    },
+    "select": {
+      "no_options": "Sin opciones",
+      "placeholder": "Seleccionar..."
+    }
+  },
+  "categories": {
+    "alimentos": "Alimentos",
+    "limpieza": "Limpieza",
+    "general": "General",
+    "unspecified": "Sin Categoría"
+  },
+  "views": {
+    "table": "Tabla",
+    "cards": "Tarjetas"
+  }
+}

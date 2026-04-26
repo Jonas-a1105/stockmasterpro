@@ -28,14 +28,23 @@ export const useStore = create(
       setSalesActiveTab: (tab) => set({ salesActiveTab: tab }),
       salesViewMode: 'grid',
       setSalesViewMode: (mode) => set({ salesViewMode: mode }),
-      movementsTab: 'todos',
-      setMovementsTab: (tab) => set({ movementsTab: tab }),
+      isNotificationModalOpen: false,
+      setNotificationModalOpen: (isOpen) => set({ isNotificationModalOpen: isOpen }),
+
       purchasesTab: 'todos',
       setPurchasesTab: (tab) => set({ purchasesTab: tab }),
       isSidebarOpen: false,
       setSidebarOpen: (isOpen) => set({ isSidebarOpen: isOpen }),
       authView: 'login',
       setAuthView: (view) => set({ authView: view }),
+      
+      // Modal persistent UI state
+      productFormExpandedSection: 'imagen',
+      setProductFormExpandedSection: (section) => set({ productFormExpandedSection: section }),
+      
+      productFormDraft: null,
+      setProductFormDraft: (draft) => set({ productFormDraft: draft }),
+      clearProductFormDraft: () => set({ productFormDraft: null }),
       
       confirmModal: {
         isOpen: false,
@@ -76,6 +85,7 @@ export const useStore = create(
         exchangeRateMode: 'manual',
         manualExchangeRate: 45.00,
         automaticExchangeRate: 45.00,
+        exchangeRateHistory: Array(40).fill(45.00),
         notificationsEnabled: true,
         lastUpdated: null
       },
@@ -122,8 +132,20 @@ export const useStore = create(
             }
           }));
 
-          // Merge all results into a single state update
-          const newState = Object.assign({}, ...results);
+          // Merge all results into a single state update, but be careful with systemSettings
+          const newState = results.reduce((acc, curr) => {
+            const key = Object.keys(curr)[0];
+            if (key === 'systemSettings') {
+              // Deep merge or specific merge for settings to preserve history
+              acc[key] = { 
+                ...get().systemSettings, 
+                ...curr[key] 
+              };
+            } else {
+              acc[key] = curr[key];
+            }
+            return acc;
+          }, {});
           
           set({ 
             ...newState,
@@ -148,7 +170,12 @@ export const useStore = create(
         try {
           const res = await fetch(`${API_BASE}/api/settings`);
           const settings = await res.json();
-          set(state => ({ systemSettings: { ...state.systemSettings, ...settings } }));
+          set(state => ({ 
+            systemSettings: { 
+              ...state.systemSettings, 
+              ...settings 
+            } 
+          }));
         } catch (err) {
           console.error('Fetch settings error:', err);
         }
@@ -156,14 +183,30 @@ export const useStore = create(
 
       updateSettings: async (newSettings) => {
         try {
+          const { systemSettings } = get();
           const response = await fetch(`${API_BASE}/api/settings`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(newSettings)
           });
           if (response.ok) {
-            set(state => ({ systemSettings: { ...state.systemSettings, ...newSettings } }));
-            await get().fetchProducts(); // Refresh products with newly calculated VES prices
+            // Update history if rate changed
+            let updatedHistory = [...(systemSettings.exchangeRateHistory || Array(40).fill(newSettings.manualExchangeRate))];
+            const newRate = newSettings.exchangeRateMode === 'auto' ? newSettings.automaticExchangeRate : newSettings.manualExchangeRate;
+            const lastRate = updatedHistory[updatedHistory.length - 1];
+            
+            if (newRate !== lastRate) {
+              updatedHistory = [...updatedHistory.slice(1), newRate];
+            }
+
+            set(state => ({ 
+              systemSettings: { 
+                ...state.systemSettings, 
+                ...newSettings, 
+                exchangeRateHistory: updatedHistory 
+              } 
+            }));
+            await get().fetchProducts();
             get().addNotification('Ajustes Guardados', 'La configuración del sistema se ha actualizado.', 'success');
             return true;
           }
@@ -177,19 +220,25 @@ export const useStore = create(
       fetchAutomaticRate: async () => {
         try {
           const { systemSettings } = get();
-          
-          // Using our backend proxy to avoid CORS and ensure reliability
           const res = await fetch(`${API_BASE}/api/settings/fetch-rate`);
           const data = await res.json();
           
           if (data && data.success && data.rate) {
             const rate = data.rate;
-            const updatedSettings = { ...systemSettings, automaticExchangeRate: rate };
+            let updatedHistory = [...(systemSettings.exchangeRateHistory || Array(40).fill(rate))];
             
-            // 1. Update store
+            if (rate !== updatedHistory[updatedHistory.length - 1]) {
+               updatedHistory = [...updatedHistory.slice(1), rate];
+            }
+
+            const updatedSettings = { 
+              ...systemSettings, 
+              automaticExchangeRate: rate,
+              exchangeRateHistory: updatedHistory
+            };
+            
             set({ systemSettings: updatedSettings });
             
-            // 2. If in 'auto' mode, persist to backend to update product prices
             if (systemSettings.exchangeRateMode === 'auto' && rate !== systemSettings.automaticExchangeRate) {
               console.log('🔄 Auto-syncing exchange rate to backend:', rate);
               await get().updateSettings(updatedSettings);

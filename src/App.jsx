@@ -1,38 +1,44 @@
-import { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useStore } from './store/useStore.js';
-import { Sidebar } from './components/Sidebar.jsx';
-import { Dashboard } from './components/Dashboard.jsx';
-import { ClientsDashboard } from './components/clients/ClientsDashboard.jsx';
-import { ProductDetail } from './components/ProductDetail.jsx';
-import { ProductFormModal } from './components/modals/ProductFormModal.jsx';
-import { ClientFormModal } from './components/modals/ClientFormModal.jsx';
-import { ClientPaymentModal } from './components/modals/ClientPaymentModal.jsx';
-import { SupplierPaymentModal } from './components/modals/SupplierPaymentModal.jsx';
-import { ClientStatementModal } from './components/modals/ClientStatementModal.jsx';
-import { ClientDetail } from './components/clients/ClientDetail.jsx';
-import { AjusteModal } from './components/modals/AjusteModal.jsx';
-import { EtiquetaModal } from './components/modals/EtiquetaModal.jsx';
-import { KardexModal } from './components/modals/KardexModal.jsx';
-import { SalesDashboard } from './components/SalesDashboard.jsx';
-import { PurchasesDashboard } from './components/PurchasesDashboard.jsx';
-import { MovementsDashboard } from './components/movements/MovementsDashboard.jsx';
-import ReportsDashboard from './components/ReportsDashboard.jsx';
-import { NotificationSystem } from './components/NotificationSystem.jsx';
-import { SuppliersDashboard } from './components/suppliers/SuppliersDashboard.jsx';
-import { SupplierDetail } from './components/suppliers/SupplierDetail.jsx';
-import { SupplierFormModal } from './components/modals/SupplierFormModal.jsx';
-import { OrderFormModal } from './components/modals/OrderFormModal.jsx';
-import { ConfirmModal } from './components/modals/ConfirmModal.jsx';
-import { UpdateModal } from './components/modals/UpdateModal.jsx';
-import { SettingsDashboard } from './components/SettingsDashboard.jsx';
-import { MainDashboard } from './components/MainDashboard.jsx';
-import { Login } from './components/Login.jsx';
-import { Register } from './components/Register.jsx';
+import { useThemeSync } from './hooks/useTheme.js';
+import { Sidebar } from './components/layouts/Sidebar/Sidebar.jsx';
+import MobileNavbar from './components/layouts/MobileNavbar/MobileNavbar';
+import { SidebarToolbar } from './components/layouts/SidebarToolbar/SidebarToolbar.jsx';
+import { InventoryDashboard } from './features/inventory/components/InventoryDashboard/InventoryDashboard.jsx';
+import { ClientsDashboard } from './features/clients/components/ClientsDashboard/ClientsDashboard.jsx';
+import { ProductDetail } from './features/inventory/components/ProductDetail/ProductDetail.jsx';
+import { ProductFormModal } from './features/inventory/components/modals/ProductFormModal/ProductFormModal.jsx';
+import { ClientFormModal } from './features/clients/components/modals/ClientFormModal/ClientFormModal.jsx';
+import { ClientPaymentModal } from './features/clients/components/modals/ClientPaymentModal/ClientPaymentModal.jsx';
+import { SupplierPaymentModal } from './features/suppliers/components/modals/SupplierPaymentModal/SupplierPaymentModal.jsx';
+import { ClientStatementModal } from './features/clients/components/modals/ClientStatementModal/ClientStatementModal.jsx';
+import { ClientDetail } from './features/clients/components/ClientDetail/ClientDetail.jsx';
+import { AjusteModal } from './features/payroll/components/modals/AjusteModal.jsx';
+import { EtiquetaModal } from './features/inventory/components/modals/EtiquetaModal/EtiquetaModal.jsx';
+import { KardexModal } from './features/inventory/components/modals/KardexModal/KardexModal.jsx';
+import { SalesDashboard } from './features/sales/components/SalesDashboard/SalesDashboard.jsx';
+import { PurchasesDashboard } from './features/purchases/components/PurchasesDashboard/PurchasesDashboard.jsx';
 
-import { 
-  Menu, Package
+import ReportsDashboard from './features/reports/components/ReportsDashboard/ReportsDashboard.jsx';
+import { NotificationSystem } from './features/notification/components/NotificationSystem/NotificationSystem.jsx';
+import { SuppliersDashboard } from './features/suppliers/components/SuppliersDashboard/SuppliersDashboard.jsx';
+import { SupplierDetail } from './features/suppliers/components/SupplierDetail/SupplierDetail.jsx';
+import { SupplierFormModal } from './features/suppliers/components/modals/SupplierFormModal/SupplierFormModal.jsx';
+import { OrderFormModal } from './features/sales/components/modals/OrderFormModal/OrderFormModal.jsx';
+import { ConfirmModal } from './features/reports/components/modals/ConfirmModal/ConfirmModal.jsx';
+import { UpdateModal } from './features/reports/components/modals/UpdateModal/UpdateModal.jsx';
+import { SettingsDashboard } from './features/settings/components/SettingsDashboard/SettingsDashboard.jsx';
+import { MainDashboard } from './features/dashboard/components/MainDashboard/MainDashboard.jsx';
+import { Login } from './features/auth/components/Login/Login.jsx';
+import SalaryDashboard from './features/payroll/components/SalaryDashboard/SalaryDashboard.jsx';
+import { Register } from './features/auth/components/Register/Register.jsx';
+import { SplashScreen } from './components/shared/SplashScreen/SplashScreen.jsx';
+
+import {
+  Menu, Bell, User
 } from 'lucide-react';
+import { Logo } from './components/shared/Logo/Logo.jsx';
 
 // Component to handle route synchronization with the store
 function RouteSync() {
@@ -40,15 +46,17 @@ function RouteSync() {
   const { setActiveModule, selectedProduct, selectedClient, selectedSupplier, setSelectedProduct, setSelectedClient, setSelectedSupplier } = useStore();
 
   useEffect(() => {
-    const path = location.pathname.substring(1) || 'dashboard';
-    
-    // Simple mapping: /inventory -> inventory, etc.
-    const validModules = ['dashboard', 'inventory', 'clients', 'sales', 'purchases', 'movements', 'reports', 'suppliers', 'settings'];
-    
-    if (validModules.includes(path)) {
-      setActiveModule(path);
-      // Clear selections when changing module via URL
-      if (!location.state?.keepSelection) {
+    const pathParts = location.pathname.split('/').filter(Boolean);
+    const module = pathParts[0] || 'dashboard';
+
+    const validModules = ['dashboard', 'inventory', 'clients', 'sales', 'purchases', 'reports', 'suppliers', 'settings', 'salary'];
+
+    if (validModules.includes(module)) {
+      setActiveModule(module);
+
+      // Limpiar selecciones solo si estamos en la ruta principal del módulo
+      // y no en una sub-ruta (como un detalle /module/:id)
+      if (pathParts.length === 1 && !location.state?.keepSelection) {
         setSelectedProduct(null);
         setSelectedClient(null);
         setSelectedSupplier(null);
@@ -61,7 +69,7 @@ function RouteSync() {
 
 function ProtectedRoute({ children }) {
   const { isAuthenticated, authView } = useStore();
-  
+
   if (!isAuthenticated) {
     return authView === 'login' ? <Login /> : <Register />;
   }
@@ -70,30 +78,55 @@ function ProtectedRoute({ children }) {
 }
 
 function Layout({ children }) {
-  const { setOpenMenuId, setSidebarOpen } = useStore();
+  const { setOpenMenuId, notifications, setNotificationModalOpen, isNotificationModalOpen } = useStore();
+
+  const location = useLocation();
 
   const handleGlobalClick = () => {
     setOpenMenuId(null);
   };
 
+  const unreadCount = notifications.filter(n => !n.read).length;
+
   return (
-    <div className="flex min-h-screen w-full bg-slate-50 text-slate-800 font-sans" onClick={handleGlobalClick}>
+    <div className="flex h-[100dvh] w-full bg-slate-50 lg:bg-[#1e1b1a] text-slate-800 font-sans lg:p-3 lg:gap-3 overflow-hidden" onClick={handleGlobalClick}>
       <Sidebar />
-      <div className="flex-1 flex flex-col h-screen overflow-hidden">
-        <div className="lg:hidden flex items-center justify-between p-4 bg-white border-b border-slate-200">
+      <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[32px] relative" style={{ zIndex: 10 }}>
+        {/* ═══ GLOBAL HEADER BAR ═══ */}
+        <header className="flex items-center justify-between px-6 py-4 bg-white/20 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100/50 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:backdrop-blur-none lg:border-none lg:pointer-events-none lg:z-50">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-system-card bg-brand flex items-center justify-center text-white shadow-sm">
-              <Package size={18} strokeWidth={2.5} />
+            <div className="lg:hidden">
+              <Logo variant="inline" size="sm" />
             </div>
-            <span className="font-bold text-slate-900 text-sm">StockMaster Pro</span>
+            {/* Espacio para títulos dinámicos si se desea en el futuro */}
           </div>
-          <button 
-            onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-system-card bg-slate-50 text-slate-600 border border-slate-200 hover:bg-white transition-all shadow-sm"
-          >
-            <Menu size={20} />
-          </button>
-        </div>
+
+          <div className="flex items-center gap-3 lg:pointer-events-auto">
+            <div className="relative">
+              <div 
+                onClick={() => setNotificationModalOpen(true)}
+                className={`w-12 h-12 rounded-full bg-[#f97316] flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 ${isNotificationModalOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+                style={{ boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)' }}
+              >
+                <Bell size={20} className={`text-white ${unreadCount > 0 ? 'animate-wiggle' : ''}`} />
+                
+                {unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 flex h-5 w-5">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#facc15] opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-5 w-5 bg-[#facc15] text-white text-[10px] font-bold items-center justify-center border-2 border-white">
+                      {unreadCount > 9 ? '9+' : unreadCount}
+                    </span>
+                  </span>
+                )}
+              </div>
+              <NotificationSystem />
+            </div>
+
+            <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200/60 cursor-pointer hover:bg-slate-100 transition-colors">
+              <User size={18} className="text-slate-600" />
+            </div>
+          </div>
+        </header>
 
         <ProductFormModal />
         <ClientFormModal />
@@ -108,28 +141,35 @@ function Layout({ children }) {
         <ConfirmModal />
         <UpdateModal />
 
-        <main className="flex-1 overflow-y-auto custom-scrollbar p-6 md:p-10">
-          <div className="max-w-7xl mx-auto w-full">
+        <main className={`flex-1 ${location.pathname.startsWith('/sales') ? 'lg:overflow-hidden pb-32 lg:pb-0' : 'overflow-y-auto pb-32 lg:pb-10'} overflow-y-auto custom-scrollbar p-0 md:px-10 md:pt-6`}>
+          <div key={location.pathname} className={`animate-entrance max-w-[1720px] mx-auto w-full px-[var(--app-px-mobile)] md:px-0 ${location.pathname.startsWith('/sales') ? 'lg:h-full lg:flex lg:flex-col pb-0' : 'pb-32'}`}>
             {children}
           </div>
         </main>
+
+        <MobileNavbar />
       </div>
-      <NotificationSystem />
+      <SidebarToolbar />
     </div>
   );
 }
 
 function App() {
   const { init, checkForUpdates, selectedProduct, selectedClient, selectedSupplier } = useStore();
+  useThemeSync();
+
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     init();
-    // Start update check 2 seconds after init to avoid resource contention
     const timer = setTimeout(() => {
+      setShowSplash(false);
       checkForUpdates();
-    }, 2000);
+    }, 2500); // 2.5s splash
     return () => clearTimeout(timer);
   }, [init, checkForUpdates]);
+
+  if (showSplash) return <SplashScreen />;
 
   const renderCurrentView = (Component) => {
     if (selectedProduct) return <ProductDetail />;
@@ -144,13 +184,13 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        
+
         <Route path="/" element={
           <ProtectedRoute>
             <Layout>{renderCurrentView(MainDashboard)}</Layout>
           </ProtectedRoute>
         } />
-        
+
         <Route path="/dashboard" element={
           <ProtectedRoute>
             <Layout>{renderCurrentView(MainDashboard)}</Layout>
@@ -159,13 +199,25 @@ function App() {
 
         <Route path="/inventory" element={
           <ProtectedRoute>
-            <Layout>{renderCurrentView(Dashboard)}</Layout>
+            <Layout>{renderCurrentView(InventoryDashboard)}</Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/inventory/:id" element={
+          <ProtectedRoute>
+            <Layout><ProductDetail /></Layout>
           </ProtectedRoute>
         } />
 
         <Route path="/clients" element={
           <ProtectedRoute>
             <Layout>{renderCurrentView(ClientsDashboard)}</Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/clients/:id" element={
+          <ProtectedRoute>
+            <Layout><ClientDetail /></Layout>
           </ProtectedRoute>
         } />
 
@@ -181,12 +233,6 @@ function App() {
           </ProtectedRoute>
         } />
 
-        <Route path="/movements" element={
-          <ProtectedRoute>
-            <Layout>{renderCurrentView(MovementsDashboard)}</Layout>
-          </ProtectedRoute>
-        } />
-
         <Route path="/reports" element={
           <ProtectedRoute>
             <Layout>{renderCurrentView(ReportsDashboard)}</Layout>
@@ -199,9 +245,21 @@ function App() {
           </ProtectedRoute>
         } />
 
+        <Route path="/suppliers/:id" element={
+          <ProtectedRoute>
+            <Layout><SupplierDetail /></Layout>
+          </ProtectedRoute>
+        } />
+
         <Route path="/settings" element={
           <ProtectedRoute>
             <Layout>{renderCurrentView(SettingsDashboard)}</Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/salary" element={
+          <ProtectedRoute>
+            <Layout>{renderCurrentView(SalaryDashboard)}</Layout>
           </ProtectedRoute>
         } />
 

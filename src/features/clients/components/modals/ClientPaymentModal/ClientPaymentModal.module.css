@@ -1,0 +1,221 @@
+/* ClientPaymentModal styles */
+
+.body {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.amountCard {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.amountLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    margin-left: 4px;
+}
+
+.amountInputWrapper {
+    position: relative;
+}
+
+.amountIconWrapper {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #10b981;
+    transition: color 0.2s ease;
+}
+
+.amountInputWrapper:focus-within .amountIconWrapper {
+    color: #059669;
+}
+
+.amountInput {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 20px 24px;
+    padding-left: 56px;
+    font-size: 36px;
+    font-weight: 700;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.amountInput:hover {
+    border-color: rgba(16, 185, 129, 0.4);
+}
+
+.amountInput:focus {
+    background: white;
+    border-color: #10b981;
+    box-shadow: none;
+}
+
+.amountInput::placeholder {
+    color: #e2e8f0;
+}
+
+.amountSummary {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 16px;
+}
+
+.amountSummaryLeft {
+    display: flex;
+    flex-direction: column;
+}
+
+.amountSummaryRight {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    animation: fadeIn 0.2s ease, slideIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(8px); }
+    to { transform: translateX(0); }
+}
+
+.summaryLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: #94a3b8;
+}
+
+.summaryValue {
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+}
+
+.summaryLabelNew {
+    color: #10b981;
+}
+
+.summaryValueNew {
+    color: #059669;
+}
+
+.gridCard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    box-shadow: none;
+    position: relative;
+    overflow: visible;
+}
+
+@media (min-width: 768px) {
+    .gridCard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.gridSelectWrapper {
+    position: relative;
+    z-index: 50;
+}
+
+.gridInputFull {
+    grid-column: 1 / -1;
+}
+
+.obsCard {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.obsTextarea {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #334155;
+    transition: all 0.15s ease;
+    outline: none;
+    resize: none;
+}
+
+.obsTextarea:focus {
+    border-color: #0ea5e9;
+    box-shadow: none;
+}
+
+.obsTextarea:hover {
+    background: white;
+}
+
+.footer {
+    display: flex;
+    gap: 16px;
+    padding: 32px;
+}
+
+.footerCancel {
+    flex: 1;
+}
+
+.footerSubmit {
+    flex: 2;
+    padding: 16px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    box-shadow: none;
+}
+
+.footerSubmit:hover {
+    background: #059669;
+}
+
+.footerSubmit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

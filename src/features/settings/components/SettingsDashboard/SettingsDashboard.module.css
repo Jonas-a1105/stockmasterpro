@@ -1,0 +1,565 @@
+/* SettingsDashboard.module.css - Metallic Studio Premium Edition */
+
+.root {
+    position: relative;
+    color: var(--db-text-primary);
+}
+
+.container {
+    max-width: var(--db-layout-max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+}
+
+@media (min-width: 1024px) {
+    .container {
+        padding: 0;
+    }
+}
+
+@media (max-width: 1023px) {
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding-bottom: 120px;
+    }
+}
+
+
+
+/* --- PREMIUM HEADER --- */
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 4px;
+}
+
+.headerLeft {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.headerBadges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.badge {
+    padding: 6px 20px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: var(--db-btn-radius);
+    font-weight: 500;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--db-text-secondary);
+}
+
+
+.headerSubtitle {
+    color: var(--db-text-secondary);
+    font-size: 16px;
+    max-width: 600px;
+}
+
+.headerActions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.saveBtn {
+    background: var(--db-color-success);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 32px;
+    border-radius: var(--db-btn-radius);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: none;
+    transition: all 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.saveBtn:hover:not(:disabled) {
+    background: #059669;
+    transform: translateY(-2px);
+    box-shadow: none;
+}
+
+.saveBtn:active {
+    transform: scale(0.97);
+}
+
+.saveBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- BENTO GRID --- */
+.bento {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--db-grid-gap);
+    margin-top: 8px;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .bento {
+        grid-template-columns: 1fr 2fr 1fr;
+    }
+}
+
+.bentoCol {
+    display: flex;
+    flex-direction: column;
+    gap: var(--db-grid-gap);
+}
+
+/* --- SHARED CARD --- */
+.card {
+    background: var(--db-card-bg);
+    backdrop-filter: blur(var(--db-card-blur));
+    -webkit-backdrop-filter: blur(var(--db-card-blur));
+    border-radius: var(--db-card-radius);
+    padding: var(--db-card-padding);
+    box-shadow: var(--premium-shadow) !important;
+    border: none !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: none;
+}
+
+.calcCard {
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .calcCard {
+        max-width: 300px;
+        align-self: flex-start;
+    }
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.cardIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--db-text-primary);
+    flex-shrink: 0;
+}
+
+.cardTitle {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--db-text-primary);
+}
+
+/* --- WIDGET: INTERFACE --- */
+.interfaceBody {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.controlGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.labelMatte {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--db-text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.segmentedControl {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px;
+    border-radius: 14px;
+    gap: 4px;
+}
+
+.segmentBtn {
+    flex: 1;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--db-text-secondary);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.segmentBtnActive {
+    background: #fff;
+    color: var(--db-text-primary);
+    box-shadow: none;
+}
+
+/* --- WIDGET: HEALTH --- */
+.healthStatus {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.statusPill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--db-badge-active-bg);
+    padding: 12px 24px;
+    border-radius: var(--db-btn-radius);
+    border: none;
+    align-self: center;
+}
+
+.pulseContainer {
+    position: relative;
+    width: 10px;
+    height: 10px;
+}
+
+.pulseDot {
+    position: absolute;
+    inset: 0;
+    background: var(--db-color-success);
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.pulseRing {
+    position: absolute;
+    inset: 0;
+    background: var(--db-color-success);
+    border-radius: 50%;
+    animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    opacity: 0.6;
+}
+
+@keyframes ping {
+
+    75%,
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+.statusText {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--db-color-success);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.healthDesc {
+    font-size: 13px;
+    color: var(--db-text-secondary);
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* --- WIDGET: EXCHANGE --- */
+.exchangeBody {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.rateDisplay {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.rateValue {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--db-text-primary);
+    letter-spacing: -0.02em;
+}
+
+.rateUnit {
+    font-size: 14px;
+    color: var(--db-text-muted);
+}
+
+.rateChart {
+    height: 60px;
+    width: 100%;
+    background: rgba(16, 185, 129, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: crosshair;
+}
+
+.trendSvg {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--db-color-success);
+    pointer-events: none;
+}
+
+.chartTooltip {
+  position: absolute;
+  top: 8px;
+  padding: 4px 10px;
+  background: white;
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 30;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  transition: left 100ms ease-out;
+}
+
+.tooltipValue {
+  color: #111827;
+  font-size: 12px;
+  font-weight: 800;
+  font-family: 'Inter', sans-serif;
+}
+
+/* --- WIDGET: IMPACT --- */
+.impactBody {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.impactValue {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--db-color-success);
+    letter-spacing: -0.01em;
+}
+
+.impactLabel {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--db-text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.impactBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--db-text-secondary);
+    margin-top: 8px;
+    width: fit-content;
+}
+
+/* --- WIDGET: CALCULATOR --- */
+.calcBody {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.matteInputWrapper {
+    position: relative;
+    width: 100%;
+}
+
+.matteInput {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.4);
+    border: none !important;
+    box-shadow: var(--premium-shadow) !important;
+    border-radius: 16px;
+    padding: 14px 20px 14px 60px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--db-text-primary);
+    outline: none;
+    transition: all 0.2s;
+}
+
+.matteInput:focus {
+    background: #fff;
+    border-color: var(--db-color-success);
+    box-shadow: none;
+}
+
+.inputPrefix {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--db-text-muted);
+}
+
+.syncBox {
+    display: flex;
+    justify-content: center;
+    margin: -8px 0;
+}
+
+.syncIcon {
+    background: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    color: var(--db-text-muted);
+    z-index: 2;
+}
+
+/* --- SWITCH --- */
+.switchRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.toggleWrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.toggleInput {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.toggleTrack {
+    width: 44px;
+    height: 24px;
+    background: #e2e8f0;
+    border-radius: 9999px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.toggleThumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+    box-shadow: none;
+}
+
+.toggleInput:checked+.toggleTrack {
+    background: var(--db-color-success);
+}
+
+.toggleInput:checked+.toggleTrack .toggleThumb {
+    transform: translateX(20px);
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- SVG Animations (Reused from SidebarToolbar) --- */
+.drawLine {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: draw 1.5s ease-out forwards;
+}
+
+.fadeFill {
+    opacity: 0;
+    animation: fadeFillIn 1.5s ease-out 0.5s forwards;
+}
+
+.livePath {
+    transition: d 1s cubic-bezier(0.32, 0.72, 0, 1),
+        stroke 0.5s,
+        fill 0.5s;
+}
+
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeFillIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.mtAuto {
+    margin-top: auto;
+}

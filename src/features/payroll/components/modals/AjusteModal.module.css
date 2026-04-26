@@ -1,0 +1,86 @@
+/* AjusteModal styles */
+
+.modalBody {
+    padding: 24px;
+}
+
+.productInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 12px;
+    border: 1px solid #f1f5f9;
+}
+
+.productImage {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.productName {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.productStock {
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.textarea {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.15s ease;
+    resize: none;
+}
+
+.textarea:focus {
+    background: white;
+    border-color: #0ea5e9;
+    box-shadow: none;
+}
+
+.textareaLabel {
+    display: block;
+    margin-left: 4px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.footer {
+    justify-content: flex-end;
+    background: #f8fafc;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+}
+
+.label {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.labelMuted {
+    color: #64748b;
+}

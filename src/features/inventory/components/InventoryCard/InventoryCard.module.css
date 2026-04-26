@@ -1,0 +1,179 @@
+/* ── INVENTORY CARD ── */
+.container {
+    display: grid;
+    grid-template-columns: var(--ftui-check-size, 40px) 2fr 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    align-items: center;
+    padding: var(--ftui-row-py) var(--ftui-row-px);
+    border-radius: var(--ftui-radius-row);
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+    background: transparent;
+}
+
+.container:hover {
+    background-color: var(--ftui-row-hover);
+}
+
+.containerActive {
+    background-color: var(--ftui-accent) !important;
+}
+
+.imageContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.imageWrap {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    box-shadow: none;
+    flex-shrink: 0;
+}
+
+.identity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.name {
+    font-size: var(--ftui-row-fs, 13px);
+    font-weight: var(--ftui-row-fw, 600);
+    color: var(--db-text-primary, #1A1A1A);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sku {
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.025em;
+}
+
+.categoryWrap,
+.locationWrap {
+    display: flex;
+    align-items: center;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--ftui-pill-py) var(--ftui-pill-px);
+    border-radius: var(--ftui-radius-pill);
+    font-size: var(--ftui-pill-fs);
+    font-weight: var(--ftui-pill-fw);
+    background: rgba(0, 0, 0, 0.05);
+    color: var(--db-text-label, rgba(0, 0, 0, 0.5));
+}
+
+.locationText {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.stockWrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stockStats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+.stockPill {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.stockPillGood {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.stockPillCritical {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.stockBarBg {
+    height: 6px;
+    background: #f1f5f9;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.stockFill {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.bgRed {
+    background-color: #ef4444;
+}
+
+.bgEmerald {
+    background-color: #10b981;
+}
+
+.priceStack {
+    display: flex;
+    flex-direction: column;
+}
+
+.priceMain {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.priceSub {
+    font-size: 10px;
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.actionsWrap {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.actionBtn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #94a3b8;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.actionBtn:hover,
+.actionBtnActive {
+    background: #f1f5f9;
+    color: #1e293b;
+}

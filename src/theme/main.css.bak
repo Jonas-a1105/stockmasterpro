@@ -1,0 +1,744 @@
+/* MAIN - Punto de entrada de estilos globales */
+/* Importa tokens y Tailwind */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- MIGRATED FROM index.css --- */
+
+html,
+body {
+  font-family: var(--font-primary) !important;
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      var(--db-bg-white-glow) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      var(--db-bg-warm-glow) 0%,
+      transparent 90%
+    ),
+    radial-gradient(
+      circle at 0% 60%,
+      var(--db-bg-warm-glow-alt) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 100% 0%,
+      var(--db-bg-cool-glow) 0%,
+      transparent 40%
+    ),
+    var(--db-bg-base) !important;
+  background-attachment: fixed;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+  scrollbar-gutter: stable;
+  /* Fix horizontal layout shift when scrollbar appears */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+:root {
+  /* --- TYPOGRAPHY TOKENS --- */
+  --font-primary: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+
+  /* --- RADIUS TOKENS --- */
+  --radius-system-card: 25px;
+  --radius-system-button: 8px;
+  --radius-system-input: 8px;
+  --radius-pill: 12px;
+  --radius-badge: 8px;
+  --radius-chart-bar: 8px;
+
+  /* --- BRAND TOKENS --- */
+  --color-brand: #0ea5a4;
+  --color-brand-hover: #0d9488;
+  --color-muted: #6b7280;
+  --inv-card-padding: 12px;
+  --inv-shadow-original: 0 6px 18px rgba(15, 23, 42, 0.08);
+  --color-chart-fill: #cbd5e1;
+  --color-chart-active: var(--color-brand);
+  --color-chart-active-glow: rgba(0, 192, 127, 0.2);
+
+
+  /* --- SIDEBAR DESIGN TOKENS (DARK — Default) --- */
+  --sb-bg: #221b1a;
+  --sb-bg-hover: #302624;
+  --sb-bg-active: #352b28;
+  --sb-text-main: #efefef;
+  --sb-text-muted: #877d7b;
+  --sb-card-bg: #181312;
+  --sb-accent: #fa8c16;
+  --sb-accent-glow: rgba(250, 140, 22, 0.3);
+  --sb-border: #4a403e;
+  --sb-line-color: #4a403e;
+  --sb-popover-bg: #352b28;
+  --sb-width-expanded: 280px;
+  --sb-width-collapsed: 90px;
+  --sb-radius-right: 32px;
+  --sb-radius-inner: 16px;
+  --sb-radius-btn: 14px;
+  --sb-avatar-size: 44px;
+  --sb-transition: all 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  --sb-transition-fast: all 200ms ease;
+
+  /* Background Design Tokens (CREXTIO Absolute Parity v4 - Metallic Studio) */
+  --db-bg-base: #a5a1a1;
+  /* Base Gris Metálico Sólida */
+  --db-bg-warm-glow: rgba(230, 230, 230, 0.473);
+  /* Luz Naranja/Amarilla Cálida */
+  --db-bg-warm-glow-alt: rgba(241, 199, 58, 0.25);
+  /* Relleno Cálido Expansivo */
+  --db-bg-cool-glow: rgba(230, 240, 255, 0.6);
+  /* Luz de Relleno Fría */
+  --db-bg-white-glow: rgba(255, 255, 255, 0.98);
+  /* Foco Metálico Central */
+  /* Card system */
+  --db-card-bg: rgba(255, 255, 255, 0.55);
+  --db-card-border: rgba(255, 255, 255, 0.4);
+  /* Premium Shadow System (Synchronized with Dashboard Gold Standard) */
+  --h-shadow-card:
+    0 15px 50px rgba(0, 0, 0, 0.18), 0 0 15px rgba(0, 0, 0, 0.06);
+  --h-shadow-card-single: 0 15px 50px rgba(0, 0, 0, 0.18);
+  --h-shadow-ui: 0 10px 30px rgba(0, 0, 0, 0.18), 0 0 15px rgba(0, 0, 0, 0.06);
+  --shadow-floating:
+    0 40px 120px rgba(0, 0, 0, 0.2), 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.h-shadow-ui {
+  box-shadow: var(--h-shadow-ui);
+}
+
+/* Master Studio Background - Inverted Sloped Map (Dark Edition) */
+.bg-studio-master {
+  background:
+        /* FOCO 1: Blanco Metálico - Ahora en la Esquina Superior Izquierda */
+    radial-gradient(
+      circle at 10% 10%,
+      var(--db-bg-white-glow) 0%,
+      transparent 75%
+    ),
+    /* FOCO 2: Amarillo - Ahora en la Esquina Inferior Derecha */
+    /* Nace abajo a la derecha y se proyecta hacia el centro */
+    radial-gradient(
+        circle at 100% 100%,
+        var(--db-bg-warm-glow) 0%,
+        transparent 90%
+      ),
+    /* FOCO 3: Relleno Medio Izquierdo para equilibrio visual */
+    radial-gradient(
+        circle at 0% 60%,
+        var(--db-bg-warm-glow-alt) 0%,
+        transparent 50%
+      ),
+    /* FOCO 4: Luz de Remate en Esquina Superior Derecha */
+    radial-gradient(
+        circle at 100% 0%,
+        var(--db-bg-cool-glow) 0%,
+        transparent 40%
+      ),
+    /* Base Metálica Oscura */ var(--db-bg-base) !important;
+}
+
+@layer base {
+  :root {
+    --db-card-radius: var(--radius-system-card);
+    --db-card-radius-inner: 20px;
+    --db-card-shadow:
+      0 15px 50px rgba(0, 0, 0, 0.18), 0 0 15px rgba(0, 0, 0, 0.06);
+    --db-card-blur: 24px;
+    --db-card-padding: 24px;
+
+    /* Dark card (alerts) */
+    --db-dark-bg: #181312;
+    --db-dark-card-bg: #221b1a;
+    --db-dark-border: rgba(255, 255, 255, 0.05);
+    --db-dark-text: #ffffff;
+    --db-dark-text-muted: rgba(255, 255, 255, 0.4);
+
+    /* Typography */
+    --db-text-primary: #1a1a1a;
+    --db-text-secondary: rgba(0, 0, 0, 0.6);
+    --db-text-muted: rgba(0, 0, 0, 0.4);
+    --db-text-label: rgba(0, 0, 0, 0.5);
+
+    /* --- PRODUCT CARD DESIGN TOKENS --- */
+    --db-pcard-title-size: 14px;
+    --db-pcard-title-weight: 600;
+    --db-pcard-title-color: var(--db-text-primary);
+
+    --db-pcard-sku-size: 12px;
+    --db-pcard-sku-weight: 400;
+    --db-pcard-sku-color: var(--db-text-secondary);
+
+    --db-pcard-cat-badge-bg: rgba(0, 0, 0, 0.04);
+    --db-pcard-cat-badge-color: var(--db-text-secondary);
+    --db-pcard-cat-badge-size: 12px;
+    --db-pcard-cat-badge-weight: 400;
+
+    --db-pcard-price-usd-size: 16px;
+    --db-pcard-price-usd-weight: 600;
+    --db-pcard-price-usd-color: var(--db-text-primary);
+
+    --db-pcard-price-ves-size: 12px;
+    --db-pcard-price-ves-weight: 400;
+    --db-pcard-price-ves-color: var(--db-text-secondary);
+
+    --db-pcard-stock-bar-bg: rgba(0, 0, 0, 0.05);
+    --db-pcard-stock-label-size: 10px;
+    --db-pcard-stock-label-color: var(--db-text-secondary);
+    --db-pcard-stock-label-weight: 600;
+    --db-pcard-stock-val-size: 12px;
+    --db-pcard-stock-val-color: var(--db-text-primary);
+    --db-pcard-stock-val-color-alert: #dc2626;
+    /* red-600 */
+    --db-pcard-stock-val-weight: 700;
+    --db-heading-size: 34px;
+    --db-heading-weight: 300;
+
+    /* Colors */
+    --db-color-success: #10b981;
+    --db-color-success-glow: rgba(16, 185, 129, 0.3);
+    --db-color-danger: #ff5f56;
+    --db-color-danger-glow: rgba(255, 95, 86, 0.2);
+    --db-color-dark: #2c2c2c;
+    --db-color-chart-gradient-start: rgba(245, 158, 66, 0.15);
+    --db-color-chart-gradient-end: rgba(245, 158, 66, 0);
+    --db-color-chart-stroke: #f59e42;
+    --db-color-chart-stroke-secondary: #f5b872;
+    --db-color-chart-highlight: rgba(245, 158, 66, 0.08);
+    --db-color-chart-tooltip-bg: #2c2c2c;
+    --db-color-chart-tooltip-text: #ffffff;
+
+    /* KPI */
+    --db-kpi-font-size: 48px;
+    --db-kpi-font-weight: 300;
+    --db-kpi-letter-spacing: -0.02em;
+    --db-kpi-muted: rgba(0, 0, 0, 0.3);
+
+    /* Layout tokens */
+    --db-layout-padding: 24px;
+    --db-layout-padding-md: 40px;
+    --db-layout-max-width: 1720px;
+
+    /* Bento grid */
+    --db-grid-gap: 16px;
+    --db-profile-card-height: 220px;
+    --db-toprow-height: 220px;
+
+    /* Status bars */
+    --db-bar-height: 32px;
+    --db-bar-radius: 9999px;
+
+    /* Buttons */
+    --db-btn-radius: 9999px;
+
+    /* Active badge */
+    --db-badge-active-bg: rgba(16, 185, 129, 0.1);
+    --db-badge-active-border: rgba(16, 185, 129, 0.3);
+    --db-badge-active-text: #10b981;
+
+    font-family: var(--font-primary);
+    line-height: 1.5;
+    font-weight: 400;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    /* --- HIRING SHADOW TOKENS --- */
+    --h-shadow-card: var(--db-card-shadow);
+    --h-shadow-card-single: 0 15px 50px rgba(0, 0, 0, 0.18);
+    --h-shadow-ui:
+      0 10px 30px rgba(0, 0, 0, 0.18), 0 0 15px rgba(0, 0, 0, 0.06);
+  }
+}
+
+.custom-scrollbar {
+  overflow-y: auto;
+  /* Only show scrollbar when content overflows */
+}
+
+@layer components {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #cbd5e1;
+  }
+
+  /* Glassmorphism utility */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+
+  .matte-label {
+    @apply text-slate-800 px-1;
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+  }
+
+  .matte-card-title {
+    @apply font-semibold text-slate-800 text-sm xl:text-base leading-tight truncate px-1;
+    font-family: var(--font-display);
+  }
+
+  .matte-btn-back-icon {
+    @apply transition-transform;
+  }
+
+  @layer utilities {
+    .animate-in {
+      animation-duration: 150ms;
+      animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+      animation-fill-mode: forwards;
+      will-change: transform, opacity;
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+
+  @keyframes dropdownIn {
+    from {
+      transform: translateY(-2px) scale(0.99);
+      opacity: 0;
+    }
+
+    to {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes zoomIn {
+    from {
+      transform: scale(0.97);
+      opacity: 0;
+    }
+
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    aside,
+    nav,
+    button {
+      display: none !important;
+    }
+
+    main {
+      margin: 0 !important;
+      padding: 0 !important;
+      display: block !important;
+      width: 100% !important;
+    }
+
+    .max-w-7xl {
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    .bg-white {
+      background: white !important;
+    }
+
+    .shadow-sm,
+    .shadow-md,
+    .shadow-xl {
+      box-shadow: none !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
+
+  /* Instant-feeling animations (100-150ms) */
+  .fade-in {
+    animation: fadeIn 0.15s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+   FOLDER TAB UI SYSTEM — Unified Table Layout
+   Used by: ClientsDashboard, SuppliersDashboard
+   All tokens are prefixed with --ftui-* for scoping.
+   ═══════════════════════════════════════════════════════════ */
+
+  :root {
+    /* ── Core Palette ── */
+    --ftui-accent: #fbbf24;
+    --ftui-accent-text: var(--db-text-primary, #1a1a1a);
+    --ftui-surface: #ffffff;
+
+    /* ── Geometry ── */
+    --ftui-radius-lg: 32px;
+    --ftui-radius-row: 16px;
+    --ftui-radius-pill: 9999px;
+    --ftui-shadow: var(--h-shadow-card-single);
+    --ftui-page-max-w: 1400px;
+    --ftui-page-gap: 32px;
+
+    /* ── Tab ── */
+    --ftui-tab-h: 52px;
+    --ftui-tab-px: 32px;
+
+    /* ── Rows ── */
+    --ftui-row-hover: rgba(0, 0, 0, 0.02);
+    --ftui-row-gap: 6px;
+    --ftui-row-py: 12px;
+    --ftui-row-px: 16px;
+
+    /* ── Bars ── */
+    --ftui-bar-h: 38px;
+    --ftui-bar-radius: 20px;
+    --ftui-bar-gap: 8px;
+    --ftui-bar-px: 16px;
+    --ftui-bar-fs: 11px;
+    --ftui-bar-fw: 700;
+
+    /* ── Checkbox ── */
+    --ftui-check-size: 16px;
+    --ftui-check-radius: 4px;
+    --ftui-check-border: rgba(0, 0, 0, 0.15);
+    --ftui-check-active-bg: #1a1a1a;
+
+    /* ── Avatar ── */
+    --ftui-avatar-size: 32px;
+
+    /* ── Status Pill ── */
+    --ftui-pill-fs: 10px;
+    --ftui-pill-fw: 700;
+    --ftui-pill-py: 6px;
+    --ftui-pill-px: 12px;
+    --ftui-dot-size: 6px;
+
+    /* ── Typography ── */
+    --ftui-hdr-fs: 11px;
+    --ftui-hdr-fw: 700;
+    --ftui-hdr-color: rgba(0, 0, 0, 0.4);
+    --ftui-cell-name-fs: 13px;
+    --ftui-cell-name-fw: 500;
+    --ftui-cell-data-fs: 12px;
+    --ftui-cell-data-fw: 500;
+    --ftui-cell-amount-fs: 13px;
+    --ftui-cell-amount-fw: 500;
+
+    /* ── Action Buttons ── */
+    --ftui-action-size: 40px;
+    --ftui-filter-fs: 12px;
+
+    /* ── Borders ── */
+    --ftui-border-dashed: 2px dashed rgba(0, 0, 0, 0.08);
+  }
+
+  /* ── HEADING ── */
+  .ftui-heading {
+    font-size: var(--db-heading-size, 34px);
+    font-weight: var(--db-heading-weight, 300);
+    color: var(--db-text-primary, #1a1a1a);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    font-family: var(--font-display, var(--font-primary));
+  }
+
+  /* ═══ TOP BAR ═══ */
+  .ftui-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 20;
+  }
+
+  @media (min-width: 1024px) {
+    .ftui-topbar {
+      flex-direction: row;
+      align-items: flex-end;
+    }
+  }
+
+  /* ── Progress Bars ── */
+  .ftui-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--ftui-bar-gap);
+    overflow-x: auto;
+    width: 100%;
+    max-width: 900px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .ftui-bars::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ftui-bar-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .ftui-bar-label {
+    font-size: var(--ftui-bar-fs);
+    font-weight: var(--ftui-bar-fw);
+    color: var(--db-text-label, rgba(0, 0, 0, 0.5));
+    margin-left: 4px;
+    font-family: var(--font-primary);
+    white-space: nowrap;
+  }
+
+  .ftui-bar {
+    height: var(--ftui-bar-h);
+    border-radius: var(--ftui-bar-radius);
+    padding: 0 var(--ftui-bar-px);
+    font-size: var(--ftui-bar-fs);
+    font-weight: var(--ftui-bar-fw);
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    font-family: var(--font-primary);
+    transition: transform 0.15s ease;
+  }
+
+  .ftui-bar:hover {
+    transform: scale(1.02);
+  }
+
+  .ftui-bar--dark {
+    background: var(--db-color-dark, #2c2c2c);
+    color: #ffffff;
+  }
+
+  .ftui-bar--accent {
+    background: var(--ftui-accent);
+    color: var(--ftui-accent-text);
+  }
+
+  .ftui-bar--hatch {
+    background: transparent;
+    border: 1.5px dashed rgba(0, 0, 0, 0.2);
+    color: var(--db-text-label, rgba(0, 0, 0, 0.5));
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ftui-bar--hatch::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      #000 0,
+      #000 2px,
+      transparent 2px,
+      transparent 6px
+    );
+  }
+
+  .ftui-bar--hatch span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .ftui-bar--outline {
+    border: 1.5px solid rgba(0, 0, 0, 0.3);
+    background: transparent;
+    color: var(--db-text-secondary, rgba(0, 0, 0, 0.6));
+  }
+
+  .ftui-pill {
+    background: var(--ftui-surface);
+    color: var(--db-text-primary, #1a1a1a);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: var(--ftui-radius-pill);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.06));
+    transition:
+      background 0.2s,
+      transform 0.15s;
+    font-family: var(--font-primary);
+    white-space: nowrap;
+  }
+
+  .ftui-pill:hover {
+    background: rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
+  }
+
+  /* ── Checkbox ── */
+  .ftui-checkbox {
+    width: var(--ftui-check-size);
+    height: var(--ftui-check-size);
+    border-radius: var(--ftui-check-radius);
+    border: 2px solid var(--ftui-check-border);
+    background: var(--ftui-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+    cursor: pointer;
+  }
+
+  .ftui-checkbox--checked {
+    background: var(--ftui-check-active-bg);
+    border-color: transparent;
+  }
+
+  .ftui-checkbox--checked svg {
+    color: #ffffff;
+  }
+
+  /* ── Status Pill ── */
+  .ftui-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--ftui-pill-py) var(--ftui-pill-px);
+    border-radius: var(--ftui-radius-pill);
+    font-size: var(--ftui-pill-fs);
+    font-weight: var(--ftui-pill-fw);
+    font-family: var(--font-primary);
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .ftui-status-dot {
+    width: var(--ftui-dot-size);
+    height: var(--ftui-dot-size);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* Status Variants */
+  .ftui-status--success {
+    color: var(--db-color-success, #10b981);
+    background: rgba(16, 185, 129, 0.1);
+  }
+
+  .ftui-status--success .ftui-status-dot {
+    background: var(--db-color-success, #10b981);
+  }
+
+  .ftui-status--pending {
+    color: var(--db-text-secondary, rgba(0, 0, 0, 0.6));
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  .ftui-status--pending .ftui-status-dot {
+    background: rgba(0, 0, 0, 0.3);
+  }
+
+  .ftui-status--danger {
+    color: #dc2626;
+    background: rgba(220, 38, 38, 0.08);
+  }
+
+  .ftui-status--danger .ftui-status-dot {
+    background: #dc2626;
+  }
+
+  /* ── Responsive Adjustments ── */
+  @media (max-width: 768px) {
+    .ftui-heading {
+      font-size: 28px;
+    }
+  }
+
+
+
+
+  .h-shadow-ui {
+    box-shadow: var(--h-shadow-ui) !important;
+  }
+
+  /* ==========================================================================
+   HIRING DASHBOARD: SEGMENTED BAR TOKENS
+   ========================================================================== */
+  :root {
+    --h-bar-height: 36px;
+    --h-bar-radius: 9991px;
+    --h-bar-bg: #fdfce8;
+    /* Very light yellow/glass bg */
+    --h-bar-border: #f3f4fb;
+    --h-bar-yellow: #fbe269;
+    --h-bar-black: #2a2a2a;
+    --h-bar-grey: #cacaca;
+    --h-bar-text-light: #c0c0c0;
+    --h-bar-font-size: 10px;
+  }
+
+
+  /* ===== CUSTOM SCROLLBAR ===== */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d1d5db;
+  }
+
+  /* ===== ANIMATIONS ===== */
+}

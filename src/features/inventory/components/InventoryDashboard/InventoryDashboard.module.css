@@ -1,0 +1,677 @@
+/* ==========================================================================
+   INVENTORY DASHBOARD - CSS MODULE
+   Migrated from main.css (FTUI Design System)
+   ========================================================================== */
+
+.cardsContainer {
+    display: none;
+}
+
+.tableWrap {
+    display: block;
+}
+
+@media (min-width: 769px) {
+    .cardsContainer {
+        display: none;
+    }
+
+    .tableWrap {
+        display: block;
+    }
+}
+
+.page {
+    max-width: var(--db-layout-max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: var(--ftui-page-gap);
+    font-family: var(--font-primary);
+}
+
+/* Utility classes */
+.w80 {
+    width: 80px;
+}
+
+.w140 {
+    width: 140px;
+}
+
+.opacity15 {
+    opacity: 0.15;
+}
+
+/* ── HEADING ── */
+
+/* ═══ TOP BAR ═══ */
+.topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 20;
+}
+
+@media (min-width: 1024px) {
+    .topbar {
+        flex-direction: row;
+        align-items: flex-end;
+    }
+}
+
+/* ── Progress Bars ── */
+.bars {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--ftui-bar-gap);
+    overflow-x: auto;
+    width: 100%;
+    max-width: 900px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.bars::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Stat Items ── */
+.statItem {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: fit-content;
+}
+
+.statLabel {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #888;
+    text-transform: capitalize;
+    letter-spacing: -0.01em;
+    margin-left: 2px;
+}
+
+@media (min-width: 769px) {
+    .statItem {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .statLabel {
+        display: none;
+    }
+}
+
+.statPill {
+    height: 48px;
+    padding: 0 1.75rem;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: transform 0.2s;
+}
+
+.statPill:hover {
+    transform: scale(1.02);
+}
+
+.statValue {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.statPillDark {
+    background-color: #2D2D2D;
+    color: #FFFFFF;
+}
+
+.statPillYellow {
+    background-color: #FBD658;
+    color: #2D2D2D;
+}
+
+.statPillHatch {
+    background: transparent;
+    border: 1.5px dashed rgba(0, 0, 0, 0.2);
+    color: rgba(0, 0, 0, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.statPillHatch::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.1;
+    background-image: repeating-linear-gradient(45deg, #000 0, #000 2px, transparent 2px, transparent 10px);
+}
+
+/* ── Action Pills ── */
+.pills {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.pill {
+    background: var(--ftui-surface);
+    color: var(--db-text-primary, #1A1A1A);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: var(--ftui-radius-pill);
+    border: none !important;
+    box-shadow: var(--premium-shadow) !important;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.06));
+    transition: background 0.2s, transform 0.15s;
+    font-family: var(--font-primary);
+    white-space: nowrap;
+}
+
+.pill:hover {
+    background: rgba(0, 0, 0, 0.04);
+    transform: translateY(-1px);
+}
+
+.pillIcon {
+    color: var(--db-text-muted, rgba(0, 0, 0, 0.4));
+}
+
+.folder {
+    position: relative;
+    width: 100%;
+    margin-bottom: 48px;
+    background: #ffffff;
+    border-radius: 32px;
+    box-shadow: var(--premium-shadow);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 750px; /* Alto fijo solicitado */
+}
+
+/* Tab + Actions Row */
+.folderHeader {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    position: relative;
+    z-index: 20;
+}
+
+/* ── The White Tab ── */
+.tab {
+    background: #ffffff;
+    border-radius: 32px 32px 0 0;
+    padding: 0 24px;
+    height: var(--ftui-tab-h);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    width: 100%;
+    z-index: 30;
+}
+
+/* Tab filter buttons */
+.tabFilters {
+    display: none;
+    align-items: center;
+    gap: 24px;
+    padding-top: 22px;
+}
+
+@media (min-width: 1024px) {
+    .tabFilters {
+        display: flex;
+        width: 285px;
+    }
+}
+
+.tabFilter {
+    font-size: var(--ftui-filter-fs);
+    font-weight: 500;
+    color: var(--db-text-label, rgba(0, 0, 0, 0.5));
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    padding: 0;
+    font-family: var(--font-primary);
+    white-space: nowrap;
+}
+
+.tabFilter:hover {
+    color: var(--db-text-primary, #1A1A1A);
+}
+
+.tabFilterActive {
+    color: var(--db-text-primary, #1A1A1A);
+    font-weight: 700;
+}
+
+.tabFilterIcon {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+/* ── Search Inside Tab ── */
+.search {
+    position: relative;
+    width: 825px;
+    margin-top: 22px;
+    flex-shrink: 0;
+}
+
+.searchIcon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+}
+
+.searchInput {
+    width: 100%;
+    background: var(--ftui-surface);
+    border: none !important;
+    box-shadow: var(--premium-shadow) !important;
+    border-radius: var(--ftui-radius-pill);
+    padding: 10px 16px 10px 40px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--db-text-primary, #1A1A1A);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    font-family: var(--font-primary);
+}
+
+.searchInput::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.searchInput:focus {
+    border-color: rgba(0, 0, 0, 0.2);
+    box-shadow: none;
+}
+
+/* ── Bézier Curve SVG ── */
+.tabCurve {
+    position: absolute;
+    right: -45px;
+    bottom: 0;
+    width: 60px;
+    height: 31px;
+    color: var(--ftui-surface);
+    pointer-events: none;
+}
+
+/* ── Floating Actions ── */
+.folderActions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 12px;
+    padding-right: 4px;
+    padding-left: 20px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.actionBtn {
+    width: var(--ftui-action-size);
+    height: var(--ftui-action-size);
+    border-radius: 50%;
+    background: var(--ftui-surface);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--db-text-muted, rgba(0, 0, 0, 0.4));
+    transition: transform 0.15s, color 0.15s;
+}
+
+.actionBtn:hover {
+    transform: scale(1.08);
+    color: var(--db-text-primary, #1A1A1A);
+}
+
+.actionExport {
+    background: var(--ftui-surface);
+    padding: 10px 20px;
+    border-radius: var(--ftui-radius-pill);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--db-text-primary, #1A1A1A);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s;
+    font-family: var(--font-primary);
+    white-space: nowrap;
+}
+
+.actionExportIcon {
+    color: var(--db-text-muted, rgba(0, 0, 0, 0.4));
+}
+
+/* ═══ TABLE BODY (main white surface) ═══ */
+.body {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    background: transparent !important;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.loadingOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0 var(--ftui-radius-lg) var(--ftui-radius-lg) var(--ftui-radius-lg);
+}
+
+.tableWrap {
+    overflow-x: auto;
+    overflow-y: auto;
+    flex: 1;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+    padding: 0 24px 24px 24px;
+}
+
+.tableWrap::-webkit-scrollbar {
+    display: none;
+}
+
+.tableInner {
+    min-width: 800px;
+}
+
+/* ── Grid Column Definitions ── */
+.gridInventory {
+    grid-template-columns: var(--ftui-check-size, 40px) 2fr 1fr 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* ── Table Header ── */
+.thead {
+    display: grid;
+    gap: 16px;
+    align-items: center;
+    padding: 20px var(--ftui-row-px);
+    font-size: var(--ftui-hdr-fs);
+    font-weight: var(--ftui-hdr-fw);
+    color: var(--ftui-hdr-color);
+    border-bottom: var(--ftui-border-dashed);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-family: var(--font-primary);
+    position: sticky;
+    top: 0;
+    background: #ffffff;
+    z-index: 40;
+}
+
+.th {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: color 0.15s;
+    user-select: none;
+}
+
+.th:hover {
+    color: var(--db-text-primary, #1A1A1A);
+}
+
+/* ── Table Body ── */
+.tbody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--ftui-row-gap);
+}
+
+/* ── Empty State ── */
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    color: var(--db-text-muted, rgba(0, 0, 0, 0.4));
+    gap: 8px;
+}
+
+.emptyTitle {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--db-text-secondary, rgba(0, 0, 0, 0.6));
+}
+
+.emptySub {
+    font-size: 12px;
+    color: var(--db-text-muted, rgba(0, 0, 0, 0.4));
+}
+
+/* ── Alert Dot/Badge ── */
+.dotPulse {
+    position: absolute;
+    top: -2px;
+    right: -10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #FF4D4D;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.paginationWrapper {
+    padding: 0 24px;
+    background: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .page {
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        gap: 2px;
+        padding-top: 8px;
+    }
+
+    .topbar {
+        gap: 16px;
+        margin-bottom: 8px;
+        padding: 0 16px;
+    }
+
+    .bars {
+        padding: 4px 0;
+        margin: 0;
+        gap: 12px;
+    }
+
+    .statLabel {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #94a3b8;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .statPill {
+        height: 52px;
+        padding: 0 16px;
+        min-width: 80px;
+        border-radius: 16px;
+    }
+
+    .statValue {
+        font-size: 15px;
+    }
+
+    .pills {
+        display: none;
+    }
+
+    .folder {
+        height: auto;
+        min-height: 0;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        margin-bottom: 20px;
+    }
+
+    .folderHeader {
+        background: transparent;
+        padding: 0 16px;
+        margin-bottom: 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .tab {
+        background: transparent;
+        padding: 0;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .tabCurve {
+        display: none;
+    }
+
+    .search {
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .searchInput {
+        background: white;
+        border: 1px solid rgba(0, 0, 0, 0.05) !important;
+        box-shadow: var(--premium-shadow) !important;
+        height: 44px;
+        border-radius: 22px;
+    }
+
+    .folderActions {
+        width: 100%;
+        padding: 0;
+        justify-content: flex-end;
+        display: flex;
+        gap: 8px;
+    }
+
+    .actionBtn {
+        background: white;
+        box-shadow: var(--premium-shadow);
+    }
+
+    .actionText {
+        display: none;
+    }
+
+    .actionExport {
+        width: var(--ftui-action-size);
+        height: var(--ftui-action-size);
+        padding: 0;
+        justify-content: center;
+        background: white;
+        box-shadow: var(--premium-shadow);
+        border-radius: 50%;
+    }
+
+    .actionExportIcon {
+        margin: 0;
+        color: var(--db-text-primary);
+    }
+
+    .body {
+        background: transparent;
+        padding: 0 16px;
+    }
+
+    .cardsContainer {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .tableWrap {
+        display: none;
+    }
+
+    .paginationWrapper {
+        display: none;
+    }
+
+    .sentinel {
+        width: 100%;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 40px;
+    }
+
+    .sentinelLoading {
+        color: var(--ftui-text-secondary);
+        font-size: 0.9rem;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 8px 16px;
+        border-radius: 20px;
+        backdrop-filter: blur(4px);
+    }
+}
