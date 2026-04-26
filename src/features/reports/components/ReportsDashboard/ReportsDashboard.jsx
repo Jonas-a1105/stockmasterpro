@@ -47,11 +47,12 @@ const ReportsDashboard = () => {
   } = reportData || {};
 
   const trends = useMemo(() => {
-    if (!rawTrends) return [];
-    let items = [...rawTrends];
+    const rawTrendsArr = Array.isArray(rawTrends) ? rawTrends : [];
+    if (rawTrendsArr.length === 0) return [];
+    let items = [...rawTrendsArr];
     if (selectedMonth !== 'all') {
       const monthIndex = parseInt(selectedMonth.split('_')[1]);
-      items = items.filter(t => parseInt(t.mes_key.split('_')[1]) === monthIndex);
+      items = items.filter(t => t && t.mes_key && parseInt(t.mes_key.split('_')[1]) === monthIndex);
     }
     if (timeRange === '1M') return items.slice(-1);
     if (timeRange === '3M') return items.slice(-3);
@@ -59,7 +60,7 @@ const ReportsDashboard = () => {
     return items;
   }, [rawTrends, timeRange, selectedMonth]);
 
-  const categoryDistribution = useMemo(() => rawDistribution || [], [rawDistribution]);
+  const categoryDistribution = useMemo(() => Array.isArray(rawDistribution) ? rawDistribution : [], [rawDistribution]);
 
   const totalSales = overview?.totalSales || 0;
   const totalPurchases = overview?.totalPurchases || 0;
@@ -68,25 +69,27 @@ const ReportsDashboard = () => {
   const revenueGrowth = overview?.revenueGrowth || 0;
   const avgTicket = overview?.avgOrderValue || 0;
 
-  const totalCatValue = categoryDistribution.reduce((a, c) => a + c.value, 0);
+  const totalCatValue = categoryDistribution.reduce((a, c) => a + (c?.value || 0), 0);
 
   const filteredTopProducts = useMemo(() => {
-    if (!topSellingProducts) return [];
-    return topSellingProducts.filter(p =>
-      p.nombre?.toLowerCase().includes(searchTerm.toLowerCase())
+    const topProdArr = Array.isArray(topSellingProducts) ? topSellingProducts : [];
+    return topProdArr.filter(p =>
+      p?.nombre?.toLowerCase().includes(searchTerm.toLowerCase())
     ).slice(0, 5);
   }, [topSellingProducts, searchTerm]);
 
   const recentSales = useMemo(() => {
-    if (!sales || sales.length === 0) return [];
-    return [...sales]
+    const salesArr = Array.isArray(sales) ? sales : [];
+    if (salesArr.length === 0) return [];
+    return [...salesArr]
       .sort((a, b) => new Date(b.fecha) - new Date(a.fecha))
       .slice(0, 5);
   }, [sales]);
 
-  const lowStockCount = inventoryHealth?.length || 0;
-  const healthyCount = (products?.length || 0) - lowStockCount;
-  const lowStockPct = products?.length > 0 ? Math.round((lowStockCount / products.length) * 100) : 0;
+  const lowStockCount = Array.isArray(inventoryHealth) ? inventoryHealth.length : 0;
+  const productsArr = Array.isArray(products) ? products : [];
+  const healthyCount = (productsArr.length || 0) - lowStockCount;
+  const lowStockPct = productsArr.length > 0 ? Math.round((lowStockCount / productsArr.length) * 100) : 0;
 
   const barScale = (pct) => Math.max(64, Math.min(256, (pct / 100) * 256));
 
