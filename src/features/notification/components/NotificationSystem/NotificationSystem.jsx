@@ -27,9 +27,9 @@ export const NotificationSystem = () => {
       >
         {unreadNotifs.slice(0, 4).map((notif, index) => {
           // Sonner-like stacking logic
-          const translateY = isHovered ? index * 60 : index * 8;
+          const translateY = isHovered ? index * 75 : index * 8; // More space on hover
           const scale = isHovered ? 1 : 1 - (index * 0.04);
-          const opacity = 1 - (index * 0.15);
+          const opacity = isHovered ? 1 : 1 - (index * 0.1); // Stronger opacity
           const zIndex = 50 - index;
 
           return (
