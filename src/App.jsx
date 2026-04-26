@@ -91,7 +91,7 @@ function Layout({ children }) {
   return (
     <div className="flex h-[100dvh] w-full bg-slate-50 lg:bg-[#1e1b1a] text-slate-800 font-sans lg:p-0 lg:gap-0 overflow-hidden" onClick={handleGlobalClick}>
       <Sidebar />
-      <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-l-[50px] lg:rounded-r-none relative" style={{ zIndex: 10 }}>
+      <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-l-[72px] lg:rounded-r-none relative" style={{ zIndex: 10 }}>
         <NotificationSystem />
 
         {/* ═══ GLOBAL HEADER BAR ═══ */}
@@ -105,13 +105,13 @@ function Layout({ children }) {
 
           <div className="flex items-center gap-3 lg:pointer-events-auto">
             <div className="relative">
-              <div 
+              <div
                 onClick={() => setNotificationModalOpen(true)}
                 className={`w-12 h-12 rounded-full bg-[#f97316] flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 ${isNotificationModalOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
                 style={{ boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)' }}
               >
                 <Bell size={20} className={`text-white ${unreadCount > 0 ? 'animate-wiggle' : ''}`} />
-                
+
                 {unreadCount > 0 && (
                   <span className="absolute -top-1 -right-1 flex h-5 w-5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#facc15] opacity-75"></span>
@@ -142,7 +142,7 @@ function Layout({ children }) {
         <ConfirmModal />
         <UpdateModal />
 
-        <main className={`flex-1 ${location.pathname.startsWith('/sales') ? 'lg:overflow-hidden pb-32 lg:pb-0' : 'overflow-y-auto pb-32 lg:pb-10'} overflow-y-auto custom-scrollbar p-0 md:px-10 md:pt-6`}>
+        <main className={`flex-1 ${location.pathname.startsWith('/sales') ? 'lg:overflow-hidden pb-32 lg:pb-0' : 'overflow-y-auto pb-32 lg:pb-10'} overflow-y-auto custom-scrollbar p-0 md:px-10 md:pt-6 lg:px-14 lg:pt-10`}>
           <div key={location.pathname} className={`animate-entrance max-w-[1720px] mx-auto w-full px-[var(--app-px-mobile)] md:px-0 ${location.pathname.startsWith('/sales') ? 'lg:h-full lg:flex lg:flex-col pb-0' : 'pb-32'}`}>
             {children}
           </div>
