@@ -341,15 +341,18 @@ export const MainDashboard = () => {
                 </div>
                 {/* Mini bar chart */}
                 <div className={styles.miniBars}>
-                  <div className={styles.miniBarTag}>{t('dashboard.metrics.today')}</div>
-                  {[10, 25, 15, 30, 45, 10].map((val, i) => (
+                  {['L', 'M', 'X', 'J', 'V', 'S'].map((day, i) => (
                     <div key={i} className={styles.miniBarCol}>
-                      <div
-                        className={`${styles.miniBarLine} ${i === 4 ? styles.highlight : ''}`}
-                        style={{ height: `${val}px` }}
-                      ></div>
-                      <div className={`${styles.miniBarDot} ${i === 4 ? styles.highlight : ''}`}></div>
-                      <span className={styles.miniBarLabel}>{['L','M','X','J','V','S'][i]}</span>
+                      {i === 4 && <div className={styles.todayLabel}>{t('dashboard.metrics.today')}</div>}
+                      <div className={`${styles.miniBarWrapper} ${i === 4 ? styles.highlight : ''}`}>
+                        <div className={styles.barDotTop}></div>
+                        <div
+                          className={styles.miniBarLine}
+                          style={{ height: `${[12, 28, 18, 35, 50, 14][i]}px` }}
+                        ></div>
+                        <div className={styles.barDotBottom}></div>
+                      </div>
+                      <span className={styles.barDayLabel}>{day}</span>
                     </div>
                   ))}
                 </div>
