@@ -14,15 +14,22 @@ export const NotificationSystem = () => {
   const isModalOpen = useStore(state => state.isNotificationModalOpen);
   const setIsModalOpen = useStore(state => state.setNotificationModalOpen);
 
+  const [isHovered, setIsHovered] = useState(false);
+
   const unreadNotifs = useMemo(() => notifications.filter(n => !n.read), [notifications]);
 
   return (
     <div className={styles.container}>
-      <div className={`${styles.pileContainer} ${isModalOpen ? styles.pileOpen : styles.pileClosed}`}>
+      <div 
+        className={`${styles.pileContainer} ${isModalOpen ? styles.pileOpen : styles.pileClosed}`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
         {unreadNotifs.slice(0, 4).map((notif, index) => {
-          const translateY = index * 8;
-          const scale = 1 - (index * 0.03);
-          const opacity = 1 - (index * 0.08);
+          // Sonner-like stacking logic
+          const translateY = isHovered ? index * 60 : index * 8;
+          const scale = isHovered ? 1 : 1 - (index * 0.04);
+          const opacity = 1 - (index * 0.15);
           const zIndex = 50 - index;
 
           return (

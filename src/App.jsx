@@ -92,6 +92,8 @@ function Layout({ children }) {
     <div className="flex h-[100dvh] w-full bg-slate-50 lg:bg-[#1e1b1a] text-slate-800 font-sans lg:p-3 lg:gap-3 overflow-hidden" onClick={handleGlobalClick}>
       <Sidebar />
       <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[32px] relative" style={{ zIndex: 10 }}>
+        <NotificationSystem />
+
         {/* ═══ GLOBAL HEADER BAR ═══ */}
         <header className="flex items-center justify-between px-6 py-4 bg-white/20 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100/50 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:backdrop-blur-none lg:border-none lg:pointer-events-none lg:z-50">
           <div className="flex items-center gap-2">
@@ -119,7 +121,6 @@ function Layout({ children }) {
                   </span>
                 )}
               </div>
-              <NotificationSystem />
             </div>
 
             <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200/60 cursor-pointer hover:bg-slate-100 transition-colors">

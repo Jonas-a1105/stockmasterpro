@@ -2,14 +2,18 @@
   display: flex;
   align-items: flex-start;
   gap: 1rem;
-  transition: all 0.3s ease;
-  border-radius: var(--radius-system-card, 24px);
-  border: 1px solid var(--slate-200);
-  box-shadow: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 20px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: white;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 .cardPile {
   padding: 1rem;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .cardModal {
@@ -18,23 +22,19 @@
 }
 
 .read {
-  background-color: rgba(248, 250, 252, 0.5);
-  opacity: 0.7;
-  border-left-color: var(--slate-200);
+  background-color: rgba(248, 250, 252, 0.8);
+  opacity: 0.8;
+  border-left: 1px solid var(--slate-200);
 }
 
 .unread {
   background-color: white;
-  box-shadow: none;
-  border-left-width: 4px;
-}
-
-.unreadHover {
-  transition: box-shadow 0.2s ease;
+  border-left: 4px solid #f97316; /* Default accent */
 }
 
 .unreadHover:hover {
-  box-shadow: none;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
 
 .clickable {

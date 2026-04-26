@@ -1,69 +1,91 @@
 .container {
   position: absolute;
   top: 0;
-  right: 0;
-  z-index: 100;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   pointer-events: none;
+  width: 100%;
+  max-width: 600px;
 }
 
 .pileContainer {
   position: absolute;
-  top: 4rem;
-  right: 0;
-  width: 18rem;
-  transition: all 0.3s ease;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 400px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: auto;
 }
 
 .pileOpen {
   opacity: 0;
-  transform: scale(0.95);
+  transform: translateX(-50%) translateY(-1rem) scale(0.95);
   pointer-events: none;
 }
 
 .pileClosed {
   opacity: 1;
-  transform: scale(1);
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 .pileCard {
   position: absolute;
-  bottom: 0;
-  right: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  transition: all 0.3s ease;
-  box-shadow: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  pointer-events: auto;
 }
 
 .modal {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 20rem;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 450px;
   background-color: white;
-  border-radius: var(--radius-rounded);
-  box-shadow: none;
+  border-radius: 24px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
   border: 1px solid var(--slate-100);
   overflow: hidden;
-  transform-origin: top right;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top center;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: auto;
 }
 
 .modalOpen {
-  transform: scale(1);
+  transform: translateX(-50%) scale(1);
   opacity: 1;
 }
 
 .modalClosed {
-  transform: scale(0);
+  transform: translateX(-50%) scale(0.9) translateY(-1rem);
   opacity: 0;
   pointer-events: none;
 }
 
-@media (min-width: 640px) {
+@media (max-width: 640px) {
+  .pileContainer {
+    width: 95%;
+    top: 0.5rem;
+  }
+  
+  .modal {
+    width: 95%;
+    top: 0.5rem;
+  }
+}
+
+@media (min-width: 641px) {
   .modal {
     width: 24rem;
   }
