@@ -113,7 +113,7 @@ export const useStore = create(
             { key: 'movements', url: `${API_BASE}/api/movements`, default: [] },
             { key: 'purchases', url: `${API_BASE}/api/purchases`, default: [] },
             { key: 'systemSettings', url: `${API_BASE}/api/settings`, default: get().systemSettings },
-            { key: 'dashboardStats', url: `${API_BASE}/api/stats`, default: get().dashboardStats },
+            { key: 'dashboardStats', url: `${API_BASE}/api/reports/stats`, default: get().dashboardStats },
             { key: 'sales', url: `${API_BASE}/api/sales`, default: [] }
           ];
 
@@ -367,7 +367,8 @@ export const useStore = create(
 
       fetchStats: async () => {
         try {
-          const res = await fetch(`${API_BASE}/api/stats`);
+          const res = await fetch(`${API_BASE}/api/reports/stats`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const dashboardStats = await res.json();
           set({ dashboardStats });
         } catch (err) {
@@ -377,7 +378,8 @@ export const useStore = create(
 
       fetchReports: async () => {
         try {
-          const res = await fetch(`${API_BASE}/api/reports`);
+          const res = await fetch(`${API_BASE}/api/reports/dashboard`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const reportData = await res.json();
           set({ reportData });
           return reportData;

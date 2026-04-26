@@ -44,7 +44,7 @@ export const createReportSlice = (set, get) => ({
   fetchProductMovements: async (productId) => {
     if (!productId) return [];
     try {
-      const res = await fetch(`${API_BASE}/api/reports/movements/product/${productId}`);
+      const res = await fetch(`${API_BASE}/api/reports/movements/${productId}`);
       if (!res.ok) throw new Error('Error fetching product movements');
       return await res.json();
     } catch (err) {

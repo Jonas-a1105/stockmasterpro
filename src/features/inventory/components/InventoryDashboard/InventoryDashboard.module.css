@@ -197,10 +197,12 @@
     position: relative;
     width: 100%;
     margin-bottom: 48px;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border-radius: 32px;
     box-shadow: var(--premium-shadow);
-    border: 1px solid rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.4);
     padding: 0;
     overflow: hidden;
     display: flex;
@@ -220,7 +222,9 @@
 
 /* ── The White Tab ── */
 .tab {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 32px 32px 0 0;
     padding: 0 24px;
     height: var(--ftui-tab-h);
@@ -441,7 +445,9 @@
     font-family: var(--font-primary);
     position: sticky;
     top: 0;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     z-index: 40;
 }
 
@@ -507,7 +513,9 @@
 
 .paginationWrapper {
     padding: 0 24px;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-top: 1px solid rgba(0, 0, 0, 0.03);
 }
 

@@ -77,7 +77,11 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
       }
     } catch (err) {
       console.error('Scanner init error:', err);
-      setStatus('error');
+      if (err.name === 'NotAllowedError' || err.message?.includes('Permission')) {
+        setStatus('permission-denied');
+      } else {
+        setStatus('error');
+      }
     }
   };
 
@@ -176,6 +180,12 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
               </div>
             )}
 
+            {status === 'permission-denied' && (
+              <div className="absolute inset-0 flex items-center justify-center bg-amber-500/10">
+                <CameraOff className="text-amber-500 animate-pulse" size={24} />
+              </div>
+            )}
+
             {!cameraOn && status !== 'error' && (
               <div className="absolute inset-0 flex items-center justify-center">
                 <CameraOff className="text-zinc-600" size={20} />
@@ -187,7 +197,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
           <div className="flex-1 flex flex-col justify-center">
             <div className="flex justify-between items-start">
               <span className="text-white font-bold text-[15px] tracking-wide">
-                {status === 'error' ? 'Lente Bloqueado' : !cameraOn ? 'Cámara Apagada' : 'Escáner Activo'}
+                {status === 'error' ? 'Lente Bloqueado' : status === 'permission-denied' ? 'Acceso Denegado' : !cameraOn ? 'Cámara Apagada' : 'Escáner Activo'}
               </span>
               <button 
                 onClick={onClose} 
@@ -196,8 +206,8 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
                 <X size={14} strokeWidth={3} />
               </button>
             </div>
-            <span className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 transition-colors ${status === 'error' ? 'text-red-400' : !cameraOn ? 'text-zinc-500' : 'text-emerald-400'}`}>
-              {status === 'error' ? 'Error de conexión' : !cameraOn ? 'En pausa' : 'Buscando código...'}
+            <span className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 transition-colors ${status === 'error' ? 'text-red-400' : status === 'permission-denied' ? 'text-amber-400' : !cameraOn ? 'text-zinc-500' : 'text-emerald-400'}`}>
+              {status === 'error' ? 'Error de conexión' : status === 'permission-denied' ? 'Permiso denegado' : !cameraOn ? 'En pausa' : 'Buscando código...'}
             </span>
           </div>
 

@@ -7,7 +7,7 @@ import {
   Users, Settings, PieChart, ChevronRight, ArrowRight
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
-import { formatDateLong, formatPrice } from '@/utils/formatters.js';
+import { formatDateLong, formatPrice, parsePrice } from '@/utils/formatters.js';
 import { useDashboardStatsQuery } from '@/features/reports/services/useReports.js';
 import { useProductsQuery } from '@/features/inventory/services/useProducts.js';
 import styles from './MainDashboard.module.css';
@@ -28,7 +28,7 @@ export const MainDashboard = () => {
     const products = productsData?.data || [];
     const dashboardStats = statsData || {};
 
-    const totalValue = products.reduce((acc, p) => acc + (p.precio * p.stock), 0);
+    const totalValue = products.reduce((acc, p) => acc + (parsePrice(p.precio) * (p.stock || 0)), 0);
     const lowStockCount = products.filter(p => p.stock <= (p.stockMin || 5)).length;
     const totalProducts = products.length;
 
@@ -40,9 +40,9 @@ export const MainDashboard = () => {
     yesterday.setDate(yesterday.getDate() - 1);
     const yesterdayStr = yesterday.toISOString().split('T')[0];
 
-    const yesterdayRevenue = (sales || [])
-      .filter(s => s.fecha === yesterdayStr)
-      .reduce((acc, s) => acc + (s.total || 0), 0);
+    const yesterdayRevenue = (Array.isArray(sales) ? sales : [])
+      .filter(s => s && s.fecha === yesterdayStr)
+      .reduce((acc, s) => acc + (parsePrice(s.total) || 0), 0);
 
     const salesGrowth = yesterdayRevenue > 0
       ? ((todayRevenue - yesterdayRevenue) / yesterdayRevenue * 100).toFixed(1)
@@ -61,14 +61,14 @@ export const MainDashboard = () => {
     });
 
     const chartData = days.map((day, i) => {
-      const daySales = (sales || []).filter(s => s.fecha === day);
-      const dayPurchases = (purchases || []).filter(p => p.fecha === day);
+      const daySales = (Array.isArray(sales) ? sales : []).filter(s => s && s.fecha === day);
+      const dayPurchases = (Array.isArray(purchases) ? purchases : []).filter(p => p && p.fecha === day);
       return {
-        name: `${t('common.day')} 0${i + 1}`,
+        name: `${t('common.day') || 'Día'} 0${i + 1}`,
         salesCount: daySales.length,
         purchasesCount: dayPurchases.length,
-        salesRevenue: daySales.reduce((acc, s) => acc + (s.total || 0), 0),
-        purchasesTotal: dayPurchases.reduce((acc, p) => acc + (p.total || 0), 0),
+        salesRevenue: daySales.reduce((acc, s) => acc + (parsePrice(s?.total) || 0), 0),
+        purchasesTotal: dayPurchases.reduce((acc, p) => acc + (parsePrice(p?.total) || 0), 0),
         fullDate: day
       };
     });
@@ -109,32 +109,47 @@ export const MainDashboard = () => {
     const secondary = data.map(d => d.purchasesTotal);
 
     // Compute max for Y-axis scale
-    const allValues = [...primary, ...secondary];
-    const rawMax = Math.max(...allValues);
+    const allValues = [...primary, ...secondary].filter(v => !isNaN(v) && v !== null);
+    const rawMax = allValues.length > 0 ? Math.max(...allValues) : 0;
 
     // Nice Y-axis rounding — default to 100 when no data
     let yMax;
-    if (rawMax <= 0) {
+    if (isNaN(rawMax) || rawMax <= 0) {
       yMax = 100;
     } else {
-      const magnitude = Math.pow(10, Math.floor(Math.log10(rawMax)));
-      yMax = Math.ceil(rawMax / magnitude) * magnitude;
-      if (yMax === rawMax) yMax += magnitude; // add headroom
+      try {
+        const log = Math.log10(rawMax);
+        const magnitude = Math.pow(10, Math.floor(isFinite(log) ? log : 0));
+        yMax = Math.ceil(rawMax / (magnitude || 1)) * (magnitude || 1);
+        if (yMax === rawMax) yMax += (magnitude || 1); 
+      } catch (e) {
+        console.error("Error calculating yMax:", e);
+        yMax = 100;
+      }
     }
 
     // Y-axis labels (5 ticks from top to bottom)
     const yLabels = [0, 1, 2, 3, 4].map(i => {
-      const val = (yMax / 4) * (4 - i);
-      if (val >= 1000) return `${(val / 1000).toFixed(val >= 10000 ? 0 : 1)}K`;
-      return `${Math.round(val)}`;
+      try {
+        const val = (yMax / 4) * (4 - i);
+        if (isNaN(val)) return '0';
+        if (val >= 1000) return `${(val / 1000).toFixed(val >= 10000 ? 0 : 1)}K`;
+        return `${Math.round(val)}`;
+      } catch (e) {
+        return '0';
+      }
     });
 
     // Convert data to SVG coordinates (viewBox 0 0 600 200)
     const W = 600, H = 200;
-    const toPoints = (values) => values.map((v, i) => ({
-      x: (i / (values.length - 1)) * W,
-      y: H - (v / yMax) * H
-    }));
+    const toPoints = (values) => (values || []).map((v, i) => {
+      const val = parseFloat(v) || 0;
+      const safeYMax = yMax || 100;
+      return {
+        x: (i / (Math.max(1, (values.length - 1)))) * W,
+        y: H - (val / safeYMax) * H
+      };
+    });
 
     // Smooth cubic Bezier path builder
     const smoothPath = (points) => {
@@ -201,8 +216,8 @@ export const MainDashboard = () => {
               {t('dashboard.greeting')}, {user?.nombre || t('common.admin')}
             </h1>
             <p className={styles.heroSubtitle}>
-              <Trans i18nKey="dashboard.stock_critical" count={stats.lowStockCount}>
-                <strong className={styles.criticalText}>{{ count: stats.lowStockCount }} artículos</strong>
+              <Trans i18nKey="dashboard.stock_critical" count={Number(stats.lowStockCount) || 0}>
+                <strong className={styles.criticalText}>{(stats.lowStockCount || 0).toString()} artículos</strong>
               </Trans>
             </p>
 

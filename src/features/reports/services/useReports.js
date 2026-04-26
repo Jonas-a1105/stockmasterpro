@@ -42,7 +42,7 @@ export const useProductMovementsQuery = (productId) => {
   return useQuery({
     queryKey: ['movements', 'product', productId],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/api/reports/movements/product/${productId}`);
+      const res = await fetch(`${API_BASE}/api/reports/movements/${productId}`);
       if (!res.ok) throw new Error('Error al cargar movimientos de producto');
       return res.json();
     },
