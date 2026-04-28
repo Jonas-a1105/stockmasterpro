@@ -244,7 +244,7 @@
 
 .tabIconActive {
   color: #ea580c;
-  transform: translateY(-16px) scale(1.15); /* Perfect fit in the extremely flat hump */
+  transform: translateY(-28px) scale(1.15); /* Pushed higher into the wave */
 }
 
 .tabButton:hover .tabIconInactive {
