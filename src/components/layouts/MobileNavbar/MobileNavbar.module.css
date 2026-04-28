@@ -1,6 +1,7 @@
 .navbarContainer {
   position: fixed;
-  bottom: 0px; /* Flush with bottom */
+  bottom: 0px;
+  /* Flush with bottom */
   left: 0;
   right: 0;
   display: flex;
@@ -19,7 +20,8 @@
 .navbarWrapper {
   position: relative;
   width: 100%;
-  max-width: 100%; /* No constraints */
+  max-width: 100%;
+  /* No constraints */
   height: 380px;
   pointer-events: none;
   overflow: visible;
@@ -55,7 +57,8 @@
   right: 0;
   width: 100%;
   box-sizing: border-box;
-  padding: 16px 16px 8px; /* Reduced vertical padding */
+  padding: 16px 16px 8px;
+  /* Reduced vertical padding */
   z-index: 40;
   transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
   background: transparent;
@@ -74,7 +77,8 @@
 .menuGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 12px 8px; /* Reduced vertical gap */
+  gap: 12px 8px;
+  /* Reduced vertical gap */
   width: 100%;
   box-sizing: border-box;
   max-width: 320px;
@@ -88,11 +92,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px; /* Tighter gap between icon and label */
+  gap: 6px;
+  /* Tighter gap between icon and label */
   cursor: pointer;
   transition: transform 0.2s ease;
   width: 100%;
-  min-width: 0; /* Prevents text from forcing column expansion */
+  min-width: 0;
+  /* Prevents text from forcing column expansion */
 }
 
 .menuItem:hover {
@@ -100,7 +106,8 @@
 }
 
 .menuIconWrapper {
-  width: 48px; /* Slightly smaller to fit uniformly */
+  width: 48px;
+  /* Slightly smaller to fit uniformly */
   height: 48px;
   border-radius: 14px;
   display: flex;
@@ -123,25 +130,29 @@
 .menuLabel {
   color: #1e293b;
   font-weight: 700;
-  font-size: 10px; /* Slightly smaller text for better fit */
+  font-size: 10px;
+  /* Slightly smaller text for better fit */
   line-height: 1.1;
   text-align: center;
   letter-spacing: 0.01em;
   width: 100%;
-  white-space: nowrap; /* Keep on one line to save vertical space */
+  white-space: nowrap;
+  /* Keep on one line to save vertical space */
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .logoutButton {
-  margin: 12px auto 8px; /* Greatly reduced margins */
+  margin: 12px auto 8px;
+  /* Greatly reduced margins */
   width: 90%;
   max-width: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px; /* Slimmer padding */
+  padding: 10px;
+  /* Slimmer padding */
   background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
   border-radius: 16px;
@@ -187,7 +198,8 @@
   left: 0;
   right: 0;
   height: 76px;
-  display: block; /* Using absolute positioning for items */
+  display: block;
+  /* Using absolute positioning for items */
   z-index: 10;
 }
 
@@ -206,7 +218,8 @@
 }
 
 .glassBackgroundOpen {
-  background: rgba(255, 255, 255, 0.5); /* Hide dashboard content */
+  background: rgba(255, 255, 255, 0.5);
+  /* Hide dashboard content */
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
 }
@@ -228,7 +241,8 @@
   pointer-events: auto;
   outline: none;
   background: transparent;
-  top: 311px; /* Centered in taller 72px bar */
+  top: 311px;
+  /* Centered in taller 72px bar */
   transform: translateX(-50%);
 }
 
@@ -244,7 +258,8 @@
 
 .tabIconActive {
   color: #ea580c;
-  transform: translateY(-28px) scale(1.15); /* Pushed higher into the wave */
+  transform: translateY(-32px) scale(1.15);
+  /* Pushed higher into the wave */
 }
 
 .tabButton:hover .tabIconInactive {
@@ -292,23 +307,27 @@
 
 .toggleOpen {
   left: 50%;
-  top: 308px; /* Fits precisely under the 308px menu boundary */
+  top: 308px;
+  /* Fits precisely under the 308px menu boundary */
   background: #ea580c;
   color: white;
   box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
-  transform: translate(-50%, 0) scale(1.1); /* Ensure perfect centering */
+  transform: translate(-50%, 0) scale(1.1);
+  /* Ensure perfect centering */
 }
 
 .toggleClosed {
   left: 85%;
-  top: 318px; /* Centered in 72px bar */
+  top: 318px;
+  /* Centered in 72px bar */
   background: rgba(255, 255, 255, 0.5);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: #1e293b;
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transform: translate(-50%, 0); /* Perfectly centered on 90% */
+  transform: translate(-50%, 0);
+  /* Perfectly centered on 90% */
 }
 
 .toggleClosed:hover {
