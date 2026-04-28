@@ -342,7 +342,7 @@ app.post('/api/products/adjust', (req, res) => {
 // 📋 Products - Basic CRUD
 app.get('/api/products', (req, res) => {
   console.log('✅ Matched GET /api/products');
-  const { search = '', status = '', page = 1, limit = 50 } = req.query;
+  const { search = '', status = '', category = '', exactSku = '', page = 1, limit = 50 } = req.query;
   const offset = (page - 1) * limit;
 
   try {
@@ -357,6 +357,16 @@ app.get('/api/products', (req, res) => {
     if (status) {
       whereClause += ' AND estado = ?';
       params.push(status);
+    }
+
+    if (category) {
+      whereClause += ' AND categoria = ?';
+      params.push(category);
+    }
+
+    if (exactSku) {
+      whereClause += ' AND sku = ?';
+      params.push(exactSku);
     }
 
     const products = db.prepare(`SELECT * FROM products ${whereClause} LIMIT ? OFFSET ?`).all(...params, limit, offset);

@@ -117,6 +117,32 @@ export const SidebarToolbar = () => {
     }
   }, [bcvStep]);
 
+  // ─── Auto-expand cart when items are added ───
+  const prevCartCount = useRef(cart.length);
+  useEffect(() => {
+    // Solo disparamos la expansión si el conteo aumenta
+    if (cart.length > prevCartCount.current) {
+      // Solo expandimos automáticamente si es el PRIMER producto (de 0 a 1)
+      if (prevCartCount.current === 0 && cartStep === 0) {
+        setCartStep(1);
+        // Auto-contraer después de 4 segundos
+        setTimeout(() => {
+          setCartStep(prev => prev === 1 ? 0 : prev);
+        }, 4000);
+      }
+      // Actualizamos el contador previo
+      prevCartCount.current = cart.length;
+    } else if (cart.length < prevCartCount.current) {
+      // Si el carrito se vacía totalmente, reiniciamos los estados para que el próximo "primer item" funcione
+      if (cart.length === 0) {
+        setCartStep(0);
+        setBcvStep(0);
+      }
+      // Actualizamos el contador previo
+      prevCartCount.current = cart.length;
+    }
+  }, [cart.length]);
+
   const currentValue = exchangeRate ? exchangeRate.toFixed(2) : '0.00';
   const isUp = bcvChartData.length > 1 && bcvChartData[bcvChartData.length - 1] >= bcvChartData[bcvChartData.length - 2];
   const strokeColor = isUp ? '#10b981' : '#ef4444';
@@ -164,8 +190,14 @@ export const SidebarToolbar = () => {
     return styles.state2;
   };
 
+  // ─── Render Helpers ───
+  const isMobileView = window.innerWidth < 1024;
+  const isInteracted = cartStep > 0 || bcvStep > 0;
+
+  if (isMobileView && cart.length === 0) return null;
+
   return (
-    <div className={styles.toolbar}>
+    <div className={`${styles.toolbar} ${isInteracted ? styles.interacted : ''}`}>
       {/* Dock background track */}
       <div className={styles.dockBg} />
 

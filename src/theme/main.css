@@ -193,7 +193,7 @@ h1,
     /* --- GLOBAL MOBILE PADDING --- */
     --app-px-mobile: 6px;
     --app-pt-mobile: 80px;
-    --app-pb-mobile: 48px;
+    --app-pb-mobile: 100px;
 }
 
 /* Shadows enabled */

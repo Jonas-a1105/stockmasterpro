@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import {
   Search, Trash2, User, CreditCard,
-  ShoppingCart, Filter, Camera, X,
+  ShoppingCart, Filter, Camera, X, DollarSign,
   Package, Info, Loader2, ArrowRight, Minus, Plus
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
@@ -19,6 +19,7 @@ import { useClientsQuery } from '@/features/clients/services/useContacts';
 import { useProcessSaleMutation } from '../../services/useSales';
 import { useMobile } from '@/hooks/useMobile';
 import { ProductImage } from '@/features/inventory/components/ProductImage/ProductImage';
+import { BarcodeScannerModal } from '@/features/inventory/components/modals';
 import styles from './SalesDashboard.module.css';
 import clsx from 'clsx';
 
@@ -29,7 +30,6 @@ const ProductCard = React.memo(({ product, cartItem, onAdd, t, bcvRate }) => {
   return (
     <div
       className={clsx(styles.productCard, isOutStock && styles.outOfStock)}
-      onClick={() => !isOutStock && onAdd(product)}
     >
       <div className={styles.imageWrapper}>
         <ProductImage
@@ -78,6 +78,10 @@ const ProductCard = React.memo(({ product, cartItem, onAdd, t, bcvRate }) => {
           <button
             className={styles.btnAddCart}
             disabled={isOutStock}
+            onClick={(e) => {
+              e.stopPropagation();
+              onAdd(product);
+            }}
           >
             <ShoppingCart size={16} />
             {t('common.actions.add')}
@@ -108,6 +112,8 @@ export const SalesDashboard = () => {
   const [search, setSearch] = useState('');
   const [selectedClientId, setSelectedClientId] = useState('');
   const [metodoPago, setMetodoPago] = useState('EFECTIVO');
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const {
     data: productsData,
@@ -119,7 +125,7 @@ export const SalesDashboard = () => {
   } = useInfiniteProductsQuery({
     limit: 24,
     search: search,
-    status: salesActiveTab === 'todos' ? '' : salesActiveTab
+    category: salesActiveTab === 'todos' ? '' : salesActiveTab
   });
 
   const products = useMemo(() => productsData?.pages.flatMap(page => page.data) || [], [productsData]);
@@ -143,6 +149,36 @@ export const SalesDashboard = () => {
   const subtotal = cart.reduce((acc, item) => acc + (item.precio * item.quantity), 0);
   const tax = subtotal * 0.16;
   const total = subtotal + tax;
+
+  const handleAddToCart = (product) => {
+    if (product.stock <= 0) {
+      notify.error(t('inventory.status.out_of_stock'));
+      return;
+    }
+    addToCart(product);
+    notify.success(t('sales.added_to_cart', { name: product.nombre }));
+  };
+
+  const handleScan = async (sku) => {
+    try {
+      const product = await fetchProductBySku(sku);
+      if (product) {
+        handleAddToCart(product);
+        setIsScannerOpen(false);
+      } else {
+        notify.error(t('sales.not_found'));
+      }
+    } catch (error) {
+      notify.error(t('common.errors.unexpected'));
+    }
+  };
+
+  const categories = [
+    { id: 'todos', label: t('sales.tabs.all'), icon: '📦' },
+    { id: 'Alimentos', label: t('sales.tabs.alimentos'), icon: '🍎' },
+    { id: 'Limpieza', label: t('sales.tabs.limpieza'), icon: '🧹' },
+    { id: 'General', label: t('sales.tabs.general'), icon: '✨' }
+  ];
 
   const handleConfirmSale = () => {
     if (cart.length === 0) return;
@@ -236,8 +272,16 @@ export const SalesDashboard = () => {
           <span>{t('sales.checkout.summary.subtotal')}</span>
           <span className={styles.summaryVal}>{formatPrice(subtotal)}</span>
         </div>
+        
+        <div className={styles.summaryRow}>
+          <span>Tasa BCV</span>
+          <span className={styles.summaryVal}>{formatPrice(bcvRate)}</span>
+        </div>
         <div className={styles.totalBox}>
-          <span className={styles.totalLabel}>{t('sales.checkout.summary.total')}</span>
+          <div className="flex flex-col">
+            <span className={styles.totalLabel}>{t('sales.checkout.summary.total')}</span>
+            <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '500' }}>{formatPriceVES(total * bcvRate)}</span>
+          </div>
           <span className={styles.totalAmount}>{formatPrice(total)}</span>
         </div>
         <Button
@@ -259,39 +303,62 @@ export const SalesDashboard = () => {
 
       <div className={styles.mainLayout}>
         <main className={styles.mainContent}>
-            <div className={styles.headerInfo}>
-              <h1 className="ftui-heading">{t('sales.catalog.title')}</h1>
-              <p className={styles.subtitle}>{products.length} {t('sales.catalog.products_available')}</p>
-            </div>
+          <div className={styles.headerInfo}>
+            <h1 className="ftui-heading">{t('sales.catalog.title')}</h1>
+            <p className={styles.subtitle}>{products.length} {t('sales.catalog.products_available')}</p>
+          </div>
 
-            <div className={styles.headerActions}>
-              <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
-                <Search className={styles.searchIcon} size={18} />
-                <input
-                  type="text"
-                  placeholder={t('inventory.search_placeholder')}
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  onFocus={() => setIsSearchFocused(true)}
-                  onBlur={() => setIsSearchFocused(false)}
-                />
-                {isSearchFocused && (
-                  <button className={styles.clearSearchBtn} onClick={() => { setSearch(''); setIsSearchFocused(false); }}>
-                    <X size={16} />
-                  </button>
-                )}
-              </div>
-              {!isSearchFocused && (
-                <div className={styles.actionShortcuts}>
-                  <button className={styles.iconActionBtn} title={t('common.actions.scan')}>
-                    <Camera size={20} />
-                  </button>
-                  <button className={styles.iconActionBtn} title={t('common.actions.filter')}>
-                    <Filter size={20} />
-                  </button>
-                </div>
+          <div className={styles.headerActions}>
+            <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
+              <Search className={styles.searchIcon} size={18} />
+              <input
+                type="text"
+                placeholder={t('inventory.search_placeholder')}
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                onFocus={() => setIsSearchFocused(true)}
+                onBlur={() => setIsSearchFocused(false)}
+              />
+              {(isSearchFocused || search) && (
+                <button className={styles.clearSearchBtn} onClick={() => { setSearch(''); setIsSearchFocused(false); }}>
+                  <X size={16} />
+                </button>
               )}
             </div>
+            {!isSearchFocused && (
+              <div className={styles.actionShortcuts}>
+                <button
+                  className={clsx(styles.iconActionBtn, isScannerOpen && styles.activeAction)}
+                  onClick={() => setIsScannerOpen(true)}
+                  title={t('common.actions.scan')}
+                >
+                  <Camera size={20} />
+                </button>
+                <button
+                  className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)}
+                  onClick={() => setIsFilterOpen(!isFilterOpen)}
+                  title={t('common.actions.filter')}
+                >
+                  <Filter size={20} />
+                </button>
+              </div>
+            )}
+          </div>
+
+          {isFilterOpen && (
+            <div className={styles.filterBar}>
+              {categories.map(cat => (
+                <button
+                  key={cat.id}
+                  className={clsx(styles.filterChip, salesActiveTab === cat.id && styles.activeChip)}
+                  onClick={() => setSalesActiveTab(cat.id)}
+                >
+                  <span className={styles.chipIcon}>{cat.icon}</span>
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className={styles.scrollableGrid}>
             <div className={styles.productGrid}>
@@ -300,7 +367,7 @@ export const SalesDashboard = () => {
                   key={product.id}
                   product={product}
                   cartItem={cart.find(i => i.id === product.id)}
-                  onAdd={addToCart}
+                  onAdd={handleAddToCart}
                   t={t}
                   bcvRate={bcvRate}
                 />
@@ -327,6 +394,12 @@ export const SalesDashboard = () => {
           </div>
         </div>
       )}
+
+      <BarcodeScannerModal
+        isOpen={isScannerOpen}
+        onClose={() => setIsScannerOpen(false)}
+        onScan={handleScan}
+      />
     </div>
   );
 };

@@ -201,6 +201,13 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
+.activeAction {
+    background: #0ea5e9 !important;
+    color: white !important;
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3) !important;
+}
+
 .searchBoxExpanded {
     flex: 1;
     transform-origin: left;
@@ -321,6 +328,68 @@
     background: #0ea5e9 !important;
     color: white !important;
     box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+}
+
+/* ═══ Filter Bar & Chips ═══ */
+.filterBar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px 0 12px;
+    margin-top: -8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.filterBar::-webkit-scrollbar {
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.filterChip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filterChip:hover {
+    background: white;
+    border-color: #0ea5e966;
+    color: #0ea5e9;
+}
+
+.activeChip {
+    background: #0ea5e9 !important;
+    color: white !important;
+    border-color: #0ea5e9 !important;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+}
+
+.chipIcon {
+    font-size: 14px;
 }
 
 /* ═══ Product Grid (floating, no container) ═══ */
@@ -1205,6 +1274,7 @@
     border-radius: 0 !important;
     display: flex !important;
 }
+
 
 @keyframes fadeIn {
     from {

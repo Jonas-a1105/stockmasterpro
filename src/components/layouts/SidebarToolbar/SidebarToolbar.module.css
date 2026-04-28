@@ -737,6 +737,64 @@
 /* ─── Hide on mobile / small screens ─── */
 @media (max-width: 1024px) {
   .toolbar {
-    display: none;
+    right: 0;
+    top: 42%;
+    transform: translateY(-50%);
+    z-index: 999;
+    /* Higher z-index for mobile */
+  }
+
+  /* Glass-Dock look en reposo (Sincronizado con Header) */
+  .toolbar:not(.interacted) .dockBg {
+    background: rgba(255, 255, 255, 0.2) !important;
+    /* Mismo que bg-white/20 del Header */
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    border-right: none !important;
+    border-radius: 16px 0 0 16px !important;
+    width: 36px !important;
+    right: 0 !important;
+    box-shadow: -2px 0 15px rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .toolbar:not(.interacted) .iconBtn {
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+
+  .toolbar:not(.interacted) .badge {
+    opacity: 1;
+  }
+
+  .toolbar:not(.interacted) .separator {
+    background: rgba(255, 255, 255, 0.02);
+    margin: 2px 10px !important;
+  }
+
+  /* Restore styles when interacted (pill or panel open) */
+  .toolbar.interacted .dockBg {
+    background: rgba(30, 27, 26, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Make sure the pill and panel don't overflow the screen width */
+  .widgetContainer.state1 {
+    width: 180px;
+  }
+
+  .widgetContainer.state2 {
+    width: calc(100vw - 16px) !important;
+    max-width: none !important;
+    right: 8px !important;
   }
 }
