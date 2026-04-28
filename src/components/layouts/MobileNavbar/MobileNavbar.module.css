@@ -54,6 +54,7 @@
   left: 0;
   right: 0;
   width: 100%;
+  box-sizing: border-box;
   padding: 16px 16px 8px; /* Reduced vertical padding */
   z-index: 40;
   transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
@@ -75,6 +76,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 12px 8px; /* Reduced vertical gap */
   width: 100%;
+  box-sizing: border-box;
   max-width: 320px;
   margin: 0 auto;
   padding: 4px 0;

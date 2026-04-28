@@ -37,12 +37,10 @@ const MobileNavbar = () => {
   useEffect(() => {
     if (!wrapperRef.current) return;
 
-    const observer = new ResizeObserver((entries) => {
-      for (let entry of entries) {
-        if (entry.contentRect) {
-          setWidth(entry.contentRect.width);
-          setIsTablet(window.innerWidth >= 640);
-        }
+    const observer = new ResizeObserver(() => {
+      if (wrapperRef.current) {
+        setWidth(wrapperRef.current.offsetWidth);
+        setIsTablet(window.innerWidth >= 640);
       }
     });
 
