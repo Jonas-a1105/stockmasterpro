@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import {
   Plus, Search, Download, Package, ChevronDown,
   SlidersHorizontal, FileText, Check, ChevronsUpDown,
-  ArrowLeft, Box, Zap, AlertTriangle, TrendingUp
+  ArrowLeft, Box, Zap, AlertTriangle, TrendingUp, X, Filter
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
+import clsx from 'clsx';
 import { formatDateLong, formatPrice } from '@/utils/formatters.js';
 import { useTranslation } from 'react-i18next';
 import { useProductsQuery, useInfiniteProductsQuery } from '@/features/inventory/services/useProducts.js';
@@ -21,6 +22,7 @@ import { InventoryCard } from '../InventoryCard/InventoryCard';
 import { SyncIndicator } from '@/components/shared/SyncIndicator';
 import { InventoryBento } from '../InventoryBento/InventoryBento';
 import { useMobile } from '@/hooks/useMobile.js';
+import { InfiniteGrid } from '@/components/shared/InfiniteGrid/InfiniteGrid';
 import styles from './InventoryDashboard.module.css';
 
 export const InventoryDashboard = () => {
@@ -37,6 +39,8 @@ export const InventoryDashboard = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // Detectar dispositivos de forma reactiva
   const isMobile = useMobile(768);
@@ -188,114 +192,99 @@ export const InventoryDashboard = () => {
     <div className={`${styles.page} ${styles.pageEntry}`}>
       <SyncIndicator isFetching={isFetching} hasData={products.length > 0} />
 
-      {/* ── HEADING ── */}
-      <h1 className="ftui-heading">{t('inventory.title')}</h1>
-
-      <div className={styles.topbar}>
-        <div className={styles.bars}>
-          {stats.map((stat, idx) => (
-            <div key={idx} className={styles.statItem}>
-              <span className={styles.statLabel}>{stat.label}</span>
-              <div className={`${styles.statPill} ${idx === 1 ? styles.statPillYellow : idx === 2 ? styles.statPillHatch : styles.statPillDark}`}>
-                <span className={styles.statValue}>{stat.value}</span>
-              </div>
-            </div>
-          ))}
+      <div className={styles.mainContent}>
+        {/* ── HEADING ── */}
+        <div className={styles.headerInfo}>
+          <h1 className="ftui-heading">{t('inventory.title')}</h1>
+          <p className={styles.subtitle}>{pagination.total} {t('inventory.kpis.total_products')}</p>
         </div>
 
-        <div className={styles.pills}>
-          <button className={styles.pill} onClick={() => navigate('/reports')}>
-            {t('inventory.quick_actions.monthly_report')}
-            <ChevronDown size={14} className={styles.pillIcon} strokeWidth={2.5} />
-          </button>
-          <button className={styles.pill} onClick={handleExport}>
-            {t('inventory.quick_actions.export_excel')}
-            <ChevronDown size={14} className={styles.pillIcon} strokeWidth={2.5} />
-          </button>
-        </div>
-      </div>
-
-      {/* ── FOLDER TAB UI ── */}
-      <div className={styles.folder}>
-        <div className={styles.folderHeader}>
-          {/* White Tab */}
-          <div className={styles.tab}>
-            <div className={styles.tabFilters}>
-              {[
-                { id: 'all', label: t('inventory.tabs.all') },
-                { id: 'in_stock', label: t('inventory.tabs.in_stock') },
-                { id: 'low_stock', label: t('inventory.tabs.low_stock') }
-              ].map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => handleTabChange(tab.id)}
-                  className={`${styles.tabFilter} ${activeTab === tab.id ? styles.tabFilterActive : ''}`}
-                >
-                  {tab.label}
-                  {tab.id === 'low_stock' && criticalItemsCount > 0 && (
-                    <div className={styles.dotPulse} />
-                  )}
-                  <ChevronDown size={14} className={styles.tabFilterIcon} />
-                </button>
-              ))}
-            </div>
-
-            <div className={styles.search}>
-              <Search size={16} className={styles.searchIcon} />
-              <input
-                type="text"
-                placeholder={t('inventory.search_placeholder')}
-                className={styles.searchInput}
-                value={searchTerm}
-                onChange={handleSearchChange}
-              />
-            </div>
-
-            {/* Bézier curve connector */}
-            <svg className={styles.tabCurve} viewBox="0 0 48 48" fill="currentColor">
-              <path d="M0,0 C0,26.5 21.5,48 48,48 L0,48 Z" />
-            </svg>
+        <div className={styles.headerActions}>
+          <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
+            <Search className={styles.searchIcon} size={18} />
+            <input
+              type="text"
+              placeholder={t('inventory.search_placeholder')}
+              value={searchTerm}
+              onChange={handleSearchChange}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
+            />
+            {(isSearchFocused || searchTerm) && (
+              <button className={styles.clearSearchBtn} onClick={() => { setSearchTerm(''); setIsSearchFocused(false); setPage(1); }}>
+                <X size={16} />
+              </button>
+            )}
           </div>
-
-          {/* Floating action buttons */}
-          <div className={styles.folderActions}>
-            <button
-              className={styles.actionBtn}
-              title={t('inventory.add_product')}
-              onClick={() => openModal('form')}
-            >
-              <Plus size={16} strokeWidth={2.5} />
-            </button>
-            <button className={styles.actionBtn} title={t('inventory.filters.title')}>
-              <SlidersHorizontal size={16} strokeWidth={2.5} />
-            </button>
-            <button className={styles.actionExport} onClick={handleExport}>
-              <Download size={16} strokeWidth={2.5} className={styles.actionExportIcon} />
-              <span className={styles.actionText}>{t('common.actions.export')}</span>
-            </button>
-          </div>
+          {!isSearchFocused && (
+            <div className={styles.actionShortcuts}>
+              <button
+                className={styles.iconActionBtn}
+                onClick={() => openModal('form')}
+                title={t('inventory.add_product')}
+              >
+                <Plus size={20} />
+              </button>
+              <button
+                className={styles.iconActionBtn}
+                onClick={handleExport}
+                title={t('common.actions.export')}
+              >
+                <Download size={20} />
+              </button>
+              <button
+                className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)}
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+                title={t('common.actions.filter')}
+              >
+                <Filter size={20} />
+              </button>
+            </div>
+          )}
         </div>
+
+        {isFilterOpen && (
+          <div className={styles.filterBar}>
+            {[
+              { id: 'all', label: t('inventory.tabs.all'), icon: '📦' },
+              { id: 'in_stock', label: t('inventory.tabs.in_stock'), icon: '✅' },
+              { id: 'low_stock', label: t('inventory.tabs.low_stock'), icon: '⚠️' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                className={clsx(styles.filterChip, activeTab === tab.id && styles.activeChip)}
+                onClick={() => handleTabChange(tab.id)}
+              >
+                <span className={styles.chipIcon}>{tab.icon}</span>
+                {tab.label}
+                {tab.id === 'low_stock' && criticalItemsCount > 0 && (
+                  <div className={styles.dotPulse} />
+                )}
+              </button>
+            ))}
+          </div>
+        )}
 
         <div className={styles.body}>
           <LoadingOverlay isLoading={isLoading} hasData={products.length > 0} className={styles.loadingOverlay} />
 
-          <div className={styles.cardsContainer}>
-            {products.map((product, index) => (
-              <InventoryCard
-                key={product.id}
-                product={product}
-                theme={index % 2 === 0 ? 'light' : 'yellow'}
-              />
-            ))}
-            
-            {/* Sentinel para Infinite Scroll */}
-            {isMobile && hasNextPage && (
-              <div ref={lastElementRef} className={styles.sentinel}>
-                {isFetchingNextPage ? (
-                  <div className={styles.sentinelLoading}>{t('common.cargando')}</div>
-                ) : null}
-              </div>
-            )}
+          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            <InfiniteGrid
+              items={products}
+              gridClassName=""
+              containerClassName={styles.cardsContainer}
+              renderItem={(product, index) => (
+                <InventoryCard
+                  key={product.id}
+                  product={product}
+                  theme={index % 2 === 0 ? 'light' : 'yellow'}
+                />
+              )}
+              hasNextPage={hasNextPage}
+              isFetchingNextPage={isFetchingNextPage}
+              fetchNextPage={fetchNextPage}
+              isLoading={isLoading}
+            />
           </div>
 
           <div className={styles.tableWrap}>

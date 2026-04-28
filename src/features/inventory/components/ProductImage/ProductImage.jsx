@@ -83,6 +83,8 @@ export const ProductImage = ({ src, category, alt, className = "" }) => {
       alt={alt} 
       className={`${styles.img} ${className}`}
       onError={() => setError(true)}
+      loading="lazy"
+      decoding="async"
     />
   );
 };

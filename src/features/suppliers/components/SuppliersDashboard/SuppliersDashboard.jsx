@@ -1,12 +1,25 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { SyncIndicator, LoadingOverlay } from '@/components/shared';
+import { SyncIndicator, LoadingOverlay, InfiniteGrid } from '@/components/shared';
 import { useStore } from '@/store/useStore.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { useSuppliersQuery } from '@/features/clients/services/useContacts.js';
-import { ChevronDown, Search, Plus, SlidersHorizontal, Download, ChevronsUpDown, Check, Truck, ArrowLeft } from 'lucide-react';
+import { 
+  Search, 
+  Plus, 
+  SlidersHorizontal, 
+  Download, 
+  Truck, 
+  ChevronsUpDown, 
+  Check, 
+  X,
+  Filter,
+  TrendingUp,
+  PackageCheck
+} from 'lucide-react';
 import { SupplierCard } from '../SupplierCard/SupplierCard.jsx';
+import clsx from 'clsx';
 import styles from './SuppliersDashboard.module.css';
 
 export const SuppliersDashboard = () => {
@@ -15,6 +28,8 @@ export const SuppliersDashboard = () => {
   const { activeSupplierTab, setActiveSupplierTab, openModal } = useStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedId, setSelectedId] = useState(null);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   const { data: suppliersData, isLoading: suppliersLoading, isFetching: suppliersFetching } = useSuppliersQuery();
   const suppliers = Array.isArray(suppliersData) ? suppliersData : [];
@@ -32,12 +47,7 @@ export const SuppliersDashboard = () => {
 
   const totalSuppliers = suppliers.length;
   const activeSuppliers = suppliers.filter(s => s.estado?.toUpperCase() === 'ACTIVO').length;
-  const inactiveSuppliers = suppliers.filter(s => s.estado?.toUpperCase() === 'INACTIVO').length;
   const totalSupplyValue = suppliers.reduce((acc, s) => acc + (s.totalSuministrado || 0), 0);
-  const uniqueCategories = new Set(suppliers.map(s => s.categoria).filter(Boolean)).size;
-
-  const activePct = totalSuppliers > 0 ? Math.round((activeSuppliers / totalSuppliers) * 100) : 0;
-  const inactivePct = totalSuppliers > 0 ? Math.round((inactiveSuppliers / totalSuppliers) * 100) : 0;
 
   const handleExport = () => {
     const headers = [
@@ -73,7 +83,6 @@ export const SuppliersDashboard = () => {
   const getStatusClass = (estado) => {
     const s = estado?.toUpperCase();
     if (s === 'ACTIVO') return styles.statusSuccess;
-    if (s === 'INACTIVO') return styles.statusPending;
     return styles.statusPending;
   };
 
@@ -84,124 +93,87 @@ export const SuppliersDashboard = () => {
     return estado || '—';
   };
 
-  const barScale = (pct) => Math.max(64, Math.min(256, (pct / 100) * 256));
-
   return (
-    <div className={styles.container}>
+    <div className={`${styles.page} ${styles.animateIn}`}>
       <SyncIndicator isFetching={suppliersFetching} hasData={suppliers.length > 0} />
 
-
-      <h1 className="ftui-heading">{t('suppliers.title')}</h1>
-
-      <div className={styles.topbar}>
-        <div className={styles.bars}>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('sidebar.suppliers')}</span>
-            <div className={`${styles.statPill} ${styles.statPillDark}`}>
-              <span className={styles.statValue}>{totalSuppliers}</span>
-            </div>
-          </div>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('suppliers.tabs.active')}</span>
-            <div className={`${styles.statPill} ${styles.statPillYellow}`}>
-              <span className={styles.statValue}>{activePct}%</span>
-            </div>
-          </div>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('suppliers.tabs.inactive')}</span>
-            <div className={`${styles.statPill} ${styles.statPillHatch}`}>
-              <span className={styles.statValue}>{inactivePct}%</span>
-            </div>
-          </div>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('common.total')}</span>
-            <div className={`${styles.statPill} ${styles.statPillOutline}`}>
-              <span className={styles.statValue}>{formatPrice(totalSupplyValue)}</span>
-            </div>
-          </div>
+      <div className={styles.mainContent}>
+        {/* ── HEADING ── */}
+        <div className={styles.headerInfo}>
+          <h1 className="ftui-heading">{t('suppliers.title')}</h1>
+          <p className={styles.subtitle}>
+            {totalSuppliers} {t('sidebar.suppliers')} • {formatPrice(totalSupplyValue)} {t('common.total')}
+          </p>
         </div>
 
-        <div className={styles.pills}>
-          <button className={styles.pill} onClick={() => navigate('/purchases')}>
-            {t('suppliers.quick_actions.new_order')}
-            <ChevronDown size={14} className={styles.pillIcon} strokeWidth={2.5} />
-          </button>
-          <button className={styles.pill} onClick={handleExport}>
-            {t('suppliers.quick_actions.export_list')}
-            <ChevronDown size={14} className={styles.pillIcon} strokeWidth={2.5} />
-          </button>
-        </div>
-      </div>
-
-      <div className={styles.folder}>
-        <div className={styles.folderHeader}>
-          <div className={styles.tab}>
-            <div className={styles.tabFilters}>
-              {['todos', 'activo', 'inactivo'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveSupplierTab(tab)}
-                  className={`${styles.tabFilter} ${activeSupplierTab === tab ? styles.tabFilterActive : ''}`}
-                >
-                  {tab === 'todos'
-                    ? t('suppliers.tabs.all')
-                    : tab === 'activo'
-                      ? t('suppliers.tabs.active')
-                      : t('suppliers.tabs.inactive')}
-                  <ChevronDown size={14} className={styles.tabFilterIcon} />
-                </button>
-              ))}
-            </div>
-
-            <div className={styles.search}>
-              <Search size={16} className={styles.searchIcon} />
-              <input
-                type="text"
-                placeholder={t('suppliers.search_placeholder')}
-                className={styles.searchInput}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-
-            <svg className={styles.tabCurve} viewBox="0 0 48 48" fill="currentColor">
-              <path d="M0,0 C0,26.5 21.5,48 48,48 L0,48 Z" />
-            </svg>
-          </div>
-
-          <div className={styles.folderActions}>
-            <button
-              className={styles.actionBtn}
-              title={t('suppliers.add_supplier')}
-              onClick={() => openModal('supplierForm')}
-            >
-              <Plus size={16} strokeWidth={2.5} />
-            </button>
-            <button className={styles.actionBtn} title="Filtros">
-              <SlidersHorizontal size={16} strokeWidth={2.5} />
-            </button>
-            <button className={styles.actionExport} onClick={handleExport}>
-              <Download size={16} strokeWidth={2.5} className={styles.actionExportIcon} />
-              Export
-            </button>
-          </div>
-        </div>
-
-        <div className={styles.body}>
-          <LoadingOverlay
-            isLoading={suppliersLoading}
-            hasData={suppliers.length > 0}
-            className={styles.loadingOverlay}
-          />
-
-          {filteredSuppliers.map((supplier, index) => (
-            <SupplierCard
-              key={supplier.id}
-              supplier={supplier}
-              theme={index % 2 === 0 ? 'light' : 'yellow'}
+        {/* ── ACTIONS & SEARCH ── */}
+        <div className={styles.headerActions}>
+          <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
+            <Search className={styles.searchIcon} size={18} />
+            <input
+              type="text"
+              placeholder={t('suppliers.search_placeholder')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
             />
-          ))}
+            {(isSearchFocused || searchTerm) && (
+              <button 
+                className={styles.clearSearchBtn} 
+                onClick={() => { setSearchTerm(''); setIsSearchFocused(false); }}
+              >
+                <X size={16} />
+              </button>
+            )}
+          </div>
 
+          {!isSearchFocused && (
+            <div className={styles.actionShortcuts}>
+              <button
+                className={styles.iconActionBtn}
+                onClick={() => openModal('supplierForm')}
+                title={t('suppliers.add_supplier')}
+              >
+                <Plus size={20} />
+              </button>
+              <button className={styles.iconActionBtn} title="Exportar" onClick={handleExport}>
+                <Download size={20} />
+              </button>
+              <button 
+                className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)} 
+                title="Filtros"
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+              >
+                <Filter size={20} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* ── FILTER BAR ── */}
+        {isFilterOpen && (
+          <div className={styles.filterBar}>
+            {[
+              { id: 'todos', label: t('suppliers.tabs.all'), icon: <Truck size={14} /> },
+              { id: 'activo', label: t('suppliers.tabs.active'), icon: <PackageCheck size={14} /> },
+              { id: 'inactivo', label: t('suppliers.tabs.inactive'), icon: <TrendingUp size={14} /> }
+            ].map((tab) => (
+              <div
+                key={tab.id}
+                className={clsx(styles.filterChip, activeSupplierTab === tab.id && styles.activeChip)}
+                onClick={() => setActiveSupplierTab(tab.id)}
+              >
+                <span className={styles.chipIcon}>{tab.icon}</span>
+                {tab.label}
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ── DASHBOARD BODY ── */}
+        <div className={styles.body}>
+          {/* Table View (Desktop) */}
           <div className={styles.tableWrap}>
             <div className={styles.tableInner}>
               <div className={`${styles.thead} ${styles.gridSuppliers}`}>
@@ -220,11 +192,11 @@ export const SuppliersDashboard = () => {
                   return (
                     <div
                       key={supplier.id}
-                      className={`${styles.tr} ${styles.gridSuppliers} ${isActive ? styles.trActive : ''}`}
+                      className={clsx(styles.tr, styles.gridSuppliers, isActive && styles.trActive)}
                       onClick={() => navigate(`/suppliers/${supplier.id}`)}
                     >
                       <div
-                        className={`${styles.checkbox} ${isActive ? styles.checkboxChecked : ''}`}
+                        className={clsx(styles.checkbox, isActive && styles.checkboxChecked)}
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedId(isActive ? null : supplier.id);
@@ -240,11 +212,11 @@ export const SuppliersDashboard = () => {
                         <span className={styles.cellName}>{supplier.nombre}</span>
                       </div>
 
-                      <span className={`${styles.cellData} ${isActive ? styles.cellDataActive : ''}`}>
+                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
                         {supplier.categoria || '—'}
                       </span>
 
-                      <span className={`${styles.cellData} ${isActive ? styles.cellDataActive : ''}`}>
+                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
                         {supplier.rif || '—'}
                       </span>
 
@@ -252,12 +224,12 @@ export const SuppliersDashboard = () => {
                         {formatPrice(supplier.totalSuministrado || 0)}
                       </span>
 
-                      <span className={`${styles.cellData} ${isActive ? styles.cellDataActive : ''}`}>
+                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
                         {supplier.email || supplier.telefono || '—'}
                       </span>
 
                       <div>
-                        <span className={`${styles.statusPill} ${isActive ? styles.statusActiveRow : getStatusClass(supplier.estado)}`}>
+                        <span className={clsx(styles.statusPill, isActive ? styles.statusActiveRow : getStatusClass(supplier.estado))}>
                           <div className={isActive ? styles.statusDotActive : styles.statusDot} />
                           {getStatusLabel(supplier.estado)}
                         </span>
@@ -265,22 +237,34 @@ export const SuppliersDashboard = () => {
                     </div>
                   );
                 })}
+
+                {filteredSuppliers.length === 0 && !suppliersLoading && (
+                  <div className={styles.empty}>
+                    <Truck size={48} className={styles.emptyIcon} />
+                    <p className={styles.emptyTitle}>{t('suppliers.empty.title')}</p>
+                    <p className={styles.emptySub}>{t('suppliers.empty.subtitle')}</p>
+                  </div>
+                )}
               </div>
-
-              {filteredSuppliers.length === 0 && !suppliersLoading && (
-                <div className={styles.empty}>
-                  <Truck size={48} className={styles.emptyIcon} />
-                  <p className={styles.emptyTitle}>{t('suppliers.empty.title')}</p>
-                  <p className={styles.emptySub}>{t('suppliers.empty.subtitle')}</p>
-                </div>
-              )}
-
-              {filteredSuppliers.length > 0 && (
-                <button className={styles.loadMore}>
-                  {t('suppliers.tabs.all')} ({filteredSuppliers.length} / {totalSuppliers}) ↓
-                </button>
-              )}
             </div>
+          </div>
+
+          {/* Cards View (Mobile/Infinite) */}
+          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            <InfiniteGrid
+              items={filteredSuppliers}
+              gridClassName={styles.cardsContainer}
+              containerClassName={styles.suppliersGrid}
+              renderItem={(supplier, index) => (
+                <SupplierCard
+                  key={supplier.id}
+                  supplier={supplier}
+                  theme={index % 2 === 0 ? 'light' : 'yellow'}
+                  onSelect={() => navigate(`/suppliers/${supplier.id}`)}
+                />
+              )}
+              isLoading={suppliersLoading}
+            />
           </div>
         </div>
       </div>

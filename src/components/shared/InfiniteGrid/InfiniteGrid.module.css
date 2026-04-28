@@ -1,0 +1,57 @@
+.viewport {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    width: 100%;
+    min-height: 400px;
+    overflow-y: auto;
+    position: relative;
+    -webkit-overflow-scrolling: touch;
+}
+
+.viewport::-webkit-scrollbar {
+    width: 6px;
+}
+
+.viewport::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.container {
+    width: 100%;
+    position: relative;
+}
+
+.row {
+    width: 100%;
+}
+
+.sentinel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.initialLoading {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ftui-text-muted, #94a3b8);
+}
+
+/* Default responsive columns if no custom class provided */
+@media (min-width: 640px) {
+    .grid:not([class*="productGrid"]) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid:not([class*="productGrid"]) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

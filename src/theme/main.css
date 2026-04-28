@@ -54,7 +54,7 @@ body {
     background: #1e1b1a !important;
     margin: 0;
     padding: 0;
-    overflow: hidden !important;
+    /* Allowed scrolling but restricted height */
     height: 100% !important;
     width: 100% !important;
     -webkit-font-smoothing: antialiased;
@@ -1028,8 +1028,7 @@ h1,
     [class*="container"],
     [class*="cardsContainer"],
     [class*="folder"],
-    [class*="bento"],
-    [class*="scrollableGrid"] {
+    [class*="bento"] {
         height: auto !important;
         max-height: none !important;
         min-height: 0 !important;
@@ -1038,8 +1037,6 @@ h1,
 
     /* Fix for dashboard module containers to respect global padding */
     [class*="MainDashboard_container"],
-    [class*="InventoryDashboard_page"],
-    [class*="SalesDashboard_dbRoot"],
     [class*="SuppliersDashboard_container"],
     [class*="ClientsDashboard_page"],
     [class*="PurchasesDashboard_container"],

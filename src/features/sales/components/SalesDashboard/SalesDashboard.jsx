@@ -20,6 +20,7 @@ import { useProcessSaleMutation } from '../../services/useSales';
 import { useMobile } from '@/hooks/useMobile';
 import { ProductImage } from '@/features/inventory/components/ProductImage/ProductImage';
 import { BarcodeScannerModal } from '@/features/inventory/components/modals';
+import { InfiniteGrid } from '@/components/shared/InfiniteGrid/InfiniteGrid';
 import styles from './SalesDashboard.module.css';
 import clsx from 'clsx';
 
@@ -360,9 +361,12 @@ export const SalesDashboard = () => {
             </div>
           )}
 
-          <div className={styles.scrollableGrid}>
-            <div className={styles.productGrid}>
-              {products.map((product) => (
+          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            <InfiniteGrid
+              items={products}
+              gridClassName={styles.scrollableGrid}
+              containerClassName={styles.productGrid}
+              renderItem={(product) => (
                 <ProductCard
                   key={product.id}
                   product={product}
@@ -371,14 +375,12 @@ export const SalesDashboard = () => {
                   t={t}
                   bcvRate={bcvRate}
                 />
-              ))}
-
-              {hasNextPage && (
-                <div ref={lastElementRef} className={styles.sentinel}>
-                  {isFetchingNextPage && <Loader2 className="animate-spin" />}
-                </div>
               )}
-            </div>
+              hasNextPage={hasNextPage}
+              isFetchingNextPage={isFetchingNextPage}
+              fetchNextPage={fetchNextPage}
+              isLoading={productsLoading}
+            />
           </div>
         </main>
 

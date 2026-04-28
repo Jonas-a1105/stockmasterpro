@@ -5,8 +5,10 @@ import { SyncIndicator, LoadingOverlay } from '@/components/shared';
 import { useStore } from '@/store/useStore.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { useClientsQuery } from '@/features/clients/services/useContacts.js';
-import { Search, ChevronDown, ChevronsUpDown, Plus, SlidersHorizontal, Download, Users, Check, ArrowLeft } from 'lucide-react';
+import { Search, Plus, SlidersHorizontal, Download, Users, ChevronsUpDown, Check, X, Filter } from 'lucide-react';
 import { ClientCard } from '../ClientCard/ClientCard.jsx';
+import { InfiniteGrid } from '@/components/shared';
+import clsx from 'clsx';
 import styles from './ClientsDashboard.module.css';
 
 export const ClientsDashboard = () => {
@@ -15,6 +17,8 @@ export const ClientsDashboard = () => {
   const { activeClientTab, setActiveClientTab, openModal } = useStore();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedId, setSelectedId] = useState(null);
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // Queries
   const { data: clientsData, isLoading: clientsLoading, isFetching: clientsFetching } = useClientsQuery();
@@ -114,108 +118,79 @@ export const ClientsDashboard = () => {
     <div className={`${styles.page} ${styles.animateIn}`}>
       <SyncIndicator isFetching={clientsFetching} hasData={clients.length > 0} />
 
-
-      <h1 className="ftui-heading">{t('clients.title')}</h1>
-
-      <div className={styles.topbar}>
-        <div className={styles.bars}>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('sidebar.clients')}</span>
-            <div className={`${styles.statPill} ${styles.statPillDark}`}>
-              <span className={styles.statValue}>{totalClients}</span>
-            </div>
-          </div>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('clients.tabs.active')}</span>
-            <div className={`${styles.statPill} ${styles.statPillYellow}`}>
-              <span className={styles.statValue}>{upToDatePct}%</span>
-            </div>
-          </div>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('clients.tabs.inactive')}</span>
-            <div className={`${styles.statPill} ${styles.statPillHatch}`}>
-              <span className={styles.statValue}>{pendingPct}%</span>
-            </div>
-          </div>
-          <div className={styles.statItem}>
-            <span className={styles.statLabel}>{t('common.labels.total_debt')}</span>
-            <div className={`${styles.statPill} ${styles.statPillOutline}`}>
-              <span className={styles.statValue}>{formatPrice(totalDebt)}</span>
-            </div>
-          </div>
+      <div className={styles.mainContent}>
+        {/* ── HEADING ── */}
+        <div className={styles.headerInfo}>
+          <h1 className="ftui-heading">{t('clients.title')}</h1>
+          <p className={styles.subtitle}>{totalClients} {t('sidebar.clients')} • {formatPrice(totalDebt)} {t('common.labels.total_debt')}</p>
         </div>
 
-        <div className={styles.pills}>
-          <button className={styles.pill} onClick={() => navigate('/reports')}>
-            {t('clients.quick_actions.account_statements')}
-            <ChevronDown size={14} className={styles.pillIcon} strokeWidth={2.5} />
-          </button>
-          <button className={styles.pill} onClick={handleExport}>
-            {t('clients.quick_actions.export_list')}
-            <ChevronDown size={14} className={styles.pillIcon} strokeWidth={2.5} />
-          </button>
-        </div>
-      </div>
-
-      {/* ── FOLDER TAB UI ── */}
-      <div className={styles.folder}>
-        <div className={styles.folderHeader}>
-          {/* White Tab */}
-          <div className={styles.tab}>
-            <div className={styles.tabFilters}>
-              {['todos', 'al dia', 'pendiente'].map((tab) => (
-                <button
-                  key={tab}
-                  onClick={() => setActiveClientTab(tab)}
-                  className={`${styles.tabFilter} ${activeClientTab === tab ? styles.tabFilterActive : ''}`}
-                >
-                  {tab === 'todos'
-                    ? t('clients.tabs.all')
-                    : tab === 'al dia'
-                      ? t('clients.tabs.up_to_date')
-                      : t('clients.tabs.pending')}
-                  <ChevronDown size={14} className={styles.tabFilterIcon} />
-                </button>
-              ))}
-            </div>
-
-            <div className={styles.search}>
-              <Search size={16} className={styles.searchIcon} />
-              <input
-                type="text"
-                placeholder={t('clients.search_placeholder')}
-                className={styles.searchInput}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
-
-            {/* Bézier curve connector */}
-            <svg className={styles.tabCurve} viewBox="0 0 48 48" fill="currentColor">
-              <path d="M0,0 C0,26.5 21.5,48 48,48 L0,48 Z" />
-            </svg>
+        {/* ── ACTIONS & SEARCH ── */}
+        <div className={styles.headerActions}>
+          <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
+            <Search className={styles.searchIcon} size={18} />
+            <input
+              type="text"
+              placeholder={t('clients.search_placeholder')}
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              onFocus={() => setIsSearchFocused(true)}
+              onBlur={() => setIsSearchFocused(false)}
+            />
+            {(isSearchFocused || searchTerm) && (
+              <button className={styles.clearSearchBtn} onClick={() => { setSearchTerm(''); setIsSearchFocused(false); }}>
+                <X size={16} />
+              </button>
+            )}
           </div>
 
-          {/* Floating action buttons */}
-          <div className={styles.folderActions}>
-            <button
-              className={styles.actionBtn}
-              title={t('clients.add_client')}
-              onClick={() => openModal('clientForm')}
-            >
-              <Plus size={16} strokeWidth={2.5} />
-            </button>
-            <button className={styles.actionBtn} title="Filtros">
-              <SlidersHorizontal size={16} strokeWidth={2.5} />
-            </button>
-            <button className={styles.actionExport} onClick={handleExport}>
-              <Download size={16} strokeWidth={2.5} className={styles.actionExportIcon} />
-              Export
-            </button>
-          </div>
+          {!isSearchFocused && (
+            <div className={styles.actionShortcuts}>
+              <button
+                className={styles.iconActionBtn}
+                onClick={() => openModal('clientForm')}
+                title={t('clients.add_client')}
+              >
+                <Plus size={20} />
+              </button>
+              <button
+                className={styles.iconActionBtn}
+                onClick={handleExport}
+                title={t('common.actions.export')}
+              >
+                <Download size={20} />
+              </button>
+              <button
+                className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)}
+                onClick={() => setIsFilterOpen(!isFilterOpen)}
+                title={t('common.actions.filter')}
+              >
+                <Filter size={20} />
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* ── TABLE BODY ── */}
+        {/* ── FILTERS ── */}
+        {isFilterOpen && (
+          <div className={styles.filterBar}>
+            {[
+              { id: 'todos', label: t('clients.tabs.all'), icon: '👥' },
+              { id: 'al dia', label: t('clients.tabs.up_to_date'), icon: '✅' },
+              { id: 'pendiente', label: t('clients.tabs.pending'), icon: '⏳' }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveClientTab(tab.id)}
+                className={clsx(styles.filterChip, activeClientTab === tab.id && styles.activeChip)}
+              >
+                <span className={styles.chipIcon}>{tab.icon}</span>
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        )}
+
         <div className={styles.body}>
           <LoadingOverlay
             isLoading={clientsLoading}
@@ -223,21 +198,29 @@ export const ClientsDashboard = () => {
             className={styles.loadingOverlay}
           />
 
-          <div className={styles.cardsContainer}>
-            {filteredClients.map((client, index) => (
-              <ClientCard
-                key={client.id}
-                client={client}
-                theme={index % 2 === 0 ? 'light' : 'yellow'}
-              />
-            ))}
+          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+            <InfiniteGrid
+              items={filteredClients}
+              gridClassName=""
+              containerClassName={styles.cardsContainer}
+              renderItem={(client, index) => (
+                <ClientCard
+                  key={client.id}
+                  client={client}
+                  theme={index % 2 === 0 ? 'light' : 'yellow'}
+                />
+              )}
+              hasNextPage={false}
+              isFetchingNextPage={false}
+              fetchNextPage={() => {}}
+              isLoading={clientsLoading}
+            />
           </div>
 
           <div className={styles.tableWrap}>
             <div className={styles.tableInner}>
-              {/* Table Header */}
               <div className={`${styles.thead} ${styles.gridClients}`}>
-                <div className={styles.checkbox} />
+                <div className="ftui-checkbox" />
                 <span className={styles.th}>{t('common.labels.name')} <ChevronsUpDown size={12} /></span>
                 <span className={styles.th}>{t('common.labels.rif')} <ChevronsUpDown size={12} /></span>
                 <span className={styles.th}>{t('common.labels.contact')} <ChevronsUpDown size={12} /></span>
@@ -246,7 +229,6 @@ export const ClientsDashboard = () => {
                 <span className={styles.th}>Estado <ChevronsUpDown size={12} /></span>
               </div>
 
-              {/* Table Rows */}
               <div className={styles.tbody}>
                 {filteredClients.map((client) => {
                   const isActive = selectedId === client.id;
@@ -256,9 +238,8 @@ export const ClientsDashboard = () => {
                       className={`${styles.tr} ${styles.gridClients} ${isActive ? styles.trActive : ''}`}
                       onClick={() => navigate(`/clients/${client.id}`)}
                     >
-                      {/* Checkbox */}
                       <div
-                        className={`${styles.checkbox} ${isActive ? styles.checkboxChecked : ''}`}
+                        className={clsx("ftui-checkbox", isActive && "checked")}
                         onClick={(e) => {
                           e.stopPropagation();
                           setSelectedId(isActive ? null : client.id);
@@ -267,7 +248,6 @@ export const ClientsDashboard = () => {
                         {isActive && <Check size={12} strokeWidth={3} />}
                       </div>
 
-                      {/* Client Name + Avatar */}
                       <div className={styles.cellNameWrap}>
                         <div
                           className={styles.avatar}
@@ -281,29 +261,24 @@ export const ClientsDashboard = () => {
                         <span className={styles.cellName}>{client.nombre}</span>
                       </div>
 
-                      {/* RIF */}
-                      <span className={`${styles.cellData} ${isActive ? styles.cellDataActive : ''}`}>
+                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
                         {client.rif || '—'}
                       </span>
 
-                      {/* Contact (email or phone) */}
-                      <span className={`${styles.cellData} ${isActive ? styles.cellDataActive : ''}`}>
+                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
                         {client.email || client.telefono || '—'}
                       </span>
 
-                      {/* Balance */}
                       <span className={styles.cellAmount}>
                         {formatPrice(client.saldo || client.deuda || 0)}
                       </span>
 
-                      {/* Total purchases */}
-                      <span className={`${styles.cellData} ${isActive ? styles.cellDataActive : ''}`}>
+                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
                         {formatPrice(client.totalCompras || 0)}
                       </span>
 
-                      {/* Status */}
                       <div>
-                        <span className={`${styles.statusPill} ${isActive ? styles.statusActiveRow : ''}`} style={!isActive ? undefined : getStatusStyle(client.estado)}>
+                        <span className={clsx(styles.statusPill, isActive && styles.statusActiveRow)} style={!isActive ? undefined : getStatusStyle(client.estado)}>
                           <div
                             className={styles.statusDot}
                             style={isActive ? { background: 'rgba(0,0,0,0.4)' } : getStatusDotStyle(client.estado)}
@@ -314,23 +289,15 @@ export const ClientsDashboard = () => {
                     </div>
                   );
                 })}
+
+                {filteredClients.length === 0 && !clientsLoading && (
+                  <div className={styles.empty}>
+                    <Users size={48} style={{ opacity: 0.15 }} />
+                    <p className={styles.emptyTitle}>{t('clients.empty.title')}</p>
+                    <p className={styles.emptySub}>{t('clients.empty.subtitle')}</p>
+                  </div>
+                )}
               </div>
-
-              {/* Empty state */}
-              {filteredClients.length === 0 && !clientsLoading && (
-                <div className={styles.empty}>
-                  <Users size={48} style={{ opacity: 0.15 }} />
-                  <p className={styles.emptyTitle}>{t('clients.empty.title')}</p>
-                  <p className={styles.emptySub}>{t('clients.empty.subtitle')}</p>
-                </div>
-              )}
-
-              {/* Load more / summary */}
-              {filteredClients.length > 0 && (
-                <button className={styles.loadMore}>
-                  {t('clients.tabs.all')} ({filteredClients.length} / {totalClients}) ↓
-                </button>
-              )}
             </div>
           </div>
         </div>

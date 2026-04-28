@@ -91,6 +91,7 @@
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+  overflow: visible !important;
 }
 
 /* ─── Widget Header ─── */
@@ -792,9 +793,18 @@
     width: 180px;
   }
 
+  /* Fixed width for tablets and large mobile screens */
   .widgetContainer.state2 {
-    width: calc(100vw - 16px) !important;
-    max-width: none !important;
-    right: 8px !important;
+    width: 310px !important;
+    max-width: calc(100vw - 16px) !important;
+    right: 10px !important;
+  }
+
+  /* Full-width behavior only for narrow mobile devices */
+  @media (max-width: 600px) {
+    .widgetContainer.state2 {
+      width: calc(100vw - 16px) !important;
+      right: 8px !important;
+    }
   }
 }

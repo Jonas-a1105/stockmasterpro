@@ -135,10 +135,10 @@ function Layout({ children }) {
         </header>
 
         <main
-          className={`flex-1 ${location.pathname.startsWith('/sales') ? 'overflow-hidden' : 'overflow-y-auto'} custom-scrollbar p-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 lg:pt-14 lg:pb-0`}
-          style={{ height: '100%', minHeight: 0 }}
+          className="flex-1 flex flex-col overflow-hidden custom-scrollbar p-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 lg:pt-14 lg:pb-0"
+          style={{ minHeight: 0 }}
         >
-          <div key={location.pathname} className={`animate-entrance max-w-[1720px] mx-auto w-full h-full flex flex-col`}>
+          <div key={location.pathname} className="animate-entrance flex-1 flex flex-col min-h-0 max-w-[1720px] mx-auto w-full">
             {children}
           </div>
         </main>
