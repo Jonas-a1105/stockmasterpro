@@ -330,7 +330,7 @@ export const MainDashboard = () => {
               {/* Revenue Card */}
               <div className={`${styles.card} ${styles.cardRevenue}`}>
                 <button className={styles.cardActionBtn} onClick={() => handleNavigation('sales')}>
-                   <ArrowUpRight size={16} />
+                   <ArrowUpRight size={14} />
                 </button>
                 <div>
                   <h3 className={styles.cardTitle}>{t('dashboard.revenue_accumulated')}</h3>
@@ -345,7 +345,6 @@ export const MainDashboard = () => {
                     <div key={i} className={styles.miniBarCol}>
                       {i === 4 && <div className={styles.todayLabel}>{t('dashboard.metrics.today')}</div>}
                       <div className={`${styles.miniBarWrapper} ${i === 4 ? styles.highlight : ''}`}>
-                        <div className={styles.barDotTop}></div>
                         <div
                           className={styles.miniBarLine}
                           style={{ height: `${[12, 28, 18, 35, 50, 14][i]}px` }}
@@ -361,7 +360,7 @@ export const MainDashboard = () => {
               {/* Stock Donut Card */}
               <div className={`${styles.card} ${styles.cardDonut}`}>
                 <button className={styles.cardActionBtn} onClick={() => handleNavigation('inventory')}>
-                  <ArrowUpRight size={16} />
+                  <ArrowUpRight size={14} />
                 </button>
                 <h3 className={`${styles.cardTitle} ${styles.donutTitle}`}>{t('dashboard.metrics.ideal_stock')}</h3>
 

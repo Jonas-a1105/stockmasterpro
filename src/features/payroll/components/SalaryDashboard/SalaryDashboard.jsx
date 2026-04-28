@@ -186,11 +186,8 @@ const SalaryDashboard = () => {
       <div
         className={styles.toolbarFloating}
         style={{
-          left: `calc(var(--tab-left, 25%) + 24px)`,
-          width: `calc(var(--tab-width, 50%) - 48px)`,
-          top: '52px',
-          position: 'absolute',
-          zIndex: 1000
+          '--tab-left-pos': `calc(var(--tab-left, 25%) + 24px)`,
+          '--tab-width-pos': `calc(var(--tab-width, 50%) - 48px)`
         }}
       >
         <div className={styles.toolbarBtnGroup}>

@@ -30,11 +30,15 @@ export const useStore = create(
       setSalesViewMode: (mode) => set({ salesViewMode: mode }),
       isNotificationModalOpen: false,
       setNotificationModalOpen: (isOpen) => set({ isNotificationModalOpen: isOpen }),
+      isMobileCartOpen: false,
+      setMobileCartOpen: (isOpen) => set({ isMobileCartOpen: isOpen }),
 
       purchasesTab: 'todos',
       setPurchasesTab: (tab) => set({ purchasesTab: tab }),
       isSidebarOpen: false,
       setSidebarOpen: (isOpen) => set({ isSidebarOpen: isOpen }),
+      isSidebarCollapsed: false,
+      setSidebarCollapsed: (isCollapsed) => set({ isSidebarCollapsed: isCollapsed }),
       authView: 'login',
       setAuthView: (view) => set({ authView: view }),
       
@@ -87,6 +91,7 @@ export const useStore = create(
         automaticExchangeRate: 45.00,
         exchangeRateHistory: Array(40).fill(45.00),
         notificationsEnabled: true,
+        inventoryLayout: 'bento',
         lastUpdated: null
       },
 
@@ -113,7 +118,7 @@ export const useStore = create(
             { key: 'movements', url: `${API_BASE}/api/movements`, default: [] },
             { key: 'purchases', url: `${API_BASE}/api/purchases`, default: [] },
             { key: 'systemSettings', url: `${API_BASE}/api/settings`, default: get().systemSettings },
-            { key: 'dashboardStats', url: `${API_BASE}/api/reports/stats`, default: get().dashboardStats },
+            { key: 'dashboardStats', url: `${API_BASE}/api/stats`, default: get().dashboardStats },
             { key: 'sales', url: `${API_BASE}/api/sales`, default: [] }
           ];
 
@@ -367,7 +372,7 @@ export const useStore = create(
 
       fetchStats: async () => {
         try {
-          const res = await fetch(`${API_BASE}/api/reports/stats`);
+          const res = await fetch(`${API_BASE}/api/stats`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const dashboardStats = await res.json();
           set({ dashboardStats });
@@ -378,7 +383,7 @@ export const useStore = create(
 
       fetchReports: async () => {
         try {
-          const res = await fetch(`${API_BASE}/api/reports/dashboard`);
+          const res = await fetch(`${API_BASE}/api/reports`);
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const reportData = await res.json();
           set({ reportData });
@@ -392,8 +397,7 @@ export const useStore = create(
       addNotification: (title, message, type = 'info') => {
         const { systemSettings } = get();
         
-        // Check if notifications are disabled in settings
-        // We default to true if the setting doesn't exist yet
+        // Solo bloqueamos si explícitamente está en false
         if (systemSettings && systemSettings.notificationsEnabled === false) {
           return;
         }

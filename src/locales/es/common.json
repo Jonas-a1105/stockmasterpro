@@ -128,6 +128,10 @@
     "title": "Gestión de Clientes"
   },
   "common": {
+    "actions": {
+      "add": "Agregar",
+      "export": "Exportar"
+    },
     "switch_camera": "Girar Cámara",
     "action": "Acción",
     "add": "Agregar",
@@ -161,9 +165,7 @@
     "edit": "Editar",
     "enabled": "Activado",
     "error_generic": "Ocurrió un error inesperado",
-    "actions": {
-      "export": "Exportar"
-    },
+
     "export": "Exportar",
     "export_excel": "Exportar Excel",
     "export_pdf": "Exportar PDF",
@@ -1188,7 +1190,11 @@
       "general": "General",
       "limpieza": "Limpieza"
     },
-    "title": "Gestión de Ventas",
+    "catalog": {
+      "title": "Catálogo de Productos",
+      "subtitle": "Seleccione items para añadir a la orden",
+      "products_available": "Productos disponibles"
+    },
     "page_title": "Ventas y Caja"
   },
   "settings": {
@@ -1218,6 +1224,9 @@
         "en": "English",
         "es": "Español"
       },
+      "inventory_layout": "Estructura de Inventario",
+      "inventory_layout_bento": "Bento",
+      "inventory_layout_legacy": "Estándar",
       "subtitle": "Personalización y Región",
       "title": "Preferencias Generales"
     },

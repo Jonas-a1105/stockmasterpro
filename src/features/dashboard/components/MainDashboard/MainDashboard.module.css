@@ -13,28 +13,24 @@
     gap: 12px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 768px) {
     .root {
-        min-height: 100%;
-        display: flex;
-        flex-direction: column;
+        display: block;
         padding-top: 0;
         width: 100%;
-        max-width: 100vw;
+        max-width: 100%;
         box-sizing: border-box;
+        overflow: visible !important;
     }
 
     .container {
-        flex: 1;
         padding: 0 !important;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-    }
-
-    .container::-webkit-scrollbar {
-        display: none;
-        /* Hide scrollbar Chrome/Safari */
+        overflow: visible !important;
+        background: transparent !important;
+        height: auto !important;
     }
 }
 
@@ -332,6 +328,39 @@
     color: var(--db-kpi-muted);
 }
 
+.cardTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #475569;
+    letter-spacing: 0.01em;
+}
+
+.cardActionBtn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: #475569;
+    z-index: 10;
+}
+
+.cardActionBtn:hover {
+    transform: translateY(-1px);
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    color: #0f172a;
+}
+
 .kpiLabel {
     font-size: 11px;
     font-weight: 500;
@@ -377,7 +406,7 @@
     border-radius: var(--db-card-radius);
     padding: var(--db-card-padding);
     /* Sombra de alta definición para contraste metálico */
-    box-shadow: 
+    box-shadow:
         0 10px 25px -5px rgba(0, 0, 0, 0.05),
         0 8px 10px -6px rgba(0, 0, 0, 0.05),
         inset 0 0 0 1px rgba(255, 255, 255, 0.8) !important;
@@ -559,36 +588,46 @@
 
 /* --- REVENUE CARD --- */
 .cardRevenue {
-    /* Uses .card base styles */
+    padding: 32px !important;
+    border-radius: 40px !important;
 }
 
 .revenueValue {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin-top: 8px;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
 }
 
 .revenueAmount {
-    font-size: 28px;
-    font-weight: 700;
-    color: var(--db-text-primary);
-    letter-spacing: -0.02em;
+    font-size: 36px;
+    font-weight: 500;
+    color: #000;
+    letter-spacing: -0.03em;
 }
 
 .revenueTag {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--db-text-muted);
+    font-size: 10px;
+    font-weight: 700;
+    color: #94a3b8;
+    background: #f8fafc;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: none;
+    letter-spacing: 0.03em;
+    border: 1px solid #f1f5f9;
 }
 
-/* Mini Bars - Pin Style */
+/* Mini Bars - High Fidelity Pin Style */
 .miniBars {
     display: flex;
     align-items: flex-end;
-    gap: 20px;
-    margin-top: 32px;
+    justify-content: center;
+    gap: 44px;
+    margin-top: 45px;
     height: 80px;
+    padding-right: 20px;
+    /* Offset to compensate for visual weight of values */
 }
 
 .miniBarCol {
@@ -596,7 +635,6 @@
     flex-direction: column;
     align-items: center;
     position: relative;
-    width: 20px;
 }
 
 .miniBarWrapper {
@@ -604,33 +642,24 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    height: 50px;
-    width: 100%;
+    gap: 4px;
+    height: 60px;
     position: relative;
-    padding-bottom: 2px;
 }
 
 .miniBarLine {
     width: 2px;
-    background: #111827;
-    border-radius: 1px;
+    background: #1e293b;
+    border-radius: 10px;
     transition: all 0.3s ease;
 }
 
-.barDotTop, .barDotBottom {
-    width: 3px;
-    height: 3px;
-    background: #111827;
+.barDotBottom {
+    width: 4px;
+    height: 4px;
+    background: #1e293b;
     border-radius: 50%;
     flex-shrink: 0;
-}
-
-.barDotTop {
-    margin-bottom: -1px;
-}
-
-.barDotBottom {
-    margin-top: -1px;
 }
 
 .highlight .miniBarLine,
@@ -641,22 +670,23 @@
 
 .todayLabel {
     position: absolute;
-    top: -20px;
+    top: -22px;
     background: #10b981;
     color: white;
     font-size: 10px;
     font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 10px;
+    padding: 3px 10px;
+    border-radius: 12px;
     white-space: nowrap;
     z-index: 5;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
 }
 
 .barDayLabel {
     font-size: 11px;
     font-weight: 600;
-    color: var(--db-text-muted);
-    margin-top: 10px;
+    color: #cbd5e1;
+    margin-top: 14px;
     text-transform: uppercase;
 }
 
@@ -971,7 +1001,7 @@
     background: linear-gradient(165deg, #111827 0%, #1f2937 100%);
     border-radius: var(--db-card-radius);
     padding: 24px;
-    box-shadow: 
+    box-shadow:
         0 20px 40px rgba(0, 0, 0, 0.4),
         inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
     border: 1px solid rgba(0, 0, 0, 0.5) !important;

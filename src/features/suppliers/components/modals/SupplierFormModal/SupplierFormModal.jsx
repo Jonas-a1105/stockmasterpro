@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
+import { motion, AnimatePresence } from 'framer-motion';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Truck, MapPin, Briefcase,
-  ChevronDown, ChevronUp, Phone, Mail,
+  ChevronDown, Phone, Mail,
   ShieldCheck, Hash, Info, Edit3, Loader2
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
@@ -19,28 +20,39 @@ import styles from './SupplierFormModal.module.css';
 /**
  * Top-level Accordion component for the Supplier Form.
  */
-const Accordion = React.memo(({ id, label, icon: Icon, children, isExpanded, onToggle, hasError, t }) => {
+const Accordion = React.memo(({ id, label, icon: Icon, children, isExpanded, onToggle, hasError }) => {
+  const { t } = useTranslation('common');
   return (
-    <div className={`${styles.accordion} ${isExpanded ? styles.expanded : ''} ${hasError ? styles.hasError : ''}`}>
+    <div className={`${styles.accordionContainer} ${hasError ? styles.hasError : ''} ${isExpanded ? styles.isExpanded : styles.isCollapsed}`}>
       <button
         type="button"
         onClick={() => onToggle(id)}
-        className={styles.accordionButton}
+        className={`${styles.accordionButton} ${isExpanded ? styles.isExpanded : ''}`}
       >
-        <div className={styles.headerLeft}>
-          <div className={styles.iconWrapper}>
+        <div className={styles.accordionHeaderLeft}>
+          <div className={`${styles.accordionIconWrapper} ${hasError ? styles.error : isExpanded ? styles.expanded : styles.default}`}>
             <Icon size={18} />
           </div>
-          <span className={styles.title}>
+          <span className={`${styles.accordionLabel} ${hasError ? styles.error : isExpanded ? styles.expanded : styles.default}`}>
             {label}
             {hasError && <span className={styles.errorBadge}>{t('modals.generic.error')}</span>}
           </span>
         </div>
-        {isExpanded ? <ChevronUp size={18} className={styles.chevron} /> : <ChevronDown size={18} className={styles.chevron} />}
+        <ChevronDown size={18} className={`${styles.accordionChevron} ${isExpanded ? styles.accordionChevronExpanded : ''}`} />
       </button>
-      <div className={styles.content}>
-        {children}
-      </div>
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            initial={{ opacity: 0, y: -5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.1, ease: "ease" }}
+          >
+            <div className={styles.accordionContent}>
+              {children}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 });
@@ -143,8 +155,10 @@ export const SupplierFormModal = () => {
     }
   };
 
+  const hasExpanded = !!expandedSection;
+
   return (
-    <Modal isOpen={isOpen} onClose={() => closeModal('supplierForm')} maxWidth="max-w-2xl">
+    <Modal isOpen={isOpen} onClose={() => closeModal('supplierForm')} maxWidth={hasExpanded ? "maxW600" : "maxW350"}>
       <form
         onSubmit={handleSubmit(onSubmit, handleValidationErrors)}
         className={styles.form}

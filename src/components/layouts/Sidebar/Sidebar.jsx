@@ -22,12 +22,15 @@ export const Sidebar = React.memo(() => {
     logout,
     isSidebarOpen,
     setSidebarOpen,
+    isSidebarCollapsed,
+    setSidebarCollapsed,
   } = useStore();
   const notify = useNotify();
   const queryClient = useQueryClient();
   const [isPending, startTransition] = useTransition();
 
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const isCollapsed = isSidebarCollapsed;
+  const setIsCollapsed = setSidebarCollapsed;
   const [openMenus, setOpenMenus] = useState({});
 
   // Lock body scroll when mobile drawer is open
@@ -172,7 +175,7 @@ export const Sidebar = React.memo(() => {
             height: '36px',
             borderRadius: '50%',
             background: '#352b28',
-            border: '3px solid #4a403e',
+            border: '3px solid #333333',
             color: '#efefef',
             alignItems: 'center',
             justifyContent: 'center',

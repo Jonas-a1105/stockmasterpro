@@ -4,11 +4,12 @@
   left: 0;
   right: 0;
   padding: 0 16px 24px;
-  z-index: 50;
+  z-index: 1000;
   pointer-events: none;
 }
 
 .navbarWrapper {
+  width: 100%;
   max-width: 500px;
   margin: 0 auto;
   background: var(--db-card-bg);
@@ -160,9 +161,13 @@
 }
 
 .tabLabel {
-  font-size: 0.65rem;
+  font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .expandIcon {

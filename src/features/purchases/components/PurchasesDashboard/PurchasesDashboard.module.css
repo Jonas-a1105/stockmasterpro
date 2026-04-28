@@ -255,7 +255,7 @@
 @media (max-width: 1024px) {
     .mainContent {
         flex-direction: column;
-        padding: 0 0 120px;
+        padding: 0;
         width: 100%;
         max-width: 100%;
     }
@@ -790,4 +790,196 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+}
+
+/* ==========================================================================
+   MOBILE SCROLL FLUIDO
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0;
+        width: 100%;
+        max-width: 100%;
+        gap: 16px;
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .header {
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 0;
+    }
+
+    .headerRow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .headerRow::-webkit-scrollbar {
+        display: none;
+    }
+
+    .badge {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 12px;
+        border-radius: 12px;
+        flex-shrink: 0;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        margin-top: 0;
+    }
+
+    .headerActions {
+        width: 100%;
+        display: flex;
+        gap: 8px;
+        padding: 0;
+    }
+
+    .btnNewOrder {
+        flex: 1;
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+
+    .statsGrid {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .statsGrid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .statCard {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .statLabel {
+        font-size: 12px;
+    }
+
+    .statValue {
+        font-size: 20px;
+    }
+
+    .statsList {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 0;
+        width: 100%;
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .statsList::-webkit-scrollbar {
+        display: none;
+    }
+
+    .listRow {
+        padding: 16px;
+        gap: 12px;
+        border-radius: 16px;
+    }
+
+    .itemImage {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .itemInfo {
+        flex: 1;
+    }
+
+    .itemName {
+        font-size: 14px;
+    }
+
+    .itemMeta {
+        font-size: 12px;
+    }
+
+    .itemAmount {
+        font-size: 14px;
+    }
+
+    .listFooter {
+        padding: 16px 0 40px;
+    }
+
+    .detailList {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .detailList::-webkit-scrollbar {
+        display: none;
+    }
+
+    .detailItem {
+        padding: 12px 0;
+    }
+
+    .detailRow {
+        padding: 8px 0;
+    }
+
+    .detailLabel {
+        font-size: 12px;
+    }
+
+    .detailValue {
+        font-size: 13px;
+    }
+
+    .sideButtonsList {
+        position: fixed;
+        bottom: 80px;
+        left: 0;
+        right: 0;
+        padding: 12px 16px;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: row;
+        gap: 8px;
+        z-index: 100;
+    }
+
+    .sideButtonsList button {
+        flex: 1;
+        padding: 12px;
+        font-size: 13px;
+    }
 }

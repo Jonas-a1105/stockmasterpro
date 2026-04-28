@@ -10,3 +10,4 @@ export { NotificationCard } from './NotificationCard';
 export { ScannerPanel } from './ScannerPanel';
 export { TrendTag } from './TrendTag';
 export { Modal } from './Modal';
+export { BentoLayout } from './BentoLayout/BentoLayout';

@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { useForm, Controller } from 'react-hook-form';
+import { motion, AnimatePresence } from 'framer-motion';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
   Users, MapPin, CreditCard,
-  ChevronDown, ChevronUp, Phone, Mail,
+  ChevronDown, Phone, Mail,
   ShieldCheck, Globe, Hash, Info, Calendar as CalendarIcon, Edit3,
   Loader2
 } from 'lucide-react';
@@ -17,37 +18,39 @@ import { useTranslation } from 'react-i18next';
 import { clientSchema } from '@/utils/validators.js';
 import styles from './ClientFormModal.module.css';
 
-/**
- * Top-level Accordion component for the Client Form.
- */
-const Accordion = React.memo(({ id, label, icon: Icon, children, isExpanded, onToggle, hasError, t }) => {
+const Accordion = React.memo(({ id, label, icon: Icon, children, isExpanded, onToggle, hasError }) => {
+  const { t } = useTranslation('common');
   return (
-    <div className={`${styles.accordion} ${hasError ? styles.accordionError : ''} ${isExpanded ? styles.accordionExpanded : styles.accordionCollapsed}`}>
+    <div className={`${styles.accordionContainer} ${hasError ? styles.hasError : ''} ${isExpanded ? styles.isExpanded : styles.isCollapsed}`}>
       <button
         type="button"
         onClick={() => onToggle(id)}
-        className={`${styles.accordionHeader} ${isExpanded ? styles.accordionHeaderExpanded : ''}`}
+        className={`${styles.accordionButton} ${isExpanded ? styles.isExpanded : ''}`}
       >
-        <div className={styles.accordionHeaderContent}>
-          <div className={`${styles.accordionIcon} ${
-            hasError ? styles.accordionIconError : 
-            isExpanded ? styles.accordionIconExpanded : styles.accordionIconDefault
-          }`}>
+        <div className={styles.accordionHeaderLeft}>
+          <div className={`${styles.accordionIconWrapper} ${hasError ? styles.error : isExpanded ? styles.expanded : styles.default}`}>
             <Icon size={18} />
           </div>
-          <span className={`${styles.accordionLabel} ${
-            hasError ? styles.accordionLabelError : 
-            isExpanded ? styles.accordionLabelExpanded : styles.accordionLabelDefault
-          }`}>
+          <span className={`${styles.accordionLabel} ${hasError ? styles.error : isExpanded ? styles.expanded : styles.default}`}>
             {label}
-            {hasError && <span className={styles.accordionErrorBadge}>{t('modals.generic.error')}</span>}
+            {hasError && <span className={styles.errorBadge}>{t('modals.generic.error')}</span>}
           </span>
         </div>
-        {isExpanded ? <ChevronUp size={18} className={styles.accordionChevron} /> : <ChevronDown size={18} className={styles.accordionChevron} />}
+        <ChevronDown size={18} className={`${styles.accordionChevron} ${isExpanded ? styles.accordionChevronExpanded : ''}`} />
       </button>
-      <div className={`${styles.accordionContent} ${isExpanded ? styles.accordionContentExpanded : styles.accordionContentCollapsed}`}>
-        {children}
-      </div>
+      <AnimatePresence initial={false}>
+        {isExpanded && (
+          <motion.div
+            initial={{ opacity: 0, y: -5 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.1, ease: "ease" }}
+          >
+            <div className={styles.accordionContent}>
+              {children}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 });
@@ -117,8 +120,10 @@ export const ClientFormModal = () => {
     addNotification(t('modals.generic.invalid_data'), t('modals.generic.check_fields'), 'alert');
   };
 
+  const hasExpanded = !!expandedSection;
+
   return (
-    <Modal isOpen={isOpen} onClose={() => closeModal('clientForm')} maxWidth="max-w-2xl">
+    <Modal isOpen={isOpen} onClose={() => closeModal('clientForm')} maxWidth={hasExpanded ? "maxW600" : "maxW350"}>
       <form
         onSubmit={handleSubmit(onSubmit, onError)}
         className={styles.form}

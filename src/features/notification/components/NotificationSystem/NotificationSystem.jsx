@@ -20,16 +20,16 @@ export const NotificationSystem = () => {
 
   return (
     <div className={styles.container}>
+      {/* Notification Pile */}
       <div 
         className={`${styles.pileContainer} ${isModalOpen ? styles.pileOpen : styles.pileClosed}`}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
         {unreadNotifs.slice(0, 4).map((notif, index) => {
-          // Sonner-like stacking logic
-          const translateY = isHovered ? index * 75 : index * 8; // More space on hover
+          const translateY = isHovered ? index * 75 : index * 8;
           const scale = isHovered ? 1 : 1 - (index * 0.04);
-          const opacity = isHovered ? 1 : 1 - (index * 0.1); // Stronger opacity
+          const opacity = isHovered ? 1 : 1 - (index * 0.1);
           const zIndex = 50 - index;
 
           return (
@@ -51,6 +51,7 @@ export const NotificationSystem = () => {
         })}
       </div>
 
+      {/* Notification Modal */}
       <div className={`${styles.modal} ${isModalOpen ? styles.modalOpen : styles.modalClosed}`}>
         <div className={styles.header}>
           <h3 className={styles.title}>
@@ -61,7 +62,7 @@ export const NotificationSystem = () => {
               </span>
             )}
           </h3>
-          <div className={styles.headerActions}>
+          <div className="flex items-center gap-2">
             {unreadNotifs.length > 0 && (
               <button
                 onClick={markAllAsRead}

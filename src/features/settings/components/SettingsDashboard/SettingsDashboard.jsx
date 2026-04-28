@@ -239,6 +239,26 @@ export const SettingsDashboard = () => {
                   </div>
                 </div>
 
+                <div className={styles.controlGroup}>
+                  <label className={styles.labelMatte}>{t('settings.preferences.inventory_layout', 'Estructura de Inventario')}</label>
+                  <div className={styles.segmentedControl}>
+                    <button
+                      onClick={() => setLocalSettings(p => ({...p, inventoryLayout: 'bento'}))}
+                      className={`${styles.segmentBtn} ${localSettings.inventoryLayout === 'bento' ? styles.segmentBtnActive : ''}`}
+                    >
+                      <LayoutGrid size={16} />
+                      {t('settings.preferences.inventory_layout_bento', 'Bento')}
+                    </button>
+                    <button
+                      onClick={() => setLocalSettings(p => ({...p, inventoryLayout: 'legacy'}))}
+                      className={`${styles.segmentBtn} ${localSettings.inventoryLayout === 'legacy' ? styles.segmentBtnActive : ''}`}
+                    >
+                      <List size={16} />
+                      {t('settings.preferences.inventory_layout_legacy', 'Estándar')}
+                    </button>
+                  </div>
+                </div>
+
                 <div className={styles.mtAuto}>
                    <Switch 
                      label={t('settings.notifications.switch_label', 'Notificaciones del Sistema')}

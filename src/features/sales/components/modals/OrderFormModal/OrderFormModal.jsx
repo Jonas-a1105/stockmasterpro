@@ -2,8 +2,7 @@ import React from 'react';
 import {
   Briefcase, Search, Plus, Trash2,
   Package, Calculator,
-  AlertCircle, ChevronDown, 
-  Truck, ArrowRight, Loader2
+  AlertCircle, ArrowRight, Loader2
 } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { useStore } from '@/store/useStore.js';

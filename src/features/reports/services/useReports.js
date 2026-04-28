@@ -17,7 +17,7 @@ export const useDashboardStatsQuery = () => {
   return useQuery({
     queryKey: ['dashboard-stats'],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/api/reports/stats`);
+      const res = await fetch(`${API_BASE}/api/stats`);
       if (!res.ok) throw new Error('Error al cargar estadísticas');
       return res.json();
     },
@@ -30,7 +30,7 @@ export const useMovementsQuery = () => {
   return useQuery({
     queryKey: ['movements'],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/api/reports/movements`);
+      const res = await fetch(`${API_BASE}/api/movements`);
       if (!res.ok) throw new Error('Error al cargar movimientos');
       return res.json();
     },
@@ -42,7 +42,7 @@ export const useProductMovementsQuery = (productId) => {
   return useQuery({
     queryKey: ['movements', 'product', productId],
     queryFn: async () => {
-      const res = await fetch(`${API_BASE}/api/reports/movements/${productId}`);
+      const res = await fetch(`${API_BASE}/api/movements/product/${productId}`);
       if (!res.ok) throw new Error('Error al cargar movimientos de producto');
       return res.json();
     },

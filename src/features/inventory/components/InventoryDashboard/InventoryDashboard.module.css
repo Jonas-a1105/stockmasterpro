@@ -195,8 +195,7 @@
 
 .folder {
     position: relative;
-    width: 100%;
-    margin-bottom: 48px;
+    margin-bottom: 24px;
     background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -207,7 +206,8 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 750px; /* Alto fijo solicitado */
+    min-height: 500px;
+    height: auto;
 }
 
 /* Tab + Actions Row */
@@ -238,17 +238,10 @@
 
 /* Tab filter buttons */
 .tabFilters {
-    display: none;
+    display: flex;
     align-items: center;
     gap: 24px;
-    padding-top: 22px;
-}
-
-@media (min-width: 1024px) {
-    .tabFilters {
-        display: flex;
-        width: 285px;
-    }
+    padding-top: 0;
 }
 
 .tabFilter {
@@ -283,9 +276,8 @@
 /* ── Search Inside Tab ── */
 .search {
     position: relative;
-    width: 825px;
-    margin-top: 22px;
-    flex-shrink: 0;
+    width: 100%;
+    flex: 1;
 }
 
 .searchIcon {
@@ -299,12 +291,11 @@
 
 .searchInput {
     width: 100%;
-    background: var(--ftui-surface);
-    border: none !important;
-    box-shadow: var(--premium-shadow) !important;
+    background: #F8FAFC;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
     border-radius: var(--ftui-radius-pill);
     padding: 10px 16px 10px 40px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 500;
     color: var(--db-text-primary, #1A1A1A);
     outline: none;
@@ -506,9 +497,20 @@
 }
 
 @keyframes pulse {
-    0% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.5); opacity: 0.5; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 .paginationWrapper {
@@ -525,43 +527,67 @@
 
 @media (max-width: 768px) {
     .page {
-        padding: 0;
         width: 100%;
         max-width: 100%;
-        gap: 2px;
-        padding-top: 8px;
+        gap: 16px;
+        background: transparent !important;
+        display: block;
+        overflow: visible !important;
+    }
+
+    .page h1,
+    .page :global(.ftui-heading) {
+        margin: 0;
+        padding: 0;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--db-text-primary);
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
     }
 
     .topbar {
-        gap: 16px;
-        margin-bottom: 8px;
-        padding: 0 16px;
+        gap: 12px;
+        margin-bottom: 12px;
+        padding: 0;
+        display: flex !important;
+        flex-direction: column;
+        width: 100%;
     }
 
     .bars {
         padding: 4px 0;
         margin: 0;
         gap: 12px;
+        display: flex !important;
+        overflow-x: auto;
+        width: 100%;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .statPill {
+        height: 42px;
+        padding: 0 16px;
+        font-size: 0.9rem;
+        border-radius: 14px;
+        min-width: fit-content;
+        flex-shrink: 0;
     }
 
     .statLabel {
         display: block;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: #94a3b8;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-    }
-
-    .statPill {
-        height: 52px;
-        padding: 0 16px;
-        min-width: 80px;
-        border-radius: 16px;
+        font-size: 11px;
+        font-weight: 500;
+        color: #888;
+        text-transform: capitalize;
+        letter-spacing: -0.01em;
+        margin-left: 2px;
     }
 
     .statValue {
-        font-size: 15px;
+        font-size: 16px;
     }
 
     .pills {
@@ -569,21 +595,37 @@
     }
 
     .folder {
-        height: auto;
-        min-height: 0;
-        background: transparent;
+        background: transparent !important;
+        border-radius: 0;
+        padding-top: 0;
+        margin-top: 0;
         box-shadow: none;
-        border: none;
-        margin-bottom: 20px;
+        height: auto !important;
+        min-height: 0;
+        overflow: visible !important;
     }
 
     .folderHeader {
         background: transparent;
-        padding: 0 16px;
+        padding: 0;
         margin-bottom: 12px;
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+    }
+
+    .tabFilters {
+        display: flex !important;
+        visibility: visible !important;
+        padding: 0;
+        margin-bottom: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tabFilters::-webkit-scrollbar {
+        display: none;
     }
 
     .tab {
@@ -592,7 +634,8 @@
         height: auto;
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
+        gap: 12px;
+        border-radius: 0;
     }
 
     .tabCurve {
@@ -605,11 +648,16 @@
     }
 
     .searchInput {
-        background: white;
-        border: 1px solid rgba(0, 0, 0, 0.05) !important;
-        box-shadow: var(--premium-shadow) !important;
-        height: 44px;
-        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.6) !important;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(0, 0, 0, 0.03) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+        height: 48px;
+        border-radius: 16px;
+        color: #1e1b1a;
+        font-weight: 500;
+        padding-left: 44px !important;
     }
 
     .folderActions {
@@ -621,12 +669,10 @@
     }
 
     .actionBtn {
-        background: white;
-        box-shadow: var(--premium-shadow);
-    }
-
-    .actionText {
-        display: none;
+        background: #f59e0b;
+        color: white;
+        box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+        border-radius: 14px;
     }
 
     .actionExport {
@@ -634,9 +680,12 @@
         height: var(--ftui-action-size);
         padding: 0;
         justify-content: center;
-        background: white;
-        box-shadow: var(--premium-shadow);
-        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .actionExportIcon {
@@ -645,8 +694,14 @@
     }
 
     .body {
-        background: transparent;
-        padding: 0 16px;
+        background: transparent !important;
+        width: 100%;
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    .body::-webkit-scrollbar {
+        display: none;
     }
 
     .cardsContainer {
@@ -654,6 +709,8 @@
         flex-direction: column;
         gap: 12px;
         width: 100%;
+        height: auto !important;
+        overflow: visible !important;
     }
 
     .tableWrap {
@@ -670,7 +727,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-bottom: 40px;
     }
 
     .sentinelLoading {

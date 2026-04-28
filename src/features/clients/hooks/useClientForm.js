@@ -37,7 +37,7 @@ export const getInitialData = (client) => {
  * Data management is now handled by React Hook Form.
  */
 export const useClientForm = () => {
-  const [expandedSection, setExpandedSection] = useState('datos');
+  const [expandedSection, setExpandedSection] = useState(null);
 
   const toggleSection = useCallback((section) => {
     setExpandedSection(prev => prev === section ? null : section);

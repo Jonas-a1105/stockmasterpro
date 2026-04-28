@@ -9,7 +9,8 @@ import {
   AlertCircle, 
   Zap, 
   ScanLine,
-  ArrowRightLeft 
+  ArrowRightLeft,
+  CheckCircle2
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import styles from './BarcodeScannerModal.module.css';
@@ -21,6 +22,7 @@ import styles from './BarcodeScannerModal.module.css';
 export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
   const { t } = useTranslation('common');
   const [status, setStatus] = useState('scanning'); // 'scanning', 'error'
+  const [isExpanded, setIsExpanded] = useState(false);
   const [flashOn, setFlashOn] = useState(false);
   const [cameraOn, setCameraOn] = useState(true);
   const [cameras, setCameras] = useState([]);
@@ -68,6 +70,8 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
           (decodedText) => {
             if (navigator.vibrate) navigator.vibrate(100);
             onScan(decodedText);
+            setStatus('success');
+            setTimeout(() => setStatus('scanning'), 1500);
           },
           () => {}
         );
@@ -123,7 +127,12 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
         await html5QrCode.start(
           nextId,
           { fps: 15, qrbox: { width: 150, height: 150 }, aspectRatio: 1.0 },
-          (decodedText) => onScan(decodedText),
+          (decodedText) => {
+            if (navigator.vibrate) navigator.vibrate(100);
+            onScan(decodedText);
+            setStatus('success');
+            setTimeout(() => setStatus('scanning'), 1500);
+          },
           () => {}
         );
       } catch (err) {
@@ -150,19 +159,32 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
   if (!isOpen) return null;
 
   return createPortal(
-    <div className={styles.backdrop}>
-      <div className={`${styles.pillContainer} animate-in slide-in-from-top-8 zoom-in-95 duration-500`}>
+    <div className={`${styles.backdrop} ${isExpanded ? styles.expandedBackdrop : ''}`}>
+      <div className={`${styles.pillContainer} ${isExpanded ? styles.expandedPill : ''} animate-in slide-in-from-top-8 zoom-in-95 duration-500`}>
         
         {/* FILA SUPERIOR: Cámara e Información */}
         <div className="flex items-center gap-3 pr-2">
           
-          {/* Lente Circular */}
-          <div className={styles.lens}>
+          {/* Lente Circular / Expandible */}
+          <div 
+            className={`${styles.lens} ${isExpanded ? styles.expandedLens : ''}`}
+            onClick={() => setIsExpanded(true)}
+          >
             <div 
               id={containerId}
               className={`${styles.scannerViewport} ${cameraOn && status !== 'error' ? 'opacity-100 scale-100' : 'opacity-10 blur-sm grayscale scale-110'}`}
             />
             
+            {/* Botón de cierre para modo expandido */}
+            {isExpanded && (
+              <button 
+                onClick={(e) => { e.stopPropagation(); setIsExpanded(false); }}
+                className="absolute top-4 right-4 z-50 w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/20"
+              >
+                <X size={20} strokeWidth={2.5} />
+              </button>
+            )}
+
             {/* Overlay de Flash simulado */}
             {flashOn && status === 'scanning' && cameraOn && (
                <div className="absolute inset-0 bg-yellow-400/10 mix-blend-overlay pointer-events-none" />
@@ -174,6 +196,15 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
             )}
 
             {/* Estado de Error en el lente */}
+            {/* Estado de Éxito en el lente */}
+            {status === 'success' && (
+              <div className="absolute inset-0 flex items-center justify-center bg-emerald-500/20 backdrop-blur-[2px] animate-in fade-in zoom-in duration-300">
+                <div className="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-emerald-500/40">
+                  <CheckCircle2 size={28} strokeWidth={3} />
+                </div>
+              </div>
+            )}
+
             {status === 'error' && (
               <div className="absolute inset-0 flex items-center justify-center bg-red-500/10">
                 <AlertCircle className="text-red-500 animate-pulse" size={24} />
@@ -193,23 +224,25 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
             )}
           </div>
 
-          {/* Textos de Estado */}
-          <div className="flex-1 flex flex-col justify-center">
-            <div className="flex justify-between items-start">
-              <span className="text-white font-bold text-[15px] tracking-wide">
-                {status === 'error' ? 'Lente Bloqueado' : status === 'permission-denied' ? 'Acceso Denegado' : !cameraOn ? 'Cámara Apagada' : 'Escáner Activo'}
+          {/* Textos de Estado - Ocultos en expansión para dejar protagonismo a la cámara */}
+          {!isExpanded && (
+            <div className="flex-1 flex flex-col justify-center animate-in fade-in duration-300">
+              <div className="flex justify-between items-start">
+                <span className="text-white font-bold text-[15px] tracking-wide">
+                  {status === 'error' ? 'Lente Bloqueado' : status === 'permission-denied' ? 'Acceso Denegado' : !cameraOn ? 'Cámara Apagada' : 'Escáner Activo'}
+                </span>
+                <button 
+                  onClick={onClose} 
+                  className="w-7 h-7 bg-white/10 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/20 transition-colors"
+                >
+                  <X size={14} strokeWidth={3} />
+                </button>
+              </div>
+              <span className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 transition-colors ${status === 'error' ? 'text-red-400' : status === 'permission-denied' ? 'text-amber-400' : !cameraOn ? 'text-zinc-500' : 'text-emerald-400'}`}>
+                {status === 'error' ? 'Error de conexión' : status === 'permission-denied' ? 'Permiso denegado' : !cameraOn ? 'En pausa' : 'Buscando código...'}
               </span>
-              <button 
-                onClick={onClose} 
-                className="w-7 h-7 bg-white/10 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/20 transition-colors"
-              >
-                <X size={14} strokeWidth={3} />
-              </button>
             </div>
-            <span className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 transition-colors ${status === 'error' ? 'text-red-400' : status === 'permission-denied' ? 'text-amber-400' : !cameraOn ? 'text-zinc-500' : 'text-emerald-400'}`}>
-              {status === 'error' ? 'Error de conexión' : status === 'permission-denied' ? 'Permiso denegado' : !cameraOn ? 'En pausa' : 'Buscando código...'}
-            </span>
-          </div>
+          )}
 
         </div>
 

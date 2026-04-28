@@ -1201,6 +1201,7 @@ export const ProductFormModal = () => {
             variant="ghost"
             onClick={() => closeModal('form')}
             disabled={isSubmitting}
+            className="flex-1"
           >
             {t('modals.generic.cancel')}
           </Button>
@@ -1208,7 +1209,7 @@ export const ProductFormModal = () => {
             type="submit"
             variant="primary"
             disabled={isSubmitting}
-            className="px-8"
+            className="flex-[2] py-4"
           >
             {isSubmitting ? (
               <span className="flex items-center gap-2">

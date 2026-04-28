@@ -128,6 +128,9 @@
     "title": "Clients"
   },
   "common": {
+    "actions": {
+      "add": "Add"
+    },
     "switch_camera": "Switch Camera",
     "action": "Action",
     "add": "Add",
@@ -1108,6 +1111,9 @@
         "en": "English",
         "es": "Spanish"
       },
+      "inventory_layout": "Inventory Layout",
+      "inventory_layout_bento": "Bento",
+      "inventory_layout_legacy": "Standard",
       "subtitle": "Personalization & Region",
       "title": "General Preferences"
     },
@@ -1269,9 +1275,5 @@
     "cta_desc": "Managing your inventory has never been easier",
     "cta_action": "New Product",
     "search_placeholder": "Search member..."
-  },
-  "common": {
-    "admin": "Administrator",
-    "today": "Today"
   }
 }

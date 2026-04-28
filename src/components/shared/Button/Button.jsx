@@ -14,6 +14,7 @@ export const Button = React.memo(({
   icon: Icon,
   iconClassName = '',
   isLoading = false,
+  fullWidth = false,
   ...props
 }) => {
   const variantStyles = {
@@ -31,7 +32,7 @@ export const Button = React.memo(({
 
   return (
     <button
-      className={`${styles.base} ${variantStyles[variant]} ${sizeStyles[size]} ${className} ${isLoading ? styles.loading : ''}`}
+      className={`${styles.base} ${variantStyles[variant]} ${sizeStyles[size]} ${className} ${isLoading ? styles.loading : ''} ${fullWidth ? styles.fullWidth : ''}`}
       disabled={isLoading || props.disabled}
       {...props}
     >

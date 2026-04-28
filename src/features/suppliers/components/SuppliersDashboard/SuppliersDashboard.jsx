@@ -90,23 +90,6 @@ export const SuppliersDashboard = () => {
     <div className={styles.container}>
       <SyncIndicator isFetching={suppliersFetching} hasData={suppliers.length > 0} />
 
-      <div className={styles.mobileActions}>
-        <button className={styles.backBtn} onClick={() => navigate(-1)}>
-          <ArrowLeft size={20} />
-        </button>
-        <div className={styles.mobileActionsRight}>
-          <button className={styles.actionCircle} onClick={() => openModal('supplierForm')}>
-            <Plus size={18} />
-          </button>
-          <button className={styles.actionCircle}>
-            <SlidersHorizontal size={18} />
-          </button>
-          <button className={styles.actionPill} onClick={handleExport}>
-            <Download size={16} />
-            <span>Export</span>
-          </button>
-        </div>
-      </div>
 
       <h1 className="ftui-heading">{t('suppliers.title')}</h1>
 
@@ -211,15 +194,13 @@ export const SuppliersDashboard = () => {
             className={styles.loadingOverlay}
           />
 
-          <div className={styles.cardsContainer}>
-            {filteredSuppliers.map((supplier, index) => (
-              <SupplierCard
-                key={supplier.id}
-                supplier={supplier}
-                theme={index % 2 === 0 ? 'light' : 'yellow'}
-              />
-            ))}
-          </div>
+          {filteredSuppliers.map((supplier, index) => (
+            <SupplierCard
+              key={supplier.id}
+              supplier={supplier}
+              theme={index % 2 === 0 ? 'light' : 'yellow'}
+            />
+          ))}
 
           <div className={styles.tableWrap}>
             <div className={styles.tableInner}>
@@ -306,3 +287,5 @@ export const SuppliersDashboard = () => {
     </div>
   );
 };
+
+export default SuppliersDashboard;

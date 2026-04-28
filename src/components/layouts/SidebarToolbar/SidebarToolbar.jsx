@@ -50,6 +50,7 @@ export const SidebarToolbar = () => {
     systemSettings,
     processSale,
     fetchAutomaticRate,
+    setMobileCartOpen,
   } = useStore();
 
   // ─── Exchange rate from store ───
@@ -145,9 +146,15 @@ export const SidebarToolbar = () => {
   // ─── Process order ───
   const handleProcessOrder = async () => {
     if (cart.length === 0) return;
-    // Navigate to sales or trigger the sale flow
-    // For now just a placeholder that could be wired to your sales modal
-    // processSale can be called here if needed
+    
+    const isMobile = window.innerWidth < 1024;
+    if (isMobile) {
+      setMobileCartOpen(true);
+      setCartStep(0); // Close the widget pill
+    } else {
+      // On desktop, we could navigate to sales if not there, 
+      // but usually the sidebar is already there.
+    }
   };
 
   // ─── State class helpers ───

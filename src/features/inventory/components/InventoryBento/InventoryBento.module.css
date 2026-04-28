@@ -1,0 +1,528 @@
+.container {
+    display: grid;
+    grid-template-columns: 240px 1fr 360px;
+    gap: 20px;
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+    position: relative;
+    box-sizing: border-box;
+    padding: 0;
+    background: transparent;
+}
+
+/* === SHARED STYLES === */
+.panel {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 28px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 
+        0 8px 32px rgba(0,0,0,0.03),
+        inset 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+/* === LEFT COLUMN: NAVIGATION === */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    background: #0ea5a4;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(14, 165, 164, 0.2);
+}
+
+.userName {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--db-text-primary);
+    display: block;
+}
+
+.userRole {
+    font-size: 11px;
+    color: var(--db-text-muted);
+    font-weight: 500;
+}
+
+.navSection {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.4); /* Darkened matte gray tint */
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sectionLabel {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--db-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding-left: 12px;
+    margin-bottom: 8px;
+}
+
+.navBtn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: none;
+    background: transparent;
+    color: var(--db-text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.navBtn:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--db-text-primary);
+}
+
+.navBtnActive {
+    background: #fff;
+    color: var(--db-text-primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.catBtn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--db-text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.catBtn:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.catBtnActive {
+    background: rgba(14, 165, 164, 0.08);
+    color: #0ea5a4;
+    border-color: rgba(14, 165, 164, 0.2);
+}
+
+.catCount {
+    font-size: 10px;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: var(--db-text-muted);
+}
+
+/* === CENTER COLUMN: LIST === */
+.main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.searchBar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.searchField {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 
+        inset 0 2px 4px rgba(0,0,0,0.02),
+        0 4px 12px rgba(0,0,0,0.02);
+}
+
+.searchInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--db-text-primary);
+}
+
+.addBtn {
+    width: 52px;
+    height: 52px;
+    border-radius: 20px;
+    background: #facc15;
+    color: #1a1a1a;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.addBtn:hover {
+    transform: translateY(-2px);
+    background: #fde047;
+}
+
+.productList {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 4px;
+}
+
+.productList::-webkit-scrollbar { width: 4px; }
+.productList::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.05); border-radius: 10px; }
+
+.productCard {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.productCard:hover {
+    background: #fff;
+    transform: translateX(4px);
+    border-color: rgba(14, 165, 164, 0.1);
+}
+
+.productCardActive {
+    background: #fff;
+    border-color: rgba(14, 165, 164, 0.3);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+}
+
+.activeIndicator {
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 4px;
+    background: #0ea5a4;
+    border-radius: 0 4px 4px 0;
+}
+
+.cardIcon {
+    width: 48px;
+    height: 48px;
+    background: rgba(0,0,0,0.02);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--db-text-muted);
+}
+
+.productCardActive .cardIcon {
+    background: rgba(14, 165, 164, 0.05);
+    color: #0ea5a4;
+}
+
+.cardName {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--db-text-primary);
+    margin: 0;
+}
+
+.cardSub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--db-text-muted);
+}
+
+.cardPriceCol {
+    margin-left: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.cardPrice {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--db-text-primary);
+}
+
+.cardStock {
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-top: 4px;
+    text-transform: uppercase;
+}
+
+.stockOk { background: rgba(16, 185, 129, 0.1); color: #10b981; }
+.stockLow { background: rgba(251, 191, 36, 0.1); color: #f59e0b; }
+.stockEmpty { background: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+/* === RIGHT COLUMN: DETAILS === */
+.details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.kpiCard {
+    background: #1a1a1a;
+    border-radius: 28px;
+    padding: 24px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.kpiGlow {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100px;
+    height: 100px;
+    background: rgba(250, 204, 21, 0.2);
+    filter: blur(40px);
+}
+
+.kpiLabel {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.kpiValue {
+    font-size: 32px;
+    font-weight: 800;
+    display: block;
+    margin: 4px 0 12px;
+}
+
+.kpiStats {
+    display: flex;
+    gap: 8px;
+}
+
+.kpiStatPill {
+    background: rgba(255,255,255,0.1);
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.detailsHeader {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.productIcon {
+    width: 56px;
+    height: 56px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.05);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--db-text-muted);
+}
+
+.productName {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--db-text-primary);
+    margin-bottom: 2px;
+}
+
+.productSku {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--db-text-muted);
+    letter-spacing: 0.05em;
+}
+
+.bentoGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.bentoItem {
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.8);
+    border-radius: 20px;
+    padding: 16px;
+}
+
+.bentoLabel {
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--db-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.bentoValue {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--db-text-primary);
+}
+
+.priceSub {
+    font-size: 11px;
+    color: var(--db-text-muted);
+    margin-top: 4px;
+    display: block;
+}
+
+.barcodeSection {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.activityTitle {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--db-text-muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.activityItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.5);
+    padding: 12px;
+    border-radius: 16px;
+}
+
+.activityIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.activityType {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--db-text-primary);
+}
+
+.activityTime {
+    font-size: 10px;
+    color: var(--db-text-muted);
+}
+
+.activityValue {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.emptyState {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--db-text-muted);
+    opacity: 0.5;
+}
+
+.dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--db-text-muted);
+}
+
+.barcodeContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.barcodeBars {
+    display: flex;
+    gap: 3px;
+    height: 40px;
+    align-items: flex-end;
+}
+
+.barcodeBar {
+    background: #1a1a1a;
+    border-radius: 2px 2px 0 0;
+}
+
+.barcodeText {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--db-text-muted);
+    margin-top: 8px;
+    letter-spacing: 0.2em;
+}

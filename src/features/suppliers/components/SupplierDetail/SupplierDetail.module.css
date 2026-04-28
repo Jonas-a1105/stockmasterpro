@@ -19,7 +19,7 @@
 }
 
 .loadingContainer {
-    min-height: 100vh;
+    min-height: 50vh;
     background-color: #f8fafc;
     display: flex;
     align-items: center;
@@ -823,3 +823,14 @@
         opacity: 0.5;
     }
 }
+
+@media (max-width: 768px) {
+    .container,
+    .mainLayout {
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+

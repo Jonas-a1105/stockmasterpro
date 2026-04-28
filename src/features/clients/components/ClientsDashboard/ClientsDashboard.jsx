@@ -114,23 +114,6 @@ export const ClientsDashboard = () => {
     <div className={`${styles.page} ${styles.animateIn}`}>
       <SyncIndicator isFetching={clientsFetching} hasData={clients.length > 0} />
 
-      <div className={styles.mobileActions}>
-        <button className={styles.backBtn} onClick={() => navigate(-1)}>
-          <ArrowLeft size={18} />
-        </button>
-        <div className={styles.mobileActionsRight}>
-          <button className={styles.actionCircle} onClick={() => openModal('clientForm')}>
-            <Plus size={18} />
-          </button>
-          <button className={styles.actionCircle}>
-            <SlidersHorizontal size={18} />
-          </button>
-          <button className={styles.actionPill} onClick={handleExport}>
-            <Download size={16} />
-            <span>Export</span>
-          </button>
-        </div>
-      </div>
 
       <h1 className="ftui-heading">{t('clients.title')}</h1>
 

@@ -19,20 +19,28 @@ import { useEffect, useRef, useCallback } from 'react';
 import { InventoryRow } from '../InventoryRow/InventoryRow';
 import { InventoryCard } from '../InventoryCard/InventoryCard';
 import { SyncIndicator } from '@/components/shared/SyncIndicator';
+import { InventoryBento } from '../InventoryBento/InventoryBento';
+import { useMobile } from '@/hooks/useMobile.js';
 import styles from './InventoryDashboard.module.css';
 
 export const InventoryDashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { openModal } = useStore();
+  const { openModal, systemSettings } = useStore();
+  const inventoryLayout = systemSettings?.inventoryLayout || 'bento';
+  
+  const bcvRate = systemSettings?.exchangeRateMode === 'auto' 
+    ? systemSettings?.automaticExchangeRate 
+    : systemSettings?.manualExchangeRate || 1;
 
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('all');
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState(null);
-  
-  // Detectar móvil para ajustar el límite de productos
-  const isMobile = window.innerWidth <= 768;
+
+  // Detectar dispositivos de forma reactiva
+  const isMobile = useMobile(768);
+  const isDesktop = !useMobile(1024);
 
   // Hook para Desktop (Paginación estándar)
   const { data: desktopData, isLoading: isDesktopLoading, isFetching: isDesktopFetching } = useProductsQuery({
@@ -98,6 +106,13 @@ export const InventoryDashboard = () => {
     return products.reduce((acc, p) => acc + (p.precio * p.stock), 0);
   }, [products]);
 
+  // Select first product by default in Bento view
+  useEffect(() => {
+    if (!isMobile && !selectedId && products?.length > 0) {
+      setSelectedId(products[0].id);
+    }
+  }, [products, selectedId, isMobile]);
+
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
     setPage(1);
@@ -145,6 +160,29 @@ export const InventoryDashboard = () => {
     link.click();
     document.body.removeChild(link);
   };
+
+  // SI ES PC Y EL USUARIO PREFIERE BENTO, USAR LA NUEVA ESTRUCTURA
+  if (isDesktop && inventoryLayout === 'bento') {
+    return (
+      <div className={`${styles.page} ${styles.pageEntry}`} style={{ padding: '24px', height: '100vh', overflow: 'hidden' }}>
+        <SyncIndicator isFetching={isFetching} hasData={products.length > 0} />
+        <InventoryBento 
+          products={products}
+          selectedProduct={products.find(p => p.id === selectedId) || products[0]}
+          onSelect={(p) => setSelectedId(p.id)}
+          onAdd={() => openModal('form')}
+          searchTerm={searchTerm}
+          onSearchChange={handleSearchChange}
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
+          criticalItemsCount={criticalItemsCount}
+          totalPortfolioValue={totalPortfolioValue}
+          optimizedPercent={optimizedPercent}
+          bcvRate={bcvRate}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className={`${styles.page} ${styles.pageEntry}`}>

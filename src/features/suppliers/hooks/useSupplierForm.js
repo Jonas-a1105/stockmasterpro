@@ -5,7 +5,7 @@ import { useState, useCallback } from 'react';
  * Delegating form state to React Hook Form.
  */
 export const useSupplierForm = () => {
-  const [expandedSection, setExpandedSection] = useState('datos');
+  const [expandedSection, setExpandedSection] = useState(null);
 
   const toggleSection = useCallback((section) => {
     setExpandedSection(prev => prev === section ? null : section);

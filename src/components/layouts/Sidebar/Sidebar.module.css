@@ -40,10 +40,12 @@
     z-index: 50;
     display: flex;
     flex-direction: column;
-    background-color: var(--sb-bg); /* Fondo sólido en móvil */
+    background-color: var(--sb-bg);
+    /* Fondo sólido en móvil */
     width: var(--sb-width-expanded);
     transform: translateX(-100%);
-    transition: width var(--sb-transition); /* Solo transición de ancho por defecto */
+    transition: width var(--sb-transition);
+    /* Solo transición de ancho por defecto */
     border-radius: 0;
     box-shadow: none !important;
     flex-shrink: 0;
@@ -52,7 +54,8 @@
 
 .root.mobileOpen {
     transform: translateX(0);
-    transition: transform var(--sb-transition), width var(--sb-transition); /* Transición de apertura/cierre en móvil */
+    transition: transform var(--sb-transition), width var(--sb-transition);
+    /* Transición de apertura/cierre en móvil */
 }
 
 @media (min-width: 1024px) {
@@ -62,10 +65,12 @@
         height: calc(100vh - 24px);
         transform: translateX(0);
         margin: 0;
-        border-radius: 32px;
+        border-radius: 40px;
         width: var(--sb-width-expanded);
         background-color: var(--sb-bg) !important;
         backdrop-filter: none !important;
+        margin-left: 12px;
+        margin-right: 12px;
     }
 
     .root.collapsed {
@@ -132,8 +137,8 @@
     z-index: 200;
     background-color: #352b28;
     color: #efefef;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    border: 3px solid #4a403e;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 3px solid #333333;
     transition: var(--sb-transition-fast);
     cursor: pointer;
     transform: translateX(-50%);

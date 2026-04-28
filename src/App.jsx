@@ -78,7 +78,7 @@ function ProtectedRoute({ children }) {
 }
 
 function Layout({ children }) {
-  const { setOpenMenuId, notifications, setNotificationModalOpen, isNotificationModalOpen } = useStore();
+  const { setOpenMenuId, notifications, setNotificationModalOpen, isNotificationModalOpen, isSidebarCollapsed } = useStore();
 
   const location = useLocation();
 
@@ -89,13 +89,18 @@ function Layout({ children }) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div className="flex h-[100dvh] w-full bg-slate-50 lg:bg-[#1e1b1a] text-slate-800 font-sans lg:p-0 lg:gap-0 overflow-hidden" onClick={handleGlobalClick}>
+    <div 
+      className="flex h-[100dvh] w-full bg-[#1e1b1a] text-slate-800 font-sans lg:p-6 lg:gap-6 overflow-hidden" 
+      onClick={handleGlobalClick}
+      style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` }}
+    >
       <Sidebar />
-      <div className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-l-[72px] lg:rounded-r-none relative" style={{ zIndex: 10 }}>
-        <NotificationSystem />
-
+      <div 
+        className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[48px] relative" 
+        style={{ zIndex: 10 }}
+      >
         {/* ═══ GLOBAL HEADER BAR ═══ */}
-        <header className="flex items-center justify-between px-6 py-4 bg-white/20 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100/50 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:backdrop-blur-none lg:border-none lg:pointer-events-none lg:z-50">
+        <header className="flex items-center justify-between py-4 bg-white/20 backdrop-blur-md sticky top-0 z-40 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:backdrop-blur-none lg:border-none lg:pointer-events-none lg:z-50">
           <div className="flex items-center gap-2">
             <div className="lg:hidden">
               <Logo variant="inline" size="sm" />
@@ -107,15 +112,15 @@ function Layout({ children }) {
             <div className="relative">
               <div
                 onClick={() => setNotificationModalOpen(true)}
-                className={`w-12 h-12 rounded-full bg-[#f97316] flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-all duration-300 ${isNotificationModalOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+                className={`w-10 h-10 rounded-full bg-[#f97316] flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-all duration-150 ${isNotificationModalOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
                 style={{ boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)' }}
               >
-                <Bell size={20} className={`text-white ${unreadCount > 0 ? 'animate-wiggle' : ''}`} />
+                <Bell size={18} className={`text-white ${unreadCount > 0 ? 'animate-wiggle' : ''}`} />
 
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-5 w-5">
+                  <span className="absolute -top-1 -right-1 flex h-4.5 w-4.5">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#facc15] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-5 w-5 bg-[#facc15] text-white text-[10px] font-bold items-center justify-center border-2 border-white">
+                    <span className="relative inline-flex rounded-full h-4.5 w-4.5 bg-[#facc15] text-white text-[10px] font-bold items-center justify-center border-2 border-white">
                       {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                   </span>
@@ -129,30 +134,37 @@ function Layout({ children }) {
           </div>
         </header>
 
-        <ProductFormModal />
-        <ClientFormModal />
-        <ClientPaymentModal />
-        <SupplierPaymentModal />
-        <ClientStatementModal />
-        <AjusteModal />
-        <EtiquetaModal />
-        <KardexModal />
-        <SupplierFormModal />
-        <OrderFormModal />
-        <ConfirmModal />
-        <UpdateModal />
-
-        <main className={`flex-1 ${location.pathname.startsWith('/sales') ? 'lg:overflow-hidden pb-32 lg:pb-0' : 'overflow-y-auto pb-32 lg:pb-10'} overflow-y-auto custom-scrollbar p-0 md:px-10 md:pt-6 lg:px-14 lg:pt-10`}>
-          <div key={location.pathname} className={`animate-entrance max-w-[1720px] mx-auto w-full px-[var(--app-px-mobile)] md:px-0 ${location.pathname.startsWith('/sales') ? 'lg:h-full lg:flex lg:flex-col pb-0' : 'pb-32'}`}>
+        <main
+          className={`flex-1 ${location.pathname.startsWith('/sales') ? 'overflow-hidden' : 'overflow-y-auto'} custom-scrollbar p-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 lg:pt-10 lg:pb-10`}
+          style={{ height: '100%', minHeight: 0 }}
+        >
+          <div key={location.pathname} className={`animate-entrance max-w-[1720px] mx-auto w-full h-full flex flex-col`}>
             {children}
           </div>
         </main>
-
-        <MobileNavbar />
       </div>
+
+      {/* ═══ GLOBAL OVERLAYS (Outside main-island to avoid stacking trap) ═══ */}
+      <NotificationSystem />
+      
+      <ProductFormModal />
+      <ClientFormModal />
+      <ClientPaymentModal />
+      <SupplierPaymentModal />
+      <ClientStatementModal />
+      <AjusteModal />
+      <EtiquetaModal />
+      <KardexModal />
+      <SupplierFormModal />
+      <OrderFormModal />
+      <ConfirmModal />
+      <UpdateModal />
+
+      <MobileNavbar />
       <SidebarToolbar />
     </div>
   );
+
 }
 
 function App() {

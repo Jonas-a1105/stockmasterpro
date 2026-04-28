@@ -42,21 +42,33 @@
 
 @media (max-width: 768px) {
     .rptPage {
-        padding: 0;
         width: 100%;
         max-width: 100%;
         gap: 24px;
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .rptPage::-webkit-scrollbar {
+        display: none;
     }
 
     .rptKpiRow {
         width: 100%;
         justify-content: space-between;
         gap: 8px;
-        padding: 0 4px;
+        padding: 0 !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .rptKpiValue {
         font-size: 28px;
+    }
+
+    .rptKpiCounter {
+        flex-shrink: 0;
     }
 }
 
@@ -66,7 +78,7 @@
     grid-template-rows: auto auto auto;
     gap: 10px;
     position: relative;
-    margin-bottom: 48px;
+    margin-bottom: 24px;
 }
 
 @media (max-width: 1200px) {
