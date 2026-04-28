@@ -89,14 +89,14 @@ function Layout({ children }) {
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <div 
-      className="flex h-[100dvh] w-full bg-[#1e1b1a] text-slate-800 font-sans lg:p-6 lg:gap-6 overflow-hidden" 
+    <div
+      className="flex h-[100dvh] w-full bg-[#1e1b1a] text-slate-800 font-sans lg:p-6 lg:gap-6 overflow-hidden"
       onClick={handleGlobalClick}
       style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` }}
     >
       <Sidebar />
-      <div 
-        className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[48px] relative" 
+      <div
+        className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[48px] relative"
         style={{ zIndex: 10 }}
       >
         {/* ═══ GLOBAL HEADER BAR ═══ */}
@@ -135,7 +135,7 @@ function Layout({ children }) {
         </header>
 
         <main
-          className={`flex-1 ${location.pathname.startsWith('/sales') ? 'overflow-hidden' : 'overflow-y-auto'} custom-scrollbar p-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 lg:pt-10 lg:pb-10`}
+          className={`flex-1 ${location.pathname.startsWith('/sales') ? 'overflow-hidden' : 'overflow-y-auto'} custom-scrollbar p-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 lg:pt-14 lg:pb-0`}
           style={{ height: '100%', minHeight: 0 }}
         >
           <div key={location.pathname} className={`animate-entrance max-w-[1720px] mx-auto w-full h-full flex flex-col`}>
@@ -146,7 +146,7 @@ function Layout({ children }) {
 
       {/* ═══ GLOBAL OVERLAYS (Outside main-island to avoid stacking trap) ═══ */}
       <NotificationSystem />
-      
+
       <ProductFormModal />
       <ClientFormModal />
       <ClientPaymentModal />

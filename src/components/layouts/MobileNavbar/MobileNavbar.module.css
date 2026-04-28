@@ -1,201 +1,323 @@
 .navbarContainer {
   position: fixed;
-  bottom: 0;
+  bottom: 0px; /* Flush with bottom */
   left: 0;
   right: 0;
-  padding: 0 16px 24px;
-  z-index: 1000;
+  display: flex;
+  justify-content: center;
   pointer-events: none;
+  z-index: 1000;
+  transition: bottom 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .navbarContainer {
+    bottom: 24px;
+  }
 }
 
 .navbarWrapper {
+  position: relative;
   width: 100%;
-  max-width: 500px;
-  margin: 0 auto;
-  background: var(--db-card-bg);
-  background-color: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 24px;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12) !important;
-  overflow: hidden;
+  max-width: 100%; /* No constraints */
+  height: 380px;
+  pointer-events: none;
+  overflow: visible;
+  transition: max-width 0.4s ease;
+}
+
+@media (min-width: 640px) {
+  .navbarWrapper {
+    max-width: 450px;
+  }
+}
+
+.morphingSvg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.morphingPath {
   pointer-events: auto;
+  transition: d 0.6s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Expanded Menu */
-.expandedMenu {
-  display: grid;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+/* Menu Container (The expanded grid) */
+.menuContainer {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  padding: 16px 16px 8px; /* Reduced vertical padding */
+  z-index: 40;
+  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.menuGridOverflow {
-  overflow: hidden;
+.menuVisible {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .menuGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 8px; /* Reduced vertical gap */
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 4px 0;
+  justify-items: center;
+  align-items: start;
 }
 
 .menuItem {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border-radius: 16px;
-  transition: all 0.2s ease;
-  background: transparent;
-  border: none;
-  color: var(--tx-dimmed);
+  gap: 6px; /* Tighter gap between icon and label */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  width: 100%;
+  min-width: 0; /* Prevents text from forcing column expansion */
 }
 
-.menuItem:active {
-  background: rgba(255, 255, 255, 0.05);
-  transform: scale(0.95);
+.menuItem:hover {
+  transform: translateY(-2px);
 }
 
-.activeItem {
-  color: #ffffff;
-  background: var(--sb-accent);
-  box-shadow: none;
-}
-
-.logoutItem {
-  color: #ff4d4f;
-}
-
-.logoutItem .iconWrapper {
-  border-color: rgba(255, 77, 79, 0.2);
-  background: rgba(255, 77, 79, 0.05);
-  color: #ff4d4f;
-}
-
-.logoutItem:active {
-  background: rgba(255, 77, 79, 0.1);
-}
-
-
-.iconWrapper {
-  width: 44px;
-  height: 44px;
+.menuIconWrapper {
+  width: 48px; /* Slightly smaller to fit uniformly */
+  height: 48px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #1e293b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
-  color: var(--sb-text-muted);
 }
 
-.activeItem .iconWrapper {
-  border-color: rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+.menuItem:hover .menuIconWrapper {
+  background: rgba(255, 255, 255, 0.6);
+  border-color: #ff6b00;
+  color: #ff6b00;
 }
 
-.itemLabel {
-  font-size: 0.75rem;
-  font-weight: 600;
+.menuLabel {
+  color: #1e293b;
+  font-weight: 700;
+  font-size: 10px; /* Slightly smaller text for better fit */
+  line-height: 1.1;
   text-align: center;
-  color: var(--db-text-secondary);
+  letter-spacing: 0.01em;
+  width: 100%;
+  white-space: nowrap; /* Keep on one line to save vertical space */
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.activeItem .itemLabel {
-  color: #ffffff;
+.logoutButton {
+  margin: 12px auto 8px; /* Greatly reduced margins */
+  width: 90%;
+  max-width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px; /* Slimmer padding */
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border-radius: 16px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  transition: all 0.3s ease;
+  outline: none;
 }
 
-/* Main Tab Bar */
+.logoutButton:active {
+  transform: scale(0.98);
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Tab Bar */
 .tabBar {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  height: 72px;
-  padding: 0 8px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 340px;
+  z-index: 30;
+  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: none;
+}
+
+.tabBarVisible {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.1s;
+}
+
+.tabBarHidden {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.tabBarItems {
+  position: absolute;
+  top: 264px;
+  left: 0;
+  right: 0;
+  height: 76px;
+  display: block; /* Using absolute positioning for items */
+  z-index: 10;
+}
+
+.glassBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.glassBackgroundOpen {
+  background: rgba(255, 255, 255, 0.5); /* Hide dashboard content */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+
+.svgCircle {
+  display: none;
 }
 
 .tabButton {
+  position: absolute;
+  width: 52px;
+  height: 66px;
+  /* Taller to fit label below circle */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  pointer-events: auto;
+  outline: none;
   background: transparent;
-  border: none;
-  color: var(--db-text-secondary);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
+  top: 311px; /* Centered in taller 72px bar */
+  transform: translateX(-50%);
 }
 
-.activeTab {
-  color: var(--sb-accent);
-}
-
-.tabButton svg {
-  transition: transform 0.3s ease;
-}
-
-.activeTab svg {
-  transform: translateY(-2px);
-}
-
-.tabButton::after {
-  content: '';
+.tabIcon {
   position: absolute;
-  bottom: 12px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--sb-accent);
-  opacity: 0;
-  transform: scale(0);
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 30;
 }
 
-.activeTab::after {
-  opacity: 1;
-  transform: scale(1);
+.tabIconInactive {
+  color: rgba(30, 41, 59, 0.6);
+}
+
+.tabIconActive {
+  color: #ea580c;
+  transform: translateY(-16px) scale(1.15); /* Perfect fit in the extremely flat hump */
+}
+
+.tabButton:hover .tabIconInactive {
+  color: white;
 }
 
 .tabLabel {
-  font-size: 0.6rem;
+  position: absolute;
+  bottom: 2px;
+  /* Bottom of the bar */
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
+  letter-spacing: 0.025em;
+  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.expandIcon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--sb-accent);
-  color: #ffffff;
+.tabLabelActive {
+  opacity: 1;
+  transform: translateY(4px);
+  color: #ea580c;
+  font-weight: 800;
+}
+
+.tabLabelInactive {
+  opacity: 0.6;
+  transform: translateY(0);
+  color: #64748b;
+}
+
+/* Toggle Button */
+.toggleButton {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: none;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+  pointer-events: auto;
+  z-index: 50;
+  border: none;
+  outline: none;
 }
 
-.rotated {
-  transform: rotate(135deg);
-  background: #333;
+.toggleOpen {
+  left: 50%;
+  top: 308px; /* Fits precisely under the 308px menu boundary */
+  background: #ea580c;
+  color: white;
+  box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+  transform: translate(-50%, 0) scale(1.1); /* Ensure perfect centering */
 }
 
-.activeExpand {
-  color: var(--sb-text-main);
+.toggleClosed {
+  left: 85%;
+  top: 318px; /* Centered in 72px bar */
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, 0); /* Perfectly centered on 90% */
 }
 
+.toggleClosed:hover {
+  background: rgba(30, 27, 26, 1);
+  color: white;
+}
 
-/* Safe Area Inset */
-@supports (padding-bottom: env(safe-area-inset-bottom)) {
-  .navbarContainer {
-    padding-bottom: calc(env(safe-area-inset-bottom) + 16px);
-  }
+.chevron {
+  transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.chevronRotated {
+  transform: rotate(180deg);
 }

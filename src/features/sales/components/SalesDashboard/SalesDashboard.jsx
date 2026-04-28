@@ -272,7 +272,7 @@ export const SalesDashboard = () => {
           <span>{t('sales.checkout.summary.subtotal')}</span>
           <span className={styles.summaryVal}>{formatPrice(subtotal)}</span>
         </div>
-        
+
         <div className={styles.summaryRow}>
           <span>Tasa BCV</span>
           <span className={styles.summaryVal}>{formatPrice(bcvRate)}</span>
