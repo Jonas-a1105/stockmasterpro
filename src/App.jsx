@@ -135,10 +135,14 @@ function Layout({ children }) {
         </header>
 
         <main
-          className="flex-1 flex flex-col overflow-hidden custom-scrollbar p-5 md:px-10 md:pt-6 md:pb-6 lg:px-14 lg:pt-14 lg:pb-0"
+          className="main-app-content custom-scrollbar"
           style={{ minHeight: 0 }}
         >
-          <div key={location.pathname} className="animate-entrance flex-1 flex flex-col min-h-0 max-w-[1720px] mx-auto w-full">
+          <div 
+            key={location.pathname} 
+            className="animate-entrance flex-1 flex flex-col min-h-0 mx-auto w-full"
+            style={{ maxWidth: 'var(--db-layout-max-width)' }}
+          >
             {children}
           </div>
         </main>

@@ -167,7 +167,7 @@ const SalaryDashboard = () => {
 
   return (
     <div
-      className={styles.root}
+      className={`${styles.root} ${styles.animateIn}`}
       style={{
         '--tab-left': `${tabLeftPct}%`,
         '--tab-width': `${tabWidthPct}%`

@@ -59,17 +59,16 @@ export const InfiniteGrid = ({
         overflowY: 'auto',
         overflowX: 'visible',
         WebkitOverflowScrolling: 'touch',
-        touchAction: 'pan-y',
-        position: 'relative'
+        position: 'relative',
       }}
     >
       <div className={clsx(styles.container, containerClassName)}>
         {items.map((item, index) => renderItem(item, index))}
       </div>
-      
+
       {/* Elemento observador para el infinite scroll */}
       <div ref={observerTarget} style={{ height: '10px', width: '100%' }}></div>
-      
+
       {isFetchingNextPage && (
         <div className={styles.bottomLoader} style={{ padding: '20px', display: 'flex', justifyContent: 'center' }}>
           <Loader2 className="animate-spin text-sky-500" size={28} />

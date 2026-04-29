@@ -10,6 +10,22 @@
     overflow: hidden;
 }
 
+@keyframes animateIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animateIn {
+    animation: animateIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .mainWrapper {
     display: flex;
     flex: 1;
@@ -87,7 +103,7 @@
 
 @media (max-width: 768px) {
     .mainContent {
-        overflow: hidden;
+        overflow: visible !important;
         padding: 0px 0px var(--app-pb-mobile) !important;
     }
 }
@@ -322,7 +338,7 @@
 
 .filterTab {
     padding: 6px 16px;
-    border-radius: 12px;
+    border-radius: 9999px;
     font-size: 13px;
     font-weight: 600;
     transition: all 0.2s ease;
@@ -380,7 +396,7 @@
     background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 12px;
+    border-radius: 9999px;
     color: #475569;
     font-size: 13px;
     font-weight: 600;
@@ -409,12 +425,11 @@
 /* ═══ Product Grid (floating, no container) ═══ */
 .scrollableGrid {
     flex: 1;
-    overflow-y: auto;
+    min-height: 0;
     overflow-x: hidden;
     padding: 0 0 20px;
     margin: 0;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
 }
 
 @media (max-width: 768px) {
@@ -664,7 +679,8 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
-    min-height: 2.4em; /* Ensure consistent spacing for 1 or 2 lines */
+    min-height: 2.4em;
+    /* Ensure consistent spacing for 1 or 2 lines */
     line-height: 1.2;
     text-align: center;
 }

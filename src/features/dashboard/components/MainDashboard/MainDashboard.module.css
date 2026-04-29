@@ -6,8 +6,7 @@
 }
 
 .container {
-    max-width: var(--db-layout-max-width);
-    margin: 0 auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     gap: 12px;

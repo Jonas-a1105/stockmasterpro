@@ -168,7 +168,7 @@ export const InventoryDashboard = () => {
   // SI ES PC Y EL USUARIO PREFIERE BENTO, USAR LA NUEVA ESTRUCTURA
   if (isDesktop && inventoryLayout === 'bento') {
     return (
-      <div className={`${styles.page} ${styles.pageEntry}`} style={{ padding: '24px', height: '100vh', overflow: 'hidden' }}>
+      <div className={`${styles.page} ${styles.animateIn}`} style={{ padding: '24px', height: '100vh', overflow: 'hidden' }}>
         <SyncIndicator isFetching={isFetching} hasData={products.length > 0} />
         <InventoryBento 
           products={products}
@@ -189,7 +189,7 @@ export const InventoryDashboard = () => {
   }
 
   return (
-    <div className={`${styles.page} ${styles.pageEntry}`}>
+    <div className={`${styles.page} ${styles.animateIn}`}>
       <SyncIndicator isFetching={isFetching} hasData={products.length > 0} />
 
       <div className={styles.mainContent}>

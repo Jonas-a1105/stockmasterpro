@@ -1,12 +1,11 @@
 /* ReportsDashboard styles - migrated from main.css */
 
 .rptPage {
-    max-width: var(--db-layout-max-width);
-    margin: 0 auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     height: 100%;
-    gap: 12px;
+    gap: var(--db-page-gap);
     font-family: var(--font-primary);
 }
 
@@ -725,16 +724,19 @@
 }
 
 /* Animation */
-@keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+@keyframes animateIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .animateIn {
-    animation-duration: 150ms;
-    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
-    animation-fill-mode: forwards;
-    animation-name: fadeIn;
+    animation: animateIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Status dot */

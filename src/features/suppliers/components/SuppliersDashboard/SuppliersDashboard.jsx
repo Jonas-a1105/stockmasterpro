@@ -141,7 +141,7 @@ export const SuppliersDashboard = () => {
                 <Download size={20} />
               </button>
               <button 
-                className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)} 
+                className={clsx(styles.iconActionBtn, (isFilterOpen || activeSupplierTab !== 'todos') && styles.activeAction)} 
                 title="Filtros"
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
               >

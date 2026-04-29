@@ -130,7 +130,7 @@ export const PurchasesDashboard = () => {
   };
 
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container} ${styles.animateIn}`}>
       {/* HEADER */}
       <header className={styles.header}>
         <div>

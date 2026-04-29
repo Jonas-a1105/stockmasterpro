@@ -1,8 +1,8 @@
 /* SupplierDetail styles */
 
 .container {
-    max-width: 80rem;
-    margin: 0 auto;
+    width: 100%;
+    max-width: var(--db-layout-max-width);
     animation: slideIn 0.3s ease;
 }
 

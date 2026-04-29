@@ -147,7 +147,7 @@ export const SettingsDashboard = () => {
   const fillString = pathString ? `${pathString} L 100 40 L 0 40 Z` : '';
 
   return (
-    <div className={styles.root}>
+    <div className={`${styles.root} ${styles.animateIn}`}>
       <div className={styles.container}>
         {/* --- PREMIUM HEADER --- */}
         <header className={styles.header}>

@@ -9,7 +9,7 @@
 
 .container {
     width: 100%;
-    max-width: var(--h-max-width, 1200px);
+    max-width: var(--db-layout-max-width);
     height: auto;
     min-height: 0;
     display: flex;

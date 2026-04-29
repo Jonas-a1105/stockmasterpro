@@ -299,7 +299,7 @@ export const SalesDashboard = () => {
   const [isSearchFocused, setIsSearchFocused] = useState(false);
 
   return (
-    <div className={styles.dbRoot}>
+    <div className={clsx(styles.dbRoot, styles.animateIn)}>
       <LoadingOverlay isLoading={productsLoading && !products.length} />
 
       <div className={styles.mainLayout}>

@@ -20,14 +20,28 @@
         display: block;
     }
 }
+@keyframes animateIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animateIn {
+    animation: animateIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
 .page {
-    max-width: var(--db-layout-max-width);
-    margin: 0 auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     height: 100%;
-    gap: var(--ftui-page-gap);
+    gap: var(--db-page-gap);
     font-family: var(--font-primary);
 }
 
@@ -607,7 +621,7 @@
         min-height: 0;
         display: flex;
         flex-direction: column;
-        overflow: hidden !important;
+        overflow: visible !important;
     }
 
     .folderHeader {
@@ -754,12 +768,11 @@
 /* ═══ Inventory Grid (Cards Layout) ═══ */
 .scrollableGrid {
     flex: 1;
-    overflow-y: auto;
+    min-height: 0;
     padding: 0 0 80px;
     margin: 0;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
 }
 
 .inventoryGrid {

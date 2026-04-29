@@ -402,9 +402,11 @@ h1,
         --db-kpi-muted: rgba(0, 0, 0, 0.3);
 
         /* Layout tokens */
-        --db-layout-padding: 24px;
+        --db-layout-padding: 20px;
         --db-layout-padding-md: 40px;
+        --db-layout-padding-lg: 56px;
         --db-layout-max-width: 1720px;
+        --db-page-gap: 24px;
 
         /* Bento grid */
         --db-grid-gap: 10px;
@@ -423,6 +425,27 @@ h1,
 .custom-scrollbar {
     overflow-y: auto;
     /* Only show scrollbar when content overflows */
+}
+
+.main-app-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: var(--db-layout-padding);
+}
+
+@media (min-width: 768px) {
+    .main-app-content {
+        padding: var(--db-layout-padding-md);
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-app-content {
+        padding: var(--db-layout-padding-lg);
+        padding-bottom: 0;
+    }
 }
 
 @layer components {
