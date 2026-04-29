@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Search, Trash2, User, CreditCard,
   ShoppingCart, Filter, Camera, X, DollarSign,
@@ -20,7 +21,7 @@ import { useProcessSaleMutation } from '../../services/useSales';
 import { useMobile } from '@/hooks/useMobile';
 import { ProductImage } from '@/features/inventory/components/ProductImage/ProductImage';
 import { BarcodeScannerModal } from '@/features/inventory/components/modals';
-import { InfiniteGrid } from '@/components/shared/InfiniteGrid/InfiniteGrid';
+import { SimpleGrid } from '@/components/shared/SimpleGrid/SimpleGrid';
 import styles from './SalesDashboard.module.css';
 import clsx from 'clsx';
 
@@ -94,13 +95,17 @@ const ProductCard = React.memo(({ product, cartItem, onAdd, t, bcvRate }) => {
 });
 
 export const SalesDashboard = () => {
-  const {
-    cart, addToCart,
-    updateCartQuantity, removeFromCart, clearCart,
-    salesActiveTab, setSalesActiveTab,
-    openConfirmModal, isMobileCartOpen, setMobileCartOpen,
-    systemSettings
-  } = useStore();
+  const cart = useStore(state => state.cart);
+  const addToCart = useStore(state => state.addToCart);
+  const updateCartQuantity = useStore(state => state.updateCartQuantity);
+  const removeFromCart = useStore(state => state.removeFromCart);
+  const clearCart = useStore(state => state.clearCart);
+  const salesActiveTab = useStore(state => state.salesActiveTab);
+  const setSalesActiveTab = useStore(state => state.setSalesActiveTab);
+  const openConfirmModal = useStore(state => state.openConfirmModal);
+  const isMobileCartOpen = useStore(state => state.isMobileCartOpen);
+  const setMobileCartOpen = useStore(state => state.setMobileCartOpen);
+  const systemSettings = useStore(state => state.systemSettings);
 
   const { t } = useTranslation();
   const notify = useNotify();
@@ -200,18 +205,20 @@ export const SalesDashboard = () => {
   };
 
   const CartContent = ({ isMobileView = false }) => (
-    <div className={styles.cartContainer}>
+    <div className={clsx(styles.cartContainer, isMobileView && styles.mobileCartInner)}>
       <div className={styles.sidebarHeader}>
         <h2 className={styles.sidebarTitle}>{t('sales.checkout.title')}</h2>
         <div className="flex gap-2">
           {isMobileView && (
-            <button className={styles.moreButton} onClick={() => setMobileCartOpen(false)}>
-              <X size={20} />
+            <button className={styles.mobileCloseBtn} onClick={() => setMobileCartOpen(false)}>
+              <X size={24} />
             </button>
           )}
-          <button className={styles.moreButton} onClick={clearCart}>
-            <Trash2 size={20} className={styles.clearCartIcon} />
-          </button>
+          {!isMobileView && (
+            <button className={styles.moreButton} onClick={clearCart}>
+              <Trash2 size={20} className={styles.clearCartIcon} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -361,40 +368,42 @@ export const SalesDashboard = () => {
             </div>
           )}
 
-          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <InfiniteGrid
-              items={products}
-              gridClassName={styles.scrollableGrid}
-              containerClassName={styles.productGrid}
-              renderItem={(product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                  cartItem={cart.find(i => i.id === product.id)}
-                  onAdd={handleAddToCart}
-                  t={t}
-                  bcvRate={bcvRate}
-                />
-              )}
-              hasNextPage={hasNextPage}
-              isFetchingNextPage={isFetchingNextPage}
-              fetchNextPage={fetchNextPage}
-              isLoading={productsLoading}
-            />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+              <SimpleGrid
+                items={products}
+                renderItem={(product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                    cartItem={cart.find(i => i.id === product.id)}
+                    onAdd={handleAddToCart}
+                    t={t}
+                    bcvRate={bcvRate}
+                  />
+                )}
+                isLoading={productsLoading}
+                isFetchingNextPage={isFetchingNextPage}
+              />
+            </div>
           </div>
         </main>
 
-        <aside className={styles.orderSidebar}>
-          <CartContent />
-        </aside>
+        {!isMobile && (
+          <aside className={styles.orderSidebar}>
+            <CartContent />
+          </aside>
+        )}
       </div>
 
-      {isMobileCartOpen && (
-        <div className={styles.mobileCartOverlay}>
-          <div className={styles.mobileCartContent}>
+      {isMobileCartOpen && createPortal(
+        <div className={styles.mobileCartOverlay} onClick={() => setMobileCartOpen(false)}>
+          <div className={styles.mobileCartContent} onClick={e => e.stopPropagation()}>
+            <div className={styles.mobileGrabHandle} />
             <CartContent isMobileView />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       <BarcodeScannerModal

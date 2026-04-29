@@ -9,22 +9,17 @@
     /* Fondo Metálico Premium de Alto Contraste */
     background:
         linear-gradient(165deg,
-            rgba(255, 255, 255, 0.99) 0%,
+            #ffffff 0%,
             rgba(241, 245, 249, 0.96) 35%,
             rgba(226, 232, 240, 0.93) 50%,
             rgba(241, 245, 249, 0.96) 65%,
-            rgba(255, 255, 255, 0.99) 100%) !important;
-
-    backdrop-filter: blur(30px) saturate(160%);
-    -webkit-backdrop-filter: blur(30px) saturate(160%);
-
+            #ffffff 100%) !important;
     /* Borde de Alto Contraste (Efecto 'Stroke' Metálico) */
     border: none !important;
     box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.08),
-        inset 0 0 20px rgba(255, 255, 255, 0.1) !important;
+        0 30px 70px #000000,
+        inset 0 0 20px #ffffff !important;
 
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
@@ -63,9 +58,9 @@ body {
 
 :root {
     --premium-shadow:
-        0 0 15px rgba(0, 0, 0, 0.03),
-        0 0 35px rgba(0, 0, 0, 0.05),
-        0 0 70px rgba(0, 0, 0, 0.06);
+        0 0 15px #000000,
+        0 0 35px #000000,
+        0 0 70px #000000;
 }
 
 /* Global Heading Standard - 34px / 300 weight */
@@ -95,8 +90,6 @@ h1,
 
     .main-island {
         box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
         background: var(--db-bg-base) !important;
         /* Use a solid-ish background from the tokens */
     }
@@ -145,17 +138,17 @@ h1,
     /* Background Design Tokens (Metallic Studio Contrast) */
     --db-bg-base: #e2e8f0;
     /* Base Gris Metálico Sólida */
-    --db-bg-warm-glow: rgba(255, 255, 255, 0.8);
+    --db-bg-warm-glow: #ffffff;
     /* Brillo de Superficie */
     --db-bg-warm-glow-alt: rgba(226, 232, 240, 0.4);
     /* Sombra Metálica */
-    --db-bg-cool-glow: rgba(255, 255, 255, 0.9);
+    --db-bg-cool-glow: #ffffff;
     /* Reflejo Superior */
     --db-bg-white-glow: rgba(255, 255, 255, 1);
     /* Foco de Luz Directa */
     /* Card system - More solid for contrast */
-    --db-card-bg: rgba(255, 255, 255, 0.85);
-    --db-card-border: rgba(255, 255, 255, 0.9);
+    --db-card-bg: #ffffff;
+    --db-card-border: #ffffff;
     /* Premium Shadow System (Synchronized with Dashboard Gold Standard) */
     --h-shadow-card: none;
     --h-shadow-card-single: none;
@@ -240,38 +233,38 @@ h1,
 
         /* Typography */
         --db-text-primary: #1a1a1a;
-        --db-text-secondary: rgba(0, 0, 0, 0.6);
-        --db-text-muted: rgba(0, 0, 0, 0.4);
-        --db-text-label: rgba(0, 0, 0, 0.5);
+        --db-text-secondary: #000000;
+        --db-text-muted: #000000;
+        --db-text-label: #000000;
 
         /* Modal specific */
-        --modal-backdrop: rgba(0, 0, 0, 0.1);
+        --modal-backdrop: #000000;
         --modal-backdrop-blur: 12px;
         --db-card-bg: #f2f2f2;
         --modal-content-bg: #f2f2f2;
         --modal-content-bg-start: #f2f2f2;
         --modal-content-blur: 0px;
         --modal-content-border: transparent;
-        --modal-header-border: rgba(0, 0, 0, 0.02);
+        --modal-header-border: #000000;
         --modal-footer-bg: #f2f2f2;
-        --modal-footer-border: rgba(0, 0, 0, 0.05);
+        --modal-footer-border: #000000;
         --modal-title-color: #1e293b;
         --modal-subtitle-color: var(--slate-500);
         --modal-close-btn-color: var(--slate-400);
-        --modal-close-btn-hover-bg: rgba(255, 255, 255, 0.5);
+        --modal-close-btn-hover-bg: #ffffff;
         --modal-close-btn-hover-color: var(--slate-700);
         --modal-icon-bg: var(--color-brand);
         --modal-glow-color: transparent;
         --modal-scrollbar-thumb: #e2e8f0;
         --modal-scrollbar-thumb-hover: #cbd5e1;
-        --modal-card-bg: rgba(255, 255, 255, 0.9);
+        --modal-card-bg: #ffffff;
         --brand-shadow: transparent;
 
         /* Form elements */
         --input-bg: #e5e5e5;
-        --input-border: rgba(0, 0, 0, 0.08);
+        --input-border: #000000;
         --input-focus-border: rgba(14, 165, 164, 0.5);
-        --input-focus-bg: rgba(0, 0, 0, 0.05);
+        --input-focus-bg: #000000;
         --input-color: var(--slate-700);
         --input-label-color: var(--slate-500);
 
@@ -279,13 +272,13 @@ h1,
         --accordion-border: #c8c8c8;
         --accordion-hover-bg: #cccccc;
         --accordion-hover-border: #b0b0b0;
-        --accordion-icon-bg: rgba(255, 255, 255, 0.4);
-        --accordion-icon-color: rgba(0, 0, 0, 0.6);
+        --accordion-icon-bg: #ffffff;
+        --accordion-icon-color: #000000;
         --accordion-expanded-icon-bg: rgba(14, 165, 164, 0.15);
         --accordion-expanded-icon-color: var(--color-brand);
 
         /* Toggle switch */
-        --toggle-bg: rgba(0, 0, 0, 0.1);
+        --toggle-bg: #000000;
         --toggle-active-bg: var(--color-brand);
         --toggle-border: transparent;
 
@@ -294,7 +287,7 @@ h1,
         --btn-primary-hover-bg: var(--color-brand-hover);
         --btn-success-bg: var(--db-color-success);
         --btn-ghost-bg: transparent;
-        --btn-outline-bg: rgba(0, 0, 0, 0.05);
+        --btn-outline-bg: #000000;
         --btn-ai-bg: rgba(251, 191, 36, 0.1);
 
         /* Summary card */
@@ -302,8 +295,8 @@ h1,
         --summary-border: rgba(14, 165, 164, 0.2);
 
         /* Image preview */
-        --image-preview-bg: rgba(0, 0, 0, 0.05);
-        --image-preview-border: rgba(0, 0, 0, 0.1);
+        --image-preview-bg: #000000;
+        --image-preview-border: #000000;
     }
 
     [data-theme="dark"] {
@@ -313,74 +306,73 @@ h1,
 
         /* Typography */
         --db-text-primary: #ffffff;
-        --db-text-secondary: rgba(255, 255, 255, 0.7);
-        --db-text-muted: rgba(255, 255, 255, 0.4);
-        --db-text-label: rgba(255, 255, 255, 0.5);
+        --db-text-secondary: #ffffff;
+        --db-text-muted: #ffffff;
+        --db-text-label: #ffffff;
 
         --db-card-bg: rgba(25, 28, 33, 0.65);
         --db-card-border: none;
 
         /* Modal specific */
-        --modal-backdrop: rgba(0, 0, 0, 0.7);
+        --modal-backdrop: #000000;
         --modal-backdrop-blur: 16px;
         --modal-content-bg: linear-gradient(145deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.8) 100%);
         --modal-content-bg-start: rgba(26, 26, 26, 0.8);
         --modal-content-border: transparent;
-        --modal-header-border: rgba(255, 255, 255, 0.04);
-        --modal-footer-bg: rgba(0, 0, 0, 0.2);
-        --modal-footer-border: rgba(255, 255, 255, 0.04);
+        --modal-header-border: #ffffff;
+        --modal-footer-bg: #000000;
+        --modal-footer-border: #ffffff;
         --modal-title-color: #ffffff;
-        --modal-subtitle-color: rgba(255, 255, 255, 0.5);
-        --modal-close-btn-color: rgba(255, 255, 255, 0.4);
-        --modal-close-btn-hover-bg: rgba(255, 255, 255, 0.1);
+        --modal-subtitle-color: #ffffff;
+        --modal-close-btn-color: #ffffff;
+        --modal-close-btn-hover-bg: #ffffff;
         --modal-close-btn-hover-color: #ffffff;
         --modal-icon-bg: rgba(59, 130, 246, 0.2);
         --modal-glow-color: rgba(59, 130, 246, 0.2);
-        --modal-scrollbar-thumb: rgba(255, 255, 255, 0.1);
-        --modal-scrollbar-thumb-hover: rgba(255, 255, 255, 0.2);
+        --modal-scrollbar-thumb: #ffffff;
+        --modal-scrollbar-thumb-hover: #ffffff;
         --modal-card-bg: rgba(59, 130, 246, 0.08);
 
         /* Form elements */
-        --input-bg: rgba(0, 0, 0, 0.2);
-        --input-border: rgba(255, 255, 255, 0.1);
+        --input-bg: #000000;
+        --input-border: #ffffff;
         --input-focus-border: rgba(59, 130, 246, 0.5);
-        --input-focus-bg: rgba(0, 0, 0, 0.3);
+        --input-focus-bg: #000000;
         --input-color: #ffffff;
-        --input-label-color: rgba(255, 255, 255, 0.7);
+        --input-label-color: #ffffff;
         --brand-shadow: transparent;
 
         /* Accordion */
-        --accordion-bg: rgba(255, 255, 255, 0.03);
-        --accordion-border: rgba(255, 255, 255, 0.04);
-        --accordion-hover-bg: rgba(255, 255, 255, 0.05);
-        --accordion-hover-border: rgba(255, 255, 255, 0.15);
-        --accordion-icon-bg: rgba(255, 255, 255, 0.08);
-        --accordion-icon-color: rgba(255, 255, 255, 0.7);
+        --accordion-bg: #ffffff;
+        --accordion-border: #ffffff;
+        --accordion-hover-bg: #ffffff;
+        --accordion-hover-border: #ffffff;
+        --accordion-icon-bg: #ffffff;
+        --accordion-icon-color: #ffffff;
         --accordion-expanded-icon-bg: rgba(59, 130, 246, 0.2);
         --accordion-expanded-icon-color: #60a5fa;
 
         /* Toggle switch */
-        --toggle-bg: rgba(255, 255, 255, 0.1);
+        --toggle-bg: #ffffff;
         --toggle-active-bg: #3b82f6;
-        --toggle-border: rgba(255, 255, 255, 0.05);
+        --toggle-border: #ffffff;
 
         /* Buttons */
         --btn-primary-bg: #3b82f6;
         --btn-primary-hover-bg: #2563eb;
         --btn-success-bg: #10b981;
         --btn-ghost-bg: transparent;
-        --btn-outline-bg: rgba(255, 255, 255, 0.05);
+        --btn-outline-bg: #ffffff;
         --btn-ai-bg: rgba(251, 191, 36, 0.15);
 
         /* Summary card */
-        --summary-bg: rgba(0, 0, 0, 0.2);
-        --summary-border: rgba(255, 255, 255, 0.05);
+        --summary-bg: #000000;
+        --summary-border: #ffffff;
 
         /* Image preview */
-        --image-preview-bg: rgba(0, 0, 0, 0.3);
-        --image-preview-border: rgba(255, 255, 255, 0.2);
+        --image-preview-bg: #000000;
+        --image-preview-border: #ffffff;
     }
-
 
     :root {
         /* Colors */
@@ -399,7 +391,7 @@ h1,
         --db-kpi-font-size: 48px;
         --db-kpi-font-weight: 300;
         --db-kpi-letter-spacing: -0.02em;
-        --db-kpi-muted: rgba(0, 0, 0, 0.3);
+        --db-kpi-muted: #000000;
 
         /* Layout tokens */
         --db-layout-padding: 20px;
@@ -500,9 +492,6 @@ h1,
         @keyframes wiggle {
 
             0%,
-            100% {
-                transform: rotate(-10deg);
-            }
 
             50% {
                 transform: rotate(10deg);
@@ -589,7 +578,7 @@ h1,
         --ftui-tab-px: 32px;
 
         /* ── Rows ── */
-        --ftui-row-hover: rgba(0, 0, 0, 0.02);
+        --ftui-row-hover: #000000;
         --ftui-row-gap: 6px;
         --ftui-row-py: 12px;
         --ftui-row-px: 16px;
@@ -605,7 +594,7 @@ h1,
         /* ── Checkbox ── */
         --ftui-check-size: 16px;
         --ftui-check-radius: 4px;
-        --ftui-check-border: rgba(0, 0, 0, 0.15);
+        --ftui-check-border: #000000;
         --ftui-check-active-bg: #1a1a1a;
 
         /* ── Avatar ── */
@@ -621,7 +610,7 @@ h1,
         /* ── Typography ── */
         --ftui-hdr-fs: 11px;
         --ftui-hdr-fw: 700;
-        --ftui-hdr-color: rgba(0, 0, 0, 0.4);
+        --ftui-hdr-color: #000000;
         --ftui-cell-name-fs: 13px;
         --ftui-cell-name-fw: 500;
         --ftui-cell-data-fs: 12px;
@@ -634,7 +623,7 @@ h1,
         --ftui-filter-fs: 12px;
 
         /* ── Borders ── */
-        --ftui-border-dashed: 2px dashed rgba(0, 0, 0, 0.08);
+        --ftui-border-dashed: 2px dashed #000000;
     }
 
     /* ── HEADING ── */
@@ -684,7 +673,7 @@ h1,
     .ftui-bar-label {
         font-size: var(--ftui-bar-fs);
         font-weight: var(--ftui-bar-fw);
-        color: var(--db-text-label, rgba(0, 0, 0, 0.5));
+        color: var(--db-text-label, #000000);
         margin-left: 4px;
         font-family: var(--font-primary);
         white-space: nowrap;
@@ -719,8 +708,8 @@ h1,
 
     .ftui-bar--hatch {
         background: transparent;
-        border: 1.5px dashed rgba(0, 0, 0, 0.2);
-        color: var(--db-text-label, rgba(0, 0, 0, 0.5));
+        border: 1.5px dashed #000000;
+        color: var(--db-text-label, #000000);
         position: relative;
         overflow: hidden;
     }
@@ -743,9 +732,9 @@ h1,
     }
 
     .ftui-bar--outline {
-        border: 1.5px solid rgba(0, 0, 0, 0.3);
+        border: 1.5px solid #000000;
         background: transparent;
-        color: var(--db-text-secondary, rgba(0, 0, 0, 0.6));
+        color: var(--db-text-secondary, #000000);
     }
 
     .ftui-pill {
@@ -760,7 +749,7 @@ h1,
         display: flex;
         align-items: center;
         gap: 8px;
-        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.06));
+        
         transition: background 0.2s,
             transform 0.15s;
         font-family: var(--font-primary);
@@ -768,7 +757,7 @@ h1,
     }
 
     .ftui-pill:hover {
-        background: rgba(0, 0, 0, 0.04);
+        background: #000000;
         transform: translateY(-1px);
     }
 
@@ -830,12 +819,12 @@ h1,
     }
 
     .ftui-status--pending {
-        color: var(--db-text-secondary, rgba(0, 0, 0, 0.6));
-        background: rgba(0, 0, 0, 0.06);
+        color: var(--db-text-secondary, #000000);
+        background: #000000;
     }
 
     .ftui-status--pending .ftui-status-dot {
-        background: rgba(0, 0, 0, 0.3);
+        background: #000000;
     }
 
     .ftui-status--danger {
@@ -846,7 +835,6 @@ h1,
     .ftui-status--danger .ftui-status-dot {
         background: #dc2626;
     }
-
 
     /* ===== CUSTOM SCROLLBAR ===== */
     ::-webkit-scrollbar {
@@ -876,7 +864,7 @@ h1,
     height: 100%;
     overflow: hidden;
     z-index: -2;
-    filter: blur(60px);
+    
     pointer-events: none;
 }
 
@@ -892,7 +880,7 @@ h1,
     top: -50%;
     left: -20%;
     opacity: 0.95;
-    animation: float-metal 20s infinite alternate ease-in-out;
+    
 }
 
 .spot-2 {
@@ -902,7 +890,7 @@ h1,
     bottom: -40%;
     right: -20%;
     opacity: 0.9;
-    animation: float-metal 25s infinite alternate-reverse ease-in-out;
+    
 }
 
 .spot-3 {
@@ -913,7 +901,7 @@ h1,
     left: -40%;
     opacity: 0.9;
     transform: rotate(-35deg);
-    animation: sweep-metal 12s infinite alternate ease-in-out;
+    
     border-radius: 100px;
 }
 
@@ -923,7 +911,7 @@ h1,
     background: #f8fafc;
     bottom: -20%;
     left: -20%;
-    animation: float-metal 18s infinite alternate ease-in-out;
+    
 }
 
 .metal-texture {
@@ -938,42 +926,14 @@ h1,
     pointer-events: none;
 }
 
-@keyframes float-metal {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-
-    100% {
-        transform: translate(3%, 3%) scale(1.05);
-    }
-}
-
-@keyframes sweep-metal {
-    0% {
-        transform: rotate(-35deg) translateY(-10%);
-    }
-
-    100% {
-        transform: rotate(-35deg) translateY(10%);
-    }
-}
-
 @keyframes wiggle {
-
-    0%,
-    100% {
-        transform: rotate(-10deg);
-    }
-
-    50% {
-        transform: rotate(10deg);
-    }
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
 }
 
 .animate-wiggle {
     animation: wiggle 1.5s ease-in-out infinite;
 }
-
 
 /* ==========================================================================
    MOBILE OPTIMIZATIONS - FIX SHADOW CLIPPING & BODY SCROLL
@@ -1016,9 +976,9 @@ h1,
         right: 0 !important;
         z-index: 1000 !important;
         width: 100% !important;
-        background: rgba(255, 255, 255, 0.8) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
+        background: #ffffff !important;
+        
+
     }
 
     [class*="MobileNavbar"] {
@@ -1113,3 +1073,4 @@ h1,
         overflow-x: hidden !important;
     }
 }
+

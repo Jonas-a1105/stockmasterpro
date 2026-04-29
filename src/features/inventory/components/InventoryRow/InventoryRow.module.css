@@ -1,224 +1,226 @@
 /* ==========================================================================
-   INVENTORY ROW - CSS MODULE
-   Migrated from main.css (FTUI Design System)
-   ========================================================================== */
+ INVENTORY ROW - CSS MODULE
+ Migrated from main.css (FTUI Design System)
+ ========================================================================== */
 
 .tr {
-    display: grid;
-    gap: 16px;
-    align-items: center;
-    padding: var(--ftui-row-py) var(--ftui-row-px);
-    border-radius: var(--ftui-radius-row);
-    transition: background-color 0.15s ease;
-    cursor: pointer;
+ display: grid;
+ gap: 16px;
+ align-items: center;
+ padding: var(--ftui-row-py) var(--ftui-row-px);
+ border-radius: var(--ftui-radius-row);
+ transition: background-color 0.15s ease;
+ cursor: pointer;
 }
 
 .tr:hover {
-    background-color: var(--ftui-row-hover);
+ background-color: var(--ftui-row-hover);
 }
 
 .trActive {
-    background-color: var(--ftui-accent) !important;
+ background-color: var(--ftui-accent) !important;
 }
 
 /* ── Grid Column Definitions (Specific to Inventory) ── */
 .gridInventory {
-    grid-template-columns: var(--ftui-check-size, 40px) 2fr 1fr 1fr 1fr 1fr;
-    gap: 16px;
+ grid-template-columns: var(--ftui-check-size, 40px) 2fr 1fr 1fr 1fr 1fr;
+ gap: 16px;
 }
 
 /* ── Checkbox ── */
 .checkbox {
-    width: var(--ftui-check-size);
-    height: var(--ftui-check-size);
-    border-radius: var(--ftui-check-radius);
-    border: 2px solid var(--ftui-check-border);
-    background: var(--ftui-surface);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.15s, border-color 0.15s;
-    cursor: pointer;
+ width: var(--ftui-check-size);
+ height: var(--ftui-check-size);
+ border-radius: var(--ftui-check-radius);
+ border: 2px solid var(--ftui-check-border);
+ background: var(--ftui-surface);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ transition: background 0.15s, border-color 0.15s;
+ cursor: pointer;
 }
 
 .checkboxChecked {
-    background: var(--ftui-check-active-bg);
-    border-color: transparent;
+ background: var(--ftui-check-active-bg);
+ border-color: transparent;
 }
 
 .checkboxChecked svg {
-    color: #ffffff;
+ color: #ffffff;
 }
 
 /* ── Avatar ── */
 .avatar {
-    width: var(--ftui-avatar-size);
-    height: var(--ftui-avatar-size);
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 13px;
-    font-family: var(--font-primary);
-    transition: background 0.15s;
-    background: #f1f5f9;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+ width: var(--ftui-avatar-size);
+ height: var(--ftui-avatar-size);
+ border-radius: 50%;
+ border: 1px solid #ffffff;
+ flex-shrink: 0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-weight: 700;
+ font-size: 13px;
+ font-family: var(--font-primary);
+ transition: background 0.15s;
+ background: #f1f5f9;
+ border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .avatarActive {
-    background: rgba(255, 255, 255, 0.6) !important;
-    border: none !important;
+ background: #ffffff !important;
+ border: none !important;
 }
 
 .avatarInner {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+ width: 100%;
+ height: 100%;
+ overflow: hidden;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 .productImg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
 }
 
 /* ── Cell Styles ── */
 .cellNameWrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
 }
 
 .cellMeta {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+ display: flex;
+ flex-direction: column;
+ min-width: 0;
 }
 
 .cellName {
-    font-size: var(--ftui-cell-name-fs);
-    font-weight: var(--ftui-cell-name-fw);
-    color: var(--db-text-primary, #1A1A1A);
-    font-family: var(--font-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+ font-size: var(--ftui-cell-name-fs);
+ font-weight: var(--ftui-cell-name-fw);
+ color: var(--db-text-primary, #1A1A1A);
+ font-family: var(--font-primary);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
 }
 
 .sku {
-    font-size: 10px;
-    font-weight: 700;
-    color: #94a3b8;
-    /* slate-400 */
-    text-transform: uppercase;
-    letter-spacing: -0.025em;
-    line-height: 1;
-    margin-top: 2px;
+ font-size: 10px;
+ font-weight: 700;
+ color: #94a3b8;
+ /* slate-400 */
+ text-transform: uppercase;
+ letter-spacing: -0.025em;
+ line-height: 1;
+ margin-top: 2px;
 }
 
 .cellData {
-    font-size: var(--ftui-cell-data-fs);
-    font-weight: var(--ftui-cell-data-fw);
-    color: var(--db-text-label, rgba(0, 0, 0, 0.5));
-    font-family: var(--font-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+ font-size: var(--ftui-cell-data-fs);
+ font-weight: var(--ftui-cell-data-fw);
+ color: var(--db-text-label, #1a1a1a);
+ font-family: var(--font-primary);
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
 }
 
 .cellDataActive {
-    color: rgba(26, 26, 26, 0.7);
-    font-weight: 700;
+ color: rgba(26, 26, 26, 0.7);
+ font-weight: 700;
 }
 
 .unit {
-    font-size: 10px;
-    opacity: 0.6;
-    margin-left: 4px;
+ font-size: 10px;
+ opacity: 0.6;
+ margin-left: 4px;
 }
 
 .priceCell {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
 }
 
 .priceMain {
-    font-size: var(--ftui-cell-data-fs);
-    font-weight: 700;
-    color: var(--db-text-primary, #1A1A1A);
+ font-size: var(--ftui-cell-data-fs);
+ font-weight: 700;
+ color: var(--db-text-primary, #1A1A1A);
 }
 
 .priceVES {
-    font-size: 10px;
-    color: #94a3b8;
-    /* slate-400 */
-    font-weight: 500;
+ font-size: 10px;
+ color: #94a3b8;
+ /* slate-400 */
+ font-weight: 500;
 }
 
 /* ── Status Pill ── */
 .statusPill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: var(--ftui-pill-py) var(--ftui-pill-px);
-    border-radius: var(--ftui-radius-pill);
-    font-size: var(--ftui-pill-fs);
-    font-weight: var(--ftui-pill-fw);
-    font-family: var(--font-primary);
-    white-space: nowrap;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: var(--ftui-pill-py) var(--ftui-pill-px);
+ border-radius: var(--ftui-radius-pill);
+ font-size: var(--ftui-pill-fs);
+ font-weight: var(--ftui-pill-fw);
+ font-family: var(--font-primary);
+ white-space: nowrap;
+ letter-spacing: 0.03em;
+ text-transform: uppercase;
 }
 
 .statusDot {
-    width: var(--ftui-dot-size);
-    height: var(--ftui-dot-size);
-    border-radius: 50%;
-    flex-shrink: 0;
+ width: var(--ftui-dot-size);
+ height: var(--ftui-dot-size);
+ border-radius: 50%;
+ flex-shrink: 0;
 }
 
 /* Status Variants */
 .statusSuccess {
-    color: var(--db-color-success, #10B981);
-    background: rgba(16, 185, 129, 0.1);
+ color: var(--db-color-success, #10B981);
+ background: rgba(16, 185, 129, 0.1);
 }
 
 .statusSuccess .statusDot {
-    background: var(--db-color-success, #10B981);
+ background: var(--db-color-success, #10B981);
 }
 
 .statusPending {
-    color: var(--db-text-secondary, rgba(0, 0, 0, 0.6));
-    background: rgba(0, 0, 0, 0.06);
+ color: var(--db-text-secondary, #1a1a1a);
+ background: rgba(0, 0, 0, 0.06);
 }
 
 .statusPending .statusDot {
-    background: rgba(0, 0, 0, 0.3);
+ background: #1a1a1a;
 }
 
 .statusDanger {
-    color: #dc2626;
-    background: rgba(220, 38, 38, 0.08);
+ color: #dc2626;
+ background: rgba(220, 38, 38, 0.08);
 }
 
 .statusDanger .statusDot {
-    background: #dc2626;
+ background: #dc2626;
 }
 
 .statusActiveRow {
-    background: rgba(255, 255, 255, 0.4);
-    color: var(--db-text-primary, #1A1A1A);
-    border: 1px solid rgba(0, 0, 0, 0.1);
+ background: #ffffff;
+ color: var(--db-text-primary, #1A1A1A);
+ border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .statusDotActive {
-    background: rgba(0, 0, 0, 0.4) !important;
+ background: #1a1a1a !important;
 }
+
+

@@ -1,111 +1,113 @@
 .skeleton {
-  background-color: rgba(148, 163, 184, 0.3);
-  border-radius: var(--radius-system-card, 25px);
-  animation: shimmer 1.5s ease-in-out infinite;
+ background-color: rgb(148, 163, 184);
+ border-radius: var(--radius-system-card, 25px);
+ animation: shimmer 1.5s ease-in-out infinite;
 }
 
 .dashboard {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  animation: fadeIn 0.5s ease;
+ display: flex;
+ flex-direction: column;
+ gap: 2rem;
+ animation: fadeIn 0.5s ease;
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
 }
 
 .headerContent {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
 }
 
 .headerTitle {
-  width: 6rem;
-  height: 1rem;
+ width: 6rem;
+ height: 1rem;
 }
 
 .headerSubtitle {
-  width: 12rem;
-  height: 2.5rem;
+ width: 12rem;
+ height: 2.5rem;
 }
 
 .headerButton {
-  width: 10rem;
-  height: 3rem;
-  border-radius: 9999px;
+ width: 10rem;
+ height: 3rem;
+ border-radius: 9999px;
 }
 
 .gridStats {
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  gap: 1.5rem;
+ display: grid;
+ grid-template-columns: repeat(1, 1fr);
+ gap: 1.5rem;
 }
 
 @media (min-width: 768px) {
-  .gridStats {
-    grid-template-columns: repeat(2, 1fr);
-  }
+ .gridStats {
+ grid-template-columns: repeat(2, 1fr);
+ }
 }
 
 @media (min-width: 1024px) {
-  .gridStats {
-    grid-template-columns: repeat(4, 1fr);
-  }
+ .gridStats {
+ grid-template-columns: repeat(4, 1fr);
+ }
 }
 
 .statCard {
-  height: 8rem;
+ height: 8rem;
 }
 
 .contentGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 2rem;
 }
 
 @media (min-width: 1024px) {
-  .contentGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+ .contentGrid {
+ grid-template-columns: repeat(3, 1fr);
+ }
 }
 
 .mainContent {
-  height: 25rem;
-  grid-column: span 2;
+ height: 25rem;
+ grid-column: span 2;
 }
 
 @media (max-width: 1023px) {
-  .mainContent {
-    grid-column: span 1;
-  }
+ .mainContent {
+ grid-column: span 1;
+ }
 }
 
 .sideContent {
-  height: 25rem;
+ height: 25rem;
 }
 
 @keyframes shimmer {
 
-  0%,
-  100% {
-    opacity: 1;
-  }
+ 0%,
+ 100% {
+ opacity: 1;
+ }
 
-  50% {
-    opacity: 0.5;
-  }
+ 50% {
+ opacity: 0.5;
+ }
 }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
+ from {
+ opacity: 0;
+ }
 
-  to {
-    opacity: 1;
-  }
+ to {
+ opacity: 1;
+ }
 }
+
+

@@ -6,9 +6,11 @@ import {
   LayoutDashboard, ClipboardList, Ship, RefreshCcw, AlertTriangle,
   ChevronsUpDown, Check, ExternalLink
 } from 'lucide-react';
-import { useStore } from '@/store/useStore.js';
 import { formatPrice, formatDateLong } from '@/utils/formatters.js';
 import { useReportsQuery } from '@/features/reports/services/useReports.js';
+import { useProductsQuery } from '@/features/inventory/services/useProducts.js';
+import { useSalesQuery } from '@/features/sales/services/useSales.js';
+import { usePurchasesQuery } from '@/features/purchases/services/usePurchases.js';
 import { Loader2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { SyncIndicator, LoadingOverlay } from '@/components/shared';
@@ -23,12 +25,21 @@ import styles from './ReportsDashboard.module.css';
 
 const ReportsDashboard = () => {
   const { t, i18n } = useTranslation();
-  const { purchases, sales, products } = useStore();
+  // Lazy load data via React Query
   const { data: reportData, isLoading, isFetching } = useReportsQuery();
+  const { data: productsData } = useProductsQuery({ limit: 1000 });
+  const { data: salesData } = useSalesQuery();
+  const { data: purchasesData } = usePurchasesQuery();
+
   const [timeRange, setTimeRange] = useState('6M');
   const [chartMode, setChartMode] = useState('ingresos');
   const [selectedMonth, setSelectedMonth] = useState('all');
   const [searchTerm, setSearchTerm] = useState('');
+
+  // Get data from queries
+  const products = productsData?.data || [];
+  const sales = salesData?.sales || salesData || [];
+  const purchases = purchasesData?.purchases || purchasesData || [];
 
   const MONTH_KEYS = useMemo(() => [
     'month_0', 'month_1', 'month_2', 'month_3', 'month_4', 'month_5',

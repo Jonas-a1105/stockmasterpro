@@ -1,996 +1,991 @@
 /* ProductDetail.module.css */
 .shell {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-primary);
+ width: 100%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-family: var(--font-primary);
 }
 
 .container {
-    width: 100%;
-    max-width: var(--db-layout-max-width);
-    height: auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
+ width: 100%;
+ max-width: var(--db-layout-max-width);
+ height: auto;
+ min-height: 0;
+ display: flex;
+ flex-direction: column;
 }
 
 .headerLayout {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--h-gap, 1.5rem);
-    padding: 1.5rem 0.25rem 0;
-    flex-shrink: 0;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: var(--h-gap, 1.5rem);
+ padding: 1.5rem 0.25rem 0;
+ flex-shrink: 0;
 }
 
 .bodyLayout {
-    display: flex;
-    gap: var(--h-gap, 1.5rem);
-    flex: 1;
-    overflow: visible;
-    min-height: 0;
-    align-items: flex-start;
+ display: flex;
+ gap: var(--h-gap, 1.5rem);
+ flex: 1;
+ overflow: visible;
+ min-height: 0;
+ align-items: flex-start;
 }
 
 .sidebarLayout {
-    width: var(--h-sidebar-w, 320px);
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    z-index: 10;
+ width: var(--h-sidebar-w, 320px);
+ flex-shrink: 0;
+ display: flex;
+ flex-direction: column;
+ z-index: 10;
 }
 
 .mainContent {
-    flex: 1;
-    height: auto;
-    min-height: auto;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(var(--db-card-blur, 40px));
-    border-radius: 2.5rem;
-    padding: var(--h-inner-padding, 2.5rem);
-    box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    overflow-y: auto;
-    display: flex;
-    gap: var(--h-gap, 1.5rem);
-    align-items: flex-start;
+ flex: 1;
+ height: auto;
+ min-height: auto;
+ background: #ffffff;
+ border-radius: 2.5rem;
+ padding: var(--h-inner-padding, 2.5rem);
+ box-shadow: none;
+ border: 1px solid #ffffff;
+ overflow-y: auto;
+ display: flex;
+ gap: var(--h-gap, 1.5rem);
+ align-items: flex-start;
 }
 
 .shadowUI {
-    box-shadow: none;
+ box-shadow: none;
 }
 
 /* --- Header --- */
 .title {
-    font-size: 34px;
-    color: #1f2937;
-    font-weight: 300;
-    letter-spacing: -0.025em;
+ font-size: 34px;
+ color: #1f2937;
+ font-weight: 300;
+ letter-spacing: -0.025em;
 }
 
 .controls {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
 }
 
 .searchWrapper {
-    position: relative;
-    width: 320px;
+ position: relative;
+ width: 320px;
 }
 
 .searchIcon {
-    width: 1rem;
-    height: 1rem;
-    position: absolute;
-    left: 1.25rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #9ca3af;
+ width: 1rem;
+ height: 1rem;
+ position: absolute;
+ left: 1.25rem;
+ top: 50%;
+ transform: translateY(-50%);
+ color: #9ca3af;
 }
 
 .searchInput {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(40px);
-    border-radius: 9999px;
-    padding: 0.875rem 1rem 0.875rem 2.75rem;
-    font-size: 13px;
-    outline: none;
-    color: #4b5563;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: none;
-    transition: all 0.2s ease;
+ width: 100%;
+ background: #ffffff;
+ border-radius: 9999px;
+ padding: 0.875rem 1rem 0.875rem 2.75rem;
+ font-size: 13px;
+ outline: none;
+ color: #4b5563;
+ border: 1px solid #ffffff;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .searchInput::placeholder {
-    color: #9ca3af;
+ color: #9ca3af;
 }
 
 .actionBtn {
-    width: 46px;
-    height: 46px;
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(40px);
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9ca3af;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: none;
-    transition: all 0.2s ease;
+ width: 46px;
+ height: 46px;
+ background: #ffffff;
+ border-radius: 9999px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ border: 1px solid #ffffff;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .actionBtn:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .exportBtn {
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(40px);
-    border-radius: 9999px;
-    padding: 0.875rem 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 13px;
-    font-weight: 500;
-    color: #374151;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: none;
-    transition: all 0.2s ease;
+ background: #ffffff;
+ border-radius: 9999px;
+ padding: 0.875rem 1.5rem;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ font-size: 13px;
+ font-weight: 500;
+ color: #374151;
+ border: 1px solid #ffffff;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .exportBtn:hover {
-    background: #ffffff;
+ background: #ffffff;
 }
 
 .exportIcon {
-    width: 1rem;
-    height: 1rem;
-    color: #4b5563;
+ width: 1rem;
+ height: 1rem;
+ color: #4b5563;
 }
 
 /* --- Sidebar Pagination --- */
 .sidebarFooter {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 1rem;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 0 1rem;
+ margin-top: 0.5rem;
+ margin-bottom: 1rem;
 }
 
 .pageBtn {
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(40px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9ca3af;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: none;
-    transition: all 0.2s ease;
+ width: 38px;
+ height: 38px;
+ border-radius: 9999px;
+ background: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ border: 1px solid #ffffff;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .pageBtn:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .pageBtnDark {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .pageBtnDark:hover {
-    color: #4b5563;
+ color: #4b5563;
 }
 
 .pagination {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-size: 12px;
-    color: #9ca3af;
-    font-weight: 500;
+ display: flex;
+ align-items: center;
+ gap: 0.375rem;
+ font-size: 12px;
+ color: #9ca3af;
+ font-weight: 500;
 }
 
 .pageNumber {
-    width: 1.75rem;
-    height: 1.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.2s ease;
+ width: 1.75rem;
+ height: 1.75rem;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transition: color 0.2s ease;
 }
 
 .pageNumber:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .pageNumberActive {
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 9999px;
-    background: #ffffff;
-    color: #1f2937;
-    border: 1px solid #ffffff;
-    box-shadow: none;
+ width: 1.75rem;
+ height: 1.75rem;
+ border-radius: 9999px;
+ background: #ffffff;
+ color: #1f2937;
+ border: 1px solid #ffffff;
+ box-shadow: none;
 }
 
 .ellipsis {
-    width: 1.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #d1d5db;
-    letter-spacing: 0.1em;
+ width: 1.25rem;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #d1d5db;
+ letter-spacing: 0.1em;
 }
 
 /* --- Main Content Left Column --- */
 .mainSubColLeft {
-    width: 240px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    flex-shrink: 0;
+ width: 240px;
+ display: flex;
+ flex-direction: column;
+ gap: 1.5rem;
+ flex-shrink: 0;
 }
 
 .productImg {
-    width: 100%;
-    height: 180px;
-    border-radius: 1.8rem;
-    object-fit: cover;
-    box-shadow: none;
-    background-color: #f8fafc;
+ width: 100%;
+ height: 180px;
+ border-radius: 1.8rem;
+ object-fit: cover;
+ box-shadow: none;
+ background-color: #f8fafc;
 }
 
 .accordionGroup {
-    display: flex;
-    flex-direction: column;
+ display: flex;
+ flex-direction: column;
 }
 
 .accordionItem {
-    border-bottom: 2px dotted #e5e7eb;
-    padding: 0.75rem 0;
-    cursor: pointer;
-    transition: color 0.2s ease;
+ border-bottom: 2px dotted #e5e7eb;
+ padding: 0.75rem 0;
+ cursor: pointer;
+ transition: color 0.2s ease;
 }
 
 .accordionItem:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .accordionHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: #6b7280;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ font-size: 12px;
+ color: #6b7280;
 }
 
 .accordionHeaderActive {
-    color: #1f2937;
-    font-weight: 500;
+ color: #1f2937;
+ font-weight: 500;
 }
 
 .accordionIcon {
-    width: 0.875rem;
-    height: 0.875rem;
-    color: #d1d5db;
-    transition: transform 0.2s ease;
+ width: 0.875rem;
+ height: 0.875rem;
+ color: #d1d5db;
+ transition: transform 0.2s ease;
 }
 
 .accordionIconActive {
-    transform: rotate(180deg);
+ transform: rotate(180deg);
 }
 
 .accordionContent {
-    padding: 0.75rem 0 1rem;
-    font-size: 11px;
-    color: #6b7280;
-    font-weight: 300;
+ padding: 0.75rem 0 1rem;
+ font-size: 11px;
+ color: #6b7280;
+ font-weight: 300;
 }
 
 .accordionContent b {
-    font-weight: 500;
-    color: #1f2937;
+ font-weight: 500;
+ color: #1f2937;
 }
 
 .eduItem {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 0.75rem;
+ display: flex;
+ gap: 0.75rem;
+ margin-top: 0.75rem;
 }
 
 .eduIcon {
-    width: 34px;
-    height: 34px;
-    background: #1e3a8a;
-    border-radius: 9999px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffffff;
-    font-family: serif;
-    font-style: italic;
-    font-size: 15px;
-    box-shadow: none;
-    flex-shrink: 0;
-    margin-top: 0.125rem;
+ width: 34px;
+ height: 34px;
+ background: #1e3a8a;
+ border-radius: 9999px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #ffffff;
+ font-family: serif;
+ font-style: italic;
+ font-size: 15px;
+ box-shadow: none;
+ flex-shrink: 0;
+ margin-top: 0.125rem;
 }
 
 .eduTitle {
-    font-size: 11px;
-    font-weight: 500;
-    color: #1f2937;
+ font-size: 11px;
+ font-weight: 500;
+ color: #1f2937;
 }
 
 .eduDegree {
-    font-size: 10px;
-    color: #6b7280;
-    margin-top: 0.125rem;
+ font-size: 10px;
+ color: #6b7280;
+ margin-top: 0.125rem;
 }
 
 .eduDate {
-    font-size: 9px;
-    color: #9ca3af;
-    margin-top: 0.25rem;
-    font-weight: 300;
+ font-size: 9px;
+ color: #9ca3af;
+ margin-top: 0.25rem;
+ font-weight: 300;
 }
 
 .matchCard {
-    background: #fce260;
-    border-radius: 1.5rem;
-    padding: 1.25rem;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 120px;
+ background: #fce260;
+ border-radius: 1.5rem;
+ padding: 1.25rem;
+ position: relative;
+ overflow: hidden;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ height: 120px;
 }
 
 .matchTitle {
-    font-size: 12px;
-    font-weight: 500;
-    color: #1f2937;
+ font-size: 12px;
+ font-weight: 500;
+ color: #1f2937;
 }
 
 .matchChart {
-    position: absolute;
-    inset: 0 0 3rem 0;
-    height: 3.5rem;
-    width: 100%;
+ position: absolute;
+ inset: 0 0 3rem 0;
+ height: 3.5rem;
+ width: 100%;
 }
 
 .matchChartSvg {
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+ width: 100%;
+ height: 100%;
+ overflow: visible;
 }
 
 .matchValueWrap {
-    display: flex;
-    align-items: baseline;
-    gap: 0.25rem;
-    position: relative;
-    z-index: 10;
+ display: flex;
+ align-items: baseline;
+ gap: 0.25rem;
+ position: relative;
+ z-index: 10;
 }
 
 .matchValue {
-    font-size: 38px;
-    font-weight: 500;
-    color: #1f2937;
-    letter-spacing: -0.025em;
-    line-height: 1;
+ font-size: 38px;
+ font-weight: 500;
+ color: #1f2937;
+ letter-spacing: -0.025em;
+ line-height: 1;
 }
 
 .matchLabel {
-    font-size: 10px;
-    color: #374151;
-    font-weight: 500;
+ font-size: 10px;
+ color: #374151;
+ font-weight: 500;
 }
 
 /* --- Main Content Right Column --- */
 .mainSubColRight {
-    flex: none;
-    display: flex;
-    flex-direction: column;
-    min-width: 350px;
-    gap: 1.25rem;
+ flex: none;
+ display: flex;
+ flex-direction: column;
+ min-width: 350px;
+ gap: 1.25rem;
 }
 
 .infoSection {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
 }
 
 .infoContent {
-    flex: 1;
-    padding-right: 1.5rem;
+ flex: 1;
+ padding-right: 1.5rem;
 }
 
 .productName {
-    font-size: 30px;
-    font-weight: 500;
-    color: #1f2937;
-    line-height: 1.25;
+ font-size: 30px;
+ font-weight: 500;
+ color: #1f2937;
+ line-height: 1.25;
 }
 
 .productSku {
-    font-size: 13px;
-    color: #9ca3af;
-    margin-top: 0.125rem;
-    font-weight: 300;
+ font-size: 13px;
+ color: #9ca3af;
+ margin-top: 0.125rem;
+ font-weight: 300;
 }
 
 .tagGroup {
-    display: flex;
-    gap: 0.625rem;
-    margin-top: 1.25rem;
+ display: flex;
+ gap: 0.625rem;
+ margin-top: 1.25rem;
 }
 
 .tag {
-    padding: 0.375rem 0.75rem;
-    border-radius: 9999px;
-    font-size: 10px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
+ padding: 0.375rem 0.75rem;
+ border-radius: 9999px;
+ font-size: 10px;
+ font-weight: 500;
+ display: flex;
+ align-items: center;
+ gap: 0.375rem;
 }
 
 .tagPurple {
-    background: #f8f4ff;
-    color: #8b5cf6;
-    border: 1px solid rgba(139, 92, 246, 0.1);
+ background: #f8f4ff;
+ color: #8b5cf6;
+ border: 1px solid rgba(139, 92, 246, 0.1);
 }
 
 .tagAmber {
-    background: #fffbeb;
-    color: #d97706;
-    border: 1px solid rgba(217, 119, 6, 0.1);
+ background: #fffbeb;
+ color: #d97706;
+ border: 1px solid rgba(217, 119, 6, 0.1);
 }
 
 .tagBlue {
-    background: #eff6ff;
-    color: #0369a1;
-    border: 1px solid rgba(3, 105, 161, 0.1);
+ background: #eff6ff;
+ color: #0369a1;
+ border: 1px solid rgba(3, 105, 161, 0.1);
 }
 
 .tagIconC {
-    width: 0.75rem;
-    height: 0.75rem;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1;
+ width: 0.75rem;
+ height: 0.75rem;
+ font-size: 10px;
+ font-weight: 700;
+ line-height: 1;
 }
 
 .tagIconDiamond {
-    width: 0.625rem;
-    height: 0.625rem;
-    border-radius: 2px;
-    background: #fde68a;
-    transform: rotate(45deg);
-    display: inline-block;
+ width: 0.625rem;
+ height: 0.625rem;
+ border-radius: 2px;
+ background: #fde68a;
+ transform: rotate(45deg);
+ display: inline-block;
 }
 
 .tagIconSt {
-    width: 0.875rem;
-    height: 0.875rem;
-    border-radius: 0.125rem;
-    background: #0ea5e9;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 7px;
-    font-weight: 700;
+ width: 0.875rem;
+ height: 0.875rem;
+ border-radius: 0.125rem;
+ background: #0ea5e9;
+ color: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 7px;
+ font-weight: 700;
 }
 
 .productDesc {
-    font-size: 11px;
-    color: #6b7280;
-    margin-top: 1.25rem;
-    line-height: 1.6;
-    font-weight: 300;
+ font-size: 11px;
+ color: #6b7280;
+ margin-top: 1.25rem;
+ line-height: 1.6;
+ font-weight: 300;
 }
 
 .priceList {
-    font-size: 11px;
-    color: #6b7280;
-    margin-top: 0.5rem;
-    padding-left: 1rem;
-    list-style-type: disc;
-    font-weight: 300;
+ font-size: 11px;
+ color: #6b7280;
+ margin-top: 0.5rem;
+ padding-left: 1rem;
+ list-style-type: disc;
+ font-weight: 300;
 }
 
 .priceItem {
-    margin-bottom: 0.25rem;
+ margin-bottom: 0.25rem;
 }
 
 .priceItem strong {
-    color: #374151;
-    font-weight: 500;
+ color: #374151;
+ font-weight: 500;
 }
 
 .scoreSection {
-    width: 8rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
+ width: 8rem;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ flex-shrink: 0;
 }
 
 .scoreActions {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
-    align-self: flex-end;
+ display: flex;
+ gap: 0.5rem;
+ margin-bottom: 0.5rem;
+ align-self: flex-end;
 }
 
 .scoreActionBtn {
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9ca3af;
-    box-shadow: none;
-    transition: all 0.2s ease;
+ width: 38px;
+ height: 38px;
+ border-radius: 9999px;
+ background: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .scoreActionBtn:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 /* --- Statistics Card --- */
 .statsCard {
-    background: #ffffff;
-    border-radius: 1.5rem;
-    padding: 1.25rem;
-    border: 1px solid rgba(243, 244, 246, 0.8);
-    box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    height: 170px;
+ background: #ffffff;
+ border-radius: 1.5rem;
+ padding: 1.25rem;
+ border: 1px solid rgba(243, 244, 246, 0.8);
+ box-shadow: none;
+ display: flex;
+ flex-direction: column;
+ height: 170px;
 }
 
 .statsHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 1rem;
 }
 
 .statsTitle {
-    font-size: 13px;
-    font-weight: 500;
-    color: #1f2937;
+ font-size: 13px;
+ font-weight: 500;
+ color: #1f2937;
 }
 
 .statsLegend {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-size: 10px;
-    color: #9ca3af;
-    font-weight: 500;
+ display: flex;
+ align-items: center;
+ gap: 1rem;
+ font-size: 10px;
+ color: #9ca3af;
+ font-weight: 500;
 }
 
 .legendItem {
-    display: flex;
-    align-items: center;
-    gap: 0.375rem;
+ display: flex;
+ align-items: center;
+ gap: 0.375rem;
 }
 
 .legendDot {
-    width: 0.375rem;
-    height: 0.375rem;
-    border-radius: 9999px;
+ width: 0.375rem;
+ height: 0.375rem;
+ border-radius: 9999px;
 }
 
 .dotYellow {
-    background-color: #fce260;
+ background-color: #fce260;
 }
 
 .dotGrey {
-    background-color: #d1d5db;
+ background-color: #d1d5db;
 }
 
 .statsContent {
-    display: flex;
-    flex: 1;
-    width: 100%;
-    position: relative;
+ display: flex;
+ flex: 1;
+ width: 100%;
+ position: relative;
 }
 
 .statsYAxis {
-    width: 1.75rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    font-size: 9px;
-    color: #9ca3af;
-    padding-bottom: 1.25rem;
-    padding-top: 0.25rem;
+ width: 1.75rem;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ font-size: 9px;
+ color: #9ca3af;
+ padding-bottom: 1.25rem;
+ padding-top: 0.25rem;
 }
 
 .statsChartArea {
-    flex: 1;
-    position: relative;
-    margin-left: 0.25rem;
+ flex: 1;
+ position: relative;
+ margin-left: 0.25rem;
 }
 
 .statsSvg {
-    width: 100%;
-    height: calc(100% - 20px);
-    overflow: visible;
+ width: 100%;
+ height: calc(100% - 20px);
+ overflow: visible;
 }
 
 .tooltip {
-    position: absolute;
-    background: #2d2d2d;
-    color: #ffffff;
-    font-size: 9px;
-    padding: 0.375rem 0.75rem;
-    border-radius: 9999px;
-    white-space: nowrap;
-    box-shadow: none;
-    font-weight: 500;
+ position: absolute;
+ background: #2d2d2d;
+ color: #ffffff;
+ font-size: 9px;
+ padding: 0.375rem 0.75rem;
+ border-radius: 9999px;
+ white-space: nowrap;
+ box-shadow: none;
+ font-weight: 500;
 }
 
 .tooltipArrow {
-    position: absolute;
-    width: 0.5rem;
-    height: 0.5rem;
-    background: #2d2d2d;
-    transform: rotate(45deg);
-    bottom: -0.125rem;
-    left: 50%;
-    transform: translateX(-50%) rotate(45deg);
+ position: absolute;
+ width: 0.5rem;
+ height: 0.5rem;
+ background: #2d2d2d;
+ transform: rotate(45deg);
+ bottom: -0.125rem;
+ left: 50%;
+ transform: translateX(-50%) rotate(45deg);
 }
 
 .statsXAxis {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    font-size: 9px;
-    color: #9ca3af;
-    padding-right: 0.25rem;
+ position: absolute;
+ bottom: 0;
+ width: 100%;
+ display: flex;
+ justify-content: space-between;
+ font-size: 9px;
+ color: #9ca3af;
+ padding-right: 0.25rem;
 }
 
 .xAxisLabelActive {
-    color: #1f2937;
-    font-weight: 700;
-    position: relative;
-    top: -0.125rem;
+ color: #1f2937;
+ font-weight: 700;
+ position: relative;
+ top: -0.125rem;
 }
 
 /* --- Helpers --- */
 .flexCol {
-    display: flex;
-    flex-direction: column;
+ display: flex;
+ flex-direction: column;
 }
 
 .flexCenter {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 .flexBetween {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
 }
 
-
 .shadowCard {
-    box-shadow: none;
+ box-shadow: none;
 }
 
 .scoreChartContainer {
-    position: relative;
-    width: 110px;
-    height: 110px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+ position: relative;
+ width: 110px;
+ height: 110px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 .scoreChartSvg {
-    transform: rotate(-90deg);
-    width: 100%;
-    height: 100%;
+ transform: rotate(-90deg);
+ width: 100%;
+ height: 100%;
 }
 
 .chartSegment {
-    fill: none;
-    stroke-width: 3.5;
-    stroke-linecap: round;
-    transition: all 0.5s ease;
+ fill: none;
+ stroke-width: 3.5;
+ stroke-linecap: round;
+ transition: all 0.5s ease;
 }
 
 .chartSegmentYellow {
-    stroke: var(--h-bar-yellow, #FBE269);
+ stroke: var(--h-bar-yellow, #FBE269);
 }
 
 .chartSegmentGrey {
-    stroke: #E5E7EB;
+ stroke: #E5E7EB;
 }
 
 .scoreContent {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
+ position: absolute;
+ inset: 0;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ z-index: 10;
 }
 
 .scoreValue {
-    font-size: 32px;
-    font-weight: 200;
-    color: #1a1a1a;
-    line-height: 1;
-    font-family: 'Inter', sans-serif;
+ font-size: 32px;
+ font-weight: 200;
+ color: #1a1a1a;
+ line-height: 1;
+ font-family: 'Inter', sans-serif;
 }
 
 .scoreLabel {
-    font-size: 10px;
-    color: #9CA3AF;
-    margin-top: 4px;
-    font-weight: 400;
-    text-transform: capitalize;
+ font-size: 10px;
+ color: #9CA3AF;
+ margin-top: 4px;
+ font-weight: 400;
+ text-transform: capitalize;
 }
 
 .segmentedBarWrapper {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    gap: 8px;
+ display: flex;
+ flex-direction: column;
+ width: 100%;
+ gap: 8px;
 }
 
 .barLabels {
-    display: flex;
-    width: 100%;
-    color: var(--h-bar-text-light, #C0C0C0);
-    font-size: 11px;
-    font-weight: 300;
+ display: flex;
+ width: 100%;
+ color: var(--h-bar-text-light, #C0C0C0);
+ font-size: 11px;
+ font-weight: 300;
 }
 
 .barMain {
-    display: flex;
-    width: 100%;
-    height: var(--h-bar-height, 36px);
-    background: transparent;
-    border: none;
-    padding: 0px;
-    gap: 6px;
-    position: relative;
-    align-items: center;
+ display: flex;
+ width: 100%;
+ height: var(--h-bar-height, 36px);
+ background: transparent;
+ border: none;
+ padding: 0px;
+ gap: 6px;
+ position: relative;
+ align-items: center;
 }
 
 .barSegment {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    padding: 0 16px;
-    font-size: var(--h-bar-font-size, 10px);
-    font-weight: 500;
-    position: relative;
-    border-radius: var(--h-bar-radius, 9991px);
-    transition: all 0.2s ease;
-    overflow: hidden;
+ height: 100%;
+ display: flex;
+ align-items: center;
+ padding: 0 16px;
+ font-size: var(--h-bar-font-size, 10px);
+ font-weight: 500;
+ position: relative;
+ border-radius: var(--h-bar-radius, 9991px);
+ transition: all 0.2s ease;
+ overflow: hidden;
 }
 
 .barSegmentYellow {
-    background-color: var(--h-bar-yellow, #FBE269);
-    color: #1a1a1a;
-    font-weight: 600;
+ background-color: var(--h-bar-yellow, #FBE269);
+ color: #1a1a1a;
+ font-weight: 600;
 }
 
 .barSegmentBlack {
-    background-color: var(--h-bar-black, #2A2A2A);
-    color: white;
+ background-color: var(--h-bar-black, #2A2A2A);
+ color: white;
 }
 
 .barSegmentGrey {
-    background-color: var(--h-bar-grey, #CACACA);
-    color: white;
+ background-color: var(--h-bar-grey, #CACACA);
+ color: white;
 }
 
 .barSegmentStriped {
-    background-color: white;
+ background-color: white;
 }
 
 .stripeOverlay {
-    position: absolute;
-    inset: 0;
-    opacity: 0.15;
-    background-image: linear-gradient(45deg,
-            #000 25%,
-            transparent 25%,
-            transparent 50%,
-            #000 50%,
-            #000 75%,
-            transparent 75%,
-            transparent);
-    background-size: 10px 10px;
+ position: absolute;
+ inset: 0;
+ opacity: 0.15;
+ background-image: linear-gradient(45deg,
+ #000 25%,
+ transparent 25%,
+ transparent 50%,
+ #000 50%,
+ #000 75%,
+ transparent 75%,
+ transparent);
+ background-size: 10px 10px;
 }
 
 .noScrollbar {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+ scrollbar-width: none;
+ -ms-overflow-style: none;
 }
 
 .noScrollbar::-webkit-scrollbar {
-    display: none;
+ display: none;
 }
 
 .movementList {
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    padding: 1rem 1rem 3rem 1rem;
-    flex: 1;
-    gap: var(--h-card-gap, 1rem);
-    margin: 0 -16px;
+ display: flex;
+ flex-direction: column;
+ overflow-y: auto;
+ padding: 1rem 1rem 3rem 1rem;
+ flex: 1;
+ gap: var(--h-card-gap, 1rem);
+ margin: 0 -16px;
 }
 
 .movementCard {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(40px);
-    border-radius: 1.8rem;
-    padding: 1.25rem;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+ background: #ffffff;
+ border-radius: 1.8rem;
+ padding: 1.25rem;
+ border: 1px solid #ffffff;
 }
 
 .movementHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
 }
 
 .userProfile {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+ display: flex;
+ align-items: center;
+ gap: 0.75rem;
 }
 
 .avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 9999px;
-    object-fit: cover;
-    box-shadow: none;
-    background-color: #f1f5f9;
+ width: 40px;
+ height: 40px;
+ border-radius: 9999px;
+ object-fit: cover;
+ box-shadow: none;
+ background-color: #f1f5f9;
 }
 
 .userName {
-    font-size: 13px;
-    font-weight: 500;
-    color: #1f2937;
-    line-height: 1.25;
+ font-size: 13px;
+ font-weight: 500;
+ color: #1f2937;
+ line-height: 1.25;
 }
 
 .userRole {
-    font-size: 10px;
-    color: #9ca3af;
-    margin-top: 0.125rem;
-    text-transform: capitalize;
+ font-size: 10px;
+ color: #9ca3af;
+ margin-top: 0.125rem;
+ text-transform: capitalize;
 }
 
 .cardActionBtn {
-    width: 34px;
-    height: 34px;
-    border-radius: 9999px;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9ca3af;
-    box-shadow: none;
-    transition: all 0.2s ease;
+ width: 34px;
+ height: 34px;
+ border-radius: 9999px;
+ background: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .cardActionBtn:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .movementFooter {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: 1rem;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ margin-top: 1rem;
 }
 
 .matchRateWrap {
-    width: 55%;
+ width: 55%;
 }
 
 .matchRateLabel {
-    font-size: 10px;
-    color: #6b7280;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
+ font-size: 10px;
+ color: #6b7280;
+ margin-bottom: 0.5rem;
+ font-weight: 500;
 }
 
 .matchRateBar {
-    display: flex;
-    align-items: center;
-    width: 100%;
+ display: flex;
+ align-items: center;
+ width: 100%;
 }
 
 .matchRateProgress {
-    height: 5px;
-    border-radius: 9999px;
+ height: 5px;
+ border-radius: 9999px;
 }
 
 .matchRateDotted {
-    flex: 1;
-    border-bottom: 2.5px dotted #d1d5db;
-    margin-left: 0.25rem;
+ flex: 1;
+ border-bottom: 2.5px dotted #d1d5db;
+ margin-left: 0.25rem;
 }
 
 .cardActions {
-    display: flex;
-    gap: 0.5rem;
+ display: flex;
+ gap: 0.5rem;
 }
 
 .miniActionBtn {
-    width: 32px;
-    height: 32px;
-    border-radius: 9999px;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #9ca3af;
-    box-shadow: none;
-    transition: all 0.2s ease;
+ width: 32px;
+ height: 32px;
+ border-radius: 9999px;
+ background: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #9ca3af;
+ box-shadow: none;
+ transition: all 0.2s ease;
 }
 
 .miniActionBtn:hover {
-    color: #1f2937;
+ color: #1f2937;
 }
 
 .rotate180 {
-    transform: rotate(180deg);
+ transform: rotate(180deg);
 }
 
 .loading {
-    height: 100vh;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.25rem;
-    color: #9ca3af;
-    font-weight: 300;
+ height: 100vh;
+ width: 100%;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 1.25rem;
+ color: #9ca3af;
+ font-weight: 300;
 }
 
 @media (max-width: 768px) {
-    .shell,
-    .container,
-    .mainContent {
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-    }
+
+ .shell,
+ .container,
+ .mainContent {
+ padding: 0 !important;
+ margin: 0 !important;
+ width: 100% !important;
+ max-width: 100% !important;
+ }
 }
+
 

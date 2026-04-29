@@ -1,762 +1,763 @@
 /* ReportsDashboard styles - migrated from main.css */
 
 .rptPage {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    gap: var(--db-page-gap);
-    font-family: var(--font-primary);
+ width: 100%;
+ display: flex;
+ flex-direction: column;
+ height: 100%;
+ gap: var(--db-page-gap);
+ font-family: var(--font-primary);
 }
 
 .rptKpiRow {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    flex-shrink: 0;
+ display: flex;
+ align-items: baseline;
+ gap: 16px;
+ flex-shrink: 0;
 }
 
 .rptKpiCounter {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 2px;
 }
 
 .rptKpiValue {
-    font-size: 36px;
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    color: #1A1A1A;
-    line-height: 1;
+ font-size: 36px;
+ font-weight: 300;
+ letter-spacing: -0.03em;
+ color: #1A1A1A;
+ line-height: 1;
 }
 
 .rptKpiLabel {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: rgba(0, 0, 0, 0.4);
+ font-size: 10px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.06em;
+ color: #1a1a1a;
 }
 
 @media (max-width: 768px) {
-    .rptPage {
-        width: 100%;
-        max-width: 100%;
-        gap: 24px;
-        min-height: 100%;
-        display: flex;
-        flex-direction: column;
-    }
+ .rptPage {
+ width: 100%;
+ max-width: 100%;
+ gap: 24px;
+ min-height: 100%;
+ display: flex;
+ flex-direction: column;
+ }
 
-    .rptPage::-webkit-scrollbar {
-        display: none;
-    }
+ .rptPage::-webkit-scrollbar {
+ display: none;
+ }
 
-    .rptKpiRow {
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 0 !important;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
+ .rptKpiRow {
+ width: 100%;
+ justify-content: space-between;
+ gap: 8px;
+ padding: 0 !important;
+ overflow-x: auto;
+ -webkit-overflow-scrolling: touch;
+ }
 
-    .rptKpiValue {
-        font-size: 28px;
-    }
+ .rptKpiValue {
+ font-size: 28px;
+ }
 
-    .rptKpiCounter {
-        flex-shrink: 0;
-    }
+ .rptKpiCounter {
+ flex-shrink: 0;
+ }
 }
 
 .rptBento {
-    display: grid;
-    grid-template-columns: 260px 1fr 260px;
-    grid-template-rows: auto auto auto;
-    gap: 10px;
-    position: relative;
-    margin-bottom: 24px;
+ display: grid;
+ grid-template-columns: 260px 1fr 260px;
+ grid-template-rows: auto auto auto;
+ gap: 10px;
+ position: relative;
+ margin-bottom: 24px;
 }
 
 @media (max-width: 1200px) {
-    .rptBento {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: auto;
-    }
+ .rptBento {
+ grid-template-columns: 1fr 1fr;
+ grid-template-rows: auto;
+ }
 }
 
 @media (max-width: 768px) {
-    .rptBento {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-        gap: 16px;
-    }
+ .rptBento {
+ grid-template-columns: 1fr;
+ grid-template-rows: auto;
+ gap: 16px;
+ }
 
-    .rptCard {
-        grid-column: auto !important;
-        grid-row: auto !important;
-        min-height: auto !important;
-    }
+ .rptCard {
+ grid-column: auto !important;
+ grid-row: auto !important;
+ min-height: auto !important;
+ }
 
-    .rptCardSchedule { order: 1; }
-    .rptCardHealth { order: 2; }
-    .rptCardTable { order: 3; }
-    .rptCardChart { order: 4; min-height: 350px !important; }
-    .rptCardDonut { order: 5; }
-    .rptCardActions { order: 6; }
+ .rptCardSchedule { order: 1; }
+ .rptCardHealth { order: 2; }
+ .rptCardTable { order: 3; }
+ .rptCardChart { order: 4; min-height: 350px !important; }
+ .rptCardDonut { order: 5; }
+ .rptCardActions { order: 6; }
 }
 
 .rptCard {
-    background: white;
-    border-radius: 24px;
-    padding: 24px;
-    box-shadow: none;
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
+ background: white;
+ border-radius: 24px;
+ padding: 24px;
+ box-shadow: none;
+ display: flex;
+ flex-direction: column;
+ position: relative;
+ overflow: hidden;
+ transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .rptCard:hover {
-    box-shadow: none;
+ box-shadow: none;
 }
 
 .rptCardHead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 16px;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 12px;
+ margin-bottom: 16px;
 }
 
 .rptCardTitle {
-    font-size: 14px;
-    font-weight: 700;
-    color: #1A1A1A;
+ font-size: 14px;
+ font-weight: 700;
+ color: #1A1A1A;
 }
 
 .rptCardIconBtn {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.04);
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(0, 0, 0, 0.4);
-    transition: background 0.15s, color 0.15s;
-    flex-shrink: 0;
+ width: 28px;
+ height: 28px;
+ border-radius: 50%;
+ background: rgba(0, 0, 0, 0.04);
+ border: none;
+ cursor: pointer;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ color: #1a1a1a;
+ transition: background 0.15s, color 0.15s;
+ flex-shrink: 0;
 }
 
 .rptCardIconBtn:hover {
-    background: rgba(0, 0, 0, 0.08);
-    color: #1A1A1A;
+ background: rgba(0, 0, 0, 0.08);
+ color: #1A1A1A;
 }
 
 .rptCardSchedule {
-    grid-row: 1 / 3;
-    min-height: 420px;
+ grid-row: 1 / 3;
+ min-height: 420px;
 }
 
 .rptCardTable {
-    grid-column: 2;
-    grid-row: 1;
+ grid-column: 2;
+ grid-row: 1;
 }
 
 .rptCardHealth {
-    grid-column: 3;
-    grid-row: 1;
-    background: #fef9c3;
+ grid-column: 3;
+ grid-row: 1;
+ background: #fef9c3;
 }
 
 .rptCardChart {
-    grid-column: 2;
-    grid-row: 2;
-    min-height: 300px;
+ grid-column: 2;
+ grid-row: 2;
+ min-height: 300px;
 }
 
 .rptCardDonut {
-    grid-column: 3;
-    grid-row: 2;
+ grid-column: 3;
+ grid-row: 2;
 }
 
 .rptCardActions {
-    grid-column: 1 / -1;
-    grid-row: 3;
-    padding: 16px 24px;
+ grid-column: 1 / -1;
+ grid-row: 3;
+ padding: 16px 24px;
 }
 
 @media (max-width: 1200px) {
-    .rptCardSchedule {
-        grid-row: auto;
-        grid-column: 1;
-    }
+ .rptCardSchedule {
+ grid-row: auto;
+ grid-column: 1;
+ }
 
-    .rptCardTable {
-        grid-column: 2;
-        grid-row: auto;
-    }
+ .rptCardTable {
+ grid-column: 2;
+ grid-row: auto;
+ }
 
-    .rptCardHealth {
-        grid-column: 1;
-        grid-row: auto;
-    }
+ .rptCardHealth {
+ grid-column: 1;
+ grid-row: auto;
+ }
 
-    .rptCardChart {
-        grid-column: 2;
-        grid-row: auto;
-    }
+ .rptCardChart {
+ grid-column: 2;
+ grid-row: auto;
+ }
 
-    .rptCardDonut {
-        grid-column: 1 / -1;
-        grid-row: auto;
-    }
+ .rptCardDonut {
+ grid-column: 1 / -1;
+ grid-row: auto;
+ }
 
-    .rptCardActions {
-        grid-column: 1 / -1;
-    }
+ .rptCardActions {
+ grid-column: 1 / -1;
+ }
 }
 
 .rptCalendarStrip {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 16px;
+ display: flex;
+ gap: 4px;
+ margin-bottom: 16px;
 }
 
 .rptCalDay {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 4px;
-    border-radius: 12px;
-    transition: background 0.15s;
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 4px;
+ padding: 8px 4px;
+ border-radius: 12px;
+ transition: background 0.15s;
 }
 
 .rptCalDayToday {
-    background: #fef9c3;
-    color: #1A1A1A;
+ background: #fef9c3;
+ color: #1A1A1A;
 }
 
 .rptCalDayName {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.4);
-    letter-spacing: 0.03em;
+ font-size: 9px;
+ font-weight: 700;
+ text-transform: uppercase;
+ color: #1a1a1a;
+ letter-spacing: 0.03em;
 }
 
 .rptCalDayToday .rptCalDayName {
-    color: #1A1A1A;
+ color: #1A1A1A;
 }
 
 .rptCalDayNum {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1A1A1A;
+ font-size: 14px;
+ font-weight: 600;
+ color: #1A1A1A;
 }
 
 .rptEvents {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    overflow-y: auto;
-    scrollbar-width: none;
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ flex: 1;
+ overflow-y: auto;
+ scrollbar-width: none;
 }
 
 .rptEvents::-webkit-scrollbar {
-    display: none;
+ display: none;
 }
 
 .rptEvent {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 14px;
-    transition: background 0.15s;
-    cursor: default;
+ display: flex;
+ align-items: flex-start;
+ gap: 12px;
+ padding: 10px 12px;
+ border-radius: 14px;
+ transition: background 0.15s;
+ cursor: default;
 }
 
 .rptEvent:hover {
-    background: rgba(0, 0, 0, 0.02);
+ background: rgba(0, 0, 0, 0.02);
 }
 
 .rptEventHighlight {
-    background: #fef9c3;
-    border-radius: 18px;
+ background: #fef9c3;
+ border-radius: 18px;
 }
 
 .rptEventHighlight:hover {
-    filter: brightness(0.97);
 }
 
 .rptEventTime {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-    min-width: 40px;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ flex-shrink: 0;
+ min-width: 40px;
 }
 
 .rptEventHour {
-    font-size: 10px;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.4);
+ font-size: 10px;
+ font-weight: 700;
+ color: #1a1a1a;
 }
 
 .rptEventHighlight .rptEventHour {
-    color: #1A1A1A;
+ color: #1A1A1A;
 }
 
 .rptEventBody {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ min-width: 0;
 }
 
 .rptEventTitle {
-    font-size: 12px;
-    font-weight: 600;
-    color: #1A1A1A;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+ font-size: 12px;
+ font-weight: 600;
+ color: #1A1A1A;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
 }
 
 .rptEventSub {
-    font-size: 10px;
-    font-weight: 500;
-    color: rgba(0, 0, 0, 0.4);
+ font-size: 10px;
+ font-weight: 500;
+ color: #1a1a1a;
 }
 
 .rptEventHighlight .rptEventSub {
-    color: rgba(0, 0, 0, 0.6);
+ color: #1a1a1a;
 }
 
 .rptCardSearch {
-    position: relative;
-    width: 140px;
+ position: relative;
+ width: 140px;
 }
 
 .rptCardSearchIcon {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: rgba(0, 0, 0, 0.25);
-    pointer-events: none;
+ position: absolute;
+ left: 10px;
+ top: 50%;
+ transform: translateY(-50%);
+ color: rgba(0, 0, 0, 0.25);
+ pointer-events: none;
 }
 
 .rptCardSearchInput {
-    width: 100%;
-    background: rgba(0, 0, 0, 0.03);
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 9999px;
-    padding: 7px 12px 7px 30px;
-    font-size: 11px;
-    font-weight: 500;
-    color: #1A1A1A;
-    outline: none;
-    transition: border-color 0.2s;
+ width: 100%;
+ background: rgba(0, 0, 0, 0.03);
+ border: 1px solid rgba(0, 0, 0, 0.06);
+ border-radius: 9999px;
+ padding: 7px 12px 7px 30px;
+ font-size: 11px;
+ font-weight: 500;
+ color: #1A1A1A;
+ outline: none;
+ transition: border-color 0.2s;
 }
 
 .rptCardSearchInput:focus {
-    border-color: rgba(0, 0, 0, 0.12);
+ border-color: rgba(0, 0, 0, 0.12);
 }
 
 .rptMiniTable {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
 }
 
 .rptMiniThead {
-    display: grid;
-    grid-template-columns: 20px 2fr 1fr 1fr 1fr;
-    gap: 8px;
-    padding: 8px;
-    font-size: 9px;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.35);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
+ display: grid;
+ grid-template-columns: 20px 2fr 1fr 1fr 1fr;
+ gap: 8px;
+ padding: 8px;
+ font-size: 9px;
+ font-weight: 700;
+ color: #1a1a1a;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ border-bottom: 1px dashed rgba(0, 0, 0, 0.06);
 }
 
 .rptMiniRow {
-    display: grid;
-    grid-template-columns: 20px 2fr 1fr 1fr 1fr;
-    gap: 8px;
-    align-items: center;
-    padding: 8px;
-    border-radius: 12px;
-    transition: background 0.15s;
-    cursor: default;
+ display: grid;
+ grid-template-columns: 20px 2fr 1fr 1fr 1fr;
+ gap: 8px;
+ align-items: center;
+ padding: 8px;
+ border-radius: 12px;
+ transition: background 0.15s;
+ cursor: default;
 }
 
 .rptMiniRow:hover {
-    background: rgba(0, 0, 0, 0.02);
+ background: rgba(0, 0, 0, 0.02);
 }
 
 .rptMiniName {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ min-width: 0;
 }
 
 .rptMiniAvatar {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #f1f5f9;
-    color: #64748b;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-    flex-shrink: 0;
+ width: 26px;
+ height: 26px;
+ border-radius: 50%;
+ background: #f1f5f9;
+ color: #64748b;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ font-size: 11px;
+ font-weight: 700;
+ flex-shrink: 0;
 }
 
 .rptMiniName span {
-    font-size: 11px;
-    font-weight: 500;
-    color: #1A1A1A;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+ font-size: 11px;
+ font-weight: 500;
+ color: #1A1A1A;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
 }
 
 .rptMiniCell {
-    font-size: 11px;
-    font-weight: 500;
-    color: rgba(0, 0, 0, 0.5);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+ font-size: 11px;
+ font-weight: 500;
+ color: #1a1a1a;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
 }
 
 .rptMiniCellBold {
-    font-weight: 600;
-    color: #1A1A1A;
+ font-weight: 600;
+ color: #1A1A1A;
 }
 
 .rptHealthNums {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    margin-bottom: 16px;
+ display: flex;
+ align-items: center;
+ gap: 24px;
+ margin-bottom: 16px;
 }
 
 .rptHealthStat {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+ display: flex;
+ align-items: center;
+ gap: 4px;
 }
 
 .rptHealthBig {
-    font-size: 36px;
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    color: #1A1A1A;
-    line-height: 1;
+ font-size: 36px;
+ font-weight: 300;
+ letter-spacing: -0.03em;
+ color: #1A1A1A;
+ line-height: 1;
 }
 
 .rptHealthArrow {
-    flex-shrink: 0;
+ flex-shrink: 0;
 }
 
 .rptHealthArrowUp {
-    color: #1A1A1A;
+ color: #1A1A1A;
 }
 
 .rptHealthArrowDown {
-    color: rgba(0, 0, 0, 0.4);
+ color: #1a1a1a;
 }
 
 .rptDotGrid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-    padding: 8px 0;
+ display: grid;
+ grid-template-columns: repeat(7, 1fr);
+ gap: 6px;
+ padding: 8px 0;
 }
 
 .rptDot {
-    width: 100%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.08);
-    transition: transform 0.15s;
+ width: 100%;
+ aspect-ratio: 1;
+ border-radius: 50%;
+ background: rgba(0, 0, 0, 0.08);
+ transition: transform 0.15s;
 }
 
 .rptDot:hover {
-    transform: scale(1.2);
+ transform: scale(1.2);
 }
 
 .rptDotActive {
-    background: #1A1A1A;
+ background: #1A1A1A;
 }
 
 .rptDotMuted {
-    background: rgba(0, 0, 0, 0.12);
+ background: rgba(0, 0, 0, 0.12);
 }
 
 .rptChartTitleWrap {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+ display: flex;
+ flex-direction: column;
+ gap: 6px;
 }
 
 .rptChartLegend {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+ display: flex;
+ align-items: center;
+ gap: 6px;
 }
 
 .rptLegendDot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
 }
 
 .rptLegendDotAccent {
-    background: #f59e0b;
+ background: #f59e0b;
 }
 
 .rptLegendDotDark {
-    background: #1A1A1A;
+ background: #1A1A1A;
 }
 
 .rptLegendLabel {
-    font-size: 10px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.4);
-    margin-right: 8px;
+ font-size: 10px;
+ font-weight: 600;
+ color: #1a1a1a;
+ margin-right: 8px;
 }
 
 .rptChartControls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+ display: flex;
+ align-items: center;
+ gap: 8px;
 }
 
 .rptTimeTabs {
-    display: flex;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.04);
-    border-radius: 9999px;
-    padding: 3px;
+ display: flex;
+ align-items: center;
+ background: rgba(0, 0, 0, 0.04);
+ border-radius: 9999px;
+ padding: 3px;
 }
 
 .rptTimeTab {
-    padding: 5px 12px;
-    font-size: 10px;
-    font-weight: 700;
-    border: none;
-    background: none;
-    color: rgba(0, 0, 0, 0.4);
-    border-radius: 9999px;
-    cursor: pointer;
-    transition: all 0.15s;
+ padding: 5px 12px;
+ font-size: 10px;
+ font-weight: 700;
+ border: none;
+ background: none;
+ color: #1a1a1a;
+ border-radius: 9999px;
+ cursor: pointer;
+ transition: all 0.15s;
 }
 
 .rptTimeTab:hover {
-    color: #1A1A1A;
+ color: #1A1A1A;
 }
 
 .rptTimeTabActive {
-    background: white;
-    color: #1A1A1A;
-    box-shadow: none;
+ background: white;
+ color: #1A1A1A;
+ box-shadow: none;
 }
 
 .rptChartBody {
-    flex: 1;
-    min-height: 200px;
+ flex: 1;
+ min-height: 200px;
 }
 
 .rptTooltip {
-    background: #1a1a1a;
-    color: white;
-    padding: 10px 14px;
-    border-radius: 14px;
-    box-shadow: none;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+ background: #1a1a1a;
+ color: white;
+ padding: 10px 14px;
+ border-radius: 14px;
+ box-shadow: none;
+ border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .rptTooltipLabel {
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: rgba(255, 255, 255, 0.5);
-    margin-bottom: 4px;
+ font-size: 9px;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ color: #ffffff;
+ margin-bottom: 4px;
 }
 
 .rptTooltipValue {
-    font-size: 13px;
-    font-weight: 700;
-    color: white;
+ font-size: 13px;
+ font-weight: 700;
+ color: white;
 }
 
 .rptDonutWrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 8px 0;
+ position: relative;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ margin: 8px 0;
 }
 
 .rptDonutCenter {
-    position: absolute;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    pointer-events: none;
+ position: absolute;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ pointer-events: none;
 }
 
 .rptDonutTotal {
-    font-size: 28px;
-    font-weight: 300;
-    letter-spacing: -0.03em;
-    color: #1A1A1A;
-    line-height: 1;
+ font-size: 28px;
+ font-weight: 300;
+ letter-spacing: -0.03em;
+ color: #1A1A1A;
+ line-height: 1;
 }
 
 .rptDonutSub {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.4);
-    letter-spacing: 0.05em;
+ font-size: 10px;
+ font-weight: 700;
+ text-transform: uppercase;
+ color: #1a1a1a;
+ letter-spacing: 0.05em;
 }
 
 .rptDonutLegend {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-top: 4px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 16px;
+ margin-top: 4px;
 }
 
 .rptDonutLegendItem {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 600;
-    color: #1A1A1A;
+ display: flex;
+ align-items: center;
+ gap: 5px;
+ font-size: 11px;
+ font-weight: 600;
+ color: #1A1A1A;
 }
 
 .rptDonutLegendDot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ flex-shrink: 0;
 }
 
 .rptDonutLegendLabel {
-    font-size: 10px;
-    color: rgba(0, 0, 0, 0.4);
+ font-size: 10px;
+ color: #1a1a1a;
 }
 
 .rptActionsWrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ flex-wrap: wrap;
 }
 
 .rptActionsMeta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.4);
-    margin-left: auto;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ font-size: 11px;
+ font-weight: 600;
+ color: #1a1a1a;
+ margin-left: auto;
+ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 
 .rptActionsMetaIcon {
-    color: rgba(0, 0, 0, 0.3);
+ color: #1a1a1a;
 }
 
 .rptPillDark {
-    background: #2C2C2C !important;
-    color: white !important;
+ background: #2C2C2C !important;
+ color: white !important;
 }
 
 .rptPillDark:hover {
-    background: #1a1a1a !important;
+ background: #1a1a1a !important;
 }
 
 .rptEmptyMini {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 32px;
-    color: rgba(0, 0, 0, 0.3);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ padding: 32px;
+ color: #1a1a1a;
 }
 
 .rptSpin {
-    animation: rptSpin 1s linear infinite;
+ animation: rptSpin 1s linear infinite;
 }
 
 @keyframes rptSpin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+ from {
+ transform: rotate(0deg);
+ }
+ to {
+ transform: rotate(360deg);
+ }
 }
 
 /* Animation */
 @keyframes animateIn {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+ from {
+ opacity: 0;
+ transform: translateY(15px);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
 }
 
 .animateIn {
-    animation: animateIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+ animation: animateIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Status dot */
 .statusDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
+ width: 6px;
+ height: 6px;
+ border-radius: 50%;
 }
 
 .statusSuccess {
-    background: #10b981;
+ background: #10b981;
 }
 
 .statusPending {
-    background: #f59e0b;
+ background: #f59e0b;
 }
 
 .statusDanger {
-    background: #ef4444;
+ background: #ef4444;
 }
 
 /* FTUI Classes - already defined in main.css but referenced here for reference */
 /* ftui-heading, ftui-topbar, ftui-bar-col, ftui-bar-label, ftui-bar, etc. */
+
+

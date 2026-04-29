@@ -1,57 +1,59 @@
 /* ── PRODUCT IMAGE ── */
 .placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 100%;
+ height: 100%;
+ border-radius: inherit;
 }
 
 .img {
-    object-fit: cover;
-    display: block;
-    width: 100%;
-    height: 100%;
+ object-fit: cover;
+ display: block;
+ width: 100%;
+ height: 100%;
 }
 
 /* Category Gradients */
 .grad_default {
-    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-    color: #94a3b8;
+ background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+ color: #94a3b8;
 }
 
 .grad_alimentos {
-    background: linear-gradient(135deg, rgba(52, 211, 153, 0.15) 0%, rgba(20, 184, 166, 0.15) 100%);
-    color: #059669;
+ background: linear-gradient(135deg, rgba(52, 211, 153, 0.15) 0%, rgba(20, 184, 166, 0.15) 100%);
+ color: #059669;
 }
 
 .grad_viveres {
-    background: linear-gradient(135deg, rgba(fb, 146, 60, 0.15) 0%, rgba(245, 158, 11, 0.15) 100%);
-    color: #d97706;
+ background: linear-gradient(135deg, rgba(fb, 146, 60, 0.15) 0%, rgba(245, 158, 11, 0.15) 100%);
+ color: #d97706;
 }
 
 .grad_bebidas {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(14, 165, 233, 0.15) 100%);
-    color: #0284c7;
+ background: linear-gradient(135deg, rgba(56, 189, 248, 0.15) 0%, rgba(14, 165, 233, 0.15) 100%);
+ color: #0284c7;
 }
 
 .grad_limpieza {
-    background: linear-gradient(135deg, rgba(192, 132, 252, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
-    color: #7c3aed;
+ background: linear-gradient(135deg, rgba(192, 132, 252, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
+ color: #7c3aed;
 }
 
 .grad_electronica {
-    background: linear-gradient(135deg, rgba(51, 65, 85, 0.15) 0%, rgba(15, 23, 42, 0.15) 100%);
-    color: #334155;
+ background: linear-gradient(135deg, rgba(51, 65, 85, 0.15) 0%, rgba(15, 23, 42, 0.15) 100%);
+ color: #334155;
 }
 
 .grad_farmacia {
-    background: linear-gradient(135deg, rgba(fb, 113, 133, 0.15) 0%, rgba(ec, 72, 153, 0.15) 100%);
-    color: #e11d48;
+ background: linear-gradient(135deg, rgba(fb, 113, 133, 0.15) 0%, rgba(ec, 72, 153, 0.15) 100%);
+ color: #e11d48;
 }
 
 .grad_ferreteria {
-    background: linear-gradient(135deg, rgba(b4, 53, 18, 0.15) 0%, rgba(ea, 88, 12, 0.15) 100%);
-    color: #92400e;
+ background: linear-gradient(135deg, rgba(b4, 53, 18, 0.15) 0%, rgba(ea, 88, 12, 0.15) 100%);
+ color: #92400e;
 }
+
+

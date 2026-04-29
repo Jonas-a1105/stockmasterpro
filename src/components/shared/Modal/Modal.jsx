@@ -61,7 +61,8 @@ export const Modal = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 1 }}
           transition={{ duration: ANIMATION_DURATION, ease: "easeOut" }}
-          className={`${styles.backdrop} ${zIndex === 'z-60' ? styles.z60 : styles.z50}`}
+          className={`${styles.backdrop} ${className}`}
+          style={{ zIndex: typeof zIndex === 'number' ? zIndex : (zIndex.startsWith('z-') ? undefined : zIndex) }}
           onClick={onClose}
         >
           <motion.div

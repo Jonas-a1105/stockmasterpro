@@ -1,836 +1,832 @@
 /* ClientDetail styles - migrated from Tailwind */
 
 .container {
-    width: 100%;
-    max-width: var(--db-layout-max-width);
-    animation: slideInRight 0.3s ease;
+ width: 100%;
+ max-width: var(--db-layout-max-width);
+ animation: slideInRight 0.3s ease;
 }
 
 @keyframes slideInRight {
-    from {
-        opacity: 0;
-        transform: translateX(16px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+ from {
+ opacity: 0;
+ transform: translateX(16px);
+ }
+ to {
+ opacity: 1;
+ transform: translateX(0);
+ }
 }
 
 .loadingContainer {
-    min-height: 50vh;
-    background: #f8fafc;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+ min-height: 50vh;
+ background: #f8fafc;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 .loadingContent {
-    text-align: center;
-    animation: pulse 1.5s ease-in-out infinite;
+ text-align: center;
+ animation: pulse 1.5s ease-in-out infinite;
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: 0.5; }
 }
 
 .header {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 40px;
+ display: flex;
+ flex-direction: column;
+ justify-content: space-between;
+ align-items: flex-start;
+ gap: 16px;
+ margin-bottom: 40px;
 }
 
 @media (min-width: 640px) {
-    .header {
-        flex-direction: row;
-        align-items: center;
-    }
+ .header {
+ flex-direction: row;
+ align-items: center;
+ }
 }
 
 .headerLeft {
-    display: flex;
-    align-items: center;
-    gap: 20px;
+ display: flex;
+ align-items: center;
+ gap: 20px;
 }
 
 .backButton {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: white;
-    border: 1px solid #e2e8f0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    box-shadow: none;
+ width: 44px;
+ height: 44px;
+ border-radius: 50%;
+ background: white;
+ border: 1px solid #e2e8f0;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ box-shadow: none;
 }
 
 .backButton:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+ background: #f8fafc;
+ border-color: #cbd5e1;
 }
 
 .headerMeta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 6px;
-    padding-left: 2px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ margin-bottom: 6px;
+ padding-left: 2px;
 }
 
 .headerLabelBrand {
-    color: #0ea5e9;
-    font-size: 13px;
-    font-weight: 600;
+ color: #0ea5e9;
+ font-size: 13px;
+ font-weight: 600;
 }
 
 .headerSeparator {
-    color: #e2e8f0;
+ color: #e2e8f0;
 }
 
 .headerLabelMuted {
-    color: #94a3b8;
-    font-size: 13px;
-    font-weight: 600;
+ color: #94a3b8;
+ font-size: 13px;
+ font-weight: 600;
 }
 
 .headerTitle {
-    font-size: 24px;
-    font-weight: 600;
-    color: #0f172a;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 0;
+ font-size: 24px;
+ font-weight: 600;
+ color: #0f172a;
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ padding: 0;
 }
 
 @media (min-width: 768px) {
-    .headerTitle {
-        font-size: 30px;
-    }
+ .headerTitle {
+ font-size: 30px;
+ }
 }
 
 .headerActions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 12px;
+ width: 100%;
 }
 
 @media (min-width: 640px) {
-    .headerActions {
-        width: auto;
-    }
+ .headerActions {
+ width: auto;
+ }
 }
 
 .actionBtn {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 20px;
-    border-radius: 9999px;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    border: none;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ padding: 10px 20px;
+ border-radius: 9999px;
+ font-weight: 600;
+ font-size: 14px;
+ cursor: pointer;
+ transition: all 0.15s ease;
+ border: none;
 }
 
 .actionBtnSecondary {
-    background: white;
-    border: 1px solid #e2e8f0;
-    color: #475569;
+ background: white;
+ border: 1px solid #e2e8f0;
+ color: #475569;
 }
 
 .actionBtnSecondary:hover {
-    background: #f8fafc;
-    border-color: #cbd5e1;
+ background: #f8fafc;
+ border-color: #cbd5e1;
 }
 
 .actionBtnPrimary {
-    background: #0ea5e9;
-    color: white;
-    border: none;
+ background: #0ea5e9;
+ color: white;
+ border: none;
 }
 
 .actionBtnPrimary:hover {
-    background: #0284c7;
+ background: #0284c7;
 }
 
 .actionIcon {
-    transition: color 0.15s ease;
+ transition: color 0.15s ease;
 }
 
 .actionBtnSecondary:hover .actionIcon {
-    color: #0ea5e9;
+ color: #0ea5e9;
 }
 
 .actionDivider {
-    display: none;
-    width: 1px;
-    height: 32px;
-    background: #e2e8f0;
-    margin: 0 4px;
+ display: none;
+ width: 1px;
+ height: 32px;
+ background: #e2e8f0;
+ margin: 0 4px;
 }
 
 @media (min-width: 640px) {
-    .actionDivider {
-        display: block;
-    }
+ .actionDivider {
+ display: block;
+ }
 }
 
 /* Main Layout */
 .mainLayout {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+ display: flex;
+ flex-direction: column;
+ gap: 32px;
 }
 
 @media (min-width: 1024px) {
-    .mainLayout {
-        flex-direction: row;
-    }
+ .mainLayout {
+ flex-direction: row;
+ }
 }
 
 .leftColumn {
-    flex: 2;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+ flex: 2;
+ display: flex;
+ flex-direction: column;
+ gap: 24px;
 }
 
 @media (min-width: 1280px) {
-    .leftColumn {
-        flex: 3;
-    }
+ .leftColumn {
+ flex: 3;
+ }
 }
 
 .rightColumn {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+ flex: 1;
+ display: flex;
+ flex-direction: column;
+ gap: 24px;
 }
 
 @media (min-width: 1024px) {
-    .rightColumn {
-        width: 25%;
-    }
-    
-    @media (min-width: 1280px) {
-        .rightColumn {
-            width: 20%;
-        }
-    }
+ .rightColumn {
+ width: 25%;
+ }
+ 
+ @media (min-width: 1280px) {
+ .rightColumn {
+ width: 20%;
+ }
+ }
 }
 
 /* ═══ Movements Card (Glass Card) ═══ */
 .card {
-    background: rgba(255, 255, 255, 0.55);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08), 0 0 15px rgba(0, 0, 0, 0.03);
-    padding: 24px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
+ background: #ffffff;
+ border-radius: 24px;
+ border: 1px solid #ffffff;
+ box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08), 0 0 15px rgba(0, 0, 0, 0.03);
+ padding: 24px;
+ position: relative;
+ overflow: hidden;
+ transition: all 0.3s ease;
 }
 
 .card:hover {
-    border-color: rgba(255, 255, 255, 0.8);
+ border-color: #ffffff;
 }
 
 .cardHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 24px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 24px;
 }
 
 .cardTitleRow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+ display: flex;
+ align-items: center;
+ gap: 12px;
 }
 
 .cardIconBox {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.04);
-    color: rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    transition: all 0.3s ease;
+ width: 40px;
+ height: 40px;
+ border-radius: 12px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: rgba(0, 0, 0, 0.04);
+ color: #1a1a1a;
+ border: 1px solid rgba(0, 0, 0, 0.08);
+ transition: all 0.3s ease;
 }
 
 .cardTitle {
-    font-size: 18px;
-    font-weight: 700;
-    color: #1a1a1a;
+ font-size: 18px;
+ font-weight: 700;
+ color: #1a1a1a;
 }
 
 .cardSubtitle {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(0, 0, 0, 0.4);
-    margin-top: 2px;
+ font-size: 13px;
+ font-weight: 600;
+ color: #1a1a1a;
+ margin-top: 2px;
 }
 
 .cardActionBtn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #0ea5a4;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    white-space: nowrap;
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ padding: 8px 12px;
+ border-radius: 12px;
+ font-size: 12px;
+ font-weight: 700;
+ color: #0ea5a4;
+ background: transparent;
+ border: none;
+ cursor: pointer;
+ transition: all 0.2s ease;
+ white-space: nowrap;
 }
 
 .cardActionBtn:hover {
-    background: rgba(0, 0, 0, 0.04);
-    color: #0d9488;
+ background: rgba(0, 0, 0, 0.04);
+ color: #0d9488;
 }
 
 /* ═══ Table ═══ */
 .tableContainer {
-    overflow-x: auto;
-    width: 100%;
-    flex: 1;
+ overflow-x: auto;
+ width: 100%;
+ flex: 1;
 }
 
 .table {
-    width: 100%;
-    text-align: left;
-    border-collapse: collapse;
-    min-width: 500px;
+ width: 100%;
+ text-align: left;
+ border-collapse: collapse;
+ min-width: 500px;
 }
 
 .tableHeader {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+ border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .tableHeaderCell {
-    padding: 12px 0 12px 16px;
-    font-size: 10px;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.4);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+ padding: 12px 0 12px 16px;
+ font-size: 10px;
+ font-weight: 700;
+ color: #1a1a1a;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
 }
 
 .tableHeaderCellLast {
-    padding: 12px 16px 12px 0;
-    text-align: right;
+ padding: 12px 16px 12px 0;
+ text-align: right;
 }
 
 .tableBodyRow {
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    transition: background 0.2s ease;
+ border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+ transition: background 0.2s ease;
 }
 
 .tableBodyRow:last-child {
-    border-bottom: none;
+ border-bottom: none;
 }
 
 .tableBodyRow:hover {
-    background: rgba(255, 255, 255, 0.4);
+ background: #ffffff;
 }
 
 .tableCell {
-    padding: 16px 0 16px 16px;
-    font-size: 12px;
-    font-weight: 700;
-    color: rgba(0, 0, 0, 0.6);
-    white-space: nowrap;
+ padding: 16px 0 16px 16px;
+ font-size: 12px;
+ font-weight: 700;
+ color: #1a1a1a;
+ white-space: nowrap;
 }
 
 .tableCellContent {
-    display: flex;
-    flex-direction: column;
+ display: flex;
+ flex-direction: column;
 }
 
 .tableCellName {
-    font-size: 14px;
-    font-weight: 700;
-    color: #1a1a1a;
-    margin-bottom: 0;
-    transition: color 0.2s ease;
+ font-size: 14px;
+ font-weight: 700;
+ color: #1a1a1a;
+ margin-bottom: 0;
+ transition: color 0.2s ease;
 }
 
 .tableBodyRow:hover .tableCellName {
-    color: #0ea5a4;
+ color: #0ea5a4;
 }
 
 .tableCellType {
-    font-size: 10px;
-    color: rgba(0, 0, 0, 0.4);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.025em;
+ font-size: 10px;
+ color: #1a1a1a;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.025em;
 }
 
 .tableCellBadge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ padding: 4px 10px;
+ border-radius: 6px;
+ font-size: 9px;
+ font-weight: 700;
+ letter-spacing: 0.05em;
+ text-transform: uppercase;
 }
 
 .badgeVenta {
-    background: rgba(0, 0, 0, 0.04);
-    color: rgba(0, 0, 0, 0.6);
-    border: 1px solid rgba(0, 0, 0, 0.08);
+ background: rgba(0, 0, 0, 0.04);
+ color: #1a1a1a;
+ border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .badgePago {
-    background: rgba(16, 185, 129, 0.1);
-    color: #10b981;
-    border: 1px solid rgba(16, 185, 129, 0.2);
+ background: rgba(16, 185, 129, 0.1);
+ color: #10b981;
+ border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .badgeDefault {
-    background: rgba(0, 0, 0, 0.04);
-    color: rgba(0, 0, 0, 0.5);
-    border: 1px solid rgba(0, 0, 0, 0.06);
+ background: rgba(0, 0, 0, 0.04);
+ color: #1a1a1a;
+ border: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .tableCellAmount {
-    padding: 16px 16px 16px 0;
-    font-size: 14px;
-    font-weight: 700;
-    text-align: right;
-    letter-spacing: -0.02em;
+ padding: 16px 16px 16px 0;
+ font-size: 14px;
+ font-weight: 700;
+ text-align: right;
+ letter-spacing: -0.02em;
 }
 
 .amountVenta {
-    color: #1a1a1a;
+ color: #1a1a1a;
 }
 
 .amountPago {
-    color: #10b981;
+ color: #10b981;
 }
 
 .tableEmpty {
-    padding: 64px 0;
-    text-align: center;
+ padding: 64px 0;
+ text-align: center;
 }
 
 .tableEmptyContent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    filter: grayscale(1);
-    opacity: 0.3;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ opacity: 0.3;
 }
 
 /* Grid metrics */
 .metricsGrid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 24px;
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 24px;
 }
 
 @media (min-width: 768px) {
-    .metricsGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+ .metricsGrid {
+ grid-template-columns: repeat(2, 1fr);
+ }
 }
 
 .metricCard {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    border: 1px solid #e2e8f0;
-    box-shadow: none;
+ background: white;
+ border-radius: 12px;
+ padding: 32px;
+ border: 1px solid #e2e8f0;
+ box-shadow: none;
 }
 
 .metricHeader {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 32px;
+ display: flex;
+ align-items: center;
+ gap: 16px;
+ margin-bottom: 32px;
 }
 
 .metricIcon {
-    padding: 12px;
-    border-radius: 10px;
+ padding: 12px;
+ border-radius: 10px;
 }
 
 .metricIconBlue {
-    background: #eff6ff;
-    color: #2563eb;
+ background: #eff6ff;
+ color: #2563eb;
 }
 
 .metricIconAmber {
-    background: #fffbeb;
-    color: #d97706;
+ background: #fffbeb;
+ color: #d97706;
 }
 
 .metricTitle {
-    font-size: 14px;
-    font-weight: 600;
-    color: #0f172a;
+ font-size: 14px;
+ font-weight: 600;
+ color: #0f172a;
 }
 
 .metricContent {
-    background: rgba(248, 250, 252, 0.5);
-    padding: 20px;
-    border-radius: 10px;
-    border: 1px solid #f1f5f9;
+ background: rgb(248, 250, 252);
+ padding: 20px;
+ border-radius: 10px;
+ border: 1px solid #f1f5f9;
 }
 
 .metricRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 12px;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-end;
+ margin-bottom: 12px;
 }
 
 .metricLabel {
-    font-size: 13px;
-    font-weight: 600;
-    color: #94a3b8;
+ font-size: 13px;
+ font-weight: 600;
+ color: #94a3b8;
 }
 
 .metricValue {
-    font-size: 14px;
-    font-weight: 700;
-    color: #047857;
+ font-size: 14px;
+ font-weight: 700;
+ color: #047857;
 }
 
 .progressBar {
-    width: 100%;
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 9999px;
-    overflow: hidden;
+ width: 100%;
+ height: 8px;
+ background: #e2e8f0;
+ border-radius: 9999px;
+ overflow: hidden;
 }
 
 .progressBarFill {
-    height: 100%;
-    background: #10b981;
-    border-radius: 9999px;
-    transition: width 0.3s ease;
+ height: 100%;
+ background: #10b981;
+ border-radius: 9999px;
+ transition: width 0.3s ease;
 }
 
 .metricFooter {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 20px;
-    padding-left: 4px;
-    padding-right: 4px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-top: 20px;
+ padding-left: 4px;
+ padding-right: 4px;
 }
 
 .metricFooterLabel {
-    font-size: 12px;
-    font-weight: 500;
-    color: #64748b;
+ font-size: 12px;
+ font-weight: 500;
+ color: #64748b;
 }
 
 .metricFooterValue {
-    font-size: 12px;
-    font-weight: 700;
-    background: #f1f5f9;
-    padding: 4px 12px;
-    border-radius: 8px;
-    color: #0f172a;
+ font-size: 12px;
+ font-weight: 700;
+ background: #f1f5f9;
+ padding: 4px 12px;
+ border-radius: 8px;
+ color: #0f172a;
 }
 
 .lastPurchaseValue {
-    font-size: 36px;
-    font-weight: 700;
-    color: #0f172a;
+ font-size: 36px;
+ font-weight: 700;
+ color: #0f172a;
 }
 
 .lastPurchaseMeta {
-    display: flex;
-    flex-direction: column;
+ display: flex;
+ flex-direction: column;
 }
 
 .lastPurchaseBtn {
-    width: 100%;
-    margin-top: 24px;
-    padding: 14px;
-    border-radius: 10px;
-    border: 2px solid #f1f5f9;
-    background: transparent;
-    color: #94a3b8;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
+ width: 100%;
+ margin-top: 24px;
+ padding: 14px;
+ border-radius: 10px;
+ border: 2px solid #f1f5f9;
+ background: transparent;
+ color: #94a3b8;
+ font-size: 13px;
+ font-weight: 600;
+ cursor: pointer;
+ transition: all 0.15s ease;
 }
 
 .lastPurchaseBtn:hover {
-    border-color: rgba(14, 165, 233, 0.2);
-    color: #0ea5e9;
-    background: rgba(14, 165, 233, 0.05);
+ border-color: rgba(14, 165, 233, 0.2);
+ color: #0ea5e9;
+ background: rgba(14, 165, 233, 0.05);
 }
 
 /* Financial Summary Card */
 .financeCard {
-    background: #0f172a;
-    border-radius: 12px;
-    padding: 32px;
-    border: 1px solid #1e293b;
-    box-shadow: none;
-    color: white;
-    position: relative;
-    overflow: hidden;
+ background: #0f172a;
+ border-radius: 12px;
+ padding: 32px;
+ border: 1px solid #1e293b;
+ box-shadow: none;
+ color: white;
+ position: relative;
+ overflow: hidden;
 }
 
 .financeGlowTop {
-    position: absolute;
-    top: 0;
-    right: 0;
-    margin-right: -24px;
-    margin-top: -24px;
-    width: 128px;
-    height: 128px;
-    background: rgba(14, 165, 233, 0.1);
-    border-radius: 50%;
-    filter: blur(48px);
-    opacity: 0.5;
+ position: absolute;
+ top: 0;
+ right: 0;
+ margin-right: -24px;
+ margin-top: -24px;
+ width: 128px;
+ height: 128px;
+ background: rgba(14, 165, 233, 0.1);
+ border-radius: 50%;
+ opacity: 0.5;
 }
 
 .financeGlowBottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    margin-left: -48px;
-    margin-bottom: -48px;
-    width: 192px;
-    height: 192px;
-    background: rgba(59, 130, 246, 0.05);
-    border-radius: 50%;
-    filter: blur(48px);
-    opacity: 0.5;
+ position: absolute;
+ bottom: 0;
+ left: 0;
+ margin-left: -48px;
+ margin-bottom: -48px;
+ width: 192px;
+ height: 192px;
+ background: rgba(59, 130, 246, 0.05);
+ border-radius: 50%;
+ opacity: 0.5;
 }
 
 .financeContent {
-    position: relative;
-    z-index: 10;
+ position: relative;
+ z-index: 10;
 }
 
 .financeHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 40px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-bottom: 40px;
 }
 
 .financeIconBox {
-    background: rgba(255, 255, 255, 0.1);
-    padding: 12px;
-    border-radius: 10px;
-    color: #0ea5e9;
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+ background: rgba(255, 255, 255, 0.1);
+ padding: 12px;
+ border-radius: 10px;
+ color: #0ea5e9;
+ border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .financeLabel {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.3);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+ font-size: 13px;
+ font-weight: 600;
+ color: #ffffff;
+ text-decoration: underline;
+ text-underline-offset: 4px;
 }
 
 .financeMain {
-    margin-bottom: 40px;
+ margin-bottom: 40px;
 }
 
 .financeMainLabel {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.5);
-    display: block;
-    margin-bottom: 8px;
-    padding-left: 4px;
+ font-size: 13px;
+ font-weight: 600;
+ color: #ffffff;
+ display: block;
+ margin-bottom: 8px;
+ padding-left: 4px;
 }
 
 .financeMainValue {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
 }
 
 .financeAmount {
-    font-size: 36px;
-    font-weight: 700;
-    color: white;
+ font-size: 36px;
+ font-weight: 700;
+ color: white;
 }
 
 .financeAmountVes {
-    font-size: 14px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.4);
+ font-size: 14px;
+ font-weight: 700;
+ color: #ffffff;
 }
 
 .financeDetails {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding-top: 32px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+ display: flex;
+ flex-direction: column;
+ gap: 24px;
+ padding-top: 32px;
+ border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .financeRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
 }
 
 .financeRowLabel {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.4);
+ font-size: 13px;
+ font-weight: 600;
+ color: #ffffff;
 }
 
 .financeRowValue {
-    text-align: right;
+ text-align: right;
 }
 
 .financeRowAmount {
-    font-size: 14px;
-    font-weight: 700;
-    color: white;
-    display: block;
+ font-size: 14px;
+ font-weight: 700;
+ color: white;
+ display: block;
 }
 
 .financeRowAmountVes {
-    font-size: 10px;
-    font-weight: 700;
-    color: rgba(255, 255, 255, 0.3);
-    display: block;
+ font-size: 10px;
+ font-weight: 700;
+ color: #ffffff;
+ display: block;
 }
 
 .financeCredit {
-    font-size: 14px;
-    font-weight: 700;
-    color: #34d399;
+ font-size: 14px;
+ font-weight: 700;
+ color: #34d399;
 }
 
 /* Contact Card */
 .contactCard {
-    background: white;
-    border-radius: 12px;
-    padding: 32px;
-    border: 1px solid #e2e8f0;
-    box-shadow: none;
-    position: relative;
-    overflow: hidden;
+ background: white;
+ border-radius: 12px;
+ padding: 32px;
+ border: 1px solid #e2e8f0;
+ box-shadow: none;
+ position: relative;
+ overflow: hidden;
 }
 
 .contactTitle {
-    font-size: 14px;
-    font-weight: 600;
-    color: #0f172a;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
+ font-size: 14px;
+ font-weight: 600;
+ color: #0f172a;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ margin-bottom: 32px;
 }
 
 .contactDot {
-    width: 6px;
-    height: 6px;
-    background: #0ea5e9;
-    border-radius: 50%;
+ width: 6px;
+ height: 6px;
+ background: #0ea5e9;
+ border-radius: 50%;
 }
 
 .contactList {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+ display: flex;
+ flex-direction: column;
+ gap: 32px;
 }
 
 .contactItem {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-    transition: all 0.15s ease;
+ display: flex;
+ align-items: flex-start;
+ gap: 20px;
+ transition: all 0.15s ease;
 }
 
 .contactItemIcon {
-    background: #f8fafc;
-    padding: 12px;
-    border-radius: 10px;
-    color: #94a3b8;
-    border: 1px solid #f1f5f9;
-    transition: all 0.15s ease;
+ background: #f8fafc;
+ padding: 12px;
+ border-radius: 10px;
+ color: #94a3b8;
+ border: 1px solid #f1f5f9;
+ transition: all 0.15s ease;
 }
 
 .contactItem:hover .contactItemIcon {
-    color: #3b82f6;
-    background: #eff6ff;
-    border-color: #dbeafe;
+ color: #3b82f6;
+ background: #eff6ff;
+ border-color: #dbeafe;
 }
 
 .contactItemContent {
-    flex: 1;
-    overflow: hidden;
+ flex: 1;
+ overflow: hidden;
 }
 
 .contactItemLabel {
-    font-size: 12px;
-    font-weight: 600;
-    color: rgba(100, 116, 139, 0.8);
-    display: block;
-    margin-bottom: 6px;
+ font-size: 12px;
+ font-weight: 600;
+ color: rgba(100, 116, 139, 0.8);
+ display: block;
+ margin-bottom: 6px;
 }
 
 .contactItemValue {
-    font-size: 14px;
-    font-weight: 600;
-    color: #334155;
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+ font-size: 14px;
+ font-weight: 600;
+ color: #334155;
+ display: block;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ white-space: nowrap;
 }
 
 .contactItemAddress {
-    font-size: 12px;
-    font-weight: 500;
-    color: #475569;
-    line-height: 1.6;
-    display: block;
-    margin-top: 2px;
+ font-size: 12px;
+ font-weight: 500;
+ color: #475569;
+ line-height: 1.6;
+ display: block;
+ margin-top: 2px;
 }
 
 @media (max-width: 768px) {
-    .container,
-    .mainLayout {
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-    }
+ .container,
+ .mainLayout {
+ padding: 0 !important;
+ margin: 0 !important;
+ width: 100% !important;
+ max-width: 100% !important;
+ }
 }
+
+
 

@@ -233,6 +233,55 @@ db.exec(`
     WHEN stock <= stockMin THEN 'BAJO STOCK'
     ELSE 'ESTABLE'
   END WHERE estado IS NULL OR estado = '';
+
+  -- =====================================================
+  -- INDEXES FOR PERFORMANCE OPTIMIZATION
+  -- =====================================================
+  
+  -- Products indexes
+  CREATE INDEX IF NOT EXISTS idx_products_sku ON products(sku);
+  CREATE INDEX IF NOT EXISTS idx_products_categoria ON products(categoria);
+  CREATE INDEX IF NOT EXISTS idx_products_estado ON products(estado);
+  CREATE INDEX IF NOT EXISTS idx_products_nombre ON products(nombre);
+  CREATE INDEX IF NOT EXISTS idx_products_proveedor ON products(proveedor);
+  
+  -- Sales indexes
+  CREATE INDEX IF NOT EXISTS idx_sales_fecha ON sales(fecha);
+  CREATE INDEX IF NOT EXISTS idx_sales_client_id ON sales(client_id);
+  
+  -- Client transactions indexes
+  CREATE INDEX IF NOT EXISTS idx_client_transactions_client_id ON client_transactions(client_id);
+  CREATE INDEX IF NOT EXISTS idx_client_transactions_fecha ON client_transactions(fecha);
+  
+  -- Purchases indexes
+  CREATE INDEX IF NOT EXISTS idx_purchases_fecha ON purchases(fecha);
+  CREATE INDEX IF NOT EXISTS idx_purchases_supplier_id ON purchases(supplier_id);
+  CREATE INDEX IF NOT EXISTS idx_purchases_estado ON purchases(estado);
+  
+  -- Purchase items indexes
+  CREATE INDEX IF NOT EXISTS idx_purchase_items_purchase_id ON purchase_items(purchase_id);
+  CREATE INDEX IF NOT EXISTS idx_purchase_items_product_id ON purchase_items(product_id);
+  
+  -- Supplier transactions indexes
+  CREATE INDEX IF NOT EXISTS idx_supplier_transactions_supplier_id ON supplier_transactions(supplier_id);
+  CREATE INDEX IF NOT EXISTS idx_supplier_transactions_fecha ON supplier_transactions(fecha);
+  
+  -- Product movements indexes
+  CREATE INDEX IF NOT EXISTS idx_product_movements_product_id ON product_movements(product_id);
+  CREATE INDEX IF NOT EXISTS idx_product_movements_fecha ON product_movements(fecha);
+  CREATE INDEX IF NOT EXISTS idx_product_movements_tipo ON product_movements(tipo);
+  
+  -- Audit log indexes
+  CREATE INDEX IF NOT EXISTS idx_audit_log_user_id ON audit_log(user_id);
+  CREATE INDEX IF NOT EXISTS idx_audit_log_fecha ON audit_log(fecha);
+  
+  -- Clients indexes
+  CREATE INDEX IF NOT EXISTS idx_clients_nombre ON clients(nombre);
+  CREATE INDEX IF NOT EXISTS idx_clients_email ON clients(email);
+  
+  -- Suppliers indexes
+  CREATE INDEX IF NOT EXISTS idx_suppliers_nombre ON suppliers(nombre);
+  CREATE INDEX IF NOT EXISTS idx_suppliers_rif ON suppliers(rif);
 `);
 
 // --- Seed Initial Admin User if empty ---

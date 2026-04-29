@@ -7,14 +7,17 @@ import { formatPrice } from '@/utils/formatters.js';
 import { useClientsQuery } from '@/features/clients/services/useContacts.js';
 import { Search, Plus, SlidersHorizontal, Download, Users, ChevronsUpDown, Check, X, Filter } from 'lucide-react';
 import { ClientCard } from '../ClientCard/ClientCard.jsx';
-import { InfiniteGrid } from '@/components/shared';
+import { SimpleGrid } from '@/components/shared';
 import clsx from 'clsx';
 import styles from './ClientsDashboard.module.css';
 
 export const ClientsDashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { activeClientTab, setActiveClientTab, openModal } = useStore();
+  const activeClientTab = useStore(state => state.activeClientTab);
+  const setActiveClientTab = useStore(state => state.setActiveClientTab);
+  const openModal = useStore(state => state.openModal);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedId, setSelectedId] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -198,23 +201,20 @@ export const ClientsDashboard = () => {
             className={styles.loadingOverlay}
           />
 
-          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <InfiniteGrid
-              items={filteredClients}
-              gridClassName=""
-              containerClassName={styles.cardsContainer}
-              renderItem={(client, index) => (
-                <ClientCard
-                  key={client.id}
-                  client={client}
-                  theme={index % 2 === 0 ? 'light' : 'yellow'}
-                />
-              )}
-              hasNextPage={false}
-              isFetchingNextPage={false}
-              fetchNextPage={() => {}}
-              isLoading={clientsLoading}
-            />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+              <SimpleGrid
+                items={filteredClients}
+                renderItem={(client, index) => (
+                  <ClientCard
+                    key={client.id}
+                    client={client}
+                    theme={index % 2 === 0 ? 'light' : 'yellow'}
+                  />
+                )}
+                isLoading={clientsLoading}
+              />
+            </div>
           </div>
 
           <div className={styles.tableWrap}>

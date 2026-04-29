@@ -63,7 +63,13 @@ const Switch = ({ enabled, onChange, label }) => {
 
 export const SettingsDashboard = () => {
   const { t, i18n } = useTranslation();
-  const { systemSettings, updateSettings, fetchAutomaticRate, addNotification, viewMode, setViewMode } = useStore();
+  const systemSettings = useStore(state => state.systemSettings);
+  const updateSettings = useStore(state => state.updateSettings);
+  const fetchAutomaticRate = useStore(state => state.fetchAutomaticRate);
+  const addNotification = useStore(state => state.addNotification);
+  const viewMode = useStore(state => state.viewMode);
+  const setViewMode = useStore(state => state.setViewMode);
+
   const [localSettings, setLocalSettings] = useState(systemSettings);
   const [calcUSD, setCalcUSD] = useState('100');
   const [calcVES, setCalcVES] = useState('');

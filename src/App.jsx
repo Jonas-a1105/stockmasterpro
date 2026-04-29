@@ -28,6 +28,7 @@ import { SupplierFormModal } from './features/suppliers/components/modals/Suppli
 import { OrderFormModal } from './features/sales/components/modals/OrderFormModal/OrderFormModal.jsx';
 import { ConfirmModal } from './features/reports/components/modals/ConfirmModal/ConfirmModal.jsx';
 import { UpdateModal } from './features/reports/components/modals/UpdateModal/UpdateModal.jsx';
+import { MobileCartOverlay } from './components/shared/MobileCartOverlay/index.jsx';
 import { SettingsDashboard } from './features/settings/components/SettingsDashboard/SettingsDashboard.jsx';
 import { MainDashboard } from './features/dashboard/components/MainDashboard/MainDashboard.jsx';
 import { Login } from './features/auth/components/Login/Login.jsx';
@@ -43,7 +44,10 @@ import { Logo } from './components/shared/Logo/Logo.jsx';
 // Component to handle route synchronization with the store
 function RouteSync() {
   const location = useLocation();
-  const { setActiveModule, selectedProduct, selectedClient, selectedSupplier, setSelectedProduct, setSelectedClient, setSelectedSupplier } = useStore();
+  const setActiveModule = useStore(state => state.setActiveModule);
+  const setSelectedProduct = useStore(state => state.setSelectedProduct);
+  const setSelectedClient = useStore(state => state.setSelectedClient);
+  const setSelectedSupplier = useStore(state => state.setSelectedSupplier);
 
   useEffect(() => {
     const pathParts = location.pathname.split('/').filter(Boolean);
@@ -54,8 +58,6 @@ function RouteSync() {
     if (validModules.includes(module)) {
       setActiveModule(module);
 
-      // Limpiar selecciones solo si estamos en la ruta principal del módulo
-      // y no en una sub-ruta (como un detalle /module/:id)
       if (pathParts.length === 1 && !location.state?.keepSelection) {
         setSelectedProduct(null);
         setSelectedClient(null);
@@ -68,7 +70,8 @@ function RouteSync() {
 }
 
 function ProtectedRoute({ children }) {
-  const { isAuthenticated, authView } = useStore();
+  const isAuthenticated = useStore(state => state.isAuthenticated);
+  const authView = useStore(state => state.authView);
 
   if (!isAuthenticated) {
     return authView === 'login' ? <Login /> : <Register />;
@@ -78,7 +81,11 @@ function ProtectedRoute({ children }) {
 }
 
 function Layout({ children }) {
-  const { setOpenMenuId, notifications, setNotificationModalOpen, isNotificationModalOpen, isSidebarCollapsed } = useStore();
+  const setOpenMenuId = useStore(state => state.setOpenMenuId);
+  const notifications = useStore(state => state.notifications);
+  const setNotificationModalOpen = useStore(state => state.setNotificationModalOpen);
+  const isNotificationModalOpen = useStore(state => state.isNotificationModalOpen);
+  const isSidebarCollapsed = useStore(state => state.isSidebarCollapsed);
 
   const location = useLocation();
 
@@ -90,13 +97,13 @@ function Layout({ children }) {
 
   return (
     <div
-      className="flex h-[100dvh] w-full bg-[#1e1b1a] text-slate-800 font-sans lg:p-6 lg:gap-6 overflow-hidden"
+      className="flex h-[100dvh] w-full bg-[#1e1b1a] text-slate-800 font-sans lg:p-6 lg:gap-6"
       onClick={handleGlobalClick}
       style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` }}
     >
       <Sidebar />
       <div
-        className="main-island flex-1 h-full flex flex-col overflow-hidden rounded-none lg:rounded-[48px] relative"
+        className="main-island flex-1 h-full flex flex-col rounded-none lg:rounded-[48px] relative"
         style={{ zIndex: 10 }}
       >
         {/* ═══ GLOBAL HEADER BAR ═══ */}
@@ -161,11 +168,13 @@ function Layout({ children }) {
       <KardexModal />
       <SupplierFormModal />
       <OrderFormModal />
-      <ConfirmModal />
-      <UpdateModal />
 
       <MobileNavbar />
       <SidebarToolbar />
+      <MobileCartOverlay />
+
+      <ConfirmModal />
+      <UpdateModal />
     </div>
   );
 
@@ -175,18 +184,21 @@ function App() {
   const { init, checkForUpdates, selectedProduct, selectedClient, selectedSupplier } = useStore();
   useThemeSync();
 
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(() => {
+    return !localStorage.getItem('hasSeenSplash');
+  });
 
   useEffect(() => {
     init();
-    const timer = setTimeout(() => {
-      setShowSplash(false);
-      checkForUpdates();
-    }, 2500); // 2.5s splash
-    return () => clearTimeout(timer);
-  }, [init, checkForUpdates]);
+  }, [init]);
 
-  if (showSplash) return <SplashScreen />;
+  const handleSplashComplete = () => {
+    localStorage.setItem('hasSeenSplash', 'true');
+    setShowSplash(false);
+    checkForUpdates();
+  };
+
+  if (showSplash) return <SplashScreen onComplete={handleSplashComplete} />;
 
   const renderCurrentView = (Component) => {
     if (selectedProduct) return <ProductDetail />;

@@ -1,241 +1,243 @@
 .form {
-  display: contents;
+ display: contents;
 }
 
 .body {
-  mask-image: none !important;
-  -webkit-mask-image: none !important;
-  padding: 1.2rem !important;
-  overflow-y: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  flex-grow: 1 !important;
-  height: 1px !important;
-  min-height: 0 !important;
-  gap: 0 !important;
+ mask-image: none !important;
+ -webkit-mask-image: none !important;
+ padding: 1.2rem !important;
+ overflow-y: auto !important;
+ display: flex !important;
+ flex-direction: column !important;
+ flex-grow: 1 !important;
+ height: 1px !important;
+ min-height: 0 !important;
+ gap: 0 !important;
 }
 
 :global([class*="Modal_content"]) [class*="header"]::after,
 :global([class*="Modal_content"]) [class*="footer"]::before {
-  display: none !important;
+ display: none !important;
 }
 
 :global([class*="Modal_content"]) [class*="header"],
 :global([class*="Modal_content"]) [class*="footer"] {
-  background: var(--modal-content-bg) !important;
-  box-shadow: none;
+ background: var(--modal-content-bg) !important;
+ box-shadow: none;
 }
 
 .accordionContainer {
-  background: var(--accordion-bg);
-  border: none;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  transition: all 0.2s ease;
-  position: relative;
+ background: var(--accordion-bg);
+ border: none;
+ border-radius: 12px;
+ margin-bottom: 12px;
+ transition: all 0.2s ease;
+ position: relative;
 }
 
 .accordionContainer:not(.isExpanded) {
-  background-color: var(--accordion-bg-strong, rgba(0, 0, 0, 0.06));
+ background-color: var(--accordion-bg-strong, rgba(0, 0, 0, 0.06));
 }
 
 [data-theme="dark"] .accordionContainer:not(.isExpanded) {
-  background-color: rgba(255, 255, 255, 0.08);
+ background-color: rgba(255, 255, 255, 0.08);
 }
 
 .accordionContainer:hover:not(.isExpanded) {
-  background-color: var(--accordion-hover-bg-strong, rgba(0, 0, 0, 0.12));
+ background-color: var(--accordion-hover-bg-strong, rgba(0, 0, 0, 0.12));
 }
 
 [data-theme="dark"] .accordionContainer:hover:not(.isExpanded) {
-  background-color: rgba(255, 255, 255, 0.15);
+ background-color: rgba(255, 255, 255, 0.15);
 }
 
 .accordionContainer.isExpanded {
-  background: transparent;
+ background: transparent;
 }
 
 .accordionContainer.hasError {
-  border-color: #ef4444;
-  border: 1px solid #ef4444;
+ border-color: #ef4444;
+ border: 1px solid #ef4444;
 }
 
 .accordionContainer.isCollapsed {
-  background-color: var(--accordion-bg-strong, rgba(0, 0, 0, 0.06));
+ background-color: var(--accordion-bg-strong, rgba(0, 0, 0, 0.06));
 }
 
 .accordionButton {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 18px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-  border-radius: 12px;
-  transition: all 0.2s ease;
-  min-height: 56px;
-  outline: none !important;
+ width: 100%;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 12px 18px;
+ background: transparent;
+ border: none;
+ cursor: pointer;
+ text-align: left;
+ border-radius: 12px;
+ transition: all 0.2s ease;
+ min-height: 56px;
+ outline: none !important;
 }
 
 .accordionButton.isExpanded {
-  background-color: transparent;
+ background-color: transparent;
 }
 
 .accordionHeaderLeft {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+ display: flex;
+ align-items: center;
+ gap: 14px;
 }
 
 .accordionIconWrapper {
-  width: 32px;
-  height: 32px;
-  padding: 8px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all var(--transition-snappy) ease;
-  background-color: var(--accordion-icon-bg);
-  color: var(--accordion-icon-color);
+ width: 32px;
+ height: 32px;
+ padding: 8px;
+ border-radius: 8px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transition: all var(--transition-snappy) ease;
+ background-color: var(--accordion-icon-bg);
+ color: var(--accordion-icon-color);
 }
 
 .accordionIconWrapper.expanded {
-  background-color: var(--accordion-expanded-icon-bg);
-  color: var(--accordion-expanded-icon-color);
+ background-color: var(--accordion-expanded-icon-bg);
+ color: var(--accordion-expanded-icon-color);
 }
 
 .accordionIconWrapper.error {
-  background-color: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+ background-color: rgba(239, 68, 68, 0.15);
+ color: #ef4444;
 }
 
 .accordionLabel {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--db-text-primary);
-  transition: color var(--transition-snappy) ease;
-  display: flex;
-  align-items: center;
+ font-weight: 600;
+ font-size: 0.95rem;
+ color: var(--db-text-primary);
+ transition: color var(--transition-snappy) ease;
+ display: flex;
+ align-items: center;
 }
 
 [data-theme="dark"] .accordionIconWrapper.default {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.5);
+ background-color: rgba(255, 255, 255, 0.05);
+ color: #ffffff;
 }
 
 [data-theme="dark"] .accordionIconWrapper.expanded {
-  background-color: rgba(14, 165, 164, 0.2);
-  color: var(--color-brand);
+ background-color: rgba(14, 165, 164, 0.2);
+ color: var(--color-brand);
 }
 
 .accordionChevronExpanded {
-  transform: rotate(180deg);
-  transition: transform var(--transition-snappy) ease;
+ transform: rotate(180deg);
+ transition: transform var(--transition-snappy) ease;
 }
 
 .accordionLabel.default {
-  color: var(--db-text-secondary);
+ color: var(--db-text-secondary);
 }
 
 .accordionLabel.expanded {
-  color: var(--db-text-primary);
+ color: var(--db-text-primary);
 }
 
 .accordionLabel.error {
-  color: #ef4444;
+ color: #ef4444;
 }
 
 .errorBadge {
-  margin-left: 8px;
-  font-size: 10px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #FF5F56, #ff8a84);
-  color: white;
-  padding: 2px 8px;
-  border-radius: 6px;
-  box-shadow: none;
+ margin-left: 8px;
+ font-size: 10px;
+ font-weight: 800;
+ background: linear-gradient(135deg, #FF5F56, #ff8a84);
+ color: white;
+ padding: 2px 8px;
+ border-radius: 6px;
+ box-shadow: none;
 }
 
 .accordionContent {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+ padding: 16px;
+ display: flex;
+ flex-direction: column;
+ gap: 16px;
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+ display: grid;
+ grid-template-columns: 1fr;
+ gap: 1.5rem;
 }
 
 @media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+ .grid {
+ grid-template-columns: repeat(2, 1fr);
+ }
 }
 
 .colSpan2 {
-  grid-column: span 1;
+ grid-column: span 1;
 }
 
 @media (min-width: 768px) {
-  .colSpan2 {
-    grid-column: span 2;
-  }
+ .colSpan2 {
+ grid-column: span 2;
+ }
 }
 
 .idTypeContainer {
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
-  grid-column: span 1;
+ display: flex;
+ gap: 0.5rem;
+ align-items: flex-start;
+ grid-column: span 1;
 }
 
 .idTypeSelectWrapper {
-  width: 110px;
-  flex-shrink: 0;
+ width: 110px;
+ flex-shrink: 0;
 }
 
 .idTypeInput {
-  flex: 1;
+ flex: 1;
 }
 
 .notes {
-  width: 100%;
-  height: 8rem;
-  padding: 1rem;
-  background-color: var(--input-bg);
-  border: 1px solid transparent;
-  border-radius: var(--radius-system-card, 1rem);
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--input-color);
-  transition: all 0.2s ease;
-  outline: none;
-  resize: none;
+ width: 100%;
+ height: 8rem;
+ padding: 1rem;
+ background-color: var(--input-bg);
+ border: 1px solid transparent;
+ border-radius: var(--radius-system-card, 1rem);
+ font-size: 0.875rem;
+ font-weight: 500;
+ color: var(--input-color);
+ transition: all 0.2s ease;
+ outline: none;
+ resize: none;
 }
 
 .notes:focus {
-  border-color: var(--input-focus-border);
-  box-shadow: none;
+ border-color: var(--input-focus-border);
+ box-shadow: none;
 }
 
 .footer {
-  display: flex;
-  gap: 1rem;
+ display: flex;
+ gap: 1rem;
 }
 
 .cancelBtn {
-  flex: 1;
+ flex: 1;
 }
 
 .submitBtn {
-  flex: 2;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
+ flex: 2;
+ padding-top: 1rem;
+ padding-bottom: 1rem;
 }
+
+

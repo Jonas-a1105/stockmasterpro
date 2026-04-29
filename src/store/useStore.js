@@ -106,61 +106,50 @@ export const useStore = create(
       },
 
       // --- API Actions ---
+      // OPTIMIZED: Only load essential data initially (lazy loading for rest)
       init: async () => {
         set({ isLoading: true, error: null });
-        
+
         try {
-          // Define all fetch tasks
-           const tasks = [
-            { key: 'products', url: `${API_BASE}/api/products`, default: [] },
-            { key: 'clients', url: `${API_BASE}/api/clients`, default: [] },
-            { key: 'suppliers', url: `${API_BASE}/api/suppliers`, default: [] },
-            { key: 'movements', url: `${API_BASE}/api/movements`, default: [] },
-            { key: 'purchases', url: `${API_BASE}/api/purchases`, default: [] },
+          // Only load ESSENTIAL data for initial render (settings + stats)
+          // Other data loads on-demand via React Query hooks
+          const essentialTasks = [
             { key: 'systemSettings', url: `${API_BASE}/api/settings`, default: get().systemSettings },
-            { key: 'dashboardStats', url: `${API_BASE}/api/stats`, default: get().dashboardStats },
-            { key: 'sales', url: `${API_BASE}/api/sales`, default: [] }
+            { key: 'dashboardStats', url: `${API_BASE}/api/stats`, default: get().dashboardStats }
           ];
 
-          // Run all fetches in parallel but handle each one individually
-          const results = await Promise.all(tasks.map(async (task) => {
+          const results = await Promise.all(essentialTasks.map(async (task) => {
             try {
               const res = await fetch(task.url);
               if (!res.ok) throw new Error(`HTTP ${res.status}`);
               const data = await res.json();
-              // Extract the array if the response is an object with a products/clients/etc. key
               const extractedData = data[task.key] || data;
               return { [task.key]: extractedData };
             } catch (err) {
-              console.warn(`⚠️ Error loading ${task.key} from ${task.url}:`, err.message);
+              console.warn(`⚠️ Error loading ${task.key}:`, err.message);
               return { [task.key]: task.default };
             }
           }));
 
-          // Merge all results into a single state update, but be careful with systemSettings
           const newState = results.reduce((acc, curr) => {
             const key = Object.keys(curr)[0];
             if (key === 'systemSettings') {
-              // Deep merge or specific merge for settings to preserve history
-              acc[key] = { 
-                ...get().systemSettings, 
-                ...curr[key] 
-              };
+              acc[key] = { ...get().systemSettings, ...curr[key] };
             } else {
               acc[key] = curr[key];
             }
             return acc;
           }, {});
-          
-          set({ 
+
+          set({
             ...newState,
-            isLoading: false 
+            isLoading: false
           });
 
           if (!get().appInitialized) {
             get().addNotification(
-              '¡Bienvenido!', 
-              'Sistema sincronizado correctamente. Monitorea tu inventario en tiempo real.', 
+              '¡Bienvenido!',
+              'Sistema sincronizado correctamente. Monitorea tu inventario en tiempo real.',
               'info'
             );
             set({ appInitialized: true });
@@ -169,6 +158,31 @@ export const useStore = create(
           console.error('❌ Error fatal en inicialización:', err);
           set({ error: 'Error al conectar con el servidor', isLoading: false });
         }
+      },
+
+      // Lazy load individual data (called by components when needed)
+      loadAllData: async () => {
+        const tasks = [
+          { key: 'products', url: `${API_BASE}/api/products`, default: [] },
+          { key: 'clients', url: `${API_BASE}/api/clients`, default: [] },
+          { key: 'suppliers', url: `${API_BASE}/api/suppliers`, default: [] },
+          { key: 'movements', url: `${API_BASE}/api/movements`, default: [] },
+          { key: 'purchases', url: `${API_BASE}/api/purchases`, default: [] },
+          { key: 'sales', url: `${API_BASE}/api/sales`, default: [] }
+        ];
+
+        const results = await Promise.all(tasks.map(async (task) => {
+          try {
+            const res = await fetch(task.url);
+            const data = await res.json();
+            return { [task.key]: data[task.key] || data };
+          } catch (err) {
+            return { [task.key]: task.default };
+          }
+        }));
+
+        const newState = results.reduce((acc, curr) => ({ ...acc, ...curr }), {});
+        set(newState);
       },
 
       fetchSettings: async () => {

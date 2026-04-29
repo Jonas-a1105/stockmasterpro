@@ -52,7 +52,7 @@ export const ConfirmModal = () => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={closeConfirmModal} zIndex="z-[100]" maxWidth="max-w-md">
+    <Modal isOpen={isOpen} onClose={closeConfirmModal} zIndex={30000} maxWidth="max-w-md">
       <div className={styles.container}>
         <div className={styles.header}>
           <div className={`${styles.iconWrapper} ${getIconBg()}`}>

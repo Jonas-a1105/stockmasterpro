@@ -1,244 +1,245 @@
 .scanner {
-  background-color: var(--slate-900);
-  border-radius: var(--radius-rounded);
-  overflow: hidden;
-  position: relative;
-  box-shadow: none;
-  border: 1px solid var(--slate-800);
-  animation: slideIn 0.3s ease-out;
+ background-color: var(--slate-900);
+ border-radius: var(--radius-rounded);
+ overflow: hidden;
+ position: relative;
+ box-shadow: none;
+ border: 1px solid var(--slate-800);
+ animation: slideIn 0.3s ease-out;
 }
 
 .header {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  padding: 1rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+ position: absolute;
+ top: 0;
+ left: 0;
+ right: 0;
+ z-index: 10;
+ padding: 1rem 1.5rem;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ background: linear-gradient(to bottom, #1a1a1a, transparent);
 }
 
 .headerLeft {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: white;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ color: white;
 }
 
 .indicatorDot {
-  width: 0.5rem;
-  height: 0.5rem;
-  background-color: var(--color-brand);
-  border-radius: 9999px;
-  animation: pulse 1.5s ease-in-out infinite;
+ width: 0.5rem;
+ height: 0.5rem;
+ background-color: var(--color-brand);
+ border-radius: 9999px;
+ animation: pulse 1.5s ease-in-out infinite;
 }
 
 .headerLabel {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  opacity: 0.9;
+ font-size: 0.75rem;
+ font-weight: 700;
+ text-transform: uppercase;
+ letter-spacing: 0.05em;
+ opacity: 0.9;
 }
 
 .headerRight {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
 }
 
 .iconButton {
-  padding: 0.5rem;
-  background-color: rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
-  color: white;
-  transition: all 0.2s ease;
-  border: none;
-  cursor: pointer;
+ padding: 0.5rem;
+ background-color: rgba(255, 255, 255, 0.1);
+ border-radius: 9999px;
+ color: white;
+ transition: all 0.2s ease;
+ border: none;
+ cursor: pointer;
 }
 
 .iconButton:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+ background-color: #ffffff;
 }
 
 .viewport {
-  position: relative;
-  height: 220px;
-  background-color: black;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+ position: relative;
+ height: 220px;
+ background-color: black;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 .viewportVideo {
-  width: 100%;
-  height: 100%;
+ width: 100%;
+ height: 100%;
 }
 
 .viewportVideo video {
-  object-fit: cover;
+ object-fit: cover;
 }
 
 .overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ display: flex;
+ align-items: center;
+ justify-content: center;
 }
 
 .scanFrame {
-  width: 250px;
-  height: 150px;
-  border: 2px solid rgba(14, 165, 164, 0.5);
-  border-radius: var(--radius-rounded);
-  position: relative;
-  overflow: hidden;
+ width: 250px;
+ height: 150px;
+ border: 2px solid rgba(14, 165, 164, 0.5);
+ border-radius: var(--radius-rounded);
+ position: relative;
+ overflow: hidden;
 }
 
 .scanLine {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: rgba(14, 165, 164, 0.3);
-  animation: scanLine 2s ease-in-out infinite;
+ position: absolute;
+ left: 0;
+ right: 0;
+ height: 2px;
+ background-color: rgb(14, 165, 164);
+ animation: scanLine 2s ease-in-out infinite;
 }
 
 .corner {
-  position: absolute;
-  width: 1rem;
-  height: 1rem;
-  border-color: var(--color-brand);
+ position: absolute;
+ width: 1rem;
+ height: 1rem;
+ border-color: var(--color-brand);
 }
 
 .cornerTL {
-  top: 0;
-  left: 0;
-  border-top: 2px;
-  border-left: 2px;
-  border-top-left-radius: var(--radius-lg);
+ top: 0;
+ left: 0;
+ border-top: 2px;
+ border-left: 2px;
+ border-top-left-radius: var(--radius-lg);
 }
 
 .cornerTR {
-  top: 0;
-  right: 0;
-  border-top: 2px;
-  border-right: 2px;
-  border-top-right-radius: var(--radius-lg);
+ top: 0;
+ right: 0;
+ border-top: 2px;
+ border-right: 2px;
+ border-top-right-radius: var(--radius-lg);
 }
 
 .cornerBL {
-  bottom: 0;
-  left: 0;
-  border-bottom: 2px;
-  border-left: 2px;
-  border-bottom-left-radius: var(--radius-lg);
+ bottom: 0;
+ left: 0;
+ border-bottom: 2px;
+ border-left: 2px;
+ border-bottom-left-radius: var(--radius-lg);
 }
 
 .cornerBR {
-  bottom: 0;
-  right: 0;
-  border-bottom: 2px;
-  border-right: 2px;
-  border-bottom-right-radius: var(--radius-lg);
+ bottom: 0;
+ right: 0;
+ border-bottom: 2px;
+ border-right: 2px;
+ border-bottom-right-radius: var(--radius-lg);
 }
 
 .errorContainer {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(15, 23, 42, 0.9);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  padding: 2rem;
-  text-align: center;
-  backdrop-filter: blur(4px);
+ position: absolute;
+ inset: 0;
+ background-color: rgb(15, 23, 42);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ color: white;
+ padding: 2rem;
+ text-align: center;
 }
 
 .errorIcon {
-  color: var(--color-danger);
-  margin-bottom: 0.5rem;
+ color: var(--color-danger);
+ margin-bottom: 0.5rem;
 }
 
 .errorText {
-  font-size: 0.75rem;
-  color: var(--slate-400);
+ font-size: 0.75rem;
+ color: var(--slate-400);
 }
 
 .retryButton {
-  margin-top: 1rem;
-  color: var(--color-brand);
-  font-size: 0.75rem;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
+ margin-top: 1rem;
+ color: var(--color-brand);
+ font-size: 0.75rem;
+ background: none;
+ border: none;
+ cursor: pointer;
+ padding: 0.5rem;
 }
 
 .retryButton:hover {
-  text-decoration: underline;
+ text-decoration: underline;
 }
 
 .scannedBadge {
-  position: absolute;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: rgba(14, 165, 164, 0.9);
-  color: white;
-  padding: 0.375rem 1rem;
-  border-radius: 9999px;
-  font-size: 0.625rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  animation: zoomIn 0.3s ease-out;
+ position: absolute;
+ bottom: 1rem;
+ left: 50%;
+ transform: translateX(-50%);
+ background-color: rgb(14, 165, 164);
+ color: white;
+ padding: 0.375rem 1rem;
+ border-radius: 9999px;
+ font-size: 0.625rem;
+ font-weight: 700;
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ animation: zoomIn 0.3s ease-out;
 }
 
 @keyframes slideIn {
-  from {
-    opacity: 0;
-    transform: translateY(-1rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+ from {
+ opacity: 0;
+ transform: translateY(-1rem);
+ }
+ to {
+ opacity: 1;
+ transform: translateY(0);
+ }
 }
 
 @keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
+ 0%, 100% {
+ opacity: 1;
+ }
+ 50% {
+ opacity: 0.5;
+ }
 }
 
 @keyframes scanLine {
-  0%, 100% {
-    top: 0;
-  }
-  50% {
-    top: calc(100% - 2px);
-  }
+ 0%, 100% {
+ top: 0;
+ }
+ 50% {
+ top: calc(100% - 2px);
+ }
 }
 
 @keyframes zoomIn {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) scale(1);
-  }
+ from {
+ opacity: 0;
+ transform: translateX(-50%) scale(0.8);
+ }
+ to {
+ opacity: 1;
+ transform: translateX(-50%) scale(1);
+ }
 }
+
+

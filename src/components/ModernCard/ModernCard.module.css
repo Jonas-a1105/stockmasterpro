@@ -1,421 +1,420 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
 
 .widgetContainer {
-  width: 100%;
-  max-width: 480px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+ width: 100%;
+ max-width: 480px;
+ display: flex;
+ flex-direction: column;
+ gap: 12px;
 }
 
 @media (max-width: 768px) {
-  .widgetContainer {
-    max-width: 100%;
-    gap: 0;
-    padding: 0;
-  }
+ .widgetContainer {
+ max-width: 100%;
+ gap: 0;
+ padding: 0;
+ }
 }
 
 .card {
-  border-radius: 40px;
-  padding: 28px;
-  box-shadow: var(--premium-shadow) !important;
-  border: none !important;
-  display: flex;
-  flex-direction: column;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
-  font-family: 'Outfit', sans-serif;
-  position: relative;
-  overflow: hidden;
+ border-radius: 40px;
+ padding: 28px;
+ box-shadow: var(--premium-shadow) !important;
+ border: none !important;
+ display: flex;
+ flex-direction: column;
+ transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+ cursor: pointer;
+ font-family: 'Outfit', sans-serif;
+ position: relative;
+ overflow: hidden;
 }
 
 @media (max-width: 768px) {
-  .card {
-    border-radius: 28px;
-    padding: 12px 16px;
-    background-color: #ffffff;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
-    border: 1px solid rgba(255, 255, 255, 0.8) !important;
-    margin-bottom: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    overflow: visible !important;
-  }
+ .card {
+ border-radius: 28px;
+ padding: 12px 16px;
+ background-color: #ffffff;
+ box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+ border: 1px solid #ffffff !important;
+ margin-bottom: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 0;
+ overflow: visible !important;
+ }
 
-  .cardYellow {
-    background-color: rgba(255, 249, 230, 0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.5) !important;
-  }
+ .cardYellow {
+ background-color: #FFF9E6;
+ border: 1px solid rgba(0, 0, 0, 0.04) !important;
+ }
 }
 
 .mobileChevron {
-  display: none;
+ display: none;
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  box-shadow: none;
+ transform: translateY(-2px);
+ box-shadow: none;
 }
 
 .cardLight {
-  background-color: #F8F9F4;
-  box-shadow: none;
+ background-color: #F8F9F4;
+ box-shadow: none;
 }
 
 .cardLight .title {
-  color: #2D3134;
+ color: #2D3134;
 }
 
 .cardLight .subtitle,
 .cardLight .detailLabel,
 .cardLight .footerLabel {
-  color: #9AA0A6;
+ color: #9AA0A6;
 }
 
 .cardLight .badge {
-  background-color: #EBF4D6;
-  color: #4F5A41;
+ background-color: #EBF4D6;
+ color: #4F5A41;
 }
 
 .cardLight .badgeDot {
-  background-color: #639A25;
+ background-color: #639A25;
 }
 
 .cardLight .badgeDanger {
-  background-color: #FFE5E5;
-  color: #D0342C;
+ background-color: #FFE5E5;
+ color: #D0342C;
 }
 
 .cardLight .badgeDotDanger {
-  background-color: #E53935;
+ background-color: #E53935;
 }
 
 .cardLight .actionBtn {
-  background-color: #EAECE4;
-  color: #4F5A41;
+ background-color: #EAECE4;
+ color: #4F5A41;
 }
 
 .cardLight .actionBtn:hover {
-  background-color: #DDE0D4;
+ background-color: #DDE0D4;
 }
 
 .cardYellow {
-  background-color: #FFF9E6;
-  box-shadow: var(--premium-shadow) !important;
-  border: none !important;
+ background-color: #FFF9E6;
+ box-shadow: var(--premium-shadow) !important;
+ border: none !important;
 }
 
 .cardYellow .title {
-  color: #2D3134;
+ color: #2D3134;
 }
 
 .cardYellow .subtitle,
 .cardYellow .detailLabel,
 .cardYellow .footerLabel {
-  color: #C5A844;
+ color: #C5A844;
 }
 
 .cardYellow .badge {
-  background-color: #E6DFD2;
-  color: #64686B;
+ background-color: #E6DFD2;
+ color: #64686B;
 }
 
 .cardYellow .badgeDot {
-  background-color: #8C9093;
+ background-color: #8C9093;
 }
 
 .cardYellow .actionBtn {
-  background-color: rgba(0, 0, 0, 0.06);
-  color: #2D3134;
+ background-color: rgba(0, 0, 0, 0.06);
+ color: #2D3134;
 }
 
 .cardYellow .actionBtn:hover {
-  background-color: rgba(0, 0, 0, 0.1);
+ background-color: rgba(0, 0, 0, 0.1);
 }
 
 .cardBody {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+ display: flex;
+ flex-direction: column;
+ gap: 0;
 }
 
 .header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+ display: flex;
+ justify-content: space-between;
+ align-items: flex-start;
 }
 
 .headerLeft {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+ display: flex;
+ align-items: center;
+ gap: 16px;
 }
 
 .imageWrapper {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-shadow: none;
-  flex-shrink: 0;
-  border: 2px solid #fff;
+ width: 52px;
+ height: 52px;
+ border-radius: 50%;
+ background-color: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ box-shadow: none;
+ flex-shrink: 0;
+ border: 2px solid #fff;
 }
 
 @media (max-width: 768px) {
 
-  .imageWrapper,
-  .avatarWrapper {
-    width: 44px;
-    height: 44px;
-    box-shadow: none;
-  }
+ .imageWrapper,
+ .avatarWrapper {
+ width: 44px;
+ height: 44px;
+ box-shadow: none;
+ }
 }
 
 .productImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
 }
 
 .packageIcon {
-  color: #9AA0A6;
+ color: #9AA0A6;
 }
 
 .avatarWrapper {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-shadow: none;
-  flex-shrink: 0;
-  font-size: 20px;
-  font-weight: 700;
-  color: #4F5A41;
+ width: 52px;
+ height: 52px;
+ border-radius: 50%;
+ background-color: #ffffff;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ overflow: hidden;
+ box-shadow: none;
+ flex-shrink: 0;
+ font-size: 20px;
+ font-weight: 700;
+ color: #4F5A41;
 }
 
 .headerInfo {
-  display: flex;
-  flex-direction: column;
+ display: flex;
+ flex-direction: column;
 }
 
 .title {
-  font-size: 19px;
-  font-weight: 500;
-  margin: 0;
-  line-height: 1.2;
+ font-size: 19px;
+ font-weight: 500;
+ margin: 0;
+ line-height: 1.2;
 }
 
 .subtitle {
-  font-size: 14px;
-  font-weight: 400;
-  margin: 4px 0 0 0;
+ font-size: 14px;
+ font-weight: 400;
+ margin: 4px 0 0 0;
 }
 
 .badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
-  background-color: #F1F4E8;
-  color: #4F5A41;
+ display: flex;
+ align-items: center;
+ gap: 8px;
+ padding: 8px 16px;
+ border-radius: 999px;
+ font-size: 13px;
+ font-weight: 500;
+ background-color: #F1F4E8;
+ color: #4F5A41;
 }
 
 @media (max-width: 768px) {
-  .badge {
-    padding: 6px 14px;
-    font-size: 12px;
-  }
+ .badge {
+ padding: 6px 14px;
+ font-size: 12px;
+ }
 }
 
 .badgeDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #639A25;
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ background-color: #639A25;
 }
 
 .badgeDanger {
-  background-color: #FFE5E5;
-  color: #D0342C;
+ background-color: #FFE5E5;
+ color: #D0342C;
 }
 
 .badgeDanger .badgeDot {
-  background-color: #E53935;
+ background-color: #E53935;
 }
 
 .gridDetails {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 16px;
-  margin-top: 24px;
-  margin-bottom: 24px;
+ display: grid;
+ grid-template-columns: 1fr 1fr 1fr;
+ gap: 16px;
+ margin-top: 24px;
+ margin-bottom: 24px;
 }
 
 @media (max-width: 768px) {
 
+ .gridDetails {
+ grid-template-columns: repeat(3, 1fr);
+ gap: 12px;
+ margin: 20px 0;
+ padding: 0;
+ border: none;
+ }
 
-  .gridDetails {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin: 20px 0;
-    padding: 0;
-    border: none;
-  }
+ .gridDetails>div:last-child {
+ grid-column: span 1;
+ display: block;
+ }
 
-  .gridDetails>div:last-child {
-    grid-column: span 1;
-    display: block;
-  }
+ .detailLabel {
+ font-size: 12px;
+ color: #1a1a1a;
+ margin-bottom: 4px;
+ font-weight: 400;
+ }
 
-  .detailLabel {
-    font-size: 12px;
-    color: rgba(0, 0, 0, 0.4);
-    margin-bottom: 4px;
-    font-weight: 400;
-  }
-
-  .detailValue {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1A1A1A;
-  }
+ .detailValue {
+ font-size: 14px;
+ font-weight: 600;
+ color: #1A1A1A;
+ }
 }
 
 .detailLabel {
-  font-size: 13px;
-  font-weight: 400;
-  margin-bottom: 6px;
+ font-size: 13px;
+ font-weight: 400;
+ margin-bottom: 6px;
 }
 
 .detailValue {
-  font-size: 15px;
-  font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 6px;
+ font-size: 15px;
+ font-weight: 500;
+ display: flex;
+ align-items: center;
+ gap: 6px;
 }
 
 .textDanger {
-  color: #D0342C;
+ color: #D0342C;
 }
 
 .footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ margin-top: auto;
 }
 
 .footerLeft {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
 }
 
 .footerRow {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
+ display: flex;
+ gap: 8px;
+ align-items: baseline;
 }
 
 .footerLabel {
-  font-size: 14px;
+ font-size: 14px;
 }
 
 .footerValue {
-  font-size: 15px;
-  font-weight: 500;
+ font-size: 15px;
+ font-weight: 500;
 }
 
 .footerSmall {
-  font-size: 12px;
+ font-size: 12px;
 }
 
 .actionButtons {
-  display: flex;
-  gap: 8px;
+ display: flex;
+ gap: 8px;
 }
 
 .actionBtn {
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s ease;
+ width: 36px;
+ height: 36px;
+ border-radius: 12px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ cursor: pointer;
+ border: none;
+ transition: all 0.2s ease;
 }
 
 .actionBtn:hover {
-  transform: scale(1.05);
+ transform: scale(1.05);
 }
 
 /* ── Checkbox ── */
 .checkboxWrapper {
-  position: absolute;
-  bottom: 24px;
-  right: 24px;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
-  border: 1.5px solid rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s ease;
+ position: absolute;
+ bottom: 24px;
+ right: 24px;
+ width: 24px;
+ height: 24px;
+ border-radius: 8px;
+ border: 1.5px solid rgba(0, 0, 0, 0.1);
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transition: all 0.2s ease;
 }
 
 .checkboxChecked {
-  background-color: #1A1A1A;
-  border-color: #1A1A1A;
+ background-color: #1A1A1A;
+ border-color: #1A1A1A;
 }
 
 .checkIcon {
-  color: white;
+ color: white;
 }
 
 @media (max-width: 768px) {
-  .footer {
-    margin-top: 0;
-    padding-top: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-  }
+ .footer {
+ margin-top: 0;
+ padding-top: 12px;
+ display: flex;
+ flex-direction: column;
+ align-items: flex-start;
+ gap: 8px;
+ }
 
-  .footerRow {
-    gap: 4px;
-  }
+ .footerRow {
+ gap: 4px;
+ }
 
-  .footerLabel {
-    font-size: 12px;
-    color: rgba(0, 0, 0, 0.3);
-  }
+ .footerLabel {
+ font-size: 12px;
+ color: #1a1a1a;
+ }
 
-  .footerValue {
-    font-size: 14px;
-  }
+ .footerValue {
+ font-size: 14px;
+ }
 
-  .actionButtons {
-    display: none;
-    /* Usually hidden on mobile in this design, or moved to a menu */
-  }
+ .actionButtons {
+ display: none;
+ /* Usually hidden on mobile in this design, or moved to a menu */
+ }
 }
+
+

@@ -12,3 +12,4 @@ export { TrendTag } from './TrendTag';
 export { Modal } from './Modal';
 export { BentoLayout } from './BentoLayout/BentoLayout';
 export { InfiniteGrid } from './InfiniteGrid/InfiniteGrid';
+export { SimpleGrid } from './SimpleGrid/SimpleGrid';

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { SyncIndicator, LoadingOverlay, InfiniteGrid } from '@/components/shared';
+import { SyncIndicator, LoadingOverlay, SimpleGrid } from '@/components/shared';
 import { useStore } from '@/store/useStore.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { useSuppliersQuery } from '@/features/clients/services/useContacts.js';
@@ -25,7 +25,10 @@ import styles from './SuppliersDashboard.module.css';
 export const SuppliersDashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { activeSupplierTab, setActiveSupplierTab, openModal } = useStore();
+  const activeSupplierTab = useStore(state => state.activeSupplierTab);
+  const setActiveSupplierTab = useStore(state => state.setActiveSupplierTab);
+  const openModal = useStore(state => state.openModal);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedId, setSelectedId] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -250,21 +253,21 @@ export const SuppliersDashboard = () => {
           </div>
 
           {/* Cards View (Mobile/Infinite) */}
-          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <InfiniteGrid
-              items={filteredSuppliers}
-              gridClassName={styles.cardsContainer}
-              containerClassName={styles.suppliersGrid}
-              renderItem={(supplier, index) => (
-                <SupplierCard
-                  key={supplier.id}
-                  supplier={supplier}
-                  theme={index % 2 === 0 ? 'light' : 'yellow'}
-                  onSelect={() => navigate(`/suppliers/${supplier.id}`)}
-                />
-              )}
-              isLoading={suppliersLoading}
-            />
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+              <SimpleGrid
+                items={filteredSuppliers}
+                renderItem={(supplier, index) => (
+                  <SupplierCard
+                    key={supplier.id}
+                    supplier={supplier}
+                    theme={index % 2 === 0 ? 'light' : 'yellow'}
+                    onSelect={() => navigate(`/suppliers/${supplier.id}`)}
+                  />
+                )}
+                isLoading={suppliersLoading}
+              />
+            </div>
           </div>
         </div>
       </div>

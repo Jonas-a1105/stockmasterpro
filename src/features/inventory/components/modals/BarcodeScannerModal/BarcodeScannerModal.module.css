@@ -1,83 +1,85 @@
 @keyframes laserDrop {
-  0% {
-    top: -10%;
-    opacity: 0;
-  }
+ 0% {
+ top: -10%;
+ opacity: 0;
+ }
 
-  15% {
-    opacity: 1;
-  }
+ 15% {
+ opacity: 1;
+ }
 
-  85% {
-    opacity: 1;
-  }
+ 85% {
+ opacity: 1;
+ }
 
-  100% {
-    top: 110%;
-    opacity: 0;
-  }
+ 100% {
+ top: 110%;
+ opacity: 0;
+ }
 }
 
 .animateLaser {
-  animation: laserDrop 2s ease-in-out infinite;
+ animation: laserDrop 2s ease-in-out infinite;
 }
 
 .pillContainer {
-  @apply w-[92%] max-w-[360px] bg-[#121214]/95 backdrop-blur-3xl border border-white/10 rounded-[2.5rem] p-2.5 flex flex-col gap-2 transition-all duration-500 ease-in-out;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+ @apply w-[92%] max-w-[360px] bg-[#121214]/95 border border-white/10 rounded-[2.5rem] p-2.5 flex flex-col gap-2 transition-all duration-500 ease-in-out;
+ box-shadow: 0 25px 50px -12px #1a1a1a;
 }
 
 .expandedPill {
-  @apply rounded-none p-0 border-none bg-black max-w-none;
-  width: 100vw;
-  height: 100vh;
+ @apply rounded-none p-0 border-none bg-black max-w-none;
+ width: 100vw;
+ height: 100vh;
 }
 
 .lens {
-  @apply relative w-[68px] h-[68px] bg-black rounded-full overflow-hidden shrink-0 border-[2px] border-zinc-800 transition-all duration-500 ease-in-out cursor-pointer;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+ @apply relative w-[68px] h-[68px] bg-black rounded-full overflow-hidden shrink-0 border-[2px] border-zinc-800 transition-all duration-500 ease-in-out cursor-pointer;
+ box-shadow: inset 0 2px 4px #1a1a1a;
 }
 
 .expandedLens {
-  @apply rounded-none w-full h-full border-none;
+ @apply rounded-none w-full h-full border-none;
 }
 
 .scannerViewport {
-  @apply absolute inset-0 transition-all duration-500;
+ @apply absolute inset-0 transition-all duration-500;
 }
 
 .scannerViewport :global(video) {
-  @apply w-full h-full object-cover;
+ @apply w-full h-full object-cover;
 }
 
 .laser {
-  @apply absolute left-0 right-0 h-[2px] bg-emerald-400 z-10;
-  box-shadow: 0 0 12px 3px #34d399;
+ @apply absolute left-0 right-0 h-[2px] bg-emerald-400 z-10;
+ box-shadow: 0 0 12px 3px #34d399;
 }
 
 .dock {
-  @apply flex items-center justify-between bg-black/50 border border-white/5 rounded-full p-1.5;
+ @apply flex items-center justify-between bg-black/50 border border-white/5 rounded-full p-1.5;
 }
 
 .controlBtn {
-  @apply w-[42px] h-[42px] rounded-full flex items-center justify-center transition-colors disabled:opacity-30 disabled:pointer-events-none;
+ @apply w-[42px] h-[42px] rounded-full flex items-center justify-center transition-colors disabled:opacity-30 disabled:pointer-events-none;
 }
 
 .scanBtn {
-  @apply flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold transition-all active:scale-95;
+ @apply flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs font-bold transition-all active:scale-95;
 }
 
 .retryBtn {
-  @apply flex items-center gap-1.5 bg-red-500 hover:bg-red-400 text-white px-4 py-2.5 rounded-full text-xs font-bold transition-transform active:scale-95;
-  box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
+ @apply flex items-center gap-1.5 bg-red-500 hover:bg-red-400 text-white px-4 py-2.5 rounded-full text-xs font-bold transition-transform active:scale-95;
+ box-shadow: 0 0 15px rgba(239, 68, 68, 0.3);
 }
 
 .backdrop {
-  @apply fixed inset-0 z-[4000] flex items-start justify-center bg-black/30 backdrop-blur-sm transition-all duration-500;
-  padding-top: 15rem; 
+ @apply fixed inset-0 z-[15000] flex items-start justify-center bg-black/30 transition-all duration-500;
+ padding-top: 15rem; 
 }
 
 .expandedBackdrop {
-  @apply p-0 items-center bg-black;
-  padding-top: 0 !important;
+ @apply p-0 items-center bg-black;
+ padding-top: 0 !important;
 }
+
+

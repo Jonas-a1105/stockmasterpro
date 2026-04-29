@@ -1,100 +1,102 @@
 /* ── ACTION MENU ── */
 .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
+ position: fixed;
+ inset: 0;
+ z-index: 9998;
 }
 
 .menu {
-    position: fixed;
-    width: 256px;
-    background: #ffffff;
-    border-radius: var(--ftui-radius-card, 16px);
-    box-shadow: none;
-    border: 1px solid #f1f5f9;
-    z-index: 9999;
-    padding: 8px 0;
-    overflow: hidden;
-    text-align: left;
-    transform-origin: top right;
-    animation: menuIn 0.1s ease-out;
+ position: fixed;
+ width: 256px;
+ background: #ffffff;
+ border-radius: var(--ftui-radius-card, 16px);
+ box-shadow: none;
+ border: 1px solid #f1f5f9;
+ z-index: 9999;
+ padding: 8px 0;
+ overflow: hidden;
+ text-align: left;
+ transform-origin: top right;
+ animation: menuIn 0.1s ease-out;
 }
 
 @keyframes menuIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
+ from {
+ opacity: 0;
+ transform: scale(0.95);
+ }
 
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+ to {
+ opacity: 1;
+ transform: scale(1);
+ }
 }
 
 .item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    transition: all 0.2s ease;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    color: #475569;
+ width: 100%;
+ display: flex;
+ align-items: center;
+ gap: 12px;
+ padding: 10px 16px;
+ font-size: 14px;
+ font-weight: 500;
+ transition: all 0.2s ease;
+ background: transparent;
+ border: none;
+ cursor: pointer;
+ color: #475569;
 }
 
 .itemIconWrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ flex-shrink: 0;
+ transition: transform 0.2s ease;
 }
 
 .item:hover .itemIconWrap {
-    transform: scale(1.1);
+ transform: scale(1.1);
 }
 
 .itemLabel {
-    white-space: nowrap;
+ white-space: nowrap;
 }
 
 /* Item Variants */
 .itemView:hover {
-    color: var(--ftui-accent, #7c3aed);
-    background: rgba(124, 58, 237, 0.05);
+ color: var(--ftui-accent, #7c3aed);
+ background: rgba(124, 58, 237, 0.05);
 }
 
 .itemAdjust:hover {
-    color: #ea580c;
-    background: #fff7ed;
+ color: #ea580c;
+ background: #fff7ed;
 }
 
 .itemPrint:hover {
-    color: #0f172a;
-    background: #f8fafc;
+ color: #0f172a;
+ background: #f8fafc;
 }
 
 .itemEdit:hover {
-    color: #2563eb;
-    background: #eff6ff;
+ color: #2563eb;
+ background: #eff6ff;
 }
 
 .itemDelete {
-    border-top: 1px solid #f8fafc;
-    margin-top: 4px;
+ border-top: 1px solid #f8fafc;
+ margin-top: 4px;
 }
 
 .itemDelete:hover {
-    color: #dc2626;
-    background: #fef2f2;
+ color: #dc2626;
+ background: #fef2f2;
 }
 
 .itemSuccess:hover {
-    color: #059669;
-    background: #ecfdf5;
+ color: #059669;
+ background: #ecfdf5;
 }
+
+

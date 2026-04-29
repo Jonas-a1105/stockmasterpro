@@ -1,87 +1,89 @@
 .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 1rem 0;
-  gap: 1rem;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ padding: 1rem 0;
+ gap: 1rem;
 }
 
 .info {
-  font-size: 0.875rem;
-  color: #64748b;
+ font-size: 0.875rem;
+ color: #64748b;
 }
 
 .info span {
-  font-weight: 600;
-  color: #1e293b;
+ font-weight: 600;
+ color: #1e293b;
 }
 
 .nav {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
+ display: flex;
+ align-items: center;
+ gap: 0.25rem;
 }
 
 .btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border: 1px solid #e2e8f0;
-  border-radius: 0.5rem;
-  background-color: white;
-  color: #475569;
-  cursor: pointer;
-  transition: all 0.2s ease;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ width: 2rem;
+ height: 2rem;
+ border: 1px solid #e2e8f0;
+ border-radius: 0.5rem;
+ background-color: white;
+ color: #475569;
+ cursor: pointer;
+ transition: all 0.2s ease;
 }
 
 .btn:hover:not(:disabled) {
-  border-color: var(--color-brand);
-  color: var(--color-brand);
+ border-color: var(--color-brand);
+ color: var(--color-brand);
 }
 
 .btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+ opacity: 0.5;
+ cursor: not-allowed;
 }
 
 .chevronLeft {
-  transform: rotate(180deg);
+ transform: rotate(180deg);
 }
 
 .pages {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
+ display: flex;
+ align-items: center;
+ gap: 0.25rem;
 }
 
 .pageBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2rem;
-  height: 2rem;
-  padding: 0 0.5rem;
-  border: none;
-  border-radius: 0.5rem;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ min-width: 2rem;
+ height: 2rem;
+ padding: 0 0.5rem;
+ border: none;
+ border-radius: 0.5rem;
+ font-size: 0.875rem;
+ cursor: pointer;
+ transition: all 0.2s ease;
 }
 
 .pageBtnInactive {
-  background: transparent;
-  color: #475569;
+ background: transparent;
+ color: #475569;
 }
 
 .pageBtnInactive:hover {
-  background-color: rgba(14, 165, 164, 0.05);
-  color: var(--color-brand);
+ background-color: rgba(14, 165, 164, 0.05);
+ color: var(--color-brand);
 }
 
 .pageBtnActive {
-  background-color: var(--color-brand);
-  color: white;
-  font-weight: 600;
+ background-color: var(--color-brand);
+ color: white;
+ font-weight: 600;
 }
+
+

@@ -1,344 +1,356 @@
 .navbarContainer {
-  position: fixed;
-  bottom: 0px;
-  /* Flush with bottom */
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 1000;
-  transition: bottom 0.4s ease;
+ position: fixed;
+ bottom: 0px;
+ /* Flush with bottom */
+ left: 0;
+ right: 0;
+ display: flex;
+ justify-content: center;
+ pointer-events: none;
+ z-index: 1000;
+ transition: bottom 0.4s ease;
 }
 
 @media (min-width: 640px) {
-  .navbarContainer {
-    bottom: 24px;
-  }
+ .navbarContainer {
+ bottom: 24px;
+ }
 }
 
 .navbarWrapper {
-  position: relative;
-  width: 100%;
-  max-width: 100%;
-  /* No constraints */
-  height: 380px;
-  pointer-events: none;
-  overflow: visible;
-  transition: max-width 0.4s ease;
+ position: relative;
+ width: 100%;
+ max-width: 100%;
+ /* No constraints */
+ height: 380px;
+ pointer-events: none;
+ overflow: visible;
+ transition: max-width 0.4s ease;
 }
 
 @media (min-width: 640px) {
-  .navbarWrapper {
-    max-width: 450px;
-  }
+ .navbarWrapper {
+ max-width: 450px;
+ }
 }
 
 .morphingSvg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  overflow: visible;
-  pointer-events: none;
-  z-index: 10;
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ overflow: visible;
+ pointer-events: none;
+ z-index: 10;
 }
 
 .morphingPath {
-  pointer-events: auto;
-  transition: d 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+ pointer-events: auto;
+ transition: d 0.6s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Menu Container (The expanded grid) */
 .menuContainer {
-  position: absolute;
-  top: 20px;
-  left: 0;
-  right: 0;
-  width: 100%;
-  box-sizing: border-box;
-  padding: 16px 16px 8px;
-  /* Reduced vertical padding */
-  z-index: 40;
-  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
-  background: transparent;
-  pointer-events: none;
-  opacity: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+ position: absolute;
+ top: 20px;
+ left: 0;
+ right: 0;
+ width: 100%;
+ box-sizing: border-box;
+ padding: 16px 16px 8px;
+ /* Reduced vertical padding */
+ z-index: 40;
+ transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+ background: transparent;
+ pointer-events: none;
+ opacity: 0;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
 }
 
 .menuVisible {
-  opacity: 1;
-  pointer-events: auto;
+ opacity: 1;
+ pointer-events: auto;
 }
 
 .menuGrid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px 8px;
-  /* Reduced vertical gap */
-  width: 100%;
-  box-sizing: border-box;
-  max-width: 320px;
-  margin: 0 auto;
-  padding: 4px 0;
-  justify-items: center;
-  align-items: start;
+ display: grid;
+ grid-template-columns: repeat(4, 1fr);
+ gap: 12px 8px;
+ /* Reduced vertical gap */
+ width: 100%;
+ box-sizing: border-box;
+ max-width: 320px;
+ margin: 0 auto;
+ padding: 4px 0;
+ justify-items: center;
+ align-items: start;
 }
 
 .menuItem {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  /* Tighter gap between icon and label */
-  cursor: pointer;
-  transition: transform 0.2s ease;
-  width: 100%;
-  min-width: 0;
-  /* Prevents text from forcing column expansion */
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ gap: 6px;
+ /* Tighter gap between icon and label */
+ cursor: pointer;
+ transition: transform 0.2s ease;
+ width: 100%;
+ min-width: 0;
+ /* Prevents text from forcing column expansion */
 }
 
 .menuItem:hover {
-  transform: translateY(-2px);
+ transform: translateY(-2px);
 }
 
 .menuIconWrapper {
-  width: 48px;
-  /* Slightly smaller to fit uniformly */
-  height: 48px;
-  border-radius: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #1e293b;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+ width: 48px;
+ /* Slightly smaller to fit uniformly */
+ height: 48px;
+ border-radius: 14px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ background: #ffffff;
+ border: 1px solid #ffffff;
+ color: #1e293b;
+ box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+ transition: all 0.3s ease;
 }
 
 .menuItem:hover .menuIconWrapper {
-  background: rgba(255, 255, 255, 0.6);
-  border-color: #ff6b00;
-  color: #ff6b00;
+ background: #ffffff;
+ border-color: #ff6b00;
+ color: #ff6b00;
 }
 
 .menuLabel {
-  color: #1e293b;
-  font-weight: 700;
-  font-size: 10px;
-  /* Slightly smaller text for better fit */
-  line-height: 1.1;
-  text-align: center;
-  letter-spacing: 0.01em;
-  width: 100%;
-  white-space: nowrap;
-  /* Keep on one line to save vertical space */
-  overflow: hidden;
-  text-overflow: ellipsis;
+ color: #1e293b;
+ font-weight: 700;
+ font-size: 10px;
+ /* Slightly smaller text for better fit */
+ line-height: 1.1;
+ text-align: center;
+ letter-spacing: 0.01em;
+ width: 100%;
+ white-space: nowrap;
+ /* Keep on one line to save vertical space */
+ overflow: hidden;
+ text-overflow: ellipsis;
 }
 
 .logoutButton {
-  margin: 12px auto 8px;
-  /* Greatly reduced margins */
-  width: 90%;
-  max-width: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px;
-  /* Slimmer padding */
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
-  border-radius: 16px;
-  font-weight: 600;
-  font-size: 14px;
-  border: 1px solid rgba(239, 68, 68, 0.2);
-  transition: all 0.3s ease;
-  outline: none;
+ margin: 12px auto 8px;
+ /* Greatly reduced margins */
+ width: 90%;
+ max-width: 280px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 8px;
+ padding: 10px;
+ /* Slimmer padding */
+ background: rgba(239, 68, 68, 0.1);
+ color: #ef4444;
+ border-radius: 16px;
+ font-weight: 600;
+ font-size: 14px;
+ border: 1px solid rgba(239, 68, 68, 0.2);
+ transition: all 0.3s ease;
+ outline: none;
 }
 
 .logoutButton:active {
-  transform: scale(0.98);
-  background: rgba(239, 68, 68, 0.2);
+ transform: scale(0.98);
+ background: rgba(239, 68, 68, 0.2);
 }
 
 /* Tab Bar */
 .tabBar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 340px;
-  z-index: 30;
-  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
-  pointer-events: none;
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 340px;
+ z-index: 30;
+ transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+ pointer-events: none;
 }
 
 .tabBarVisible {
-  opacity: 1;
-  transform: scale(1);
-  transition-delay: 0.1s;
+ opacity: 1;
+ transform: scale(1);
+ transition-delay: 0.1s;
 }
 
 .tabBarHidden {
-  opacity: 0;
-  transform: scale(0.95);
-  pointer-events: none;
+ opacity: 0;
+ transform: scale(0.95);
+ pointer-events: none;
 }
 
 .tabBarItems {
-  position: absolute;
-  top: 264px;
-  left: 0;
-  right: 0;
-  height: 76px;
-  display: block;
-  /* Using absolute positioning for items */
-  z-index: 10;
+ position: absolute;
+ top: 264px;
+ left: 0;
+ right: 0;
+ height: 76px;
+ display: block;
+ /* Using absolute positioning for items */
+ z-index: 10;
 }
 
 .glassBackground {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all 0.6s cubic-bezier(0.32, 0.72, 0, 1);
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ overflow: visible;
+ background: #ffffff;
+ transition: all 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+ box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 769px) {
+ .glassBackground {
+ }
+}
+@media (max-width: 768px) {
+ .glassBackground {
+ }
 }
 
 .glassBackgroundOpen {
-  background: rgba(255, 255, 255, 0.5);
-  /* Hide dashboard content */
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+ background: #ffffff;
+ /* Hide dashboard content */
 }
 
+@media (min-width: 769px) {
+ .glassBackgroundOpen {
+ }
+}
+@media (max-width: 768px) {
+ .glassBackgroundOpen {
+ }
+}
 
 .svgCircle {
-  display: none;
+ display: none;
 }
 
 .tabButton {
-  position: absolute;
-  width: 52px;
-  height: 66px;
-  /* Taller to fit label below circle */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  pointer-events: auto;
-  outline: none;
-  background: transparent;
-  top: 311px;
-  /* Centered in taller 72px bar */
-  transform: translateX(-50%);
+ position: absolute;
+ width: 52px;
+ height: 66px;
+ /* Taller to fit label below circle */
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ pointer-events: auto;
+ outline: none;
+ background: transparent;
+ top: 311px;
+ /* Centered in taller 72px bar */
+ transform: translateX(-50%);
 }
 
 .tabIcon {
-  position: absolute;
-  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
-  z-index: 30;
+ position: absolute;
+ transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+ z-index: 30;
 }
 
 .tabIconInactive {
-  color: rgba(30, 41, 59, 0.6);
+ color: rgba(30, 41, 59, 0.6);
 }
 
 .tabIconActive {
-  color: #ea580c;
-  transform: translateY(-32px) scale(1.15);
-  /* Pushed higher into the wave */
+ color: #ea580c;
+ transform: translateY(-32px) scale(1.15);
+ /* Pushed higher into the wave */
 }
 
 .tabButton:hover .tabIconInactive {
-  color: white;
+ color: white;
 }
 
 .tabLabel {
-  position: absolute;
-  bottom: 2px;
-  /* Bottom of the bar */
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.025em;
-  transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+ position: absolute;
+ bottom: 2px;
+ /* Bottom of the bar */
+ font-size: 9px;
+ font-weight: 700;
+ letter-spacing: 0.025em;
+ transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .tabLabelActive {
-  opacity: 1;
-  transform: translateY(4px);
-  color: #ea580c;
-  font-weight: 800;
+ opacity: 1;
+ transform: translateY(4px);
+ color: #ea580c;
+ font-weight: 800;
 }
 
 .tabLabelInactive {
-  opacity: 0.6;
-  transform: translateY(0);
-  color: #64748b;
+ opacity: 0.6;
+ transform: translateY(0);
+ color: #64748b;
 }
 
 /* Toggle Button */
 .toggleButton {
-  position: absolute;
-  width: 52px;
-  height: 52px;
-  border-radius: 9999px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.6s cubic-bezier(0.32, 0.72, 0, 1);
-  pointer-events: auto;
-  z-index: 50;
-  border: none;
-  outline: none;
+ position: absolute;
+ width: 52px;
+ height: 52px;
+ border-radius: 9999px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ transition: all 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+ pointer-events: auto;
+ z-index: 50;
+ border: none;
+ outline: none;
 }
 
 .toggleOpen {
-  left: 50%;
-  top: 308px;
-  /* Fits precisely under the 308px menu boundary */
-  background: #ea580c;
-  color: white;
-  box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
-  transform: translate(-50%, 0) scale(1.1);
-  /* Ensure perfect centering */
+ left: 50%;
+ top: 308px;
+ /* Fits precisely under the 308px menu boundary */
+ background: #ea580c;
+ color: white;
+ box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+ transform: translate(-50%, 0) scale(1.1);
+ /* Ensure perfect centering */
 }
 
 .toggleClosed {
-  left: 85%;
-  top: 318px;
-  /* Centered in 72px bar */
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  transform: translate(-50%, 0);
-  /* Perfectly centered on 90% */
+ left: 85%;
+ top: 318px;
+ /* Centered in 72px bar */
+ background: #ffffff;
+ color: #1e293b;
+ border: 1px solid #ffffff;
+ box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+ transform: translate(-50%, 0);
+ /* Perfectly centered on 90% */
 }
 
 .toggleClosed:hover {
-  background: rgba(30, 27, 26, 1);
-  color: white;
+ background: rgba(30, 27, 26, 1);
+ color: white;
 }
 
 .chevron {
-  transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
+ transition: transform 0.6s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .chevronRotated {
-  transform: rotate(180deg);
+ transform: rotate(180deg);
 }
+
+

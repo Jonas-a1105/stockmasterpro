@@ -27,25 +27,35 @@ const MobileNavbar = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
-  const { activeModule, setActiveModule, logout } = useStore();
+  const activeModule = useStore(state => state.activeModule);
+  const setActiveModule = useStore(state => state.setActiveModule);
+  const logout = useStore(state => state.logout);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [width, setWidth] = useState(400); // Default width
   const [isTablet, setIsTablet] = useState(window.innerWidth >= 640);
   const wrapperRef = React.useRef(null);
 
-  // Track actual width for perfect alignment
+  // Track actual width for perfect alignment with debounce
   useEffect(() => {
     if (!wrapperRef.current) return;
 
-    const observer = new ResizeObserver(() => {
-      if (wrapperRef.current) {
-        setWidth(wrapperRef.current.offsetWidth);
-        setIsTablet(window.innerWidth >= 640);
+    let timeoutId = null;
+    const observer = new ResizeObserver((entries) => {
+      const entry = entries[0];
+      if (entry) {
+        if (timeoutId) clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          setWidth(entry.contentRect.width || wrapperRef.current.offsetWidth);
+          setIsTablet(window.innerWidth >= 640);
+        }, 100); // 100ms debounce
       }
     });
 
     observer.observe(wrapperRef.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (timeoutId) clearTimeout(timeoutId);
+    };
   }, []);
 
   // Close menu on route change
@@ -53,14 +63,14 @@ const MobileNavbar = () => {
     setIsMenuOpen(false);
   }, [location.pathname]);
 
-  const tabs = [
+  const tabs = useMemo(() => [
     { id: 'dashboard', label: 'Dashboard', icon: Home, path: '/dashboard' },
     { id: 'inventory', label: 'Inventario', icon: Search, path: '/inventory' },
     { id: 'sales', label: 'Ventas', icon: ShoppingCart, path: '/sales' },
     { id: 'clients', label: 'Clientes', icon: User, path: '/clients' },
-  ];
+  ], []);
 
-  const menuItems = [
+  const menuItems = useMemo(() => [
     { id: 'purchases', icon: History, label: t('sidebar.purchases'), path: '/purchases' },
     { id: 'suppliers', icon: Truck, label: t('sidebar.suppliers'), path: '/suppliers' },
     { id: 'reports', icon: BarChart3, label: t('sidebar.reports'), path: '/reports' },
@@ -68,7 +78,7 @@ const MobileNavbar = () => {
     { id: 'movements', icon: ArrowLeftRight, label: t('sidebar.movements'), path: '/movements' },
     { id: 'settings', icon: Settings, label: t('sidebar.settings'), path: '/settings' },
     { id: 'help', icon: HelpCircle, label: t('sidebar.help'), path: '/help' },
-  ];
+  ], [t]);
 
   const handleTabClick = (tabId, path) => {
     setActiveModule(tabId);
@@ -86,19 +96,16 @@ const MobileNavbar = () => {
   const activeIndex = tabs.findIndex(t => t.id === activeModule);
   // Using 15%, 32.5%, 50%, 67.5% for tabs; 85% for Toggle
   const getCenter = (i) => (0.15 + i * 0.175) * width;
-  const cx = activeIndex !== -1 ? getCenter(activeIndex) : getCenter(4);
+  const cx = useMemo(() => activeIndex !== -1 ? getCenter(activeIndex) : getCenter(4), [activeIndex, width]);
 
   // --- UNIVERSAL SVG MORPHING GENERATOR ---
-  // To ensure perfect SVG morphing, both states MUST use the exact same sequence of commands.
-  // Command sequence: M -> A -> L -> A -> L -> L -> C -> L -> C -> L -> L -> A -> L -> A -> L -> Z
-  
-  const pathExpanded = (currentCx, w, isTablet) => {
+  const pathExpanded = useMemo(() => (currentCx, w, isTab) => {
     const bottomY = 380;
     const barY = 308;
     const humpW = 90;
     const startX = currentCx - humpW / 2;
     const yPeak = 285; // Even flatter wave height
-    const baseR = isTablet ? 24 : 0.01; // 0.01 to prevent SVG arc parsing errors on 0
+    const baseR = isTab ? 24 : 0.01; // 0.01 to prevent SVG arc parsing errors on 0
 
     return `
       M ${baseR} ${bottomY}
@@ -118,14 +125,14 @@ const MobileNavbar = () => {
       L ${baseR} ${bottomY}
       Z
     `.replace(/\s+/g, ' ').trim();
-  };
+  }, []);
 
-  const pathOpen = (currentCx, w, isTablet) => {
+  const pathOpen = useMemo(() => (currentCx, w, isTab) => {
     const bottomY = 380;
     const menuBottomY = bottomY - 20; // Floating off the bottom by 20px
     
     const menuMaxWidth = 360;
-    const menuW = isTablet ? w : Math.min(menuMaxWidth, w - 16);
+    const menuW = isTab ? w : Math.min(menuMaxWidth, w - 16);
     const menuLeft = (w - menuW) / 2;
     const menuRight = menuLeft + menuW;
     const menuTop = 20; 
@@ -151,9 +158,12 @@ const MobileNavbar = () => {
       L ${menuLeft + menuR} ${menuBottomY}
       Z
     `.replace(/\s+/g, ' ').trim();
-  };
+  }, []);
 
-  const currentPath = isMenuOpen ? pathOpen(cx, width, isTablet) : pathExpanded(cx, width, isTablet);
+  const currentPath = useMemo(() => 
+    isMenuOpen ? pathOpen(cx, width, isTablet) : pathExpanded(cx, width, isTablet),
+    [isMenuOpen, cx, width, isTablet, pathOpen, pathExpanded]
+  );
 
   return (
     <nav className={`lg:hidden ${styles.navbarContainer}`}>

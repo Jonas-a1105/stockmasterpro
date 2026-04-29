@@ -19,10 +19,9 @@ import styles from './PurchasesDashboard.module.css';
 
 export const PurchasesDashboard = () => {
   const navigate = useNavigate();
-  const {
-    purchasesTab, setPurchasesTab,
-    openModal
-  } = useStore();
+  const purchasesTab = useStore(state => state.purchasesTab);
+  const setPurchasesTab = useStore(state => state.setPurchasesTab);
+  const openModal = useStore(state => state.openModal);
 
   const { t } = useTranslation();
 

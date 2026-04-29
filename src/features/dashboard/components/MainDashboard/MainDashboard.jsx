@@ -10,23 +10,29 @@ import { useStore } from '@/store/useStore.js';
 import { formatDateLong, formatPrice, parsePrice } from '@/utils/formatters.js';
 import { useDashboardStatsQuery } from '@/features/reports/services/useReports.js';
 import { useProductsQuery } from '@/features/inventory/services/useProducts.js';
+import { useSalesQuery } from '@/features/sales/services/useSales.js';
+import { usePurchasesQuery } from '@/features/purchases/services/usePurchases.js';
 import styles from './MainDashboard.module.css';
 
 export const MainDashboard = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { user, sales, purchases, openModal } = useStore();
+  const { user, openModal } = useStore();
 
   const [chartMode, setChartMode] = React.useState('ventas');
 
-  // Queries
+  // Lazy load data via React Query (on-demand, not all at once)
   const { data: statsData, isLoading: statsLoading, isFetching: statsFetching } = useDashboardStatsQuery();
   const { data: productsData } = useProductsQuery({ limit: 1000 });
+  const { data: salesData } = useSalesQuery();
+  const { data: purchasesData } = usePurchasesQuery();
 
   // --- Calculations ---
   const stats = useMemo(() => {
     const products = productsData?.data || [];
     const dashboardStats = statsData || {};
+    const sales = salesData?.sales || salesData || [];
+    const purchases = purchasesData?.purchases || purchasesData || [];
 
     const totalValue = products.reduce((acc, p) => acc + (parsePrice(p.precio) * (p.stock || 0)), 0);
     const lowStockCount = products.filter(p => p.stock <= (p.stockMin || 5)).length;
@@ -97,7 +103,7 @@ export const MainDashboard = () => {
       products,
       lowStockProducts: products.filter(p => p.stock <= (p.stockMin || 5)).slice(0, 2)
     };
-  }, [productsData, sales, purchases, statsData, chartMode, t]);
+  }, [productsData, salesData, purchasesData, statsData, chartMode, t]);
 
   // --- Chart SVG Paths ---
   const chartPaths = useMemo(() => {

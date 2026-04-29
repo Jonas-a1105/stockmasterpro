@@ -17,14 +17,13 @@ export const Sidebar = React.memo(() => {
   const navigate = useNavigate();
   const location = useLocation();
   const { t } = useTranslation();
-  const {
-    user,
-    logout,
-    isSidebarOpen,
-    setSidebarOpen,
-    isSidebarCollapsed,
-    setSidebarCollapsed,
-  } = useStore();
+  const user = useStore(state => state.user);
+  const logout = useStore(state => state.logout);
+  const isSidebarOpen = useStore(state => state.isSidebarOpen);
+  const setSidebarOpen = useStore(state => state.setSidebarOpen);
+  const isSidebarCollapsed = useStore(state => state.isSidebarCollapsed);
+  const setSidebarCollapsed = useStore(state => state.setSidebarCollapsed);
+
   const notify = useNotify();
   const queryClient = useQueryClient();
   const [isPending, startTransition] = useTransition();
@@ -165,22 +164,6 @@ export const Sidebar = React.memo(() => {
         <button
           onClick={() => setIsCollapsed(!isCollapsed)}
           className={styles.collapseToggle}
-          style={{ 
-            position: 'absolute', 
-            left: '100%', 
-            top: '72px',
-            transform: 'translateX(-50%)',
-            zIndex: 200,
-            width: '36px',
-            height: '36px',
-            borderRadius: '50%',
-            background: '#352b28',
-            border: '3px solid #333333',
-            color: '#efefef',
-            alignItems: 'center',
-            justifyContent: 'center',
-            cursor: 'pointer'
-          }}
         >
           {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </button>

@@ -22,13 +22,14 @@ import { InventoryCard } from '../InventoryCard/InventoryCard';
 import { SyncIndicator } from '@/components/shared/SyncIndicator';
 import { InventoryBento } from '../InventoryBento/InventoryBento';
 import { useMobile } from '@/hooks/useMobile.js';
-import { InfiniteGrid } from '@/components/shared/InfiniteGrid/InfiniteGrid';
+import { SimpleGrid } from '@/components/shared/SimpleGrid/SimpleGrid';
 import styles from './InventoryDashboard.module.css';
 
 export const InventoryDashboard = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { openModal, systemSettings } = useStore();
+  const openModal = useStore(state => state.openModal);
+  const systemSettings = useStore(state => state.systemSettings);
   const inventoryLayout = systemSettings?.inventoryLayout || 'bento';
   
   const bcvRate = systemSettings?.exchangeRateMode === 'auto' 
@@ -268,69 +269,71 @@ export const InventoryDashboard = () => {
         <div className={styles.body}>
           <LoadingOverlay isLoading={isLoading} hasData={products.length > 0} className={styles.loadingOverlay} />
 
-          <div style={{ flex: 1, minHeight: 0, position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
-            <InfiniteGrid
-              items={products}
-              gridClassName=""
-              containerClassName={styles.cardsContainer}
-              renderItem={(product, index) => (
-                <InventoryCard
-                  key={product.id}
-                  product={product}
-                  theme={index % 2 === 0 ? 'light' : 'yellow'}
-                />
-              )}
-              hasNextPage={hasNextPage}
-              isFetchingNextPage={isFetchingNextPage}
-              fetchNextPage={fetchNextPage}
-              isLoading={isLoading}
-            />
-          </div>
-
-          <div className={styles.tableWrap}>
-            <div className={styles.tableInner}>
-              {/* Table Header */}
-              <div className={`${styles.thead} ${styles.gridInventory}`}>
-                <div className="ftui-checkbox" />
-                <span className={styles.th}>{t('common.labels.name')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('common.labels.category')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('inventory.table.stock')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('inventory.table.pricing')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>Estado <ChevronsUpDown size={12} /></span>
-              </div>
-
-              {/* Table Body */}
-              <div className={styles.tbody}>
-                {products.length > 0 ? (
-                  products.map((product) => (
-                    <InventoryRow
+          {isMobile ? (
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+              <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+                <SimpleGrid
+                  items={products}
+                  renderItem={(product, index) => (
+                    <InventoryCard
                       key={product.id}
                       product={product}
-                      isActive={selectedId === product.id}
-                      onSelect={(val) => setSelectedId(val ? product.id : null)}
+                      theme={index % 2 === 0 ? 'light' : 'yellow'}
                     />
-                  ))
-                ) : !isLoading && (
-                  <div className={styles.empty}>
-                    <Package size={48} className={styles.opacity15} />
-                    <p className={styles.emptyTitle}>{t('inventory.empty.title')}</p>
-                    <p className={styles.emptySub}>{t('inventory.empty.subtitle')}</p>
-                  </div>
-                )}
+                  )}
+                  isLoading={isLoading}
+                  isFetchingNextPage={isFetchingNextPage}
+                />
               </div>
             </div>
-          </div>
+          ) : (
+            <>
+              <div className={styles.tableWrap}>
+                <div className={styles.tableInner}>
+                  {/* Table Header */}
+                  <div className={`${styles.thead} ${styles.gridInventory}`}>
+                    <div className="ftui-checkbox" />
+                    <span className={styles.th}>{t('common.labels.name')} <ChevronsUpDown size={12} /></span>
+                    <span className={styles.th}>{t('common.labels.category')} <ChevronsUpDown size={12} /></span>
+                    <span className={styles.th}>{t('inventory.table.stock')} <ChevronsUpDown size={12} /></span>
+                    <span className={styles.th}>{t('inventory.table.pricing')} <ChevronsUpDown size={12} /></span>
+                    <span className={styles.th}>Estado <ChevronsUpDown size={12} /></span>
+                  </div>
 
-          {/* Pagination */}
-          <div className={styles.paginationWrapper}>
-            <SharedPagination 
-              currentPage={page}
-              totalPages={pagination.totalPages}
-              totalItems={pagination.total}
-              itemsShown={products.length}
-              onPageChange={setPage}
-            />
-          </div>
+                  {/* Table Body */}
+                  <div className={styles.tbody}>
+                    {products.length > 0 ? (
+                      products.map((product) => (
+                        <InventoryRow
+                          key={product.id}
+                          product={product}
+                          isActive={selectedId === product.id}
+                          onSelect={(val) => setSelectedId(val ? product.id : null)}
+                        />
+                      ))
+                    ) : !isLoading && (
+                      <div className={styles.empty}>
+                        <Package size={48} className={styles.opacity15} />
+                        <p className={styles.emptyTitle}>{t('inventory.empty.title')}</p>
+                        <p className={styles.emptySub}>{t('inventory.empty.subtitle')}</p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Pagination */}
+              <div className={styles.paginationWrapper}>
+                <SharedPagination
+                  currentPage={page}
+                  totalPages={pagination.totalPages}
+                  totalItems={pagination.total}
+                  itemsShown={products.length}
+                  onPageChange={setPage}
+                />
+              </div>
+            </>
+          )}
         </div>
       </div>
     </div>

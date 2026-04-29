@@ -11,6 +11,7 @@ import {
   Trash2
 } from 'lucide-react';
 import { useStore } from '../../../store/useStore.js';
+import { useMobile } from '../../../hooks/useMobile.js';
 import styles from './SidebarToolbar.module.css';
 
 // ─── SVG Sparkline helpers ───
@@ -52,6 +53,9 @@ export const SidebarToolbar = () => {
     fetchAutomaticRate,
     setMobileCartOpen,
   } = useStore();
+
+  // ─── Responsive state ───
+  const isMobileView = useMobile(1024);
 
   // ─── Exchange rate from store ───
   const exchangeRate = systemSettings.exchangeRateMode === 'auto'
@@ -173,13 +177,11 @@ export const SidebarToolbar = () => {
   const handleProcessOrder = async () => {
     if (cart.length === 0) return;
     
-    const isMobile = window.innerWidth < 1024;
-    if (isMobile) {
+    if (isMobileView) {
       setMobileCartOpen(true);
       setCartStep(0); // Close the widget pill
     } else {
-      // On desktop, we could navigate to sales if not there, 
-      // but usually the sidebar is already there.
+      // On desktop, navigate to sales
     }
   };
 
@@ -191,7 +193,6 @@ export const SidebarToolbar = () => {
   };
 
   // ─── Render Helpers ───
-  const isMobileView = window.innerWidth < 1024;
   const isInteracted = cartStep > 0 || bcvStep > 0;
 
   if (isMobileView && cart.length === 0) return null;
