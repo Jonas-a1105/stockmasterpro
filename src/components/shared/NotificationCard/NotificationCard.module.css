@@ -26,7 +26,7 @@
 
 .read {
  background-color: #f8fafc;
- opacity: 0.9;
+ opacity: 1;
  border-left: 1px solid var(--slate-200);
 }
 

@@ -107,7 +107,7 @@ function Layout({ children }) {
         style={{ zIndex: 10 }}
       >
         {/* ═══ GLOBAL HEADER BAR ═══ */}
-        <header className="flex items-center justify-between py-4 bg-white/20 backdrop-blur-md sticky top-0 z-40 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:backdrop-blur-none lg:border-none lg:pointer-events-none lg:z-50">
+        <header className="flex items-center justify-between py-4 bg-white sticky top-0 z-40 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:border-none lg:pointer-events-none lg:z-50">
           <div className="flex items-center gap-2">
             <div className="lg:hidden">
               <Logo variant="inline" size="sm" />
@@ -126,7 +126,7 @@ function Layout({ children }) {
 
                 {unreadCount > 0 && (
                   <span className="absolute -top-1 -right-1 flex h-4.5 w-4.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#facc15] opacity-75"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#facc15] opacity-50"></span>
                     <span className="relative inline-flex rounded-full h-4.5 w-4.5 bg-[#facc15] text-white text-[10px] font-bold items-center justify-center border-2 border-white">
                       {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
