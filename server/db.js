@@ -247,7 +247,7 @@ db.exec(`
   
   -- Sales indexes
   CREATE INDEX IF NOT EXISTS idx_sales_fecha ON sales(fecha);
-  CREATE INDEX IF NOT EXISTS idx_sales_client_id ON sales(client_id);
+  CREATE INDEX IF NOT EXISTS idx_sales_cliente_id ON sales(cliente_id);
   
   -- Client transactions indexes
   CREATE INDEX IF NOT EXISTS idx_client_transactions_client_id ON client_transactions(client_id);
