@@ -8,15 +8,9 @@ import { useSuppliersQuery } from '@/features/clients/services/useContacts.js';
 import { 
   Search, 
   Plus, 
-  SlidersHorizontal, 
   Download, 
-  Truck, 
-  ChevronsUpDown, 
-  Check, 
   X,
-  Filter,
-  TrendingUp,
-  PackageCheck
+  Filter
 } from 'lucide-react';
 import { SupplierCard } from '../SupplierCard/SupplierCard.jsx';
 import clsx from 'clsx';
@@ -30,7 +24,6 @@ export const SuppliersDashboard = () => {
   const openModal = useStore(state => state.openModal);
 
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedId, setSelectedId] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
@@ -48,8 +41,6 @@ export const SuppliersDashboard = () => {
     });
   }, [suppliers, activeSupplierTab, searchTerm]);
 
-  const totalSuppliers = suppliers.length;
-  const activeSuppliers = suppliers.filter(s => s.estado?.toUpperCase() === 'ACTIVO').length;
   const totalSupplyValue = suppliers.reduce((acc, s) => acc + (s.totalSuministrado || 0), 0);
 
   const handleExport = () => {
@@ -77,23 +68,10 @@ export const SuppliersDashboard = () => {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `${t('exports.filenames.suppliers')}_${new Date().toISOString().split('T')[0]}.csv`);
+    link.setAttribute("download", `proveedores_${new Date().toISOString().split('T')[0]}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
-
-  const getStatusClass = (estado) => {
-    const s = estado?.toUpperCase();
-    if (s === 'ACTIVO') return styles.statusSuccess;
-    return styles.statusPending;
-  };
-
-  const getStatusLabel = (estado) => {
-    const s = estado?.toUpperCase();
-    if (s === 'ACTIVO') return t('suppliers.tabs.active');
-    if (s === 'INACTIVO') return t('suppliers.tabs.inactive');
-    return estado || '—';
   };
 
   return (
@@ -101,15 +79,13 @@ export const SuppliersDashboard = () => {
       <SyncIndicator isFetching={suppliersFetching} hasData={suppliers.length > 0} />
 
       <div className={styles.mainContent}>
-        {/* ── HEADING ── */}
         <div className={styles.headerInfo}>
           <h1 className="ftui-heading">{t('suppliers.title')}</h1>
           <p className={styles.subtitle}>
-            {totalSuppliers} {t('sidebar.suppliers')} • {formatPrice(totalSupplyValue)} {t('common.total')}
+            {suppliers.length} {t('sidebar.suppliers')} • {formatPrice(totalSupplyValue)} {t('common.total')}
           </p>
         </div>
 
-        {/* ── ACTIONS & SEARCH ── */}
         <div className={styles.headerActions}>
           <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
             <Search className={styles.searchIcon} size={18} />
@@ -154,114 +130,38 @@ export const SuppliersDashboard = () => {
           )}
         </div>
 
-        {/* ── FILTER BAR ── */}
         {isFilterOpen && (
           <div className={styles.filterBar}>
             {[
-              { id: 'todos', label: t('suppliers.tabs.all'), icon: <Truck size={14} /> },
-              { id: 'activo', label: t('suppliers.tabs.active'), icon: <PackageCheck size={14} /> },
-              { id: 'inactivo', label: t('suppliers.tabs.inactive'), icon: <TrendingUp size={14} /> }
+              { id: 'todos', label: t('clients.tabs.all'), icon: '👥' },
+              { id: 'activo', label: t('suppliers.tabs.active'), icon: '✅' },
+              { id: 'inactivo', label: t('suppliers.tabs.inactive'), icon: '❌' }
             ].map((tab) => (
-              <div
+              <button
                 key={tab.id}
-                className={clsx(styles.filterChip, activeSupplierTab === tab.id && styles.activeChip)}
                 onClick={() => setActiveSupplierTab(tab.id)}
+                className={clsx(styles.filterChip, activeSupplierTab === tab.id && styles.activeChip)}
               >
                 <span className={styles.chipIcon}>{tab.icon}</span>
                 {tab.label}
-              </div>
+              </button>
             ))}
           </div>
         )}
 
-        {/* ── DASHBOARD BODY ── */}
         <div className={styles.body}>
-          {/* Table View (Desktop) */}
-          <div className={styles.tableWrap}>
-            <div className={styles.tableInner}>
-              <div className={`${styles.thead} ${styles.gridSuppliers}`}>
-                <div className={styles.checkbox} />
-                <span className={styles.th}>{t('common.labels.name')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('common.labels.category')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('common.labels.rif')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('common.labels.supplied')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>{t('common.labels.contact')} <ChevronsUpDown size={12} /></span>
-                <span className={styles.th}>Estado <ChevronsUpDown size={12} /></span>
-              </div>
+          <LoadingOverlay isLoading={suppliersLoading} hasData={suppliers.length > 0} className={styles.loadingOverlay} />
 
-              <div className={styles.tbody}>
-                {filteredSuppliers.map((supplier) => {
-                  const isActive = selectedId === supplier.id;
-                  return (
-                    <div
-                      key={supplier.id}
-                      className={clsx(styles.tr, styles.gridSuppliers, isActive && styles.trActive)}
-                      onClick={() => navigate(`/suppliers/${supplier.id}`)}
-                    >
-                      <div
-                        className={clsx(styles.checkbox, isActive && styles.checkboxChecked)}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedId(isActive ? null : supplier.id);
-                        }}
-                      >
-                        {isActive && <Check size={12} strokeWidth={3} />}
-                      </div>
-
-                      <div className={styles.cellNameWrap}>
-                        <div className={isActive ? styles.avatarActive : styles.avatarInactive}>
-                          {supplier.nombre?.charAt(0)?.toUpperCase()}
-                        </div>
-                        <span className={styles.cellName}>{supplier.nombre}</span>
-                      </div>
-
-                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
-                        {supplier.categoria || '—'}
-                      </span>
-
-                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
-                        {supplier.rif || '—'}
-                      </span>
-
-                      <span className={styles.cellAmount}>
-                        {formatPrice(supplier.totalSuministrado || 0)}
-                      </span>
-
-                      <span className={clsx(styles.cellData, isActive && styles.cellDataActive)}>
-                        {supplier.email || supplier.telefono || '—'}
-                      </span>
-
-                      <div>
-                        <span className={clsx(styles.statusPill, isActive ? styles.statusActiveRow : getStatusClass(supplier.estado))}>
-                          <div className={isActive ? styles.statusDotActive : styles.statusDot} />
-                          {getStatusLabel(supplier.estado)}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-
-                {filteredSuppliers.length === 0 && !suppliersLoading && (
-                  <div className={styles.empty}>
-                    <Truck size={48} className={styles.emptyIcon} />
-                    <p className={styles.emptyTitle}>{t('suppliers.empty.title')}</p>
-                    <p className={styles.emptySub}>{t('suppliers.empty.subtitle')}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Cards View (Mobile/Infinite) */}
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
             <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
               <SimpleGrid
                 items={filteredSuppliers}
+                singleColumn={true}
                 renderItem={(supplier, index) => (
                   <SupplierCard
                     key={supplier.id}
                     supplier={supplier}
-                    theme={index % 2 === 0 ? 'light' : 'yellow'}
+                    theme="light"
                     onSelect={() => navigate(`/suppliers/${supplier.id}`)}
                   />
                 )}

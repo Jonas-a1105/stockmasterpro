@@ -6,10 +6,8 @@
  border-radius: 20px;
  border: 1px solid #ffffff;
  background: white;
- box-shadow: 
- 0 10px 25px -5px rgba(0, 0, 0, 0.05),
- 0 8px 10px -6px rgba(0, 0, 0, 0.05),
- inset 0 0 0 1px #ffffff;
+  box-shadow: var(--db-shadow-warm) !important;
+  border: none !important;
 }
 
 .cardPile {
@@ -37,8 +35,8 @@
 }
 
 .unreadHover:hover {
- transform: translateY(-2px);
- box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: var(--db-shadow-warm) !important;
 }
 
 .clickable {
@@ -251,5 +249,6 @@
  opacity: 0;
  }
 }
+
 
 

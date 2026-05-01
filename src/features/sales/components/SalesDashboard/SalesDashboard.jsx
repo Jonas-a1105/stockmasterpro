@@ -1,9 +1,10 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  Search, Trash2, User, CreditCard,
   ShoppingCart, Filter, Camera, X, DollarSign,
-  Package, Info, Loader2, ArrowRight, Minus, Plus
+  Package, Info, Loader2, ArrowRight, Minus, Plus,
+  FileText, ChevronRight, ShoppingBag, Trash2, User,
+  CreditCard, Search, CheckCircle2, Printer, Clock, Wallet
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPrice, formatPriceVES } from '@/utils/formatters';
@@ -120,6 +121,7 @@ export const SalesDashboard = () => {
   const [metodoPago, setMetodoPago] = useState('EFECTIVO');
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [saleStatus, setSaleStatus] = useState('idle'); // 'idle' | 'processing' | 'success'
 
   const {
     data: productsData,
@@ -186,119 +188,210 @@ export const SalesDashboard = () => {
     { id: 'General', label: t('sales.tabs.general'), icon: '✨' }
   ];
 
-  const handleConfirmSale = () => {
-    if (cart.length === 0) return;
-    openConfirmModal({
-      title: t('sales.confirm.process_sale_title'),
-      message: t('sales.confirm.process_sale_msg', { total: total.toFixed(2) }),
-      onConfirm: async () => {
-        await processSaleMutation.mutateAsync({
-          cliente_id: parseInt(selectedClientId),
-          metodo_pago: metodoPago,
-          items: cart.map(item => ({ producto_id: item.id, cantidad: item.quantity, precio_unitario: item.precio })),
-          subtotal, iva: tax, total
-        });
+  const handleConfirmSale = async () => {
+    if (cart.length === 0 || !selectedClientId) return;
+
+    setSaleStatus('processing');
+
+    try {
+      await processSaleMutation.mutateAsync({
+        cliente_id: parseInt(selectedClientId),
+        metodo_pago: metodoPago,
+        items: cart.map(item => ({ producto_id: item.id, cantidad: item.quantity, precio_unitario: item.precio })),
+        subtotal, iva: tax, total
+      });
+
+      setSaleStatus('success');
+
+      // Clear cart and reset status after a delay
+      setTimeout(() => {
         clearCart();
+        setSaleStatus('idle');
         setMobileCartOpen(false);
-      }
-    });
+      }, 2500);
+
+    } catch (error) {
+      setSaleStatus('idle');
+      notify.error(t('common.errors.unexpected'));
+    }
   };
 
   const CartContent = ({ isMobileView = false }) => (
-    <div className={clsx(styles.cartContainer, isMobileView && styles.mobileCartInner)}>
-      <div className={styles.sidebarHeader}>
-        <h2 className={styles.sidebarTitle}>{t('sales.checkout.title')}</h2>
+    <div className={clsx(styles.newCartContainer, isMobileView && styles.mobileCartInner)}>
+      {/* === HEADER === */}
+      <div className={styles.newHeader}>
+        <div className={styles.newHeaderTitle}>
+          <FileText size={22} strokeWidth={2} />
+          <span>{t('sales.checkout.title')}</span>
+        </div>
         <div className="flex gap-2">
           {isMobileView && (
             <button className={styles.mobileCloseBtn} onClick={() => setMobileCartOpen(false)}>
               <X size={24} />
             </button>
           )}
-          {!isMobileView && (
-            <button className={styles.moreButton} onClick={clearCart}>
-              <Trash2 size={20} className={styles.clearCartIcon} />
-            </button>
-          )}
+          <button
+            className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all active:scale-90 group"
+            onClick={clearCart}
+          >
+            <Trash2 size={20} className="group-hover:rotate-12 transition-transform" />
+          </button>
         </div>
       </div>
 
-      <div className={styles.sidebarControls}>
-        <div className={styles.selectOverride}>
-          <Select
-            label={t('sales.checkout.label_client')}
-            name="client"
-            value={selectedClientId}
-            onChange={(e) => setSelectedClientId(e.target.value)}
-            options={clients.map(c => ({ label: c.nombre, value: c.id }))}
-            icon={User}
-          />
-        </div>
-        <div className={styles.selectOverride}>
-          <Select
-            label={t('sales.checkout.label_method')}
-            name="metodoPago"
-            value={metodoPago}
-            onChange={(e) => setMetodoPago(e.target.value)}
-            options={[
-              { label: t('common.payment_methods.cash'), value: 'EFECTIVO' },
-              { label: t('common.payment_methods.transfer'), value: 'TRANSFERENCIA' },
-              { label: t('common.payment_methods.credit'), value: 'CRÉDITO' }
-            ]}
-            icon={CreditCard}
-          />
-        </div>
-      </div>
-
-      <div className={styles.orderList}>
-        {cart.length === 0 ? (
-          <div className={styles.emptyCartState}>
-            <ShoppingCart size={48} className={styles.emptyCartIcon} />
-            <p className={styles.emptyCartText}>{t('sales.checkout.empty_cart')}</p>
-          </div>
-        ) : (
-          cart.map((item) => (
-            <div key={item.id} className={styles.orderItem}>
-              <div className={styles.itemInfo}>
-                <h4 className={styles.itemName}>{item.nombre}</h4>
-                <div className={styles.itemControls}>
-                  <div className={styles.quantityControls}>
-                    <button className={styles.qtyBtn} onClick={() => updateCartQuantity(item.id, item.quantity - 1)}><Minus size={12} /></button>
-                    <span className={styles.qtyVal}>{item.quantity}</span>
-                    <button className={styles.qtyBtn} onClick={() => updateCartQuantity(item.id, item.quantity + 1)}><Plus size={12} /></button>
-                  </div>
-                  <button className={styles.removeBtn} onClick={() => removeFromCart(item.id)}>{t('common.remove')}</button>
-                </div>
-              </div>
-              <span className={styles.itemPrice}>{formatPrice(item.precio * item.quantity)}</span>
+      {/* CLIENT & PAYMENT - Fixed, no scroll */}
+      <div className={styles.clientPaymentSection}>
+        <div className={styles.dataCard}>
+          {/* Client Selection */}
+          <div
+            className={styles.dataItem}
+            onClick={() => {/* Trigger client selection logic if needed */ }}
+          >
+            <div className={styles.iconBox}>
+              <User size={22} strokeWidth={2.5} />
             </div>
-          ))
-        )}
+            <div className="ml-4 flex-1">
+              <span className="block text-xs font-medium text-gray-500 mb-0.5">{t('sales.checkout.label_client')}</span>
+              <span className="block font-medium text-gray-900 text-sm">
+                {selectedClientId ? clients.find(c => c.id == selectedClientId)?.nombre : t('common.actions.select')}
+              </span>
+            </div>
+            <div className="relative">
+              <select
+                value={selectedClientId}
+                onChange={(e) => setSelectedClientId(e.target.value)}
+                className="absolute inset-0 opacity-0 cursor-pointer w-full"
+              >
+                <option value="">{t('sales.checkout.customer_guest')}</option>
+                {clients.map(c => (
+                  <option key={c.id} value={c.id}>{c.nombre}</option>
+                ))}
+              </select>
+              <ChevronRight size={20} className="text-gray-300" />
+            </div>
+          </div>
+
+          <div className="mx-4 my-1 border-t border-gray-50"></div>
+
+          {/* Payment Method */}
+          <div className={styles.dataItem}>
+            <div className={styles.iconBox}>
+              <CreditCard size={22} strokeWidth={2.5} />
+            </div>
+            <div className="ml-4 flex-1">
+              <span className="block text-xs font-medium text-gray-500 mb-0.5">{t('sales.checkout.label_method')}</span>
+              <span className="block font-medium text-gray-900 text-sm">
+                {metodoPago === 'EFECTIVO' ? t('sales.checkout.payment_methods.cash') :
+                  metodoPago === 'TRANSFERENCIA' ? t('sales.checkout.payment_methods.transfer') :
+                    t('sales.checkout.payment_methods.credit')}
+              </span>
+            </div>
+            <div className="relative">
+              <select
+                value={metodoPago}
+                onChange={(e) => setMetodoPago(e.target.value)}
+                className="absolute inset-0 opacity-0 cursor-pointer w-full"
+              >
+                <option value="EFECTIVO">{t('sales.checkout.payment_methods.cash')}</option>
+                <option value="TRANSFERENCIA">{t('sales.checkout.payment_methods.transfer')}</option>
+                <option value="CRÉDITO">{t('sales.checkout.payment_methods.credit')}</option>
+              </select>
+              <ChevronRight size={20} className="text-gray-300" />
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className={styles.orderSummary}>
-        <div className={styles.summaryRow}>
-          <span>{t('sales.checkout.summary.subtotal')}</span>
-          <span className={styles.summaryVal}>{formatPrice(subtotal)}</span>
+      {/* CART PRODUCTS - Scrollable */}
+      <div className={styles.cartProductsSection}>
+        <div className={styles.productCardNew}>
+          <div className="flex items-center gap-2 mb-5 pb-3 border-b border-gray-100">
+            <ShoppingBag size={18} className="text-gray-800" strokeWidth={2.5} />
+            <span className="font-medium text-sm text-gray-800">{t('sales.checkout.products_in_cart')}</span>
+          </div>
+
+          <div className="space-y-4">
+            {cart.length === 0 ? (
+              <div className={styles.emptyCartWrapper}>
+                <ShoppingCart size={40} className="mb-2" />
+                <p className="text-sm">{t('sales.checkout.empty_cart')}</p>
+              </div>
+            ) : (
+              cart.map((item) => (
+                <div key={item.id} className="flex gap-4">
+                  <div className={styles.productIconBox}>
+                    <span>{item.categoria === 'Alimentos' ? '🌽' : item.categoria === 'Limpieza' ? '🧹' : '✨'}</span>
+                  </div>
+
+                  <div className="flex-1 flex flex-col justify-between">
+                    <div>
+                      <h3 className="font-medium text-gray-900 text-[15px]">{item.nombre}</h3>
+                      <span className="text-xs text-gray-500 mt-1 inline-block">{item.sku || item.codigo}</span>
+                    </div>
+
+                    <div className="flex justify-between items-end mt-2">
+                      <span className="font-bold text-lg text-gray-900">{formatPrice(item.precio)}</span>
+
+                      <div className={styles.qtyControlsNew}>
+                        <button
+                          onClick={() => updateCartQuantity(item.id, item.quantity - 1)}
+                          className={styles.qtyBtnNew}
+                        >
+                          <Minus size={16} strokeWidth={3} />
+                        </button>
+                        <span className="w-8 text-center font-medium text-gray-900 text-sm">{item.quantity}</span>
+                        <button
+                          onClick={() => updateCartQuantity(item.id, item.quantity + 1)}
+                          className={styles.qtyBtnNew}
+                        >
+                          <Plus size={16} strokeWidth={3} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* === BOTTOM ACTION BAR === */}
+      <div className={styles.bottomBarNew}>
+        <div className="space-y-2 mb-4">
+          <div className="flex justify-between items-center text-sm">
+            <span className="text-gray-500 font-medium">{t('sales.checkout.summary.subtotal')}</span>
+            <span className="text-gray-900 font-bold">{formatPrice(subtotal)}</span>
+          </div>
+          <div className="flex justify-between items-center text-sm">
+            <span className="text-gray-500 font-medium">{t('sales.checkout.summary.bcv_rate')}</span>
+            <span className="text-gray-900 font-bold">Bs. {bcvRate.toFixed(2)}</span>
+          </div>
         </div>
 
-        <div className={styles.summaryRow}>
-          <span>Tasa BCV</span>
-          <span className={styles.summaryVal}>{formatPrice(bcvRate)}</span>
-        </div>
-        <div className={styles.totalBox}>
-          <div className="flex flex-col">
-            <span className={styles.totalLabel}>{t('sales.checkout.summary.total')}</span>
-            <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '500' }}>{formatPriceVES(total * bcvRate)}</span>
+        <div className="h-px w-full bg-gray-100 mb-4"></div>
+
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <span className="block text-xs font-medium text-gray-500 mb-0.5">{t('sales.checkout.summary.total')}</span>
+            <div className="flex items-baseline gap-1">
+              <span className={clsx("text-xl font-bold", styles.textGradient)}>$</span>
+              <span className={clsx("text-3xl font-bold", styles.textGradient)}>
+                {total.toFixed(2)}
+              </span>
+            </div>
+            <span className="block text-xs font-medium text-gray-500 mt-1">Bs. {(total * bcvRate).toFixed(2)}</span>
           </div>
-          <span className={styles.totalAmount}>{formatPrice(total)}</span>
+
+          <button
+            onClick={handleConfirmSale}
+            disabled={cart.length === 0 || !selectedClientId || saleStatus !== 'idle'}
+            className={styles.btnFinalizar}
+          >
+            {t('sales.checkout.finish_sale')}
+            <ArrowRight size={18} strokeWidth={2.5} className="group-hover:translate-x-1 transition-transform" />
+          </button>
         </div>
-        <Button
-          fullWidth
-          onClick={handleConfirmSale}
-          disabled={cart.length === 0 || !selectedClientId || processSaleMutation.isLoading}
-        >
-          {processSaleMutation.isLoading ? <Loader2 className="animate-spin" /> : t('sales.checkout.finish_sale')}
-        </Button>
       </div>
     </div>
   );
@@ -411,6 +504,52 @@ export const SalesDashboard = () => {
         onClose={() => setIsScannerOpen(false)}
         onScan={handleScan}
       />
+
+      {/* === STATUS MODAL OVERLAY === */}
+      {saleStatus !== 'idle' && (
+        <div className={clsx(styles.statusModalOverlay, saleStatus !== 'idle' ? 'opacity-100' : 'opacity-0')}>
+          <div className={clsx(styles.statusModalContent, saleStatus !== 'idle' ? 'scale-100' : 'scale-95')}>
+
+            {/* Processing State */}
+            {saleStatus === 'processing' && (
+              <div className="flex flex-col items-center">
+                <div className="relative w-24 h-24 mb-4 flex items-center justify-center">
+                  {/* Animated POS Machine simulation */}
+                  <div className="absolute bottom-[30px] w-12 h-14 overflow-hidden flex items-end justify-center z-0">
+                    <div className={clsx(styles.animatePrint, "bg-white border-x-2 border-t-2 border-gray-200 rounded-t-lg p-1.5 w-10 flex justify-center shadow-sm")}>
+                      <FileText size={20} className="text-[#FF5722]" strokeWidth={2.5} />
+                    </div>
+                  </div>
+                  <div className="absolute bottom-0 w-16 h-10 bg-gray-800 rounded-xl flex flex-col items-center pt-1.5 z-10 shadow-lg border-b-4 border-gray-900">
+                    <div className="w-10 h-1.5 bg-black rounded-full mb-2 shadow-inner"></div>
+                    <div className="flex gap-1.5">
+                      <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></div>
+                      <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" style={{ animationDelay: '200ms' }}></div>
+                      <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" style={{ animationDelay: '400ms' }}></div>
+                    </div>
+                  </div>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{t('sales.checkout.status.processing')}</h3>
+                <p className="text-sm font-medium text-gray-500 text-center">{t('sales.checkout.status.processing_subtitle')}</p>
+              </div>
+            )}
+
+            {/* Success State */}
+            {saleStatus === 'success' && (
+              <div className="flex flex-col items-center animate-success-pop">
+                <div className={clsx(styles.animateSuccessPop, "flex items-center justify-center w-24 h-24 mb-6 bg-green-100 rounded-full")}>
+                  <svg className="w-14 h-14 text-green-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                    <circle className={styles.checkmarkCircle} cx="26" cy="26" r="24" fill="none" stroke="currentColor" strokeWidth="3" />
+                    <path className={styles.checkmarkCheck} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" d="M15 27l7 7 15-15" />
+                  </svg>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">{t('sales.checkout.status.success')}</h3>
+                <p className="text-sm font-medium text-gray-500 text-center">{t('sales.checkout.status.success_subtitle')}</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 };

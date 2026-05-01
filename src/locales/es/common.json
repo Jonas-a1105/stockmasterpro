@@ -130,7 +130,8 @@
   "common": {
     "actions": {
       "add": "Agregar",
-      "export": "Exportar"
+      "export": "Exportar",
+      "select": "Seleccionar"
     },
     "switch_camera": "Girar Cámara",
     "action": "Acción",
@@ -1150,14 +1151,30 @@
     "checkout": {
       "empty_cart": "El carrito está vacío.\nSeleccione productos.",
       "empty_cart_button": "Limpiar",
+      "customer_guest": "Consumidor Final",
+      "customer_select_hint": "Selecciona un cliente",
       "finish_sale": "Finalizar venta",
       "label_client": "Cliente",
       "label_method": "Método",
+      "payment_methods": {
+        "cash": "Efectivo",
+        "card": "Tarjeta / Débito",
+        "transfer": "Transferencia",
+        "credit": "Crédito"
+      },
+      "products_in_cart": "Productos en carrito",
+      "status": {
+        "processing": "Procesando venta...",
+        "processing_subtitle": "Imprimiendo recibo, no cierres.",
+        "success": "¡Venta Exitosa!",
+        "success_subtitle": "El recibo ha sido generado correctamente."
+      },
       "summary": {
         "subtotal": "Subtotal",
         "tax": "IVA",
         "tax_rate": "{{rate}}",
-        "total": "Total final"
+        "total": "Total final",
+        "bcv_rate": "Tasa BCV"
       },
       "title": "Facturación"
     },

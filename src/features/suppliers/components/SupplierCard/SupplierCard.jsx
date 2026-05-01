@@ -13,14 +13,12 @@ export const SupplierCard = React.memo(({ supplier, theme = 'light' }) => {
     navigate(`/suppliers/${supplier.id}`);
   };
 
-  const handleEdit = (e) => {
-    e.stopPropagation();
+  const handleEdit = () => {
     const { openModal } = useStore.getState();
     openModal('editSupplier', supplier);
   };
 
-  const handleDelete = (e) => {
-    e.stopPropagation();
+  const handleDelete = () => {
     const { openModal } = useStore.getState();
     openModal('deleteSupplier', supplier);
   };

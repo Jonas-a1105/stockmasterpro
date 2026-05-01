@@ -13,14 +13,12 @@ export const InventoryCard = React.memo(({ product, theme = 'light' }) => {
     navigate(`/inventory/${product.id}`);
   };
 
-  const handleEdit = (e) => {
-    e.stopPropagation();
+  const handleEdit = () => {
     const { openModal } = useStore.getState();
     openModal('editProduct', product);
   };
 
-  const handleDelete = (e) => {
-    e.stopPropagation();
+  const handleDelete = () => {
     const { openModal } = useStore.getState();
     openModal('deleteProduct', product);
   };

@@ -1042,15 +1042,31 @@
     },
     "billing_today": "Billing today",
     "checkout": {
-      "empty_cart": "Your cart is empty.\nSelect products.",
+      "empty_cart": "Cart is empty.\nSelect products.",
       "empty_cart_button": "Clear",
+      "customer_guest": "Guest Customer",
+      "customer_select_hint": "Select a customer",
       "finish_sale": "Finish sale",
-      "label_client": "Client",
+      "label_client": "Customer",
       "label_method": "Method",
+      "payment_methods": {
+        "cash": "Cash",
+        "card": "Card / Debit",
+        "transfer": "Transfer",
+        "credit": "Credit"
+      },
+      "products_in_cart": "Products in cart",
+      "status": {
+        "processing": "Processing sale...",
+        "processing_subtitle": "Printing receipt, please wait.",
+        "success": "Sale Successful!",
+        "success_subtitle": "The receipt has been generated successfully."
+      },
       "summary": {
         "subtotal": "Subtotal",
         "tax": "VAT (16%)",
-        "total": "Final total"
+        "total": "Final total",
+        "bcv_rate": "Exchange Rate"
       },
       "title": "Billing"
     },

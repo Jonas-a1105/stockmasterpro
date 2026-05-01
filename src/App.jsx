@@ -107,7 +107,7 @@ function Layout({ children }) {
         style={{ zIndex: 10 }}
       >
         {/* ═══ GLOBAL HEADER BAR ═══ */}
-        <header className="flex items-center justify-between py-4 bg-white sticky top-0 z-40 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:border-none lg:pointer-events-none lg:z-50">
+        <header className="flex items-center justify-between py-4 bg-[#f4f7fa] sticky top-0 z-40 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:border-none lg:pointer-events-none lg:z-50">
           <div className="flex items-center gap-2">
             <div className="lg:hidden">
               <Logo variant="inline" size="sm" />
@@ -120,7 +120,6 @@ function Layout({ children }) {
               <div
                 onClick={() => setNotificationModalOpen(true)}
                 className={`w-10 h-10 rounded-full bg-[#f97316] flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-all duration-150 ${isNotificationModalOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
-                style={{ boxShadow: '0 4px 12px rgba(249, 115, 22, 0.3)' }}
               >
                 <Bell size={18} className={`text-white ${unreadCount > 0 ? 'animate-wiggle' : ''}`} />
 
@@ -135,20 +134,20 @@ function Layout({ children }) {
               </div>
             </div>
 
-            <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200/60 cursor-pointer hover:bg-slate-100 transition-colors">
+            <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors">
               <User size={18} className="text-slate-600" />
             </div>
           </div>
         </header>
 
         <main
-          className="main-app-content custom-scrollbar"
+          className="main-app-content custom-scrollbar flex-1 flex flex-col"
           style={{ minHeight: 0 }}
         >
           <div 
             key={location.pathname} 
-            className="animate-entrance flex-1 flex flex-col min-h-0 mx-auto w-full"
-            style={{ maxWidth: 'var(--db-layout-max-width)' }}
+            className="animate-entrance flex-1 flex flex-col min-h-0 w-full h-full"
+            style={{ maxWidth: '100%' }}
           >
             {children}
           </div>

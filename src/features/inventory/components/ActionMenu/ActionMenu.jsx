@@ -13,7 +13,11 @@ import styles from './ActionMenu.module.css';
  * Detached Action Menu component that uses React Portals.
  * Renders into document.body to avoid clipping.
  */
-export const ActionMenu = React.memo(({ product, client, supplier, type = 'product', triggerRect }) => {
+export const ActionMenu = React.memo(({ data, type = 'product', triggerRect }) => {
+  const product = type === 'product' ? data : null;
+  const client = type === 'client' ? data : null;
+  const supplier = type === 'supplier' ? data : null;
+
   const { 
     openModal, openConfirmModal, deleteProduct, deleteClient, deleteSupplier,
     addNotification, setOpenMenuId

@@ -16,7 +16,7 @@ const maxWidthClasses = {
   'maxW600': styles.maxW600,
 };
 
-const ANIMATION_DURATION = 0.1; // Snappy system-wide duration
+const ANIMATION_DURATION = 0.2; // Optimized for smoothness and speed
 
 
 export const Modal = ({
@@ -57,22 +57,22 @@ export const Modal = ({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          initial={{ opacity: 1 }}
+          initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           transition={{ duration: ANIMATION_DURATION, ease: "easeOut" }}
           className={`${styles.backdrop} ${className}`}
           style={{ zIndex: typeof zIndex === 'number' ? zIndex : (zIndex.startsWith('z-') ? undefined : zIndex) }}
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 1, scale: 0.95, y: 10 }}
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 1, scale: 0.95, y: 10 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{
-              type: "tween",
-              duration: ANIMATION_DURATION,
-              ease: [0.16, 1, 0.3, 1]
+              type: "spring",
+              damping: 25,
+              stiffness: 300
             }}
             className={`${styles.content} ${maxWidthClass} ${className}`}
             onClick={e => e.stopPropagation()}

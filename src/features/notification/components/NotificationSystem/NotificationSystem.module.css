@@ -51,7 +51,8 @@
  left: 0;
  width: 100%;
  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
- box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+ box-shadow: var(--db-shadow-warm) !important;
+ border: none !important;
  cursor: pointer;
  pointer-events: auto;
 }
@@ -62,8 +63,8 @@
  max-width: 450px;
  background: #ffffff;
  border-radius: 32px;
- box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
- border: 1px solid #ffffff;
+ box-shadow: var(--db-shadow-warm) !important;
+ border: none !important;
  overflow: hidden;
  transform-origin: top center;
  transition: all var(--transition-snappy, 0.15s) cubic-bezier(0.16, 1, 0.3, 1);
@@ -292,6 +293,7 @@
  opacity: 0;
  }
 }
+
 
 
 

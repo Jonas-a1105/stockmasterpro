@@ -1,28 +1,20 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Plus, Search, Download, Package, ChevronDown,
-  SlidersHorizontal, FileText, Check, ChevronsUpDown,
-  ArrowLeft, Box, Zap, AlertTriangle, TrendingUp, X, Filter
+  Plus, Search, Download, Package, 
+  ChevronsUpDown, X, Filter, Box, Zap, AlertTriangle, TrendingUp
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
 import clsx from 'clsx';
-import { formatDateLong, formatPrice } from '@/utils/formatters.js';
+import { formatPrice } from '@/utils/formatters.js';
 import { useTranslation } from 'react-i18next';
-import { useProductsQuery, useInfiniteProductsQuery } from '@/features/inventory/services/useProducts.js';
+import { useInfiniteProductsQuery } from '@/features/inventory/services/useProducts.js';
 import { 
-  Button, 
-  StatusBadge, 
   LoadingOverlay,
-  Pagination as SharedPagination
+  SimpleGrid,
+  SyncIndicator
 } from '@/components/shared';
-import { useEffect, useRef, useCallback } from 'react';
-import { InventoryRow } from '../InventoryRow/InventoryRow';
 import { InventoryCard } from '../InventoryCard/InventoryCard';
-import { SyncIndicator } from '@/components/shared/SyncIndicator';
-import { InventoryBento } from '../InventoryBento/InventoryBento';
-import { useMobile } from '@/hooks/useMobile.js';
-import { SimpleGrid } from '@/components/shared/SimpleGrid/SimpleGrid';
 import styles from './InventoryDashboard.module.css';
 
 export const InventoryDashboard = () => {
@@ -30,113 +22,54 @@ export const InventoryDashboard = () => {
   const navigate = useNavigate();
   const openModal = useStore(state => state.openModal);
   const systemSettings = useStore(state => state.systemSettings);
-  const inventoryLayout = systemSettings?.inventoryLayout || 'bento';
   
-  const bcvRate = systemSettings?.exchangeRateMode === 'auto' 
-    ? systemSettings?.automaticExchangeRate 
-    : systemSettings?.manualExchangeRate || 1;
-
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('all');
-  const [page, setPage] = useState(1);
-  const [selectedId, setSelectedId] = useState(null);
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
-  // Detectar dispositivos de forma reactiva
-  const isMobile = useMobile(768);
-  const isDesktop = !useMobile(1024);
-
-  // Hook para Desktop (Paginación estándar)
-  const { data: desktopData, isLoading: isDesktopLoading, isFetching: isDesktopFetching } = useProductsQuery({
-    search: searchTerm,
-    status: activeTab === 'all' ? '' :
-      activeTab === 'in_stock' ? 'DISPONIBLE' :
-        activeTab === 'low_stock' ? 'BAJO_STOCK' : 'AGOTADO',
-    page,
-    limit: 20
-  }, { enabled: !isMobile });
-
-  // Hook para Móvil (Infinite Scroll)
+  // Hook para Infinite Scroll (Global para todos los dispositivos)
   const { 
     data: infiniteData, 
     fetchNextPage, 
     hasNextPage, 
     isFetchingNextPage,
-    isLoading: isInfiniteLoading,
-    isFetching: isInfiniteFetching
+    isLoading,
+    isFetching
   } = useInfiniteProductsQuery({
     search: searchTerm,
     status: activeTab === 'all' ? '' :
       activeTab === 'in_stock' ? 'DISPONIBLE' :
         activeTab === 'low_stock' ? 'BAJO_STOCK' : 'AGOTADO',
     limit: 20
-  }, { enabled: isMobile });
+  });
 
-  // Consolidar datos según dispositivo
-  const products = isMobile 
-    ? (infiniteData?.pages?.flatMap(page => page.data) || [])
-    : (desktopData?.data || []);
-
-  const pagination = isMobile
-    ? { total: infiniteData?.pages?.[0]?.pagination?.total || 0 }
-    : (desktopData?.pagination || { page: 1, total: 0, totalPages: 1 });
-
-  const isLoading = isMobile ? isInfiniteLoading : isDesktopLoading;
-  const isFetching = isMobile ? isInfiniteFetching : isDesktopFetching;
-
-  // Observador para Infinite Scroll
-  const observer = useRef();
-  const lastElementRef = useCallback(node => {
-    if (isLoading) return;
-    if (observer.current) observer.current.disconnect();
-    observer.current = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && hasNextPage) {
-        fetchNextPage();
-      }
-    });
-    if (node) observer.current.observe(node);
-  }, [isLoading, hasNextPage, fetchNextPage]);
+  // Consolidar datos
+  const products = infiniteData?.pages?.flatMap(page => page.data) || [];
+  const totalItems = infiniteData?.pages?.[0]?.pagination?.total || 0;
 
   const criticalItemsCount = useMemo(() =>
     products.filter(p => p && p.stock <= (p.stockMin || 5)).length,
     [products]);
 
   const optimizedPercent = useMemo(() => {
-    if (!pagination.total) return 100;
-    return Math.round(((pagination.total - criticalItemsCount) / pagination.total) * 100);
-  }, [pagination.total, criticalItemsCount]);
+    if (!totalItems) return 100;
+    return Math.round(((totalItems - criticalItemsCount) / totalItems) * 100);
+  }, [totalItems, criticalItemsCount]);
 
   const totalPortfolioValue = useMemo(() => {
     return products.reduce((acc, p) => acc + (p.precio * p.stock), 0);
   }, [products]);
 
-  // Select first product by default in Bento view
-  useEffect(() => {
-    if (!isMobile && !selectedId && products?.length > 0) {
-      setSelectedId(products[0].id);
-    }
-  }, [products, selectedId, isMobile]);
-
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
-    setPage(1);
   };
 
   const handleSearchChange = (e) => {
     setSearchTerm(e.target.value);
-    setPage(1);
   };
 
-  const stats = [
-    { label: t('inventory.kpis.total_products'), value: pagination.total, icon: <Box size={20} /> },
-    { label: t('inventory.optimized'), value: `${optimizedPercent}%`, icon: <Zap size={20} /> },
-    { label: t('inventory.kpis.critical'), value: criticalItemsCount, icon: <AlertTriangle size={20} /> },
-    { label: t('inventory.kpis.valuation'), value: formatPrice(totalPortfolioValue), icon: <TrendingUp size={20} /> }
-  ];
-
   const handleExport = () => {
-    // Basic CSV export logic
     const rows = products.map(p => [
       p.sku,
       p.nombre,
@@ -166,29 +99,6 @@ export const InventoryDashboard = () => {
     document.body.removeChild(link);
   };
 
-  // SI ES PC Y EL USUARIO PREFIERE BENTO, USAR LA NUEVA ESTRUCTURA
-  if (isDesktop && inventoryLayout === 'bento') {
-    return (
-      <div className={`${styles.page} ${styles.animateIn}`} style={{ padding: '24px', height: '100vh', overflow: 'hidden' }}>
-        <SyncIndicator isFetching={isFetching} hasData={products.length > 0} />
-        <InventoryBento 
-          products={products}
-          selectedProduct={products.find(p => p.id === selectedId) || products[0]}
-          onSelect={(p) => setSelectedId(p.id)}
-          onAdd={() => openModal('form')}
-          searchTerm={searchTerm}
-          onSearchChange={handleSearchChange}
-          activeTab={activeTab}
-          onTabChange={handleTabChange}
-          criticalItemsCount={criticalItemsCount}
-          totalPortfolioValue={totalPortfolioValue}
-          optimizedPercent={optimizedPercent}
-          bcvRate={bcvRate}
-        />
-      </div>
-    );
-  }
-
   return (
     <div className={`${styles.page} ${styles.animateIn}`}>
       <SyncIndicator isFetching={isFetching} hasData={products.length > 0} />
@@ -197,7 +107,7 @@ export const InventoryDashboard = () => {
         {/* ── HEADING ── */}
         <div className={styles.headerInfo}>
           <h1 className="ftui-heading">{t('inventory.title')}</h1>
-          <p className={styles.subtitle}>{pagination.total} {t('inventory.kpis.total_products')}</p>
+          <p className={styles.subtitle}>{totalItems} {t('inventory.kpis.total_products')}</p>
         </div>
 
         <div className={styles.headerActions}>
@@ -212,7 +122,7 @@ export const InventoryDashboard = () => {
               onBlur={() => setIsSearchFocused(false)}
             />
             {(isSearchFocused || searchTerm) && (
-              <button className={styles.clearSearchBtn} onClick={() => { setSearchTerm(''); setIsSearchFocused(false); setPage(1); }}>
+              <button className={styles.clearSearchBtn} onClick={() => { setSearchTerm(''); setIsSearchFocused(false); }}>
                 <X size={16} />
               </button>
             )}
@@ -269,74 +179,28 @@ export const InventoryDashboard = () => {
         <div className={styles.body}>
           <LoadingOverlay isLoading={isLoading} hasData={products.length > 0} className={styles.loadingOverlay} />
 
-          {isMobile ? (
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-              <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
-                <SimpleGrid
-                  items={products}
-                  renderItem={(product, index) => (
-                    <InventoryCard
-                      key={product.id}
-                      product={product}
-                      theme={index % 2 === 0 ? 'light' : 'yellow'}
-                    />
-                  )}
-                  isLoading={isLoading}
-                  isFetchingNextPage={isFetchingNextPage}
-                />
-              </div>
+          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
+            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+              <SimpleGrid
+                items={products}
+                singleColumn={true}
+                renderItem={(product, index) => (
+                  <InventoryCard
+                    key={product.id}
+                    product={product}
+                    theme="light"
+                    onSelect={() => navigate(`/inventory/${product.id}`)}
+                  />
+                )}
+                isLoading={isLoading}
+                hasNextPage={hasNextPage}
+                fetchNextPage={fetchNextPage}
+                isFetchingNextPage={isFetchingNextPage}
+              />
             </div>
-          ) : (
-            <>
-              <div className={styles.tableWrap}>
-                <div className={styles.tableInner}>
-                  {/* Table Header */}
-                  <div className={`${styles.thead} ${styles.gridInventory}`}>
-                    <div className="ftui-checkbox" />
-                    <span className={styles.th}>{t('common.labels.name')} <ChevronsUpDown size={12} /></span>
-                    <span className={styles.th}>{t('common.labels.category')} <ChevronsUpDown size={12} /></span>
-                    <span className={styles.th}>{t('inventory.table.stock')} <ChevronsUpDown size={12} /></span>
-                    <span className={styles.th}>{t('inventory.table.pricing')} <ChevronsUpDown size={12} /></span>
-                    <span className={styles.th}>Estado <ChevronsUpDown size={12} /></span>
-                  </div>
-
-                  {/* Table Body */}
-                  <div className={styles.tbody}>
-                    {products.length > 0 ? (
-                      products.map((product) => (
-                        <InventoryRow
-                          key={product.id}
-                          product={product}
-                          isActive={selectedId === product.id}
-                          onSelect={(val) => setSelectedId(val ? product.id : null)}
-                        />
-                      ))
-                    ) : !isLoading && (
-                      <div className={styles.empty}>
-                        <Package size={48} className={styles.opacity15} />
-                        <p className={styles.emptyTitle}>{t('inventory.empty.title')}</p>
-                        <p className={styles.emptySub}>{t('inventory.empty.subtitle')}</p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Pagination */}
-              <div className={styles.paginationWrapper}>
-                <SharedPagination
-                  currentPage={page}
-                  totalPages={pagination.totalPages}
-                  totalItems={pagination.total}
-                  itemsShown={products.length}
-                  onPageChange={setPage}
-                />
-              </div>
-            </>
-          )}
+          </div>
         </div>
       </div>
     </div>
   );
 };
-

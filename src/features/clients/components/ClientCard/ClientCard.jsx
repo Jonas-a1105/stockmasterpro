@@ -13,14 +13,12 @@ export const ClientCard = React.memo(({ client, theme = 'light' }) => {
     navigate(`/clients/${client.id}`);
   };
 
-  const handleEdit = (e) => {
-    e.stopPropagation();
+  const handleEdit = () => {
     const { openModal } = useStore.getState();
     openModal('editClient', client);
   };
 
-  const handleDelete = (e) => {
-    e.stopPropagation();
+  const handleDelete = () => {
     const { openModal } = useStore.getState();
     openModal('deleteClient', client);
   };

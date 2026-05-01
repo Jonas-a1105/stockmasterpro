@@ -27,7 +27,7 @@ export const InfiniteGrid = ({
       if (width >= 1536) setColumns(6);
       else if (width >= 1024) setColumns(4);
       else if (width >= 768) setColumns(3);
-      else setColumns(2);
+      else setColumns(1);
     };
 
     handleResize();

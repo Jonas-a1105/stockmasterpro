@@ -11,28 +11,56 @@ export const SimpleGrid = ({
   renderItem,
   isLoading,
   isFetchingNextPage,
-  columns = 2
+  columns = 2,
+  singleColumn = false
 }) => {
-  const [cols, setCols] = useState(columns);
+  const [cols, setCols] = useState(() => {
+    if (singleColumn) {
+      if (typeof window !== 'undefined' && window.innerWidth < 480) return 1;
+      if (typeof window !== 'undefined' && window.innerWidth < 640) return 2;
+      if (typeof window !== 'undefined' && window.innerWidth < 900) return 2;
+      if (typeof window !== 'undefined' && window.innerWidth < 1400) return 3;
+      return 4;
+    }
+    if (typeof window !== 'undefined' && window.innerWidth >= 1400) return 4;
+    if (typeof window !== 'undefined' && window.innerWidth >= 768) return 3;
+    if (typeof window !== 'undefined' && window.innerWidth >= 480) return 2;
+    return 1;
+  });
 
   useEffect(() => {
+    if (singleColumn) {
+      const handleResize = () => {
+        const w = window.innerWidth;
+        if (w < 480) setCols(1);
+        else if (w < 640) setCols(2);
+        else if (w < 900) setCols(2);
+        else if (w < 1400) setCols(3);
+        else setCols(4);
+      };
+      handleResize();
+      window.addEventListener('resize', handleResize);
+      return () => window.removeEventListener('resize', handleResize);
+      return;
+    }
     const handleResize = () => {
       const w = window.innerWidth;
-      if (w >= 1024) setCols(4);
+      if (w >= 1400) setCols(4);
       else if (w >= 768) setCols(3);
-      else setCols(2);
+      else if (w >= 480) setCols(2);
+      else setCols(1);
     };
     handleResize();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [singleColumn]);
 
   if (isLoading && items.length === 0) {
     return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
+      <div style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         height: '200px',
         color: '#94a3b8'
       }}>
@@ -43,10 +71,10 @@ export const SimpleGrid = ({
 
   if (items.length === 0) {
     return (
-      <div style={{ 
-        display: 'flex', 
-        justifyContent: 'center', 
-        alignItems: 'center', 
+      <div style={{
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center',
         height: '200px',
         color: '#94a3b8',
         padding: '20px'
@@ -56,44 +84,40 @@ export const SimpleGrid = ({
     );
   }
 
-  // Crear filas de elementos
-  const rows = [];
-  for (let i = 0; i < items.length; i += cols) {
-    rows.push(items.slice(i, i + cols));
-  }
-
   return (
     <div style={{
       width: '100%',
-      padding: '12px',
       boxSizing: 'border-box',
+      overflowY: 'auto',
+      overflowX: 'hidden',
+      flex: 1,
+      minHeight: 0,
+      height: '100%'
     }}>
-      {rows.map((row, rowIdx) => (
-        <div 
-          key={rowIdx}
-          style={{
-            display: 'grid',
-            gridTemplateColumns: `repeat(${cols}, 1fr)`,
-            gap: '12px',
-            marginBottom: '12px',
-          }}
-        >
-          {row.map((item, itemIdx) => (
-            <div 
-              key={item.id || `item-${rowIdx}-${itemIdx}`}
-              style={{ width: '100%' }}
-            >
-              {renderItem(item, rowIdx * cols + itemIdx)}
-            </div>
-          ))}
-        </div>
-      ))}
-      
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: `repeat(${cols}, 1fr)`,
+          gap: '16px',
+          width: '100%',
+          paddingBottom: '20px'
+        }}
+      >
+        {items.map((item, index) => (
+          <div
+            key={item.id || `item-${index}`}
+            style={{ display: 'flex' }}
+          >
+            {renderItem(item, index)}
+          </div>
+        ))}
+      </div>
+
       {isFetchingNextPage && (
-        <div style={{ 
-          display: 'flex', 
-          justifyContent: 'center', 
-          padding: '20px' 
+        <div style={{
+          display: 'flex',
+          justifyContent: 'center',
+          padding: '20px'
         }}>
           <Loader2 className="animate-spin" size={24} style={{ color: '#3b82f6' }} />
         </div>

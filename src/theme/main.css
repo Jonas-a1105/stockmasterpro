@@ -6,22 +6,11 @@
 
 /* Island floating effect */
 .main-island {
-    /* Fondo Metálico Premium de Alto Contraste */
-    background:
-        linear-gradient(165deg,
-            #ffffff 0%,
-            #f1f5f9 35%,
-            #e2e8f0 50%,
-            #f1f5f9 65%,
-            #ffffff 100%) !important;
-    /* Borde de Alto Contraste (Efecto 'Stroke' Metálico) */
-    border: none !important;
-    box-shadow:
-        0 30px 70px #000000,
-        inset 0 0 20px #ffffff !important;
-
-    position: relative;
-    overflow: hidden;
+    background: #f4f7fa !important;
+    box-shadow: var(--island-shadow) !important;
+    border-radius: 48px !important;
+    padding: 0 !important;
+    overflow: visible !important;
 }
 
 /* Global Entrance Animation */
@@ -57,10 +46,8 @@ body {
 }
 
 :root {
-    --premium-shadow:
-        0 0 15px #000000,
-        0 0 35px #000000,
-        0 0 70px #000000;
+    --premium-shadow: var(--db-shadow-warm);
+    --db-shadow-warm: 0 10px 45px rgba(30, 27, 26, 0.1);
 }
 
 /* Global Heading Standard - 34px / 300 weight */
@@ -197,26 +184,26 @@ h1,
 
 /* Master Studio Background - Inverted Sloped Map (Dark Edition) */
 .bg-studio-master {
-    background:
-        /* FOCO 1: Blanco Metálico - Ahora en la Esquina Superior Izquierda */
-        radial-gradient(circle at 10% 10%,
-            var(--db-bg-white-glow) 0%,
-            transparent 75%),
-        /* FOCO 2: Amarillo - Ahora en la Esquina Inferior Derecha */
-        /* Nace abajo a la derecha y se proyecta hacia el centro */
-        radial-gradient(circle at 100% 100%,
-            var(--db-bg-warm-glow) 0%,
-            transparent 90%),
-        /* FOCO 3: Relleno Medio Izquierdo para equilibrio visual */
-        radial-gradient(circle at 0% 60%,
-            var(--db-bg-warm-glow-alt) 0%,
-            transparent 50%),
-        /* FOCO 4: Luz de Remate en Esquina Superior Derecha */
-        radial-gradient(circle at 100% 0%,
-            var(--db-bg-cool-glow) 0%,
-            transparent 40%),
-        /* Base Metálica Oscura */
-        var(--db-bg-base) !important;
+    background: #ffffff !important;
+}
+
+@media (min-width: 1024px) {
+    .bg-studio-master {
+        background:
+            radial-gradient(circle at 10% 10%,
+                var(--db-bg-white-glow) 0%,
+                transparent 75%),
+            radial-gradient(circle at 100% 100%,
+                var(--db-bg-warm-glow) 0%,
+                transparent 90%),
+            radial-gradient(circle at 0% 60%,
+                var(--db-bg-warm-glow-alt) 0%,
+                transparent 50%),
+            radial-gradient(circle at 100% 0%,
+                var(--db-bg-cool-glow) 0%,
+                transparent 40%),
+            var(--db-bg-base) !important;
+    }
 }
 
 @layer base {
@@ -238,8 +225,8 @@ h1,
         --db-text-label: #000000;
 
         /* Modal specific */
-        --modal-backdrop: #000000;
-        --modal-backdrop-blur: 12px;
+        --modal-backdrop: rgba(26, 24, 23, 0.4);
+        --modal-backdrop-blur: 8px;
         --db-card-bg: #f2f2f2;
         --modal-content-bg: #f2f2f2;
         --modal-content-bg-start: #f2f2f2;
@@ -314,8 +301,8 @@ h1,
         --db-card-border: none;
 
         /* Modal specific */
-        --modal-backdrop: #000000;
-        --modal-backdrop-blur: 16px;
+        --modal-backdrop: rgba(15, 12, 12, 0.7);
+        --modal-backdrop-blur: 8px;
         --modal-content-bg: linear-gradient(145deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.8) 100%);
         --modal-content-bg-start: rgba(26, 26, 26, 0.8);
         --modal-content-border: transparent;
@@ -423,7 +410,7 @@ h1,
     flex: 1;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow: visible;
     padding: var(--db-layout-padding);
 }
 
@@ -946,12 +933,7 @@ h1,
         overflow-x: hidden !important;
         height: auto !important;
         min-height: 100vh !important;
-        background:
-            radial-gradient(circle at 10% 10%, var(--db-bg-white-glow) 0%, transparent 75%),
-            radial-gradient(circle at 100% 100%, var(--db-bg-warm-glow) 0%, transparent 90%),
-            radial-gradient(circle at 0% 60%, var(--db-bg-warm-glow-alt) 0%, transparent 50%),
-            radial-gradient(circle at 100% 0%, var(--db-bg-cool-glow) 0%, transparent 40%),
-            var(--db-bg-base) !important;
+        background: #ffffff !important;
         background-attachment: fixed !important;
         width: 100% !important;
         max-width: 100vw !important;
@@ -1045,7 +1027,12 @@ h1,
     /* Global reset for mobile scroll */
     .main-island {
         padding: 0 !important;
-        background: #ffffff !important;
+        background: #f4f7fa !important;
+        box-shadow: none !important;
+        overflow-x: hidden !important;
+        border-radius: 24px !important;
+        margin: 8px !important;
+        border: none !important;
     }
 
     /* Prevent horizontal overflow from known culprits */
