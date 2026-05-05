@@ -10,7 +10,7 @@
   flex-wrap: nowrap;
   gap: 12px;
   overflow-x: auto;
-  padding: 0 4px 12px 4px;
+  padding: 0 4px 4px 4px;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE/Edge */
   scroll-behavior: smooth;
@@ -29,7 +29,7 @@
   background: #ffffff;
   padding: 12px 20px;
   border-radius: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--h-shadow-ui);
   border: 1px solid rgba(0, 0, 0, 0.03);
   transition: all 0.2s ease;
   min-width: 140px;

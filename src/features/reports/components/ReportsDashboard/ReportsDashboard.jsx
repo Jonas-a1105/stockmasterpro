@@ -4,7 +4,7 @@ import {
   ArrowUpRight, ArrowDownRight, Download, Calendar, ChevronDown,
   Search, FileText, Truck, Activity, PieChart, Briefcase,
   LayoutDashboard, ClipboardList, Ship, RefreshCcw, AlertTriangle,
-  ChevronsUpDown, Check, ExternalLink
+  ChevronsUpDown, Check, ExternalLink, Filter, Share2, MoreVertical
 } from 'lucide-react';
 import { formatPrice, formatDateLong } from '@/utils/formatters.js';
 import { useReportsQuery } from '@/features/reports/services/useReports.js';
@@ -14,7 +14,7 @@ import { usePurchasesQuery } from '@/features/purchases/services/usePurchases.js
 import { Loader2, ClipboardList as AuditIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuditQuery } from '@/features/reports/services/useAudit.js';
-import { SyncIndicator, LoadingOverlay } from '@/components/shared';
+import { SyncIndicator, LoadingOverlay, StatsBar, Select } from '@/components/shared';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   Cell, PieChart as RePieChart, Pie, LineChart, Line, Area, AreaChart
@@ -105,16 +105,32 @@ const ReportsDashboard = () => {
   const healthyCount = (productsArr.length || 0) - lowStockCount;
   const lowStockPct = productsArr.length > 0 ? Math.round((lowStockCount / productsArr.length) * 100) : 0;
 
-  const barScale = (pct) => Math.max(64, Math.min(256, (pct / 100) * 256));
-
-  const reportKPIs = useMemo(() => {
-    if (!overview) return [];
-    return [
-      { label: t('reports.kpi.total_sales'), value: formatPrice(overview.totalSales) },
-      { label: t('reports.kpi.profit_margin'), value: `${overview.profitMargin}%` },
-      { label: t('reports.kpi.inventory_value'), value: formatPrice(overview.inventoryValue) }
-    ];
-  }, [overview, t]);
+  const stats = useMemo(() => [
+    { 
+      label: t('reports.kpi.total_sales'), 
+      value: formatPrice(overview?.totalSales || 0), 
+      icon: <DollarSign size={18} />,
+      color: 'success'
+    },
+    { 
+      label: t('reports.kpi.profit_margin'), 
+      value: `${overview?.profitMargin || 0}%`, 
+      icon: <TrendingUp size={18} />,
+      color: 'info'
+    },
+    { 
+      label: t('reports.kpi.inventory_value'), 
+      value: formatPrice(overview?.inventoryValue || 0), 
+      icon: <Package size={18} />,
+      color: 'warning'
+    },
+    { 
+      label: t('reports.bi.avg_ticket'), 
+      value: formatPrice(overview?.avgOrderValue || 0), 
+      icon: <ShoppingCart size={18} />,
+      color: 'info'
+    }
+  ], [overview, t]);
 
   const pdfConfig = useMemo(() => {
     const data = trends.map(tData => ({
@@ -156,52 +172,49 @@ const ReportsDashboard = () => {
   return (
     <div className={`${styles.rptPage} ${styles.animateIn}`}>
       <SyncIndicator isFetching={isFetching} hasData={reportData !== null} />
+      <div className={styles.rptHeader}>
+        <h1 className="ftui-heading">{t('reports.dashboard.title')}</h1>
+      </div>
 
-      <h1 className="ftui-heading">{t('reports.title')}</h1>
-
-      <div className="ftui-topbar">
-        <div className="ftui-bars">
-          <div className="ftui-bar-col">
-            <span className="ftui-bar-label">{t('reports.tabs.sales')}</span>
-            <div className={`ftui-bar ftui-bar--dark ${styles.rptBar}`} style={{ '--bar-width': '80px' }}>
-              <span>{Math.round(parseFloat(revenueGrowth))}%</span>
-            </div>
-          </div>
-          <div className="ftui-bar-col">
-            <span className="ftui-bar-label">{t('reports.tabs.purchases')}</span>
-            <div className={`ftui-bar ftui-bar--accent ${styles.rptBar}`} style={{ '--bar-width': `${barScale(Math.abs(profitMargin))}px` }}>
-              <span>{profitMargin}%</span>
-            </div>
-          </div>
-          <div className="ftui-bar-col">
-            <span className="ftui-bar-label">{t('reports.time_ranges.6M')}</span>
-            <div className={`ftui-bar ftui-bar--hatch ${styles.rptBar}`} style={{ '--bar-width': `${barScale(15)}px` }}>
-              <span>15%</span>
-            </div>
-          </div>
-          <div className="ftui-bar-col">
-            <span className="ftui-bar-label">{t('reports.bi.margin')}</span>
-            <div className={`ftui-bar ftui-bar--outline ${styles.rptBar}`} style={{ '--bar-width': '64px' }}>
-              <span>5%</span>
-            </div>
-          </div>
+      <StatsBar stats={stats} />
+      
+      <div className={styles.headerActions}>
+        <div className={styles.searchBox}>
+          <Search className={styles.searchIcon} size={18} />
+          <input
+            type="text"
+            placeholder={t('common.labels.search_placeholder')}
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
         </div>
-
-        <div className={styles.rptKpiRow}>
-          <div className={styles.rptKpiCounter}>
-            <span className={styles.rptKpiValue}>{products?.length || 0}</span>
-            <span className={styles.rptKpiLabel}>{t('sidebar.inventory')}</span>
+        
+        <div className={styles.filterGroup}>
+          <div className={styles.rptTimeTabs}>
+            {['1M', '3M', '6M', '1Y'].map((range) => (
+              <button
+                key={range}
+                onClick={() => setTimeRange(range)}
+                className={`${styles.rptTimeTab} h-shadow-ui ${timeRange === range ? styles.rptTimeTabActive : ''}`}
+              >
+                {t(`reports.time_ranges.${range}`)}
+              </button>
+            ))}
           </div>
-
-          <div className={styles.rptKpiCounter}>
-            <span className={styles.rptKpiValue}>{sales?.length || 0}</span>
-            <span className={styles.rptKpiLabel}>{t('reports.tabs.sales')}</span>
-          </div>
-
-          <div className={styles.rptKpiCounter}>
-            <span className={styles.rptKpiValue}>{purchases?.length || 0}</span>
-            <span className={styles.rptKpiLabel}>{t('reports.tabs.purchases')}</span>
-          </div>
+          
+          <Select 
+            value={selectedMonth} 
+            onChange={(e) => setSelectedMonth(e.target.value)}
+            className={styles.rptMonthFilter}
+            options={[
+              { value: 'all', label: t('common.labels.all_months') },
+              ...MONTH_KEYS.map((key) => ({
+                value: key,
+                label: t(`common.months.${key}`)
+              }))
+            ]}
+            icon={Calendar}
+          />
         </div>
       </div>
 
@@ -269,16 +282,7 @@ const ReportsDashboard = () => {
         <div className={`${styles.rptCard} ${styles.rptCardTable}`}>
           <div className={styles.rptCardHead}>
             <span className={styles.rptCardTitle}>{t('reports.kpi.total_sales')}</span>
-            <div className={`${styles.rptCardSearch} h-shadow-ui`}>
-              <Search size={14} className={styles.rptCardSearchIcon} />
-              <input
-                type="text"
-                placeholder={t('common.labels.search_placeholder')}
-                className={styles.rptCardSearchInput}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
-            </div>
+            <button className={`${styles.rptCardIconBtn} h-shadow-ui`}><ExternalLink size={14} /></button>
           </div>
 
           <div className={styles.rptMiniTable}>
@@ -357,17 +361,6 @@ const ReportsDashboard = () => {
               </div>
             </div>
             <div className={styles.rptChartControls}>
-              <div className={styles.rptTimeTabs}>
-                {['1M', '3M', '6M', '1Y'].map((range) => (
-                  <button
-                    key={range}
-                    onClick={() => setTimeRange(range)}
-                    className={`${styles.rptTimeTab} h-shadow-ui ${timeRange === range ? styles.rptTimeTabActive : ''}`}
-                  >
-                    {t(`reports.time_ranges.${range}`)}
-                  </button>
-                ))}
-              </div>
               <button className={`${styles.rptCardIconBtn} h-shadow-ui`}><ExternalLink size={14} /></button>
             </div>
           </div>
@@ -525,7 +518,7 @@ const ReportsDashboard = () => {
                   title={pdfConfig.title}
                   data={pdfConfig.data}
                   columns={pdfConfig.columns}
-                  kpis={reportKPIs}
+                  kpis={stats}
                   currentDate={new Date().toLocaleDateString(i18n.language, {
                     day: '2-digit', month: 'long', year: 'numeric',
                     hour: '2-digit', minute: '2-digit'

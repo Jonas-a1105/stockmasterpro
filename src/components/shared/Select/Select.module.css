@@ -46,7 +46,7 @@
 
 .trigger:focus,
 .triggerOpen {
-	border-color: var(--brand-color, #00c07f);
+	border-color: #0ea5e9;
 	background-color: var(--input-bg-focus, #ffffff);
 	box-shadow: none;
 }
@@ -143,13 +143,13 @@
 }
 
 .option:hover {
-	background-color: rgba(14, 165, 164, 0.05);
-	color: var(--color-brand);
+	background-color: rgba(14, 165, 233, 0.05);
+	color: #0ea5e9;
 }
 
 .optionSelected {
-	background-color: rgba(14, 165, 164, 0.05);
-	color: var(--color-brand);
+	background-color: rgba(14, 165, 233, 0.08);
+	color: #0ea5e9;
 	font-weight: 700;
 }
 

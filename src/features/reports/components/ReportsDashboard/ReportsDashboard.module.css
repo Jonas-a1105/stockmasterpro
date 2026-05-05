@@ -1,16 +1,186 @@
 /* ReportsDashboard styles - migrated from main.css */
 
 .rptPage {
- width: 100%;
- display: flex;
- flex-direction: column;
- height: 100%;
- gap: var(--db-page-gap);
- font-family: var(--font-primary);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+  font-family: var(--font-primary);
+}
+
+@media (max-width: 768px) {
+  .rptPage {
+    gap: 4px;
+    padding-bottom: 80px;
+  }
 }
 
 .rptBar {
- width: var(--bar-width);
+  width: var(--bar-width);
+}
+
+.rptHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 var(--app-px-mobile);
+  margin-bottom: 20px;
+}
+
+.rptTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1a1a1a;
+  letter-spacing: -0.02em;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: nowrap;
+  padding: 0 var(--app-px-mobile);
+  margin-top: 20px;
+  margin-bottom: 8px;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+}
+
+.searchBox input {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 16px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #1e293b;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.searchBox input:hover {
+  border-color: #cbd5e1;
+}
+
+.searchBox input:focus {
+  outline: none;
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1), var(--db-shadow-warm);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.rptSelect {
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1.5px solid #e2e8f0;
+  background: white;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.rptSelect:hover {
+  border-color: #cbd5e1;
+}
+
+.rptSelect:focus {
+  border-color: #0ea5e9;
+}
+
+.rptTimeTabs {
+  display: flex;
+  background: white;
+  padding: 4px;
+  border-radius: 14px;
+  gap: 2px;
+  box-shadow: var(--h-shadow-ui);
+}
+
+.rptTimeTab {
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rptTimeTabActive {
+  background: #0ea5e9;
+  color: white;
+}
+
+.rptMonthFilter {
+  min-width: 180px;
+}
+
+.rptMonthFilter button[class*="trigger"] {
+  height: 46px;
+  border-radius: 16px !important;
+  padding: 0 16px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  box-shadow: none !important;
+  background: white !important;
+}
+
+.rptMonthFilter button[class*="trigger"]:hover {
+  border-color: #cbd5e1 !important;
+}
+
+.rptMonthFilter button[class*="triggerOpen"],
+.rptMonthFilter button[class*="trigger"]:focus {
+  border-color: #0ea5e9 !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  
+  .searchBox {
+    width: 100%;
+  }
+
+  .filterGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .rptSelect {
+    flex: 1;
+  }
 }
 
 .fadedIcon {
@@ -64,18 +234,9 @@
 }
 
 @media (max-width: 768px) {
- .rptPage {
- width: 100%;
- max-width: 100%;
- gap: 24px;
- min-height: 100%;
- display: flex;
- flex-direction: column;
- }
-
- .rptPage::-webkit-scrollbar {
- display: none;
- }
+  .rptPage::-webkit-scrollbar {
+    display: none;
+  }
 
  .rptKpiRow {
  width: 100%;
@@ -136,7 +297,7 @@
  background: white;
  border-radius: 24px;
  padding: 24px;
- box-shadow: none;
+ box-shadow: var(--db-shadow-warm);
  display: flex;
  flex-direction: column;
  position: relative;
@@ -145,7 +306,7 @@
 }
 
 .rptCard:hover {
- box-shadow: none;
+ box-shadow: 0 12px 50px rgba(30, 27, 26, 0.12);
 }
 
 .rptCardHead {

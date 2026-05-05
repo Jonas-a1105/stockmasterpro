@@ -84,6 +84,10 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
 }
 
+.searchBox input:hover {
+  border-color: #cbd5e1;
+}
+
 .searchBox input::placeholder {
   color: #94a3b8;
 }
