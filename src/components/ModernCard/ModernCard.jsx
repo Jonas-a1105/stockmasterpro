@@ -60,7 +60,7 @@ export const ModernCard = React.memo(({
           </div>
           <div className={`${styles.badge} ${isOutOfStock ? styles.badgeDanger : ''}`}>
             <span className={`${styles.badgeDot} ${isOutOfStock ? styles.badgeDotDanger : ''}`}></span>
-            {isOutOfStock ? t('inventory.status.out_of_stock') : 'Active'}
+            {isOutOfStock ? t('inventory.status.out_of_stock') : t('common.status.active')}
           </div>
         </div>
 
@@ -82,7 +82,7 @@ export const ModernCard = React.memo(({
         <div className={styles.footer}>
           <div className={styles.footerLeft}>
             <div className={styles.footerRow}>
-              <span className={styles.footerLabel}>Actualizado</span>
+              <span className={styles.footerLabel}>{t('common.labels.updated')}</span>
               <span className={styles.footerSmall}>{product.updatedAt ? new Date(product.updatedAt).toLocaleDateString() : '---'}</span>
             </div>
           </div>
@@ -132,21 +132,21 @@ export const ModernCard = React.memo(({
           </div>
           <div className={`${styles.badge} ${isInactive ? styles.badgeDanger : ''}`}>
             <span className={`${styles.badgeDot} ${isInactive ? styles.badgeDotDanger : ''}`}></span>
-            {isInactive ? t('common.status.inactive') : 'Active'}
+            {isInactive ? t('common.status.inactive') : t('common.status.active')}
           </div>
         </div>
 
         <div className={styles.gridDetails}>
           <div>
-            <div className={styles.detailLabel}>Contacto</div>
+            <div className={styles.detailLabel}>{t('common.labels.contact')}</div>
             <div className={styles.detailValue}>{supplier.telefono || '---'}</div>
           </div>
           <div>
-            <div className={styles.detailLabel}>Email</div>
+            <div className={styles.detailLabel}>{t('common.labels.email')}</div>
             <div className={styles.detailValue}>{supplier.email ? supplier.email.split('@')[0] + '@' : '---'}</div>
           </div>
           <div>
-            <div className={styles.detailLabel}>Categoría</div>
+            <div className={styles.detailLabel}>{t('common.labels.category')}</div>
             <div className={styles.detailValue}>{supplier.categoria || 'General'}</div>
           </div>
         </div>
@@ -154,8 +154,8 @@ export const ModernCard = React.memo(({
         <div className={styles.footer}>
           <div className={styles.footerLeft}>
             <div className={styles.footerRow}>
-              <span className={styles.footerLabel}>Última compra</span>
-              <span className={styles.footerSmall}>{supplier.ultimaCompra || 'Sin registros'}</span>
+              <span className={styles.footerLabel}>{t('common.labels.last_purchase')}</span>
+              <span className={styles.footerSmall}>{supplier.ultimaCompra || t('common.labels.no_records')}</span>
             </div>
           </div>
           {showActions && (
@@ -198,27 +198,27 @@ export const ModernCard = React.memo(({
             <div className={styles.headerInfo}>
               <h3 className={styles.title}>{client.nombre}</h3>
               <p className={styles.subtitle}>
-                {client.rif} • {t('common.status_labels.registered')}
+                {client.rif} • {t('common.status.registered')}
               </p>
             </div>
           </div>
           <div className={`${styles.badge} ${isPending ? styles.badgeDanger : ''}`}>
             <span className={`${styles.badgeDot} ${isPending ? styles.badgeDotDanger : ''}`}></span>
-            {isPending ? 'Pending' : 'Active'}
+            {isPending ? t('common.status.pending') : t('common.status.active')}
           </div>
         </div>
 
         <div className={styles.gridDetails}>
           <div>
-            <div className={styles.detailLabel}>Contacto</div>
+            <div className={styles.detailLabel}>{t('common.labels.contact')}</div>
             <div className={styles.detailValue}>{client.telefono || '---'}</div>
           </div>
           <div>
-            <div className={styles.detailLabel}>Email</div>
+            <div className={styles.detailLabel}>{t('common.labels.email')}</div>
             <div className={styles.detailValue}>{client.email ? client.email.split('@')[0] + '@' : '---'}</div>
           </div>
           <div>
-            <div className={styles.detailLabel}>Saldo</div>
+            <div className={styles.detailLabel}>{t('common.labels.balance')}</div>
             <div className={`${styles.detailValue} ${isPending ? styles.textDanger : ''}`}>
               {formatPrice(client.saldo)}
             </div>
@@ -228,8 +228,8 @@ export const ModernCard = React.memo(({
         <div className={styles.footer}>
           <div className={styles.footerLeft}>
             <div className={styles.footerRow}>
-              <span className={styles.footerLabel}>Última compra</span>
-              <span className={styles.footerSmall}>{client.ultimaCompra || 'Sin registros'}</span>
+              <span className={styles.footerLabel}>{t('common.labels.last_purchase')}</span>
+              <span className={styles.footerSmall}>{client.ultimaCompra || t('common.labels.no_records')}</span>
             </div>
           </div>
           {showActions && (

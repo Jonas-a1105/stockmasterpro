@@ -1,11 +1,12 @@
 import React, { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation, Trans } from 'react-i18next';
-import { SyncIndicator, LoadingOverlay } from '@/components/shared';
 import {
   Plus, ArrowUpRight, AlertTriangle, DollarSign, Activity,
-  Users, Settings, PieChart, ChevronRight, ArrowRight
+  Users, Settings, PieChart, ChevronRight, ArrowRight,
+  TrendingUp, Package, Target
 } from 'lucide-react';
+import { StatsBar, SyncIndicator, LoadingOverlay } from '@/components/shared';
 import { useStore } from '@/store/useStore.js';
 import { formatDateLong, formatPrice, parsePrice } from '@/utils/formatters.js';
 import { useDashboardStatsQuery } from '@/features/reports/services/useReports.js';
@@ -221,64 +222,56 @@ export const MainDashboard = () => {
             <h1 className="ftui-heading">
               {t('dashboard.greeting')}, {user?.nombre || t('common.admin')}
             </h1>
-            <p className={styles.heroSubtitle}>
-              <Trans i18nKey="dashboard.stock_critical" count={Number(stats.lowStockCount) || 0}>
-                <strong className={styles.criticalText}>{(stats.lowStockCount || 0).toString()} artículos</strong>
-              </Trans>
-            </p>
-
-            {/* Status bars */}
-            <div className={styles.statusBars}>
-              <div className={styles.barCol}>
-                <span className={styles.barLabel}>{t('dashboard.metrics.ideal_stock')}</span>
-                <div className={`${styles.bar} ${styles.barDark}`}>{stats.stockIdealPercent}%</div>
-              </div>
-              <div className={styles.barCol}>
-                <span className={styles.barLabel}>{t('dashboard.metrics.growth')}</span>
-                <div className={`${styles.bar} ${styles.barSuccess}`}>+{stats.salesGrowth}%</div>
-              </div>
-              <div className={styles.barCol}>
-                <span className={styles.barLabel}>{t('dashboard.metrics.warehouse_capacity')}</span>
-                <div className={`${styles.bar} ${styles.barPattern}`}>
-                  <div className={styles.barHatch}></div>
-                  <span className={styles.barPatternLabel}>{stats.healthyPercent}%</span>
-                </div>
-              </div>
-              <div className={styles.barCol}>
-                <span className={styles.barLabel}>{t('dashboard.metrics.todays_goal')}</span>
-                <div className={`${styles.bar} ${styles.barOutline}`}>{stats.goalPercent}%</div>
-              </div>
-            </div>
-          </div>
-
-          {/* KPI Badge */}
-          <div className={styles.kpiBadge}>
-            <div className={styles.kpiItem}>
-              <div className={styles.kpiValueWrap}>
-                <DollarSign size={24} strokeWidth={3} className={`${styles.colorSuccess} ${styles.mb8}`} />
-                <span className={styles.kpiValue}>
-                  {stats.totalValue >= 1000 ? `${(stats.totalValue / 1000).toFixed(1)}` : stats.totalValue}
-                  <span className={styles.kpiUnit}>{stats.totalValue >= 1000 ? 'k' : ''}</span>
-                </span>
-              </div>
-              <span className={styles.kpiLabel}>{t('dashboard.inventory_value')}</span>
-            </div>
-            <div className={styles.kpiItem}>
-              <div className={styles.kpiValueWrap}>
-                <AlertTriangle size={20} strokeWidth={2.5} className={`${styles.colorDanger} ${styles.mb8}`} />
-                <span className={styles.kpiValue}>{stats.lowStockCount}</span>
-              </div>
-              <span className={styles.kpiLabel}>{t('dashboard.low_stock')}</span>
-            </div>
-            <div className={styles.kpiItem}>
-              <div className={styles.kpiValueWrap}>
-                <Activity size={20} strokeWidth={2} className={`${styles.colorMuted} ${styles.mb8}`} />
-                <span className={styles.kpiValue}>{stats.todaySalesCount}</span>
-              </div>
-              <span className={styles.kpiLabel}>{t('dashboard.today_sales')}</span>
-            </div>
           </div>
         </div>
+
+        {/* ═══ STATS BAR ═══ */}
+        <StatsBar 
+          stats={[
+            { 
+              label: t('dashboard.inventory_value'), 
+              value: stats.totalValue >= 1000 ? `${(stats.totalValue / 1000).toFixed(1)}k` : formatPrice(stats.totalValue), 
+              icon: <DollarSign size={18} />,
+              color: 'success'
+            },
+            { 
+              label: t('dashboard.low_stock'), 
+              value: stats.lowStockCount, 
+              icon: <AlertTriangle size={18} />,
+              color: 'danger'
+            },
+            { 
+              label: t('dashboard.today_sales'), 
+              value: stats.todaySalesCount, 
+              icon: <Activity size={18} />,
+              color: 'info'
+            },
+            { 
+              label: t('dashboard.metrics.ideal_stock'), 
+              value: `${stats.stockIdealPercent}%`, 
+              icon: <TrendingUp size={18} />,
+              trend: stats.salesGrowth
+            },
+            { 
+              label: t('dashboard.metrics.growth'), 
+              value: `+${stats.salesGrowth}%`, 
+              icon: <Activity size={18} />,
+              color: 'success'
+            },
+            { 
+              label: t('dashboard.metrics.warehouse_capacity'), 
+              value: `${stats.healthyPercent}%`, 
+              icon: <Package size={18} />,
+              color: 'warning'
+            },
+            { 
+              label: t('dashboard.metrics.todays_goal'), 
+              value: `${stats.goalPercent}%`, 
+              icon: <Target size={18} />,
+              color: 'info'
+            }
+          ]}
+        />
 
         {/* ═══ BENTO GRID ═══ */}
         <div className={styles.bento}>
@@ -353,7 +346,7 @@ export const MainDashboard = () => {
                       <div className={`${styles.miniBarWrapper} ${i === 4 ? styles.highlight : ''}`}>
                         <div
                           className={styles.miniBarLine}
-                          style={{ height: `${[12, 28, 18, 35, 50, 14][i]}px` }}
+                          style={{ '--height': `${[12, 28, 18, 35, 50, 14][i]}px` }}
                         ></div>
                         <div className={styles.barDotBottom}></div>
                       </div>
@@ -493,8 +486,8 @@ export const MainDashboard = () => {
                       <div
                         className={styles.trendTooltip}
                         style={{
-                          left: `${(chartPaths.peakPoint.x / chartPaths.W) * 100}%`,
-                          bottom: `calc(${100 - (chartPaths.peakPoint.y / chartPaths.H) * 100}% + 16px)`
+                          '--left': `${(chartPaths.peakPoint.x / chartPaths.W) * 100}%`,
+                          '--bottom': `calc(${100 - (chartPaths.peakPoint.y / chartPaths.H) * 100}% + 16px)`
                         }}
                       >
                         {chartPaths.peakFormatted}

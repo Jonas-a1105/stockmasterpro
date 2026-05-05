@@ -72,6 +72,7 @@ export const NotificationCard = ({
   notification,
   context = 'modal',
   isFirst = false,
+  isPaused = false,
   onRead,
   onDismiss,
   className = '',
@@ -162,6 +163,17 @@ export const NotificationCard = ({
           </button>
         )}
       </div>
+
+      {((isPile && isFirst) || isToast) && !isRead && (
+        <div 
+          className={styles.progressBar} 
+          style={{ 
+            '--duration': `${typeConfig.duration}ms`,
+            backgroundColor: typeConfig.color,
+            animationPlayState: isPaused ? 'paused' : 'running'
+          }} 
+        />
+      )}
     </div>
   );
 };

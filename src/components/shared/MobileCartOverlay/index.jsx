@@ -32,23 +32,31 @@ export const MobileCartOverlay = () => {
   const processSaleMutation = useProcessSaleMutation();
   const clients = Array.isArray(clientsData) ? clientsData : [];
 
-  const subtotal = cart.reduce((acc, item) => acc + (item.precio * item.quantity), 0);
+  const subtotal = cart.reduce((acc, item) => acc + (item.precio * item.cantidad), 0);
   const tax = subtotal * 0.16;
   const total = subtotal + tax;
 
   const handleConfirmSale = async () => {
     if (!selectedClientId || cart.length === 0) return;
 
-    const result = await processSaleMutation.mutateAsync({
-      clientId: selectedClientId,
-      metodoPago,
-      observaciones: ''
-    });
+    try {
+      await processSaleMutation.mutateAsync({
+        clientId: parseInt(selectedClientId),
+        metodoPago,
+        cart: cart.map(item => ({
+          id: item.id,
+          quantity: item.cantidad,
+          precio: item.precio
+        })),
+        total
+      });
 
-    if (result.success) {
+      clearCartFn();
       setMobileCartOpen(false);
       setSelectedClientId('');
       setMetodoPago('EFECTIVO');
+    } catch (error) {
+      console.error('Sale processing failed:', error);
     }
   };
 
@@ -106,14 +114,14 @@ export const MobileCartOverlay = () => {
                     <h4 className={styles.itemName}>{item.nombre}</h4>
                     <div className={styles.itemControls}>
                       <div className={styles.quantityControls}>
-                        <button className={styles.qtyBtn} onClick={() => updateCartQuantity(item.id, item.quantity - 1)}><Minus size={12} /></button>
-                        <span className={styles.qtyVal}>{item.quantity}</span>
-                        <button className={styles.qtyBtn} onClick={() => updateCartQuantity(item.id, item.quantity + 1)}><Plus size={12} /></button>
+                        <button className={styles.qtyBtn} onClick={() => updateCartQuantity(item.id, item.cantidad - 1)}><Minus size={12} /></button>
+                        <span className={styles.qtyVal}>{item.cantidad}</span>
+                        <button className={styles.qtyBtn} onClick={() => updateCartQuantity(item.id, item.cantidad + 1)}><Plus size={12} /></button>
                       </div>
                       <button className={styles.removeBtn} onClick={() => removeFromCart(item.id)}>{t('common.remove')}</button>
                     </div>
                   </div>
-                  <span className={styles.itemPrice}>{formatPrice(item.precio * item.quantity)}</span>
+                  <span className={styles.itemPrice}>{formatPrice(item.precio * item.cantidad)}</span>
                 </div>
               ))
             )}
@@ -131,7 +139,7 @@ export const MobileCartOverlay = () => {
             <div className={styles.totalBox}>
               <div className="flex flex-col">
                 <span className={styles.totalLabel}>{t('sales.checkout.summary.total')}</span>
-                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: '500' }}>{formatPriceVES(total * bcvRate)}</span>
+                <span className={styles.vesTotal}>{formatPriceVES(total * bcvRate)}</span>
               </div>
               <span className={styles.totalAmount}>{formatPrice(total)}</span>
             </div>

@@ -16,7 +16,7 @@ const maxWidthClasses = {
   'maxW600': styles.maxW600,
 };
 
-const ANIMATION_DURATION = 0.2; // Optimized for smoothness and speed
+const ANIMATION_DURATION = 0.15; // Optimized for maximum snappiness
 
 
 export const Modal = ({
@@ -62,17 +62,16 @@ export const Modal = ({
           exit={{ opacity: 0 }}
           transition={{ duration: ANIMATION_DURATION, ease: "easeOut" }}
           className={`${styles.backdrop} ${className}`}
-          style={{ zIndex: typeof zIndex === 'number' ? zIndex : (zIndex.startsWith('z-') ? undefined : zIndex) }}
+          style={{ '--z-index': typeof zIndex === 'number' ? zIndex : (zIndex.startsWith('z-') ? undefined : zIndex) }}
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            initial={{ opacity: 0, scale: 0.98, y: 8 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            exit={{ opacity: 0, scale: 0.98, y: 8 }}
             transition={{
-              type: "spring",
-              damping: 25,
-              stiffness: 300
+              duration: 0.15,
+              ease: [0.23, 1, 0.32, 1]
             }}
             className={`${styles.content} ${maxWidthClass} ${className}`}
             onClick={e => e.stopPropagation()}

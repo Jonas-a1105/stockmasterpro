@@ -61,7 +61,7 @@ export const ClientDetail = () => {
               <span className={styles.headerSeparator}>|</span>
               <span className={`${styles.headerLabelMuted} text-slate-400`}>{t(`common.labels.identification_types.${client.tipoIdentificacion || 'RIF'}`)}: {client.rif}</span>
             </div>
-            <h1 className={`matte-card-title ${styles.headerTitle} !text-2xl md:!text-3xl`}>
+            <h1 className={`${styles.headerTitle} ${styles.headerTitleSize}`}>
               {client.nombre}
               <StatusBadge estado={client.estado} />
             </h1>
@@ -120,7 +120,7 @@ export const ClientDetail = () => {
                 <div className={styles.cardIconBox}>
                   <History size={20} />
                 </div>
-                <h2 className="matte-card-title !text-lg !m-0">{t('clients.detail.movements_title')}</h2>
+                <h2 className={`${styles.cardTitleSize}`}>{t('clients.detail.movements_title')}</h2>
               </div>
               <button 
                 onClick={() => openModal('clientStatement', client)}
@@ -198,7 +198,7 @@ export const ClientDetail = () => {
                   <span className={styles.metricValue}>{client.eficiencia || 100}% {t('clients.detail.efficiency')}</span>
                 </div>
                 <div className={styles.progressBar}>
-                  <div className={styles.progressBarFill} style={{ width: `${client.eficiencia || 100}%` }}></div>
+                  <div className={styles.progressBarFill} style={{ '--progress': `${client.eficiencia || 100}%` }}></div>
                 </div>
               </div>
               <div className={styles.metricFooter}>
@@ -207,7 +207,7 @@ export const ClientDetail = () => {
               </div>
             </div>
 
-            <div className={`${styles.metricCard} flex flex-col justify-between`}>
+            <div className={`${styles.metricCard} ${styles.metricCardFlex}`}>
               <div>
                 <div className={styles.metricHeader}>
                    <div className={`${styles.metricIcon} ${styles.metricIconAmber}`}><Calendar size={20} /></div>

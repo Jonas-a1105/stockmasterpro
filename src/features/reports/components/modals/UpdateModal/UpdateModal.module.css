@@ -184,6 +184,7 @@
  left: 0;
  background-image: linear-gradient(to right, var(--color-brand), #00c07f);
  transition: width 300ms ease-out;
+ width: var(--progress, 0%);
 }
 
 .progressBarStripes {

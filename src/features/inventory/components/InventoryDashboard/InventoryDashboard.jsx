@@ -1,19 +1,23 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
-  Plus, Search, Download, Package, 
-  ChevronsUpDown, X, Filter, Box, Zap, AlertTriangle, TrendingUp
+  Plus, Search, Download, Package,
+  ChevronsUpDown, X, Filter, Box, Zap, AlertTriangle, TrendingUp, DollarSign, Activity, Target
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
 import clsx from 'clsx';
 import { formatPrice } from '@/utils/formatters.js';
 import { useTranslation } from 'react-i18next';
 import { useInfiniteProductsQuery } from '@/features/inventory/services/useProducts.js';
-import { 
+import {
   LoadingOverlay,
   SimpleGrid,
-  SyncIndicator
+  SyncIndicator,
+  StatsBar
 } from '@/components/shared';
+import { useMobile } from '@/hooks/useMobile';
+import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import { InventoryCard } from '../InventoryCard/InventoryCard';
 import styles from './InventoryDashboard.module.css';
 
@@ -22,17 +26,19 @@ export const InventoryDashboard = () => {
   const navigate = useNavigate();
   const openModal = useStore(state => state.openModal);
   const systemSettings = useStore(state => state.systemSettings);
-  
+  const isMobile = useMobile(768);
+  const [isScrolled, viewportRef] = useScrollThreshold(100);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [activeTab, setActiveTab] = useState('all');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // Hook para Infinite Scroll (Global para todos los dispositivos)
-  const { 
-    data: infiniteData, 
-    fetchNextPage, 
-    hasNextPage, 
+  const {
+    data: infiniteData,
+    fetchNextPage,
+    hasNextPage,
     isFetchingNextPage,
     isLoading,
     isFetching
@@ -107,8 +113,36 @@ export const InventoryDashboard = () => {
         {/* ── HEADING ── */}
         <div className={styles.headerInfo}>
           <h1 className="ftui-heading">{t('inventory.title')}</h1>
-          <p className={styles.subtitle}>{totalItems} {t('inventory.kpis.total_products')}</p>
         </div>
+
+        <StatsBar 
+          stats={[
+            { 
+              label: t('inventory.kpis.total_products'), 
+              value: totalItems, 
+              icon: <Box size={18} />,
+              color: 'info'
+            },
+            { 
+              label: t('common.labels.total_value'), 
+              value: formatPrice(totalPortfolioValue), 
+              icon: <TrendingUp size={18} />,
+              color: 'success'
+            },
+            { 
+              label: t('common.labels.critical_stock'), 
+              value: criticalItemsCount, 
+              icon: <AlertTriangle size={18} />,
+              color: criticalItemsCount > 0 ? 'danger' : 'info'
+            },
+            { 
+              label: t('common.labels.stock_health'), 
+              value: `${optimizedPercent}%`, 
+              icon: <Zap size={18} />,
+              color: optimizedPercent > 80 ? 'success' : 'warning'
+            }
+          ]}
+        />
 
         <div className={styles.headerActions}>
           <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
@@ -178,12 +212,10 @@ export const InventoryDashboard = () => {
 
         <div className={styles.body}>
           <LoadingOverlay isLoading={isLoading} hasData={products.length > 0} className={styles.loadingOverlay} />
-
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+          <div className={styles.gridWrapper}>
+            <div className={styles.gridContainer}>
               <SimpleGrid
                 items={products}
-                singleColumn={true}
                 renderItem={(product, index) => (
                   <InventoryCard
                     key={product.id}
@@ -196,11 +228,27 @@ export const InventoryDashboard = () => {
                 hasNextPage={hasNextPage}
                 fetchNextPage={fetchNextPage}
                 isFetchingNextPage={isFetchingNextPage}
+                viewportRef={viewportRef}
               />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Floating Add Product FAB for Mobile - Only visible when scrolling to avoid redundancy */}
+      {isMobile && isScrolled && createPortal(
+        <button
+          className={styles.floatingAddFab}
+          onClick={() => openModal('form')}
+          aria-label={t('inventory.add_product')}
+        >
+          <div className={styles.fabIconWrapper}>
+            <Plus size={24} strokeWidth={2.5} />
+          </div>
+          <span className={styles.fabText}>{t('inventory.add_product')}</span>
+        </button>,
+        document.body
+      )}
     </div>
   );
 };

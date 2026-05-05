@@ -36,6 +36,7 @@ html,
 body {
     font-family: var(--font-primary) !important;
     background: #1e1b1a !important;
+    background-attachment: fixed !important;
     margin: 0;
     padding: 0;
     /* Allowed scrolling but restricted height */
@@ -77,8 +78,8 @@ h1,
 
     .main-island {
         box-shadow: none !important;
-        background: var(--db-bg-base) !important;
-        /* Use a solid-ish background from the tokens */
+        background: #ffffff !important;
+        /* Keep white background consistent with desktop */
     }
 }
 
@@ -171,7 +172,7 @@ h1,
     --transition-normal: 0.3s;
 
     /* --- GLOBAL MOBILE PADDING --- */
-    --app-px-mobile: 6px;
+    --app-px-mobile: 8px;
     --app-pt-mobile: 80px;
     --app-pb-mobile: 100px;
 }
@@ -184,26 +185,21 @@ h1,
 
 /* Master Studio Background - Inverted Sloped Map (Dark Edition) */
 .bg-studio-master {
-    background: #ffffff !important;
-}
-
-@media (min-width: 1024px) {
-    .bg-studio-master {
-        background:
-            radial-gradient(circle at 10% 10%,
-                var(--db-bg-white-glow) 0%,
-                transparent 75%),
-            radial-gradient(circle at 100% 100%,
-                var(--db-bg-warm-glow) 0%,
-                transparent 90%),
-            radial-gradient(circle at 0% 60%,
-                var(--db-bg-warm-glow-alt) 0%,
-                transparent 50%),
-            radial-gradient(circle at 100% 0%,
-                var(--db-bg-cool-glow) 0%,
-                transparent 40%),
-            var(--db-bg-base) !important;
-    }
+    background:
+        radial-gradient(circle at 10% 10%,
+            rgba(255, 255, 255, 0.05) 0%,
+            transparent 75%),
+        radial-gradient(circle at 100% 100%,
+            rgba(255, 255, 255, 0.02) 0%,
+            transparent 90%),
+        radial-gradient(circle at 0% 60%,
+            rgba(255, 255, 255, 0.03) 0%,
+            transparent 50%),
+        radial-gradient(circle at 100% 0%,
+            rgba(255, 255, 255, 0.02) 0%,
+            transparent 40%),
+        #1e1b1a !important;
+    background-attachment: fixed !important;
 }
 
 @layer base {
@@ -381,10 +377,26 @@ h1,
         --db-kpi-muted: #000000;
 
         /* Layout tokens */
-        --db-layout-padding: 20px;
-        --db-layout-padding-md: 40px;
-        --db-layout-padding-lg: 56px;
+        --db-layout-padding: 32px;
+        --db-layout-padding-md: 24px;
+        --db-layout-padding-lg: 32px;
         --db-layout-max-width: 1720px;
+    }
+
+    @media (max-width: 1024px) {
+        :root {
+            --db-layout-padding: 16px;
+        }
+    }
+
+    @media (max-width: 640px) {
+        :root {
+            --db-layout-padding: 4px;
+            --app-px-mobile: 4px;
+        }
+    }
+
+    :root {
         --db-page-gap: 24px;
 
         /* Bento grid */
@@ -736,7 +748,7 @@ h1,
         display: flex;
         align-items: center;
         gap: 8px;
-        
+
         transition: background 0.2s,
             transform 0.15s;
         font-family: var(--font-primary);
@@ -851,7 +863,7 @@ h1,
     height: 100%;
     overflow: hidden;
     z-index: -2;
-    
+
     pointer-events: none;
 }
 
@@ -867,7 +879,7 @@ h1,
     top: -50%;
     left: -20%;
     opacity: 0.95;
-    
+
 }
 
 .spot-2 {
@@ -877,7 +889,7 @@ h1,
     bottom: -40%;
     right: -20%;
     opacity: 0.9;
-    
+
 }
 
 .spot-3 {
@@ -888,7 +900,7 @@ h1,
     left: -40%;
     opacity: 0.9;
     transform: rotate(-35deg);
-    
+
     border-radius: 100px;
 }
 
@@ -898,7 +910,7 @@ h1,
     background: #f8fafc;
     bottom: -20%;
     left: -20%;
-    
+
 }
 
 .metal-texture {
@@ -914,8 +926,15 @@ h1,
 }
 
 @keyframes wiggle {
-    0%, 100% { transform: rotate(-10deg); }
-    50% { transform: rotate(10deg); }
+
+    0%,
+    100% {
+        transform: rotate(-10deg);
+    }
+
+    50% {
+        transform: rotate(10deg);
+    }
 }
 
 .animate-wiggle {
@@ -959,7 +978,7 @@ h1,
         z-index: 1000 !important;
         width: 100% !important;
         background: #ffffff !important;
-        
+
 
     }
 
@@ -1032,6 +1051,7 @@ h1,
         overflow-x: hidden !important;
         border-radius: 24px !important;
         margin: 8px !important;
+        width: auto !important;
         border: none !important;
     }
 
@@ -1041,8 +1061,6 @@ h1,
         box-sizing: border-box !important;
     }
 
-    [class*="pileContainer"],
-    [class*="NotificationSystem_modal"],
     [class*="navbarWrapper"],
     [class*="expandedMenu"],
     [class*="hero"],
@@ -1060,4 +1078,3 @@ h1,
         overflow-x: hidden !important;
     }
 }
-

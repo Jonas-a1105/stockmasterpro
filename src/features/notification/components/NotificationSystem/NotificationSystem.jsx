@@ -1,8 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { Bell, X, Check, Mail, Info, AlertTriangle, Plus } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
 import { useTranslation } from 'react-i18next';
-import { NotificationCard } from '@/components/shared/NotificationCard/NotificationCard.jsx';
+import { NotificationCard, NOTIFICATION_TYPES } from '@/components/shared/NotificationCard/NotificationCard.jsx';
 import styles from './NotificationSystem.module.css';
 
 export const NotificationSystem = () => {
@@ -16,6 +16,23 @@ export const NotificationSystem = () => {
 
   const [isHovered, setIsHovered] = useState(false);
 
+  // Auto-dismiss logic (Paused on hover)
+  useEffect(() => {
+    if (isHovered) return; // Pause dismissal if user is hovering
+
+    const unread = notifications.filter(n => !n.read);
+    if (unread.length === 0) return;
+
+    const timers = unread.slice(0, 4).map(notif => {
+      const typeConfig = NOTIFICATION_TYPES[notif.type] || NOTIFICATION_TYPES.info;
+      return setTimeout(() => {
+        markAsRead(notif.id);
+      }, typeConfig.duration || 5000);
+    });
+
+    return () => timers.forEach(clearTimeout);
+  }, [notifications, markAsRead, isHovered]);
+
   const unreadNotifs = useMemo(() => notifications.filter(n => !n.read), [notifications]);
 
   return (
@@ -26,10 +43,10 @@ export const NotificationSystem = () => {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {unreadNotifs.slice(0, 4).map((notif, index) => {
-          const translateY = isHovered ? index * 75 : index * 8;
-          const scale = isHovered ? 1 : 1 - (index * 0.04);
-          const opacity = isHovered ? 1 : 1 - (index * 0.1);
+        {unreadNotifs.slice(0, 3).map((notif, index) => {
+          const translateY = isHovered ? index * 108 : index * 0;
+          const scale = isHovered ? 1 : 1 - (index * 0.05);
+          const opacity = isHovered ? 1 : (index === 0 ? 1 : 0);
           const zIndex = 50 - index;
 
           return (
@@ -39,12 +56,13 @@ export const NotificationSystem = () => {
               context="pile"
               isFirst={index === 0}
               onRead={markAsRead}
+              isPaused={isHovered}
               className={styles.pileCard}
               style={{
-                transform: `translateY(${translateY}px) scale(${scale})`,
-                opacity: opacity,
-                zIndex: zIndex,
-                transformOrigin: 'top center'
+                '--translate-y': `${translateY}px`,
+                '--scale': scale,
+                '--opacity': opacity,
+                '--z-index': zIndex
               }}
             />
           );
@@ -99,21 +117,7 @@ export const NotificationSystem = () => {
         </div>
       </div>
 
-      <style dangerouslySetInnerHTML={{__html: `
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 5px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background-color: #e5e7eb;
-          border-radius: 10px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background-color: #d1d5db;
-        }
-      `}} />
+
     </div>
   );
 };

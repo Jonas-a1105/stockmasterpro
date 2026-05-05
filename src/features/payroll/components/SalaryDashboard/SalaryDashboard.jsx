@@ -75,7 +75,7 @@ const CurvaEditor = ({ values, onChange }) => {
           />
         </div>
       ))}
-      <svg width="0" height="0" style={{ position: 'absolute' }}>
+      <svg width="0" height="0" className={styles.hiddenSvg}>
         <clipPath id="curva-valle" clipPathUnits="objectBoundingBox">
           <path d={path} />
         </clipPath>
@@ -173,7 +173,7 @@ const SalaryDashboard = () => {
         '--tab-width': `${tabWidthPct}%`
       }}
     >
-      <svg width="0" height="0" style={{ position: 'absolute' }}>
+      <svg width="0" height="0" className={styles.hiddenSvg}>
         <clipPath id="curva-valle" clipPathUnits="objectBoundingBox">
           <path d={path} />
         </clipPath>
@@ -240,9 +240,9 @@ const SalaryDashboard = () => {
                 </div>
               </div>
               <div className={styles.progressMain}>
-                <div className={styles.progressFillYellow} style={{ width: '50%' }} />
-                <div className={styles.progressFillDark} style={{ width: '25%' }} />
-                <div className={styles.progressDotted} style={{ width: '25%' }} />
+                <div className={styles.progressFillYellow} style={{ '--progress': '50%' }} />
+                <div className={styles.progressFillDark} style={{ '--progress': '25%' }} />
+                <div className={styles.progressDotted} style={{ '--progress': '25%' }} />
               </div>
             </div>
 
@@ -258,9 +258,9 @@ const SalaryDashboard = () => {
                       </div>
                     </div>
                     <div className={styles.memberProgress}>
-                      <div className={styles.memberBar} style={{ width: `${member.yellowPct}%` }} />
+                      <div className={styles.memberBar} style={{ '--progress': `${member.yellowPct}%` }} />
                       {member.darkPct && (
-                        <div className={styles.progressFillDark} style={{ width: `${member.darkPct}%` }} />
+                        <div className={styles.progressFillDark} style={{ '--progress': `${member.darkPct}%` }} />
                       )}
                       {member.hasDotted && <div className={`${styles.progressDotted} ${styles.flex1}`} />}
                     </div>
@@ -326,7 +326,7 @@ const SalaryDashboard = () => {
                 <div className={styles.calCell}>4</div>
                 <div className={styles.calCell}>5</div>
 
-                <div className={styles.eventPill} style={{ top: '40px', left: '28.5%', width: '42.8%' }}>
+                <div className={styles.eventPill} style={{ '--event-top': '40px', '--event-left': '28.5%', '--event-width': '42.8%' }}>
                   <div className={styles.eventRow}>
                     <div className={`${styles.eventDot} ${styles.eventVac}`} />
                     <span className={styles.eventLabelText}>Vocation</span>
@@ -356,7 +356,7 @@ const SalaryDashboard = () => {
                 <div className={styles.calCell}>18</div>
                 <div className={styles.calCell}>19</div>
 
-                <div className={styles.eventPill} style={{ top: '180px', left: '0%', width: '57%' }}>
+                <div className={styles.eventPill} style={{ '--event-top': '180px', '--event-left': '0%', '--event-width': '57%' }}>
                   <div className={styles.eventRow}>
                     <div className={`${styles.eventDot} ${styles.eventWork}`} />
                     <span className={styles.eventLabelText}>Work day</span>
@@ -372,7 +372,7 @@ const SalaryDashboard = () => {
                 <div className={styles.calCell}>25</div>
                 <div className={styles.calCell}>26</div>
 
-                <div className={styles.eventPill} style={{ top: '250px', left: '28.5%', width: '42.8%' }}>
+                <div className={styles.eventPill} style={{ '--event-top': '250px', '--event-left': '28.5%', '--event-width': '42.8%' }}>
                   <div className={styles.eventRow}>
                     <div className={`${styles.eventDot} ${styles.eventSick}`} />
                     <span className={styles.eventLabelText}>Sickness</span>

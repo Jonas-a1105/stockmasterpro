@@ -83,6 +83,8 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
       console.error('Scanner init error:', err);
       if (err.name === 'NotAllowedError' || err.message?.includes('Permission')) {
         setStatus('permission-denied');
+      } else if (err.name === 'NotReadableError' || err.message?.includes('readable')) {
+        setStatus('camera-busy');
       } else {
         setStatus('error');
       }
@@ -136,7 +138,11 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
           () => {}
         );
       } catch (err) {
-        setStatus('error');
+        if (err.name === 'NotReadableError' || err.message?.includes('readable')) {
+          setStatus('camera-busy');
+        } else {
+          setStatus('error');
+        }
       }
     }, 300);
   };
@@ -163,7 +169,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
       <div className={`${styles.pillContainer} ${isExpanded ? styles.expandedPill : ''} animate-in slide-in-from-top-8 zoom-in-95 duration-500`}>
         
         {/* FILA SUPERIOR: Cámara e Información */}
-        <div className="flex items-center gap-3 pr-2">
+        <div className={`${styles.flexItemsCenterGap3} ${styles.pr2}`}>
           
           {/* Lente Circular / Expandible */}
           <div 
@@ -179,7 +185,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
             {isExpanded && (
               <button 
                 onClick={(e) => { e.stopPropagation(); setIsExpanded(false); }}
-                className="absolute top-4 right-4 z-50 w-10 h-10 bg-black/40 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/20"
+                className={styles.closeBtn}
               >
                 <X size={20} strokeWidth={2.5} />
               </button>
@@ -187,7 +193,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
 
             {/* Overlay de Flash simulado */}
             {flashOn && status === 'scanning' && cameraOn && (
-               <div className="absolute inset-0 bg-yellow-400/10 mix-blend-overlay pointer-events-none" />
+               <div className={styles.overlayYellow} />
             )}
 
             {/* Láser de Escaneo */}
@@ -198,48 +204,54 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
             {/* Estado de Error en el lente */}
             {/* Estado de Éxito en el lente */}
             {status === 'success' && (
-              <div className="absolute inset-0 flex items-center justify-center bg-emerald-500/20 backdrop-blur-[2px] animate-in fade-in zoom-in duration-300">
-                <div className="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center text-white shadow-lg shadow-emerald-500/40">
+              <div className={styles.overlayGreen}>
+                <div className={styles.greenDot}>
                   <CheckCircle2 size={28} strokeWidth={3} />
                 </div>
               </div>
             )}
 
             {status === 'error' && (
-              <div className="absolute inset-0 flex items-center justify-center bg-red-500/10">
-                <AlertCircle className="text-red-500 animate-pulse" size={24} />
+              <div className={styles.overlayRed}>
+                <AlertCircle className={styles.redIcon} size={24} />
+              </div>
+            )}
+
+            {status === 'camera-busy' && (
+              <div className={styles.overlayAmber}>
+                <CameraOff className={styles.amberIcon} size={24} />
               </div>
             )}
 
             {status === 'permission-denied' && (
-              <div className="absolute inset-0 flex items-center justify-center bg-amber-500/10">
-                <CameraOff className="text-amber-500 animate-pulse" size={24} />
+              <div className={styles.overlayAmber}>
+                <CameraOff className={styles.amberIcon} size={24} />
               </div>
             )}
 
-            {!cameraOn && status !== 'error' && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <CameraOff className="text-zinc-600" size={20} />
+            {!cameraOn && status !== 'error' && status !== 'camera-busy' && status !== 'permission-denied' && (
+              <div className={styles.overlayZinc}>
+                <CameraOff className={styles.zincIcon} size={20} />
               </div>
             )}
           </div>
 
           {/* Textos de Estado - Ocultos en expansión para dejar protagonismo a la cámara */}
           {!isExpanded && (
-            <div className="flex-1 flex flex-col justify-center animate-in fade-in duration-300">
-              <div className="flex justify-between items-start">
-                <span className="text-white font-bold text-[15px] tracking-wide">
-                  {status === 'error' ? 'Lente Bloqueado' : status === 'permission-denied' ? 'Acceso Denegado' : !cameraOn ? 'Cámara Apagada' : 'Escáner Activo'}
+            <div className={styles.scannerContent}>
+              <div className={styles.scannerRow}>
+                <span className={styles.scannerTitle}>
+                  {status === 'error' ? 'Lente Bloqueado' : status === 'permission-denied' ? 'Acceso Denegado' : status === 'camera-busy' ? 'Cámara Ocupada' : !cameraOn ? 'Cámara Apagada' : 'Escáner Activo'}
                 </span>
                 <button 
                   onClick={onClose} 
-                  className="w-7 h-7 bg-white/10 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/20 transition-colors"
+                  className={styles.scannerBtn}
                 >
                   <X size={14} strokeWidth={3} />
                 </button>
               </div>
-              <span className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 transition-colors ${status === 'error' ? 'text-red-400' : status === 'permission-denied' ? 'text-amber-400' : !cameraOn ? 'text-zinc-500' : 'text-emerald-400'}`}>
-                {status === 'error' ? 'Error de conexión' : status === 'permission-denied' ? 'Permiso denegado' : !cameraOn ? 'En pausa' : 'Buscando código...'}
+              <span className={`text-[10px] font-bold uppercase tracking-widest mt-0.5 transition-colors ${status === 'error' ? 'text-red-400' : (status === 'permission-denied' || status === 'camera-busy') ? 'text-amber-400' : !cameraOn ? 'text-zinc-500' : 'text-emerald-400'}`}>
+                {status === 'error' ? 'Error de conexión' : status === 'permission-denied' ? 'Permiso denegado' : status === 'camera-busy' ? 'Cámara en uso' : !cameraOn ? 'En pausa' : 'Buscando código...'}
               </span>
             </div>
           )}
@@ -250,7 +262,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
         <div className={styles.dock}>
           
           {/* Botones de Control (Izquierda) */}
-          <div className="flex items-center gap-1">
+          <div className={styles.flexItemsCenterGap1}>
             <button 
               onClick={toggleFlash} 
               disabled={!cameraOn || status === 'error'}
@@ -278,7 +290,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }) => {
           </div>
 
           {/* Botón Principal (Derecha) */}
-          <div className="pr-1">
+          <div className={styles.pr1}>
             {status === 'error' ? (
               <button 
                 onClick={() => { setStatus('scanning'); startScanner(); }} 

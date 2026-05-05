@@ -13,7 +13,7 @@ import { SyncIndicator } from '@/components/shared/SyncIndicator/SyncIndicator.j
 import { LoadingOverlay } from '@/components/shared/LoadingOverlay/LoadingOverlay.jsx';
 import { Button } from '@/components/shared/Button/Button.jsx';
 import { useStore } from '@/store/useStore.js';
-import { usePurchasesQuery } from '@/features/suppliers/services/usePurchases.js';
+import { usePurchasesQuery } from '@/features/purchases/services/usePurchases.js';
 import { formatPrice, formatDateLong } from '@/utils/formatters.js';
 import styles from './PurchasesDashboard.module.css';
 

@@ -19,9 +19,16 @@ export const Logo = ({ variant = 'inline', size = 'md', showText = true, classNa
   const s = sizeMap[size] || sizeMap.md;
 
   return (
-    <div className={`${styles.root} ${styles[variant]} ${className}`}>
+    <div 
+      className={`${styles.root} ${styles[variant]} ${className}`}
+      style={{ 
+        '--logo-size': `${s.icon}px`,
+        '--font-size': s.text,
+        '--pro-size': s.pro
+      }}
+    >
       {/* 3D Cube Icon */}
-      <div className={styles.iconWrap} style={{ width: s.icon, height: s.icon }}>
+      <div className={styles.iconWrap}>
         <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" className={styles.icon}>
           <defs>
             <linearGradient id="logoGlassTop" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -122,8 +129,8 @@ export const Logo = ({ variant = 'inline', size = 'md', showText = true, classNa
       {/* Text */}
       {showText && (
         <div className={`${styles.textWrap} ${styles[`text_${variant}`]}`}>
-          <span className={styles.stockmaster} style={{ fontSize: s.text }}>StockMaster</span>
-          <span className={styles.pro} style={{ fontSize: s.pro }}>Pro</span>
+          <span className={styles.stockmaster}>StockMaster</span>
+          <span className={styles.pro}>Pro</span>
         </div>
       )}
     </div>

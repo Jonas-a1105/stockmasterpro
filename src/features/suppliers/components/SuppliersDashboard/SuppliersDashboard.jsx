@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { SyncIndicator, LoadingOverlay, SimpleGrid } from '@/components/shared';
+import { SyncIndicator, LoadingOverlay, SimpleGrid, StatsBar } from '@/components/shared';
 import { useStore } from '@/store/useStore.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { useSuppliersQuery } from '@/features/clients/services/useContacts.js';
@@ -13,6 +14,8 @@ import {
   Filter
 } from 'lucide-react';
 import { SupplierCard } from '../SupplierCard/SupplierCard.jsx';
+import { useMobile } from '@/hooks/useMobile';
+import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import clsx from 'clsx';
 import styles from './SuppliersDashboard.module.css';
 
@@ -22,6 +25,8 @@ export const SuppliersDashboard = () => {
   const activeSupplierTab = useStore(state => state.activeSupplierTab);
   const setActiveSupplierTab = useStore(state => state.setActiveSupplierTab);
   const openModal = useStore(state => state.openModal);
+  const isMobile = useMobile(768);
+  const [isScrolled, viewportRef] = useScrollThreshold(100);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -81,10 +86,36 @@ export const SuppliersDashboard = () => {
       <div className={styles.mainContent}>
         <div className={styles.headerInfo}>
           <h1 className="ftui-heading">{t('suppliers.title')}</h1>
-          <p className={styles.subtitle}>
-            {suppliers.length} {t('sidebar.suppliers')} • {formatPrice(totalSupplyValue)} {t('common.total')}
-          </p>
         </div>
+
+        <StatsBar 
+          stats={[
+            { 
+              label: t('sidebar.suppliers'), 
+              value: suppliers.length, 
+              icon: <Search size={18} />,
+              color: 'info'
+            },
+            { 
+              label: t('common.labels.total_supply'), 
+              value: formatPrice(totalSupplyValue), 
+              icon: <Download size={18} />,
+              color: 'success'
+            },
+            { 
+              label: t('common.labels.active'), 
+              value: suppliers.filter(s => s.estado?.toLowerCase() === 'activo').length, 
+              icon: <Plus size={18} />,
+              color: 'success'
+            },
+            { 
+              label: t('common.labels.inactive'), 
+              value: suppliers.filter(s => s.estado?.toLowerCase() === 'inactivo').length, 
+              icon: <X size={18} />,
+              color: 'danger'
+            }
+          ]}
+        />
 
         <div className={styles.headerActions}>
           <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
@@ -116,12 +147,16 @@ export const SuppliersDashboard = () => {
               >
                 <Plus size={20} />
               </button>
-              <button className={styles.iconActionBtn} title="Exportar" onClick={handleExport}>
+              <button 
+                className={styles.iconActionBtn} 
+                title={t('common.actions.export')} 
+                onClick={handleExport}
+              >
                 <Download size={20} />
               </button>
               <button 
                 className={clsx(styles.iconActionBtn, (isFilterOpen || activeSupplierTab !== 'todos') && styles.activeAction)} 
-                title="Filtros"
+                title={t('common.actions.filter')}
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
               >
                 <Filter size={20} />
@@ -152,11 +187,10 @@ export const SuppliersDashboard = () => {
         <div className={styles.body}>
           <LoadingOverlay isLoading={suppliersLoading} hasData={suppliers.length > 0} className={styles.loadingOverlay} />
 
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+          <div className={styles.gridWrapper}>
+            <div className={styles.gridContainer}>
               <SimpleGrid
                 items={filteredSuppliers}
-                singleColumn={true}
                 renderItem={(supplier, index) => (
                   <SupplierCard
                     key={supplier.id}
@@ -166,11 +200,27 @@ export const SuppliersDashboard = () => {
                   />
                 )}
                 isLoading={suppliersLoading}
+                viewportRef={viewportRef}
               />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Floating Add Supplier FAB for Mobile - Only visible when scrolling */}
+      {isMobile && isScrolled && createPortal(
+        <button
+          className={styles.floatingAddFab}
+          onClick={() => openModal('supplierForm')}
+          aria-label={t('suppliers.add_supplier')}
+        >
+          <div className={styles.fabIconWrapper}>
+            <Plus size={24} strokeWidth={2.5} />
+          </div>
+          <span className={styles.fabText}>{t('suppliers.add_supplier')}</span>
+        </button>,
+        document.body
+      )}
     </div>
   );
 };

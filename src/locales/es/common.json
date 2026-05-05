@@ -131,7 +131,8 @@
     "actions": {
       "add": "Agregar",
       "export": "Exportar",
-      "select": "Seleccionar"
+      "select": "Seleccionar",
+      "filter": "Filtrar"
     },
     "switch_camera": "Girar Cámara",
     "action": "Acción",
@@ -238,7 +239,25 @@
       },
       "supplied": "Suministrado",
       "supplier": "Proveedor",
-      "total": "Total"
+      "total": "Total",
+      "total_debt": "Total Deuda",
+      "pending": "Pendientes",
+      "up_to_date": "Al Día",
+      "total_supply": "Suministro Total",
+      "active": "Activos",
+      "inactive": "Inactivos",
+      "avg_ticket": "Ticket Promedio",
+      "total_value": "Valor Total",
+      "critical_stock": "Stock Crítico",
+      "stock_health": "Salud Stock",
+      "updated": "Actualizado",
+      "no_records": "Sin registros"
+    },
+    "status": {
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "pending": "Pendiente",
+      "registered": "Registrado"
     },
     "loading": "Cargando sistema...",
     "minutes_ago": "Hace {{count}} min",
@@ -1137,6 +1156,19 @@
       "sale_history": "Historial de Ventas",
       "title": "Centro de Operaciones"
     },
+    "ticket": {
+      "title": "Comprobante de Venta",
+      "client": "Cliente",
+      "desc": "Descripción",
+      "qty": "Cant.",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "tax": "IVA (16%)",
+      "grand_total": "TOTAL",
+      "payment": "Método de Pago",
+      "thanks": "¡Gracias por su compra!",
+      "product": "Producto"
+    },
     "badge": {
       "sale_unit": "Unidad de ventas",
       "today_sales": "Hoy: {{count}} ventas realizadas"
@@ -1207,6 +1239,31 @@
       "all": "Todo",
       "general": "General",
       "limpieza": "Limpieza"
+    },
+    "checkout": {
+      "title": "Facturación",
+      "client": "Cliente",
+      "select_client": "Seleccionar Cliente",
+      "payment_method": "Método de Pago",
+      "payment_methods": {
+        "cash": "Efectivo",
+        "transfer": "Transferencia",
+        "credit": "Crédito"
+      },
+      "empty_cart": "El carrito está vacío",
+      "products_in_cart": "Productos en carrito",
+      "summary": {
+        "subtotal": "Subtotal",
+        "bcv_rate": "Tasa BCV",
+        "total": "Total final"
+      },
+      "finish_sale": "Finalizar venta",
+      "status": {
+        "processing": "Procesando venta...",
+        "processing_subtitle": "Estamos registrando la transacción y actualizando el inventario.",
+        "success": "¡Venta Exitosa!",
+        "success_subtitle": "La operación se ha completado correctamente."
+      }
     },
     "catalog": {
       "title": "Ventas y Catálogo",

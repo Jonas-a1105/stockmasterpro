@@ -130,12 +130,12 @@ const MobileNavbar = () => {
   const pathOpen = useMemo(() => (currentCx, w, isTab) => {
     const bottomY = 380;
     const menuBottomY = bottomY - 20; // Floating off the bottom by 20px
-    
+
     const menuMaxWidth = 360;
     const menuW = isTab ? w : Math.min(menuMaxWidth, w - 16);
     const menuLeft = (w - menuW) / 2;
     const menuRight = menuLeft + menuW;
-    const menuTop = 20; 
+    const menuTop = 20;
     const menuR = 24;
 
     return `
@@ -160,13 +160,16 @@ const MobileNavbar = () => {
     `.replace(/\s+/g, ' ').trim();
   }, []);
 
-  const currentPath = useMemo(() => 
+  const currentPath = useMemo(() =>
     isMenuOpen ? pathOpen(cx, width, isTablet) : pathExpanded(cx, width, isTablet),
     [isMenuOpen, cx, width, isTablet, pathOpen, pathExpanded]
   );
 
   return (
-    <nav className={`lg:hidden ${styles.navbarContainer}`}>
+    <nav
+      className={`lg:hidden ${styles.navbarContainer}`}
+      style={{ '--navbar-width': `${width}px` }}
+    >
       {/* Background Overlay for Menu Open */}
       <div className={styles.navbarWrapper} ref={wrapperRef}>
 
@@ -177,11 +180,11 @@ const MobileNavbar = () => {
         />
 
         {/* SVG Defs and Path */}
-        <svg 
-          viewBox={`0 0 ${width} 380`} 
+        <svg
+          viewBox={`0 0 ${width} 380`}
           className={styles.morphingSvg}
-          style={{ 
-            width: `${width}px`,
+          style={{
+            width: 'var(--navbar-width)',
             left: '0',
             position: 'absolute'
           }}
@@ -228,18 +231,13 @@ const MobileNavbar = () => {
         </div>
 
         {/* Main Tab Bar */}
-        <div 
+        <div
           className={`${styles.tabBar} ${isMenuOpen ? styles.tabBarHidden : styles.tabBarVisible}`}
-          style={{ 
-            opacity: isMenuOpen ? 0 : 1,
-            pointerEvents: isMenuOpen ? 'none' : 'auto',
-            transform: isMenuOpen ? 'translateY(10px)' : 'translateY(0)'
-          }}
         >
 
           {tabs.map((tab, index) => {
             const isActive = activeModule === tab.id;
-            const tabPos = (0.15 + index * 0.175) * 100; 
+            const tabPos = (0.15 + index * 0.175) * 100;
 
             return (
               <button
@@ -265,7 +263,6 @@ const MobileNavbar = () => {
       <button
         onClick={() => setIsMenuOpen(!isMenuOpen)}
         className={`${styles.toggleButton} ${isMenuOpen ? styles.toggleOpen : styles.toggleClosed}`}
-        style={!isMenuOpen ? { left: '85%' } : {}}
       >
         <ChevronUp size={24} strokeWidth={2.5} className={`${styles.chevron} ${isMenuOpen ? styles.chevronRotated : ''}`} />
       </button>

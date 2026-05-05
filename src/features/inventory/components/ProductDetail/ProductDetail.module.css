@@ -633,15 +633,19 @@
 }
 
 .tooltip {
- position: absolute;
- background: #2d2d2d;
- color: #ffffff;
- font-size: 9px;
- padding: 0.375rem 0.75rem;
- border-radius: 9999px;
- white-space: nowrap;
- box-shadow: none;
- font-weight: 500;
+  position: absolute;
+  background: #2d2d2d;
+  color: #ffffff;
+  font-size: 9px;
+  padding: 0.375rem 0.75rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+  box-shadow: none;
+  font-weight: 500;
+  left: var(--left, 0);
+  top: var(--top, 0);
+  transform: translateX(-50%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .tooltipArrow {
@@ -779,16 +783,28 @@
 }
 
 .barSegment {
- height: 100%;
- display: flex;
- align-items: center;
- padding: 0 16px;
- font-size: var(--h-bar-font-size, 10px);
- font-weight: 500;
- position: relative;
- border-radius: var(--h-bar-radius, 9991px);
- transition: all 0.2s ease;
- overflow: hidden;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: var(--h-bar-font-size, 10px);
+  font-weight: 500;
+  position: relative;
+  border-radius: var(--h-bar-radius, 9991px);
+  width: var(--width, 25%);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.barLabel {
+  width: var(--width, 25%);
+}
+
+.segmentedBarContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
 }
 
 .barSegmentYellow {
@@ -929,8 +945,11 @@
 }
 
 .matchRateProgress {
- height: 5px;
- border-radius: 9999px;
+  height: 5px;
+  border-radius: 9999px;
+  width: var(--progress, 0%);
+  background-color: var(--bg-color, #65A30D);
+  transition: width 0.3s ease;
 }
 
 .matchRateDotted {

@@ -1,0 +1,241 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model audit_log {
+  id       Int     @id @default(autoincrement())
+  userId   Int?    @map("user_id")
+  accion   String
+  entidad  String
+  detalles String?
+  fecha    String? @default("CURRENT_TIMESTAMP")
+
+  @@index([fecha], map: "idx_audit_log_fecha")
+  @@index([userId], map: "idx_audit_log_user_id")
+}
+
+model categories {
+  id          Int     @id @default(autoincrement())
+  nombre      String  @unique(map: "sqlite_autoindex_categories_1")
+  descripcion String?
+  createdAt   String? @map("created_at")
+}
+
+model client_transactions {
+  id              Int     @id @default(autoincrement())
+  clientId        Int     @map("client_id")
+  fecha           String?
+  descripcion     String?
+  monto           Float
+  tipo            String
+  saldoResultante Float?  @map("saldo_resultante")
+  client          clients @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([fecha], map: "idx_client_transactions_fecha")
+  @@index([clientId], map: "idx_client_transactions_client_id")
+}
+
+model clients {
+  id                  Int                   @id @default(autoincrement())
+  nombre              String
+  rif                 String                @unique(map: "sqlite_autoindex_clients_1")
+  email               String?
+  telefono            String?
+  direccion           String?
+  saldo               Float?                @default(0)
+  estado              String?               @default("ACTIVO")
+  createdAt           String?               @map("created_at")
+  totalCompras        Float?                @default(0) @map("totalCompras")
+  ultimaCompra        String?               @map("ultimaCompra")
+  tipoIdentificacion  String?               @default("RIF")
+  client_transactions client_transactions[]
+  sales               sales[]
+
+  @@index([email], map: "idx_clients_email")
+  @@index([nombre], map: "idx_clients_nombre")
+}
+
+model exchange_history {
+  id     Int     @id @default(autoincrement())
+  rate   Float   @map("rate")
+  source String?
+  fecha  String? @default("CURRENT_TIMESTAMP")
+}
+
+model product_movements {
+  id           Int      @id @default(autoincrement())
+  productId    Int      @map("product_id")
+  tipo         String
+  cantidad     Int
+  motivo       String?
+  referenciaId String?  @map("referencia_id")
+  usuario      String?
+  fecha        String?
+  product      products @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([tipo], map: "idx_product_movements_tipo")
+  @@index([fecha], map: "idx_product_movements_fecha")
+  @@index([productId], map: "idx_product_movements_product_id")
+}
+
+model products {
+  id                Int                 @id @default(autoincrement())
+  nombre            String
+  sku               String              @unique(map: "sqlite_autoindex_products_1")
+  precio            Float
+  precioVES         Float?
+  costo             Float?
+  margen            String?
+  alertaCosto       Int?                @default(0)
+  categoria         String?
+  stock             Int                 @default(0)
+  stockMin          Int                 @default(0)
+  unidad            String?
+  presentacion      String?
+  vencimiento       String?
+  ubicacion         String?
+  proveedor         String?
+  contactoProveedor String?
+  iva               String?
+  estado            String?
+  image             String?             @map("img")
+  variaciones       String?
+  historial         String?
+  cantidadMayoreo   Int?                @default(1)
+  descripcionLarga  String?
+  marca             String?
+  margenMayoreo     Float?              @default(10)
+  margenSeguridad   Float?              @default(5)
+  precioMayoreo     Float?              @default(0)
+  precioMinimo      Float?              @default(0)
+  puntoReorden      Int?                @default(0)
+  subcategoria      String?
+  product_movements product_movements[]
+  purchase_items    purchase_items[]
+  sale_items        sale_items[]
+
+  @@index([proveedor], map: "idx_products_proveedor")
+  @@index([nombre], map: "idx_products_nombre")
+  @@index([estado], map: "idx_products_estado")
+  @@index([categoria], map: "idx_products_categoria")
+  @@index([sku], map: "idx_products_sku")
+}
+
+model purchase_items {
+  id            Int       @id @default(autoincrement())
+  purchaseId    Int       @map("purchase_id")
+  productId     Int       @map("product_id")
+  cantidad      Int
+  costoUnitario Float     @map("costo_unitario")
+  subtotal      Float     @default(0)
+  purchase      purchases @relation(fields: [purchaseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product       products  @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([productId], map: "idx_purchase_items_product_id")
+  @@index([purchaseId], map: "idx_purchase_items_purchase_id")
+}
+
+model purchases {
+  id             Int              @id @default(autoincrement())
+  supplierId     Int              @map("supplier_id")
+  total          Float
+  metodoPago     String?
+  referencia     String?
+  notas          String?
+  status         String?          @default("COMPLETADA") @map("estado")
+  fecha          String?
+  createdAt      String?          @map("created_at")
+  purchase_items purchase_items[]
+  supplier       suppliers        @relation(fields: [supplierId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([status], map: "idx_purchases_estado")
+  @@index([supplierId], map: "idx_purchases_supplier_id")
+  @@index([fecha], map: "idx_purchases_fecha")
+}
+
+model sale_items {
+  id             Int      @id @default(autoincrement())
+  saleId         Int      @map("sale_id")
+  productId      Int      @map("product_id")
+  cantidad       Int
+  precioUnitario Float    @map("precio_unitario")
+  subtotal       Float    @default(0)
+  sale           sales    @relation(fields: [saleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product        products @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model sales {
+  id         Int          @id @default(autoincrement())
+  total      Float
+  metodoPago String?
+  fecha      String?
+  clientId   Int?         @map("cliente_id")
+  vendedorId Int?         @map("vendedor_id")
+  status     String?      @default("COMPLETADA")
+  nota       String?
+  createdAt  String?      @map("created_at")
+  sale_items sale_items[]
+  client     clients?     @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([clientId], map: "idx_sales_cliente_id")
+  @@index([fecha], map: "idx_sales_fecha")
+}
+
+model settings {
+  id                    Int     @id @default(autoincrement())
+  exchangeRateMode      String? @default("manual")
+  manualExchangeRate    Float?  @default(45.00)
+  automaticExchangeRate Float?  @default(45.00)
+  notificationsEnabled  Int?    @default(1)
+  theme                 String? @default("dark")
+  inventoryLayout       String? @default("bento")
+  lastUpdated           String?
+}
+
+model supplier_transactions {
+  id              Int       @id @default(autoincrement())
+  supplierId      Int       @map("supplier_id")
+  fecha           String?
+  descripcion     String?
+  monto           Float
+  tipo            String
+  saldoResultante Float?    @map("saldo_resultante")
+  supplier        suppliers @relation(fields: [supplierId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([fecha], map: "idx_supplier_transactions_fecha")
+  @@index([supplierId], map: "idx_supplier_transactions_supplier_id")
+}
+
+model suppliers {
+  id                    Int                     @id @default(autoincrement())
+  nombre                String
+  rif                   String                  @unique(map: "sqlite_autoindex_suppliers_1")
+  email                 String?
+  telefono              String?
+  direccion             String?
+  categoria             String?
+  estado                String?                 @default("ACTIVO")
+  createdAt             String?                 @map("created_at")
+  totalSuministrado     Float?                  @default(0) @map("totalSuministrado")
+  ultimaCompra          String?                 @map("ultimaCompra")
+  tipoIdentificacion    String?                 @default("RIF")
+  purchases             purchases[]
+  supplier_transactions supplier_transactions[]
+
+  @@index([rif], map: "idx_suppliers_rif")
+  @@index([nombre], map: "idx_suppliers_nombre")
+}
+
+model users {
+  id        Int     @id @default(autoincrement())
+  nombre    String
+  username  String? @unique
+  email     String  @unique(map: "sqlite_autoindex_users_1")
+  password  String
+  role      String? @default("ADMIN")
+  createdAt String? @map("created_at")
+}

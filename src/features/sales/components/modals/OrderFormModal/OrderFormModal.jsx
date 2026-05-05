@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useTranslation, Trans } from 'react-i18next';
 import { useStore } from '@/store/useStore.js';
+import { useSuppliersQuery } from '@/features/clients/services/useContacts.js';
 import { Button } from '@/components/shared/Button/Button.jsx';
 import { Input } from '@/components/shared/Input/Input.jsx';
 import { Modal } from '@/components/shared/Modal/Modal.jsx';
@@ -14,7 +15,7 @@ import styles from './OrderFormModal.module.css';
 
 export const OrderFormModal = () => {
   const orderModal = useStore(state => state.modals.orderForm);
-  const suppliers = useStore(state => state.suppliers);
+  const { data: suppliers = [] } = useSuppliersQuery();
   const { closeModal } = useStore();
   const { isOpen, supplier } = orderModal;
 

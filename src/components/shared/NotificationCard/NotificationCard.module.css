@@ -1,25 +1,26 @@
 .card {
- display: flex;
- align-items: flex-start;
- gap: 1rem;
- transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
- border-radius: 20px;
- border: 1px solid #ffffff;
- background: white;
-  box-shadow: var(--db-shadow-warm) !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 20px;
+  border: 1px solid #ffffff;
+  background: white;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+
   border: none !important;
 }
 
 .cardPile {
- padding: 1rem;
- width: 100%;
- background: white;
+  padding: 0.85rem;
+  width: 100%;
+  background: white;
 }
 
 .cardModal {
- padding: 0.75rem;
- margin-bottom: 0.5rem;
- background: white;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: white;
 }
 
 .read {
@@ -36,7 +37,8 @@
 
 .unreadHover:hover {
   transform: translateY(-2px);
-  box-shadow: var(--db-shadow-warm) !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+
 }
 
 .clickable {
@@ -106,9 +108,9 @@
 }
 
 .title {
- font-size: 0.9375rem;
- font-weight: 700;
- color: var(--slate-800);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--slate-800);
 }
 
 .titleRead {
@@ -117,22 +119,22 @@
 }
 
 .message {
- font-size: 0.875rem;
- margin-top: 0.25rem;
- line-height: 1.4;
- color: var(--slate-600);
- display: -webkit-box;
- -webkit-line-clamp: 3;
- -webkit-box-orient: vertical;
- overflow: hidden;
+  font-size: 0.8125rem;
+  margin-top: 0.15rem;
+  line-height: 1.3;
+  color: var(--slate-600);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .messageRead {
- color: var(--slate-400);
+  color: var(--slate-400);
 }
 
 .messageUnread {
- color: var(--slate-600);
+  color: var(--slate-600);
 }
 
 .time {
@@ -250,5 +252,23 @@
  }
 }
 
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  border-radius: 0 0 20px 20px;
+  opacity: 0.6;
+  transform-origin: left;
+  animation: notificationProgress var(--duration) linear forwards;
+}
 
-
+@keyframes notificationProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}

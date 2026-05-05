@@ -4,6 +4,13 @@
  position: relative;
 }
 
+.hiddenSvg {
+ position: absolute;
+ width: 0;
+ height: 0;
+ pointer-events: none;
+}
+
 @keyframes animateIn {
  from {
  opacity: 0;
@@ -309,17 +316,20 @@
 .progressFillYellow {
  height: 100%;
  background: #fbbf24;
+ width: var(--progress, 0%);
 }
 
 .progressFillDark {
  height: 100%;
  background: #1f2937;
+ width: var(--progress, 0%);
 }
 
 .progressDotted {
  height: 100%;
  background-image: radial-gradient(#9ca3af 1px, transparent 1px);
  background-size: 4px 4px;
+ width: var(--progress, 0%);
 }
 
 .flex1 {
@@ -396,6 +406,7 @@
  height: 100%;
  background: #fbbf24;
  transition: width 0.5s ease;
+ width: var(--progress, 0%);
 }
 
 .memberItem:hover .memberBar {
@@ -656,6 +667,9 @@
 /* Event Pills */
 .eventPill {
  position: absolute;
+ top: var(--event-top);
+ left: var(--event-left);
+ width: var(--event-width);
  height: 2rem;
  background: #ffffff;
  border-radius: 9999px;

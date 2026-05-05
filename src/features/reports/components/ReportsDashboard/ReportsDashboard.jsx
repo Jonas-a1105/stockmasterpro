@@ -11,8 +11,9 @@ import { useReportsQuery } from '@/features/reports/services/useReports.js';
 import { useProductsQuery } from '@/features/inventory/services/useProducts.js';
 import { useSalesQuery } from '@/features/sales/services/useSales.js';
 import { usePurchasesQuery } from '@/features/purchases/services/usePurchases.js';
-import { Loader2 } from 'lucide-react';
+import { Loader2, ClipboardList as AuditIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useAuditQuery } from '@/features/reports/services/useAudit.js';
 import { SyncIndicator, LoadingOverlay } from '@/components/shared';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -30,6 +31,7 @@ const ReportsDashboard = () => {
   const { data: productsData } = useProductsQuery({ limit: 1000 });
   const { data: salesData } = useSalesQuery();
   const { data: purchasesData } = usePurchasesQuery();
+  const { data: auditData } = useAuditQuery({ limit: 10 });
 
   const [timeRange, setTimeRange] = useState('6M');
   const [chartMode, setChartMode] = useState('ingresos');
@@ -40,6 +42,7 @@ const ReportsDashboard = () => {
   const products = productsData?.data || [];
   const sales = salesData?.sales || salesData || [];
   const purchases = purchasesData?.purchases || purchasesData || [];
+  const auditLogs = auditData?.logs || [];
 
   const MONTH_KEYS = useMemo(() => [
     'month_0', 'month_1', 'month_2', 'month_3', 'month_4', 'month_5',
@@ -160,25 +163,25 @@ const ReportsDashboard = () => {
         <div className="ftui-bars">
           <div className="ftui-bar-col">
             <span className="ftui-bar-label">{t('reports.tabs.sales')}</span>
-            <div className="ftui-bar ftui-bar--dark" style={{ width: 80 }}>
+            <div className={`ftui-bar ftui-bar--dark ${styles.rptBar}`} style={{ '--bar-width': '80px' }}>
               <span>{Math.round(parseFloat(revenueGrowth))}%</span>
             </div>
           </div>
           <div className="ftui-bar-col">
             <span className="ftui-bar-label">{t('reports.tabs.purchases')}</span>
-            <div className="ftui-bar ftui-bar--accent" style={{ width: barScale(Math.abs(profitMargin)) }}>
+            <div className={`ftui-bar ftui-bar--accent ${styles.rptBar}`} style={{ '--bar-width': `${barScale(Math.abs(profitMargin))}px` }}>
               <span>{profitMargin}%</span>
             </div>
           </div>
           <div className="ftui-bar-col">
             <span className="ftui-bar-label">{t('reports.time_ranges.6M')}</span>
-            <div className="ftui-bar ftui-bar--hatch" style={{ width: barScale(15) }}>
+            <div className={`ftui-bar ftui-bar--hatch ${styles.rptBar}`} style={{ '--bar-width': `${barScale(15)}px` }}>
               <span>15%</span>
             </div>
           </div>
           <div className="ftui-bar-col">
             <span className="ftui-bar-label">{t('reports.bi.margin')}</span>
-            <div className="ftui-bar ftui-bar--outline" style={{ width: 64 }}>
+            <div className={`ftui-bar ftui-bar--outline ${styles.rptBar}`} style={{ '--bar-width': '64px' }}>
               <span>5%</span>
             </div>
           </div>
@@ -208,7 +211,12 @@ const ReportsDashboard = () => {
         <div className={`${styles.rptCard} ${styles.rptCardSchedule}`}>
           <div className={styles.rptCardHead}>
             <span className={styles.rptCardTitle}>{t('reports.bi.recent_activity')}</span>
-            <button className={`${styles.rptCardIconBtn} h-shadow-ui`}><ExternalLink size={14} /></button>
+            <div className={styles.rptCardBadges}>
+              <span className="ftui-status-pill ftui-status--success">
+                <AuditIcon size={12} />
+                {auditLogs.length} Logs
+              </span>
+            </div>
           </div>
 
           <div className={styles.rptCalendarStrip}>
@@ -221,7 +229,23 @@ const ReportsDashboard = () => {
           </div>
 
           <div className={styles.rptEvents}>
-            {recentSales.length > 0 ? recentSales.map((sale, idx) => (
+            {auditLogs.length > 0 ? auditLogs.map((log, idx) => (
+              <div key={log.id} className={`${styles.rptEvent} ${idx === 0 ? styles.rptEventHighlight : ''}`}>
+                <div className={styles.rptEventTime}>
+                  <span className={styles.rptEventHour}>
+                    {new Date(log.fecha).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
+                </div>
+                <div className={styles.rptEventBody}>
+                  <span className={styles.rptEventTitle}>
+                    {log.accion} - {log.entidad}
+                  </span>
+                  <span className={styles.rptEventSub}>
+                    {log.usuario || 'Sistema'} • {log.detalles?.substring(0, 40)}{log.detalles?.length > 40 ? '...' : ''}
+                  </span>
+                </div>
+              </div>
+            )) : recentSales.length > 0 ? recentSales.map((sale, idx) => (
               <div key={sale.id} className={`${styles.rptEvent} ${idx === 0 ? styles.rptEventHighlight : ''}`}>
                 <div className={styles.rptEventTime}>
                   <span className={styles.rptEventHour}>{sale.fecha?.split(' ')[1]?.substring(0, 5) || '--:--'}</span>
@@ -235,7 +259,7 @@ const ReportsDashboard = () => {
               </div>
             )) : (
               <div className={styles.rptEmptyMini}>
-                <Activity size={24} style={{ opacity: 0.15 }} />
+                <Activity size={24} className={styles.fadedIcon} />
                 <span>{t('reports.trends.no_data')}</span>
               </div>
             )}
@@ -287,7 +311,7 @@ const ReportsDashboard = () => {
             })}
             {filteredTopProducts.length === 0 && (
               <div className={styles.rptEmptyMini}>
-                <Package size={24} style={{ opacity: 0.15 }} />
+                <Package size={24} className={styles.fadedIcon} />
                 <span>{t('reports.trends.no_data')}</span>
               </div>
             )}
@@ -416,8 +440,8 @@ const ReportsDashboard = () => {
                 </AreaChart>
               </ResponsiveContainer>
             ) : (
-              <div className={styles.rptEmptyMini} style={{ height: '100%' }}>
-                <Activity size={32} style={{ opacity: 0.12 }} />
+              <div className={`${styles.rptEmptyMini} ${styles.h100}`}>
+                <Activity size={32} className={styles.fadedIconSm} />
                 <span>{t('reports.trends.no_data')}</span>
               </div>
             )}
@@ -460,8 +484,8 @@ const ReportsDashboard = () => {
                 </RePieChart>
               </ResponsiveContainer>
             ) : (
-              <div className={styles.rptEmptyMini} style={{ height: 180 }}>
-                <PieChart size={28} style={{ opacity: 0.12 }} />
+              <div className={`${styles.rptEmptyMini} ${styles.h180}`}>
+                <PieChart size={28} className={styles.fadedIconSm} />
               </div>
             )}
 
@@ -478,7 +502,7 @@ const ReportsDashboard = () => {
               return (
                 <div key={idx} className={styles.rptDonutLegendItem}>
                   <span>{pct}%</span>
-                  <span className={styles.rptDonutLegendDot} style={{ background: DONUT_COLORS[idx] }} />
+                  <span className={`${styles.rptDonutLegendDot} ${styles.donutDot}`} style={{ '--dot-color': DONUT_COLORS[idx] }} />
                   <span className={styles.rptDonutLegendLabel}>
                     {t(`categories.${catKey}`, { defaultValue: cat.name })}
                   </span>

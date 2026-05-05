@@ -1,34 +1,33 @@
-import { API_BASE } from '../api.js';
+import { API_BASE, authFetch } from '../api.js';
 
 export const createAuthSlice = (set, get) => ({
   authView: 'login',
   setAuthView: (view) => set({ authView: view }),
   user: null,
+  token: null,
   isAuthenticated: false,
   
   login: async (email, password) => {
     set({ isLoading: true });
     try {
-      const response = await fetch(`${API_BASE}/api/auth/login`, {
+      const response = await authFetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
+        body: { email, password },
+        skipAuthCheck: true // Don't logout if login fails
       });
       const data = await response.json();
       
       if (response.ok && data.success) {
-        // NestJS nos devuelve { success: true, user: { access_token, user: { id, nombre, email, role } } }
-        const session = data.user;
         set({ 
-          user: session.user, 
-          token: session.access_token,
+          user: data.user, 
+          token: data.token,
           isAuthenticated: true, 
           isLoading: false 
         });
         
         get().addNotification(
           'Sesión Iniciada', 
-          `Bienvenido de nuevo, ${session.user.nombre}.`, 
+          `Bienvenido de nuevo, ${data.user.nombre}.`, 
           'success'
         );
         return { success: true };
@@ -44,10 +43,10 @@ export const createAuthSlice = (set, get) => ({
   register: async (userData) => {
     set({ isLoading: true });
     try {
-      const response = await fetch(`${API_BASE}/api/auth/register`, {
+      const response = await authFetch(`${API_BASE}/api/auth/register`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(userData)
+        body: userData,
+        skipAuthCheck: true
       });
       const data = await response.json();
       
@@ -63,7 +62,7 @@ export const createAuthSlice = (set, get) => ({
   },
 
   logout: () => {
-    set({ user: null, isAuthenticated: false });
+    set({ user: null, token: null, isAuthenticated: false });
     get().addNotification('Sesión Cerrada', 'Has cerrado tu sesión correctamente.', 'info');
   }
 });

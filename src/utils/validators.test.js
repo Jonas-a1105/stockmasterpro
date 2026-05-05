@@ -23,7 +23,6 @@ describe('Validation Schemas (Zod)', () => {
       };
       
       const result = validateSchema(clientSchema, invalidClient);
-      console.log('Result for missing fields:', JSON.stringify(result, null, 2));
       
       expect(result.success).toBe(false);
       expect(result.errors).not.toBeNull();
@@ -39,7 +38,6 @@ describe('Validation Schemas (Zod)', () => {
       };
       
       const result = validateSchema(clientSchema, invalidClient);
-      console.log('Result for invalid email:', JSON.stringify(result, null, 2));
       
       expect(result.success).toBe(false);
       // Ajustamos para aceptar mensaje de Zod o el nuestro personalizado

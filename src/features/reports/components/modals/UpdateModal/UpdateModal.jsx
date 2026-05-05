@@ -137,7 +137,7 @@ export const UpdateModal = () => {
               <div className={styles.progressBarContainer}>
                 <div
                   className={styles.progressBarFill}
-                  style={{ width: `${progress}%` }}
+                  style={{ '--progress': `${progress}%` }}
                 >
                   <div className={styles.progressBarStripes} />
                 </div>

@@ -1,30 +1,27 @@
 import React, { useLayoutEffect, useState, useRef } from 'react';
 import { 
   Search, MinusCircle, Printer, Edit3, Trash2, 
-  CreditCard, UserCheck, FileText
+  CreditCard, FileText
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
 import { useNavigate } from 'react-router-dom';
 import { Portal } from '@/components/layouts/Sidebar/Portal.jsx';
 import { useTranslation } from 'react-i18next';
+import { useDeleteProductMutation } from '@/features/inventory/services/useProducts.js';
+import { useDeleteClientMutation, useDeleteSupplierMutation } from '@/features/clients/services/useContacts.js';
 import styles from './ActionMenu.module.css';
 
-/**
- * Detached Action Menu component that uses React Portals.
- * Renders into document.body to avoid clipping.
- */
 export const ActionMenu = React.memo(({ data, type = 'product', triggerRect }) => {
   const product = type === 'product' ? data : null;
   const client = type === 'client' ? data : null;
   const supplier = type === 'supplier' ? data : null;
 
-  const { 
-    openModal, openConfirmModal, deleteProduct, deleteClient, deleteSupplier,
-    addNotification, setOpenMenuId
-  } = useStore();
+  const { openModal, openConfirmModal, addNotification, setOpenMenuId } = useStore();
+  const deleteProductMutation = useDeleteProductMutation();
+  const deleteClientMutation = useDeleteClientMutation();
+  const deleteSupplierMutation = useDeleteSupplierMutation();
 
   const navigate = useNavigate();
-
   const { t } = useTranslation();
 
   const menuRef = useRef(null);
@@ -84,7 +81,14 @@ export const ActionMenu = React.memo(({ data, type = 'product', triggerRect }) =
         title: t('inventory.actions.delete_confirm_title'),
         message: t('inventory.actions.delete_confirm_msg', { name: product?.nombre }),
         type: 'danger',
-        onConfirm: () => deleteProduct(product.id)
+        onConfirm: async () => {
+          try {
+            await deleteProductMutation.mutateAsync(product.id);
+            addNotification(t('inventory.actions.delete_success'), t('inventory.actions.delete_success_desc'), 'success');
+          } catch (err) {
+            addNotification(t('inventory.actions.delete_error'), err.message, 'error');
+          }
+        }
       }),
       className: styles.itemDelete
     }
@@ -122,7 +126,14 @@ export const ActionMenu = React.memo(({ data, type = 'product', triggerRect }) =
         title: t('clients.actions.delete_confirm_title'),
         message: t('clients.actions.delete_confirm_msg', { name: client?.nombre }),
         type: 'danger',
-        onConfirm: () => deleteClient(client.id)
+        onConfirm: async () => {
+          try {
+            await deleteClientMutation.mutateAsync(client.id);
+            addNotification(t('clients.actions.delete_success'), t('clients.actions.delete_success_desc'), 'success');
+          } catch (err) {
+            addNotification(t('clients.actions.delete_error'), err.message, 'error');
+          }
+        }
       }),
       className: styles.itemDelete
     }
@@ -138,7 +149,14 @@ export const ActionMenu = React.memo(({ data, type = 'product', triggerRect }) =
         title: t('suppliers.actions.delete_confirm_title'),
         message: t('suppliers.actions.delete_confirm_msg', { name: supplier?.nombre }),
         type: 'danger',
-        onConfirm: () => deleteSupplier(supplier.id)
+        onConfirm: async () => {
+          try {
+            await deleteSupplierMutation.mutateAsync(supplier.id);
+            addNotification(t('suppliers.actions.delete_success'), t('suppliers.actions.delete_success_desc'), 'success');
+          } catch (err) {
+            addNotification(t('suppliers.actions.delete_error'), err.message, 'error');
+          }
+        }
       }),
       className: styles.itemDelete
     }
@@ -156,7 +174,7 @@ export const ActionMenu = React.memo(({ data, type = 'product', triggerRect }) =
       
       <div 
         ref={menuRef}
-        style={{ top: `${position.top}px`, left: `${position.left}px` }}
+        style={{ '--top': `${position.top}px`, '--left': `${position.left}px` }}
         className={styles.menu}
         onClick={(e) => e.stopPropagation()}
       >

@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef, useCallback } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { ChevronDown, Check } from 'lucide-react';
 import { useClickOutside } from '@/hooks/useClickOutside.js';
 import styles from './Select.module.css';
@@ -8,17 +8,17 @@ import styles from './Select.module.css';
  * Replaces native browser select with a minimalist, highly-polished UI.
  * Supports keyboard accessibility and click-outside closure.
  */
-export const Select = React.memo(React.forwardRef(({ 
-  label, 
-  error, 
-  className = '', 
+export const Select = React.memo(React.forwardRef(({
+  label,
+  error,
+  className = '',
   icon: Icon,
   options = [],
   value,
   onChange,
   name,
   placeholder = 'Seleccionar...',
-  ...props 
+  ...props
 }, ref) => {
   const [isOpen, setIsOpen] = useState(false);
   const [direction, setDirection] = useState('down');
@@ -45,8 +45,8 @@ export const Select = React.memo(React.forwardRef(({
   const selectedOption = options.find(opt => opt.value === value);
 
   return (
-    <div 
-      className={`${styles.wrapper} ${isOpen ? styles.open : ''} ${className}`} 
+    <div
+      className={`${styles.wrapper} ${isOpen ? styles.open : ''} ${className}`}
       ref={(node) => {
         containerRef.current = node;
         if (typeof ref === 'function') ref(node);
@@ -54,7 +54,7 @@ export const Select = React.memo(React.forwardRef(({
       }}
     >
       {label && <label className={styles.label}>{label}</label>}
-      
+
       <div className={styles.triggerWrapper}>
         <button
           type="button"
@@ -71,9 +71,9 @@ export const Select = React.memo(React.forwardRef(({
               {selectedOption ? selectedOption.label : placeholder}
             </span>
           </div>
-          <ChevronDown 
-            size={16} 
-            className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`} 
+          <ChevronDown
+            size={16}
+            className={`${styles.chevron} ${isOpen ? styles.chevronOpen : ''}`}
           />
         </button>
 

@@ -9,7 +9,7 @@
  width: 100%;
  display: flex;
  flex-direction: column;
- gap: 12px;
+ gap: 8px;
 }
 
 @media (max-width: 768px) {
@@ -30,6 +30,7 @@
  overflow: visible !important;
  background: transparent !important;
  height: auto !important;
+ gap: 4px;
  }
 }
 
@@ -133,9 +134,9 @@
 .hero {
  display: flex;
  flex-direction: column;
- gap: 24px;
+ gap: 8px;
  align-items: flex-start;
- margin-bottom: 24px;
+ margin-bottom: 0;
  width: 100%;
  box-sizing: border-box;
 }
@@ -160,7 +161,7 @@
 
 .heroSubtitle {
  color: var(--db-text-secondary);
- margin-bottom: 20px;
+ margin-bottom: 4px;
  white-space: nowrap;
 }
 
@@ -640,6 +641,7 @@
  background: #1e293b;
  border-radius: 10px;
  transition: all 0.3s ease;
+ height: var(--height, 0px);
 }
 
 .barDotBottom {
@@ -1171,9 +1173,17 @@
  background: rgba(255, 255, 255, 0.1);
  border-radius: 2px;
 }
-
-
-
-
-
-
+.trendTooltip {
+ position: absolute;
+ z-index: 10;
+ background: #1e293b;
+ color: white;
+ padding: 4px 8px;
+ border-radius: 6px;
+ font-size: 11px;
+ font-weight: 700;
+ pointer-events: none;
+ transform: translateX(-50%);
+ left: var(--left, 0%);
+ bottom: var(--bottom, 0%);
+}

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
 import { useClientForm, getInitialData } from '@/features/clients/hooks/useClientForm.js';
+import { useCreateClientMutation, useUpdateClientMutation } from '@/features/clients/services/useContacts.js';
 import { Button } from '@/components/shared/Button/Button.jsx';
 import { Input } from '@/components/shared/Input/Input.jsx';
 import { Select } from '@/components/shared/Select/Select.jsx';
@@ -58,9 +59,9 @@ const Accordion = React.memo(({ id, label, icon: Icon, children, isExpanded, onT
 export const ClientFormModal = () => {
   const clientModalState = useStore(state => state.modals.clientForm);
   const closeModal = useStore(state => state.closeModal);
-  const createClient = useStore(state => state.createClient);
-  const updateClient = useStore(state => state.updateClient);
   const addNotification = useStore(state => state.addNotification);
+  const createClientMutation = useCreateClientMutation();
+  const updateClientMutation = useUpdateClientMutation();
   const { isOpen, mode, client } = clientModalState;
 
   const {
@@ -95,18 +96,15 @@ export const ClientFormModal = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = mode === 'create'
-        ? await createClient(data)
-        : await updateClient(client.id, data);
-
-      if (res.success) {
-        closeModal('clientForm');
-        addNotification(t('modals.generic.success'), t(`modals.client_form.notif_${mode}_success`), 'success');
+      if (mode === 'create') {
+        await createClientMutation.mutateAsync(data);
       } else {
-        addNotification(t('modals.generic.error'), res.message || t('modals.client_form.notif_error'), 'alert');
+        await updateClientMutation.mutateAsync({ id: client.id, data });
       }
+      closeModal('clientForm');
+      addNotification(t('modals.generic.success'), t(`modals.client_form.notif_${mode}_success`), 'success');
     } catch (error) {
-       addNotification(t('modals.generic.error'), t('modals.generic.server_error'), 'alert');
+      addNotification(t('modals.generic.error'), error.message || t('modals.client_form.notif_error'), 'alert');
     }
   };
 

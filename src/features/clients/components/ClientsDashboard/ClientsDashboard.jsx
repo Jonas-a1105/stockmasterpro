@@ -1,12 +1,15 @@
 import React, { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { SyncIndicator, LoadingOverlay, SimpleGrid } from '@/components/shared';
+import { SyncIndicator, LoadingOverlay, SimpleGrid, StatsBar } from '@/components/shared';
 import { useStore } from '@/store/useStore.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { useClientsQuery } from '@/features/clients/services/useContacts.js';
-import { Search, Plus, Download, Users, X, Filter } from 'lucide-react';
+import { Search, Plus, Download, Users, X, Filter, TrendingUp } from 'lucide-react';
 import { ClientCard } from '../ClientCard/ClientCard.jsx';
+import { useMobile } from '@/hooks/useMobile';
+import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import clsx from 'clsx';
 import styles from './ClientsDashboard.module.css';
 
@@ -16,6 +19,8 @@ export const ClientsDashboard = () => {
   const activeClientTab = useStore(state => state.activeClientTab);
   const setActiveClientTab = useStore(state => state.setActiveClientTab);
   const openModal = useStore(state => state.openModal);
+  const isMobile = useMobile(768);
+  const [isScrolled, viewportRef] = useScrollThreshold(100);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
@@ -82,8 +87,36 @@ export const ClientsDashboard = () => {
       <div className={styles.mainContent}>
         <div className={styles.headerInfo}>
           <h1 className="ftui-heading">{t('clients.title')}</h1>
-          <p className={styles.subtitle}>{clients.length} {t('sidebar.clients')} • {formatPrice(totalDebt)} {t('common.labels.total_debt')}</p>
         </div>
+
+        <StatsBar 
+          stats={[
+            { 
+              label: t('sidebar.clients'), 
+              value: clients.length, 
+              icon: <Users size={18} />,
+              color: 'info'
+            },
+            { 
+              label: t('common.labels.total_debt'), 
+              value: formatPrice(totalDebt), 
+              icon: <TrendingUp size={18} />,
+              color: totalDebt > 0 ? 'danger' : 'success'
+            },
+            { 
+              label: t('common.labels.pending'), 
+              value: clients.filter(c => c.estado?.toLowerCase() === 'pendiente').length, 
+              icon: <X size={18} />,
+              color: 'warning'
+            },
+            { 
+              label: t('common.labels.up_to_date'), 
+              value: clients.filter(c => c.estado?.toLowerCase() === 'al dia').length, 
+              icon: <Users size={18} />,
+              color: 'success'
+            }
+          ]}
+        />
 
         <div className={styles.headerActions}>
           <div className={clsx(styles.searchBox, isSearchFocused && styles.searchBoxExpanded)}>
@@ -150,31 +183,41 @@ export const ClientsDashboard = () => {
         )}
 
         <div className={styles.body}>
-          <LoadingOverlay
-            isLoading={clientsLoading}
-            hasData={clients.length > 0}
-            className={styles.loadingOverlay}
-          />
-
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
-            <div style={{ flex: 1, minHeight: 0, height: '100%', overflow: 'hidden' }}>
+          <LoadingOverlay isLoading={clientsLoading} hasData={clients.length > 0} className={styles.loadingOverlay} />
+          
+          <div className={styles.gridWrapper}>
+            <div className={styles.gridContainer}>
               <SimpleGrid
                 items={filteredClients}
-                singleColumn={true}
                 renderItem={(client, index) => (
                   <ClientCard
                     key={client.id}
                     client={client}
-                    theme="light"
                     onSelect={() => navigate(`/clients/${client.id}`)}
                   />
                 )}
                 isLoading={clientsLoading}
+                viewportRef={viewportRef}
               />
             </div>
           </div>
         </div>
       </div>
+
+      {/* Floating Add Client FAB for Mobile - Only visible when scrolling */}
+      {isMobile && isScrolled && createPortal(
+        <button
+          className={styles.floatingAddFab}
+          onClick={() => openModal('clientForm')}
+          aria-label={t('clients.add_client')}
+        >
+          <div className={styles.fabIconWrapper}>
+            <Plus size={24} strokeWidth={2.5} />
+          </div>
+          <span className={styles.fabText}>{t('clients.add_client')}</span>
+        </button>,
+        document.body
+      )}
     </div>
   );
 };

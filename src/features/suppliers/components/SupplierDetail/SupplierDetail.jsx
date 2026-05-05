@@ -9,6 +9,7 @@ import { useStore } from '@/store/useStore.js';
 import { StatusBadge } from '@/components/shared';
 import { formatPrice, formatPriceVES } from '@/utils/formatters.js';
 import { useMemo, useState, useEffect } from 'react';
+import { API_BASE, authFetch } from '@/store/api.js';
 import { useTranslation } from 'react-i18next';
 import styles from './SupplierDetail.module.css';
 
@@ -28,7 +29,7 @@ export const SupplierDetail = () => {
     if (!supplier?.id) return;
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/purchases/supplier/${supplier.id}`);
+      const res = await authFetch(`${API_BASE}/api/purchases/supplier/${supplier.id}`);
       const data = await res.json();
       setPurchases(data);
     } catch (err) {
@@ -54,7 +55,7 @@ export const SupplierDetail = () => {
   if (!supplier) return (
     <div className={styles.loadingContainer}>
       <div className={styles.loadingContent}>
-        <Truck className="mx-auto h-12 w-12 text-slate-300 mb-4" />
+        <Truck className={styles.loadingIcon} />
         <p className={styles.loadingText}>{t('suppliers.detail.loading')}</p>
       </div>
     </div>
@@ -86,12 +87,12 @@ export const SupplierDetail = () => {
         <div className={styles.headerActions}>
           <button className={`${styles.btnPill} ${styles.btnPillSecondary}`}>
             <Download size={18} className={`${styles.actionIcon} ${styles.actionIconSecondary}`} /> 
-            <span className="text-sm">{t('common.export')}</span>
+            <span className={styles.btnText}>{t('common.export')}</span>
           </button>
           
           <button className={`${styles.btnPill} ${styles.btnPillSecondary}`}>
             <Printer size={18} className={`${styles.actionIcon} ${styles.actionIconSecondary}`} /> 
-            <span className="text-sm">{t('common.print')}</span>
+            <span className={styles.btnText}>{t('common.print')}</span>
           </button>
 
           <div className={styles.dividerVertical}></div>
@@ -101,7 +102,7 @@ export const SupplierDetail = () => {
             className={`${styles.btnPill} ${styles.btnPillSecondary}`}
           >
             <Edit3 size={18} className={`${styles.actionIcon} ${styles.actionIconSecondary}`} /> 
-            <span className="text-sm">{t('common.edit')}</span>
+            <span className={styles.btnText}>{t('common.edit')}</span>
           </button>
 
           <button 
@@ -109,7 +110,7 @@ export const SupplierDetail = () => {
             className={`${styles.btnPill} ${styles.btnPillPrimarySuccess}`}
           >
             <Wallet size={18} /> 
-            <span className="text-sm">{t('suppliers.detail.btn_payment')}</span>
+            <span className={styles.btnText}>{t('suppliers.detail.btn_payment')}</span>
           </button>
 
           <button 
@@ -117,7 +118,7 @@ export const SupplierDetail = () => {
             className={`${styles.btnPill} ${styles.btnPillPrimary}`}
           >
             <Briefcase size={18} /> 
-            <span className="text-sm">{t('suppliers.detail.btn_new_order')}</span>
+            <span className={styles.btnText}>{t('suppliers.detail.btn_new_order')}</span>
           </button>
         </div>
       </header>
@@ -153,7 +154,7 @@ export const SupplierDetail = () => {
                     {isLoading ? (
                       <tr>
                         <td colSpan="5" className={styles.loadingRow}>
-                          <div className="text-slate-300 matte-label">{t('suppliers.detail.loading_history')}</div>
+                          <div className={styles.loadingHistoryText}>{t('suppliers.detail.loading_history')}</div>
                         </td>
                       </tr>
                     ) : sortedPurchases.length === 0 ? (
@@ -161,7 +162,7 @@ export const SupplierDetail = () => {
                         <td colSpan="5" className={styles.emptyRow}>
                           <div className={styles.emptyContent}>
                             <History size={48} className={styles.emptyIcon} />
-                            <p className="text-slate-500 matte-label">{t('suppliers.detail.empty_history')}</p>
+                            <p className={styles.emptyHistoryText}>{t('suppliers.detail.empty_history')}</p>
                           </div>
                         </td>
                       </tr>
@@ -169,7 +170,7 @@ export const SupplierDetail = () => {
                       sortedPurchases.map(order => (
                         <tr key={order.id} className={`${styles.tableRow} ${styles.tableRowHover}`}>
                           <td className={styles.tableCell}>
-                            <div className="flex flex-col">
+                            <div className={styles.orderInfo}>
                               <span className={styles.orderId}>ORD-{order.id.toString().padStart(4, '0')}</span>
                               <span className={styles.orderDate}>
                                 {order.fecha ? new Date(order.fecha).toLocaleDateString(i18n.language === 'es' ? 'es-ES' : 'en-US', { day: '2-digit', month: 'short', year: 'numeric' }) : '---'}
@@ -191,7 +192,7 @@ export const SupplierDetail = () => {
                             </div>
                           </td>
                           <td className={`${styles.tableCell} ${styles.tableCellRight}`}>
-                            <div className="flex flex-col items-end">
+                            <div className={styles.priceInfo}>
                               <span className={styles.priceMain}>{formatPrice(order.total)}</span>
                               <span className={styles.priceSecondary}>{formatPriceVES(order.total * (supplier.tasa || 60))}</span>
                             </div>

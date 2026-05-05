@@ -1,18 +1,18 @@
-import React from 'react';
-import { API_BASE } from '@/store/api.js';
-
+import { API_BASE, authFetch } from '../api.js';
 
 export const createSystemSlice = (set, get) => ({
   notifications: [],
   isLoading: false,
   error: null,
+  appInitialized: false,
+  
   systemSettings: {
-    monedaPrincipal: 'USD',
-    tasaCambio: 1,
-    iva: 16,
-    nombreEmpresa: 'StockMaster Pro',
-    impresora: '',
-    theme: 'dark'
+    exchangeRateMode: 'manual',
+    manualExchangeRate: 1,
+    automaticExchangeRate: 1,
+    notificationsEnabled: true,
+    theme: 'dark',
+    lastUpdated: null
   },
 
   updateState: {
@@ -49,54 +49,81 @@ export const createSystemSlice = (set, get) => ({
 
   fetchSystemSettings: async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/settings`);
+      const res = await authFetch(`${API_BASE}/api/settings`);
       if (res.ok) {
         const data = await res.json();
-        set({ systemSettings: data });
+        // Convertir campos si es necesario o asegurar que el estado se actualiza bien
+        set((state) => ({ 
+          systemSettings: { 
+            ...state.systemSettings, 
+            ...data,
+            notificationsEnabled: !!data.notificationsEnabled
+          } 
+        }));
       }
     } catch (err) {
       console.error('Fetch settings error:', err);
     }
   },
 
-  updateSettings: async (newSettings) => {
+  warmupSystem: async () => {
     try {
-      const payload = {};
-      if (newSettings.exchangeRateMode !== undefined) payload.exchangeRateMode = newSettings.exchangeRateMode;
-      if (newSettings.manualExchangeRate !== undefined) payload.manualExchangeRate = Number(newSettings.manualExchangeRate);
-      if (newSettings.notificationsEnabled !== undefined) payload.notificationsEnabled = Boolean(newSettings.notificationsEnabled);
-      if (newSettings.theme !== undefined) payload.theme = newSettings.theme;
+      // Warmup can be unauthenticated or authenticated, but settings/warmup is a GET
+      // We use authFetch just in case, but it might work as a simple fetch if public
+      await authFetch(`${API_BASE}/api/settings/warmup`);
+    } catch (err) {
+      console.warn('System warmup failed (non-critical):', err);
+    }
+  },
 
-      const response = await fetch(`${API_BASE}/api/settings`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+  fetchAutomaticRate: async () => {
+    try {
+      const response = await authFetch(`${API_BASE}/api/settings/sync`, {
+        method: 'POST'
       });
       if (response.ok) {
+        const { rate } = await response.json();
+        if (rate) {
+          set((state) => ({
+            systemSettings: {
+              ...state.systemSettings,
+              automaticExchangeRate: rate
+            }
+          }));
+          return rate;
+        }
+      }
+    } catch (err) {
+      console.error('Fetch automatic rate error:', err);
+    }
+    return null;
+  },
+
+  updateSettings: async (newSettings) => {
+    try {
+      const whitelistedFields = ['exchangeRateMode', 'manualExchangeRate', 'notificationsEnabled', 'theme', 'inventoryLayout'];
+      const filteredSettings = {};
+      
+      Object.keys(newSettings).forEach(key => {
+        if (whitelistedFields.includes(key)) {
+          filteredSettings[key] = newSettings[key];
+        }
+      });
+
+      const response = await authFetch(`${API_BASE}/api/settings`, {
+        method: 'PUT',
+        body: filteredSettings
+      });
+      
+      if (response.ok) {
         get().addNotification('Configuración Guardada', 'Los ajustes se han actualizado correctamente.', 'success');
-        await get().init();
+        await get().fetchSystemSettings();
         return true;
       }
       return false;
     } catch (err) {
       get().addNotification('Error', 'No se pudieron guardar los ajustes', 'alert');
       return false;
-    }
-  },
-
-  init: async () => {
-    set({ isLoading: true, error: null });
-    try {
-      const { fetchProducts, fetchDashboardStats, fetchClients, fetchSuppliers, fetchSystemSettings } = get();
-      await fetchSystemSettings();
-      await fetchProducts();
-      await fetchClients();
-      await fetchSuppliers();
-      await fetchDashboardStats();
-      set({ isLoading: false });
-    } catch (err) {
-      console.error('Error during init:', err);
-      set({ isLoading: false, error: 'Error al cargar datos iniciales. Por favor, reinicie la aplicación.' });
     }
   },
 
@@ -121,15 +148,12 @@ export const createSystemSlice = (set, get) => ({
     return null;
   },
 
-
-
   downloadAndInstallUpdate: async () => {
     const { updateState } = get();
     if (!updateState.manifest) return;
 
     set(state => ({ updateState: { ...state.updateState, status: 'downloading', progress: 0 } }));
 
-    let lastDownloaded = 0;
     let lastTime = Date.now();
 
     try {

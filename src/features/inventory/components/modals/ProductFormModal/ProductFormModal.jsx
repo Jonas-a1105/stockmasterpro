@@ -15,6 +15,7 @@ import { useProductForm, calculatePrices } from '@/features/inventory/hooks/useP
 import { Button, Input, Select, Modal } from '@/components/shared';
 import { useTranslation } from 'react-i18next';
 import { useCreateProductMutation, useUpdateProductMutation } from '@/features/inventory/services/useProducts.js';
+import { API_BASE, authFetch } from '@/store/api.js';
 import { productSchema } from '@/utils/validators.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { ProductImage } from '@/features/inventory/components';
@@ -269,8 +270,9 @@ export const ProductFormModal = () => {
         setPreviewUrl('');
       }
       setSuggestedImages([]);
+      setExpandedSection('principal');
     }
-  }, [isOpen, mode, product, reset, t]); // Removed productFormDraft from deps to avoid infinite loops
+  }, [isOpen, mode, product, reset, t, setExpandedSection]); // Added setExpandedSection to deps
 
   // Global Keyboard Listener for Hardware Scanner (while modal is open)
   useEffect(() => {
@@ -289,7 +291,7 @@ export const ProductFormModal = () => {
         buffer = '';
       }
 
-      if (e.key.length === 1) {
+      if (e.key && e.key.length === 1) {
         buffer += e.key;
         lastKeyTime = now;
       }
@@ -323,7 +325,7 @@ export const ProductFormModal = () => {
 
     try {
       // Senior Approach: Use local proxy to avoid CORS issues
-      const response = await fetch(`/api/products/search-images?q=${encodeURIComponent(nombre)}`);
+      const response = await authFetch(`${API_BASE}/api/products/search-images?q=${encodeURIComponent(nombre)}`);
       if (!response.ok) throw new Error('Search failed');
 
       const data = await response.json();
@@ -398,7 +400,7 @@ export const ProductFormModal = () => {
       const formData = new FormData();
       formData.append('file', file);
 
-      const response = await fetch('/api/products/upload', {
+      const response = await authFetch(`${API_BASE}/api/products/upload`, {
         method: 'POST',
         body: formData,
       });
@@ -545,7 +547,7 @@ export const ProductFormModal = () => {
             onToggle={toggleSection}
             hasError={false}
           >
-            <div className="space-y-4">
+            <div className={styles.spaceY4}>
               <div className={styles.imagePreviewBox}>
                 {isCameraActive ? (
                   <div className={styles.cameraContainer}>
@@ -560,15 +562,15 @@ export const ProductFormModal = () => {
                     </div>
                   </div>
                 ) : previewUrl ? (
-                  <div className="relative h-full w-full">
+                  <div className={`${styles.relative} ${styles.hFull} ${styles.wFull}`}>
                     <ImagePreview
                       src={previewUrl}
                       category={getValues('categoria')}
                       alt="Preview"
-                      className="object-contain"
+                      className={styles.objectContain}
                     />
                     <div className={styles.imagePreviewOverlay}>
-                      <Button type="button" variant="secondary" size="icon" onClick={() => { setValue('img', ''); setPreviewUrl(''); }} className="bg-white/20 hover:bg-white/40 text-white border-0">
+                      <Button type="button" variant="secondary" size="icon" onClick={() => { setValue('img', ''); setPreviewUrl(''); }} className={styles.imageOverlayBtn}>
                         <X size={20} />
                       </Button>
                     </div>
@@ -583,15 +585,15 @@ export const ProductFormModal = () => {
                 {isUploading && (
                   <div className={styles.uploadingOverlay}>
                     <div className={styles.uploadingContent}>
-                      <Loader2 size={32} className="animate-spin" />
+                      <Loader2 size={32} className={styles.animateSpin} />
                       <span className={styles.uploadingText}>{t('modals.product_form.is_uploading') || 'Subiendo...'}</span>
                     </div>
                   </div>
                 )}
               </div>
 
-              <div className="flex flex-col gap-3">
-                <div className="grid grid-cols-2 gap-3">
+              <div className={styles.flexColGap3}>
+                <div className={styles.gridCols2}>
                   <Button
                     type="button"
                     variant="outline"
@@ -652,7 +654,7 @@ export const ProductFormModal = () => {
                           />
                           <div className={styles.suggestionOverlay}>
                             <div className={styles.suggestionSelectIcon}>
-                              <ImageIcon size={14} className="text-brand" />
+                              <ImageIcon size={14} className={styles.textBrand} />
                             </div>
                           </div>
                         </div>
@@ -665,13 +667,13 @@ export const ProductFormModal = () => {
                 )}
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className={styles.gridCols2}>
                 <Button
                   type="button"
                   variant="secondary"
                   onClick={() => document.getElementById('image-upload').click()}
                   icon={Upload}
-                  className="w-full text-xs"
+                  className={`${styles.wFull} ${styles.textXs}`}
                 >
                   {t('modals.product_form.button_upload')}
                 </Button>
@@ -681,7 +683,7 @@ export const ProductFormModal = () => {
                   onClick={startCamera}
                   disabled={isCameraActive}
                   icon={Camera}
-                  className="w-full text-xs"
+                  className={`${styles.wFull} ${styles.textXs}`}
                 >
                   {t('modals.product_form.button_camera')}
                 </Button>
@@ -689,11 +691,11 @@ export const ProductFormModal = () => {
                   id="image-upload"
                   type="file"
                   accept="image/*"
-                  className="hidden"
+                  className={styles.hidden}
                   onChange={handleFileChange}
                 />
               </div>
-              <canvas ref={canvasRef} className="hidden" />
+              <canvas ref={canvasRef} className={styles.hidden} />
             </div>
           </Accordion>
 
@@ -705,9 +707,9 @@ export const ProductFormModal = () => {
             onToggle={toggleSection}
             hasError={!!(errors.nombre || errors.sku || errors.categoria || errors.subcategoria || errors.marca || errors.descripcionLarga)}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className={styles.gridCols1Md2}>
               <Input
-                className="md:col-span-2"
+                className={styles.colSpan2}
                 label={t('modals.product_form.label_name')}
                 placeholder={t('modals.product_form.placeholder_name')}
                 {...register('nombre')}
@@ -721,7 +723,7 @@ export const ProductFormModal = () => {
                 icon={Barcode}
                 error={errors.sku?.message}
                 action={
-                  <div className="flex items-center gap-1">
+                  <div className={styles.flexItemsCenterGap1}>
                     <Button
                       type="button"
                       variant="ghost"
@@ -738,8 +740,8 @@ export const ProductFormModal = () => {
                     >
                       {hasCamera ? <Camera size={18} /> : (
                         <>
-                          <Barcode size={18} className="animate-pulse" />
-                          <div className="absolute top-0 right-0 w-1.5 h-1.5 bg-green-500 rounded-full border border-white" />
+                          <Barcode size={18} className={styles.animatePulse} />
+                          <div className={styles.greenDot} />
                         </>
                       )}
                     </Button>
@@ -761,14 +763,14 @@ export const ProductFormModal = () => {
                 error={errors.subcategoria?.message}
               />
               <Input
-                className="md:col-span-2"
+                className={styles.colSpan2}
                 label={t('modals.product_form.label_brand')}
                 placeholder={t('modals.product_form.label_brand')}
                 {...register('marca')}
                 icon={Target}
                 error={errors.marca?.message}
               />
-              <div className="md:col-span-2 space-y-2">
+              <div className={`${styles.colSpan2} ${styles.spaceY2}`}>
                 <label className={styles.labelMuted}>
                   <Info size={14} /> {t('modals.product_form.label_description_extended')}
                 </label>
@@ -789,105 +791,9 @@ export const ProductFormModal = () => {
             onToggle={toggleSection}
             hasError={!!(errors.precio || errors.costo || errors.iva || errors.margen || errors.precioMinimo)}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
-              {/* Cost Assistant Section */}
-              {isAssistantOpen && (
-                <div className={styles.assistantContainer}>
-                  <div className={styles.assistantHeader}>
-                    <h4 className={styles.assistantTitle}>
-                      <Calculator size={16} /> {t('modals.product_form.assistant_title')}
-                    </h4>
-                    <button type="button" onClick={() => setIsAssistantOpen(false)} className={styles.closeAssistant}>
-                      <X size={16} />
-                    </button>
-                  </div>
-                  <div className={styles.assistantGrid}>
-                    <Input
-                      label={t('modals.product_form.invoice_amount')}
-                      type="number"
-                      placeholder="0.00"
-                      value={assistantData.factura}
-                      onChange={(e) => setAssistantData({ ...assistantData, factura: e.target.value })}
-                    />
-                    <Input
-                      label={t('modals.product_form.shipping_costs')}
-                      type="number"
-                      placeholder="0.00"
-                      value={assistantData.flete}
-                      onChange={(e) => setAssistantData({ ...assistantData, flete: e.target.value })}
-                    />
-                    <Input
-                      label={t('modals.product_form.total_units')}
-                      type="number"
-                      placeholder="1"
-                      value={assistantData.unidades}
-                      onChange={(e) => setAssistantData({ ...assistantData, unidades: e.target.value })}
-                    />
-                  </div>
-                  <Button
-                    type="button"
-                    variant="primary"
-                    onClick={handleAssistantCalculate}
-                    disabled={!assistantData.unidades || parseFloat(assistantData.unidades) <= 0}
-                    className="w-full py-3 shadow-md"
-                  >
-                    {t('modals.product_form.calculate')}
-                  </Button>
-                </div>
-              )}
-
+<div className={styles.gridCols1Md2Relative}>
               <Input
-                label={t('modals.product_form.label_cost')}
-                type="number"
-                step="0.01"
-                {...register('costo')}
-                icon={DollarSign}
-                error={errors.costo?.message}
-                action={
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => setIsAssistantOpen(!isAssistantOpen)}
-                    className={styles.calculatorAction}
-                    title={t('modals.product_form.assistant_title')}
-                  >
-                    <Calculator size={18} />
-                  </Button>
-                }
-              />
-              <Input
-                label={t('modals.product_form.label_margin')}
-                type="number"
-                step="0.1"
-                {...register('margen')}
-                icon={TrendingUp}
-                error={errors.margen?.message}
-              />
-
-              <Select
-                label={t('modals.product_form.label_tax')}
-                {...register('iva')}
-                value={iva}
-                icon={ShieldCheck}
-                options={[
-                  { label: t('modals.product_form.tax_exempt'), value: '0' },
-                  { label: t('modals.product_form.tax_general'), value: '16' },
-                  { label: t('modals.product_form.tax_reduced'), value: '8' },
-                ]}
-              />
-
-              <Input
-                label={t('modals.product_form.label_security_margin')}
-                type="number"
-                step="1"
-                {...register('margenSeguridad')}
-                icon={ShieldCheck}
-                error={errors.margenSeguridad?.message}
-              />
-
-              <Input
-                className="md:col-span-2"
+                className={styles.colSpan2}
                 label={t('modals.product_form.label_min_price')}
                 type="number"
                 step="0.01"
@@ -896,7 +802,7 @@ export const ProductFormModal = () => {
                 error={errors.precioMinimo?.message}
                 placeholder="0.00"
                 helper={
-                  <span className="text-[10px] text-brand font-bold tracking-wider">
+                  <span className={styles.brandLabel}>
                     {t('modals.product_form.suggested_min_price', { price: calculations.precioMinimoSugerido })}
                   </span>
                 }
@@ -967,7 +873,7 @@ export const ProductFormModal = () => {
               <div className={styles.priceCard}>
                 <div className={styles.priceHeader}>
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className={`${styles.flexItemsCenterGap2} ${styles.mb1}`}>
                       <span className={styles.priceLabel}>{t('modals.product_form.label_suggested_price')}</span>
                       {calculations.isAtSecurityFloor && (
                         <span className={styles.securityFloorBadge}>
@@ -992,7 +898,7 @@ export const ProductFormModal = () => {
                     <span className={styles.priceDetailLabel}>{t('modals.product_form.label_tax_base')}</span>
                     <span className={styles.priceDetailValue}>{formatPrice(precioActual / (1 + parseFloat(iva) / 100))}</span>
                   </div>
-                  <div className="text-right">
+                  <div className={styles.textRight}>
                     <span className={styles.priceDetailLabel}>{t('modals.product_form.label_tax_amount')} ({iva}%)</span>
                     <span className={styles.priceDetailValue}>{formatPrice(precioActual - (precioActual / (1 + parseFloat(iva) / 100)))}</span>
                   </div>
@@ -1009,14 +915,14 @@ export const ProductFormModal = () => {
             onToggle={toggleSection}
             hasError={!!(errors.precioMayoreo || errors.cantidadMayoreo)}
           >
-            <div className="space-y-6">
+            <div className={styles.spaceY6}>
               <div className={styles.infoBox}>
                 <p className={styles.infoText}>
-                  <ShieldAlert size={12} className="text-brand" /> {t('modals.product_form.wholesale_info')}
+                  <ShieldAlert size={12} className={styles.textBrand} /> {t('modals.product_form.wholesale_info')}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+              <div className={styles.gridCols1Md2Relative}>
                 <Input
                   label={t('modals.product_form.label_wholesale_margin')}
                   type="number"
@@ -1091,14 +997,14 @@ export const ProductFormModal = () => {
 
                         if (!isWholesaleCustom) {
                           return (
-                            <div className="flex flex-col gap-1">
-                              <div className="flex items-center gap-2 mb-4">
-                                <Sparkles className="text-brand" size={16} />
+                            <div className={styles.gap1}>
+                              <div className={`${styles.flexItemsCenterGap2} ${styles.mb4}`}>
+                                <Sparkles className={styles.textBrand} size={16} />
                                 <span className={styles.labelMuted}>
                                   Calculado automáticamente
                                 </span>
                               </div>
-                              <span className="text-[10px] text-brand font-bold tracking-wider">
+                              <span className={styles.brandLabel}>
                                 {t('modals.product_form.label_suggested_price')}: {formatPrice(calculations.precioMayoreoVenta)}
                               </span>
                               {calculations.isWholesaleAtSecurityFloor && (
@@ -1127,7 +1033,7 @@ export const ProductFormModal = () => {
             onToggle={toggleSection}
             hasError={!!(errors.stock || errors.stockMin || errors.puntoReorden || errors.unidad)}
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className={styles.gridCols1Md2}>
               <Input
                 label={t('modals.product_form.label_stock_initial')}
                 type="number"
@@ -1201,7 +1107,7 @@ export const ProductFormModal = () => {
             variant="ghost"
             onClick={() => closeModal('form')}
             disabled={isSubmitting}
-            className="flex-1"
+            className={styles.flex1}
           >
             {t('modals.generic.cancel')}
           </Button>
@@ -1209,11 +1115,11 @@ export const ProductFormModal = () => {
             type="submit"
             variant="primary"
             disabled={isSubmitting}
-            className="flex-[2] py-4"
+            className={styles.flex2Py4}
           >
             {isSubmitting ? (
-              <span className="flex items-center gap-2">
-                <Loader2 className="animate-spin" size={18} /> {t('modals.generic.saving')}
+              <span className={styles.flexItemsCenterGap2}>
+                <Loader2 className={styles.animateSpin} size={18} /> {t('modals.generic.saving')}
               </span>
             ) : (
               mode === 'create' ? t('modals.product_form.submit_new') : t('modals.product_form.submit_edit')

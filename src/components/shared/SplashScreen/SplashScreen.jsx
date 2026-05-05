@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Logo } from '../Logo/Logo.jsx';
+import { useStore } from '../../../store/useStore.js';
 import styles from './SplashScreen.module.css';
 
 /**
@@ -10,20 +11,30 @@ import styles from './SplashScreen.module.css';
 export const SplashScreen = ({ onComplete }) => {
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
+  const appInitialized = useStore(state => state.appInitialized);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setProgress(prev => {
+        // If we reach 90% but the app is not yet initialized (warm-up in progress),
+        // we hold it there to ensure the backend is ready before the "slide up".
+        if (prev >= 90 && !appInitialized) {
+          return 90;
+        }
+
         if (prev >= 100) {
           clearInterval(interval);
           return 100;
         }
-        return prev + Math.random() * 15;
+        
+        // Random increments for a natural feel
+        const increment = Math.random() * 12;
+        return Math.min(prev + increment, 100);
       });
-    }, 150);
+    }, 120);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [appInitialized]);
 
   useEffect(() => {
     if (progress >= 100) {
@@ -48,10 +59,13 @@ export const SplashScreen = ({ onComplete }) => {
           <div className={styles.progressBar}>
             <div
               className={styles.progressFill}
-              style={{ width: `${progress}%` }}
+              style={{ '--progress': `${progress}%` }}
             />
           </div>
-          <p className={styles.loadingText}>INICIALIZANDO ECOSISTEMA...</p>
+          <p className={styles.loadingText}>
+            {progress < 90 ? 'INICIALIZANDO ECOSISTEMA...' : 
+             !appInitialized ? 'SINCRONIZANDO CON NÚCLEO...' : 'SISTEMA LISTO'}
+          </p>
         </div>
       </div>
 

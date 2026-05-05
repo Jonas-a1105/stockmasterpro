@@ -2,13 +2,13 @@
  position: fixed;
  inset: 0;
  background-color: var(--modal-backdrop);
- backdrop-filter: blur(8px);
- -webkit-backdrop-filter: blur(8px);
+ backdrop-filter: blur(4px);
+ -webkit-backdrop-filter: blur(4px);
  display: flex;
  align-items: center;
  justify-content: center;
  padding: 1rem;
- z-index: 20000;
+ z-index: var(--z-index, 20000);
 
 }
 
@@ -36,6 +36,7 @@
  position: relative;
  overflow: hidden;
  min-height: 0;
+ will-change: transform, opacity;
  transition: max-width var(--transition-snappy) cubic-bezier(0.16, 1, 0.3, 1);
 }
 

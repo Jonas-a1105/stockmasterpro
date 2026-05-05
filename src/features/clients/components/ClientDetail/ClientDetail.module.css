@@ -101,19 +101,26 @@
 }
 
 .headerTitle {
- font-size: 24px;
- font-weight: 600;
- color: #0f172a;
- display: flex;
- align-items: center;
- gap: 16px;
- padding: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+}
+
+.headerTitleSize {
+  font-size: 24px !important;
 }
 
 @media (min-width: 768px) {
- .headerTitle {
- font-size: 30px;
- }
+  .headerTitle {
+    font-size: 30px;
+  }
+  .headerTitleSize {
+    font-size: 30px !important;
+  }
 }
 
 .headerActions {
@@ -274,9 +281,14 @@
 }
 
 .cardTitle {
- font-size: 18px;
- font-weight: 700;
- color: #1a1a1a;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.cardTitleSize {
+  font-size: 18px !important;
+  margin: 0 !important;
 }
 
 .cardSubtitle {
@@ -458,11 +470,17 @@
 }
 
 .metricCard {
- background: white;
- border-radius: 12px;
- padding: 32px;
- border: 1px solid #e2e8f0;
- box-shadow: none;
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  border: 1px solid #e2e8f0;
+  box-shadow: none;
+}
+
+.metricCardFlex {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .metricHeader {
@@ -528,10 +546,11 @@
 }
 
 .progressBarFill {
- height: 100%;
- background: #10b981;
- border-radius: 9999px;
- transition: width 0.3s ease;
+  height: 100%;
+  background: #10b981;
+  border-radius: 9999px;
+  width: var(--progress, 100%);
+  transition: width 0.3s ease;
 }
 
 .metricFooter {

@@ -14,6 +14,8 @@
  border: 1px solid #f1f5f9;
  z-index: 9999;
  padding: 8px 0;
+ top: var(--top, 0);
+ left: var(--left, 0);
  overflow: hidden;
  text-align: left;
  transform-origin: top right;

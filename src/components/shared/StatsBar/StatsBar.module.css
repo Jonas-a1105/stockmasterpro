@@ -1,0 +1,140 @@
+.root {
+  width: 100%;
+  margin-bottom: 0;
+  position: relative;
+  z-index: 10;
+}
+
+.scrollContainer {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 4px 12px 4px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.pill {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+  min-width: 140px;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--db-text-primary);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.valueWrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.value {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.trend {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.trendUp {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.trendDown {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Color Variants */
+.success .iconWrapper {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.danger .iconWrapper {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.warning .iconWrapper {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.info .iconWrapper {
+  background: rgba(14, 165, 233, 0.1);
+  color: #0ea5e9;
+}
+
+@media (max-width: 768px) {
+  .root {
+    margin-left: calc(-1 * var(--app-px-mobile, 8px));
+    margin-right: calc(-1 * var(--app-px-mobile, 8px));
+    width: calc(100% + (2 * var(--app-px-mobile, 8px)));
+  }
+  
+  .scrollContainer {
+    padding-left: var(--app-px-mobile, 8px);
+    padding-right: var(--app-px-mobile, 8px);
+  }
+
+  .pill {
+    padding: 10px 16px;
+    min-width: 120px;
+  }
+
+  .value {
+    font-size: 16px;
+  }
+}

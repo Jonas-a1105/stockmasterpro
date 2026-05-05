@@ -183,6 +183,34 @@
  margin-bottom: 24px;
 }
 
+.headerSpread {
+ justify-content: space-between;
+}
+
+.headerGroup {
+ display: flex;
+ align-items: center;
+ gap: 12px;
+}
+
+.headerGroupSmall {
+ display: flex;
+ align-items: center;
+ gap: 10px;
+}
+
+.m0 {
+ margin: 0 !important;
+}
+
+.rotatedIcon {
+ transform: rotate(90deg);
+}
+
+.mt12 {
+ margin-top: 12px !important;
+}
+
 .cardIcon {
  width: 40px;
  height: 40px;
@@ -365,6 +393,8 @@
 .chartTooltip {
  position: absolute;
  top: 8px;
+ left: var(--tooltip-left, 0%);
+ transform: var(--tooltip-transform, none);
  padding: 4px 10px;
  background: white;
  border-radius: 10px;
@@ -576,5 +606,3 @@
 .mtAuto {
  margin-top: auto;
 }
-
-

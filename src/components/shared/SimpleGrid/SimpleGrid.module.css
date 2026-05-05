@@ -1,0 +1,47 @@
+.viewport {
+  width: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 2), minmax(0, 1fr));
+  gap: var(--grid-gap, 16px);
+  width: 100%;
+  padding-bottom: 20px;
+  min-width: 0;
+}
+
+.itemWrapper {
+  display: flex;
+  min-width: 0;
+  /* Removed overflow: hidden to allow card shadows to be visible */
+}
+
+.statusContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: #94a3b8;
+}
+
+.emptyState {
+  padding: 20px;
+}
+
+.fetchLoaderContainer {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fetchLoaderIcon {
+  color: #3b82f6;
+}

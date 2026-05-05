@@ -10,6 +10,8 @@ export { NotificationCard } from './NotificationCard';
 export { ScannerPanel } from './ScannerPanel';
 export { TrendTag } from './TrendTag';
 export { Modal } from './Modal';
+export { StatsBar } from './StatsBar/StatsBar';
+export { SplashScreen } from './SplashScreen/SplashScreen';
 export { BentoLayout } from './BentoLayout/BentoLayout';
 export { InfiniteGrid } from './InfiniteGrid/InfiniteGrid';
 export { SimpleGrid } from './SimpleGrid/SimpleGrid';

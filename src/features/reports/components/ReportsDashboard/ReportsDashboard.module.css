@@ -9,6 +9,30 @@
  font-family: var(--font-primary);
 }
 
+.rptBar {
+ width: var(--bar-width);
+}
+
+.fadedIcon {
+ opacity: 0.15;
+}
+
+.fadedIconSm {
+ opacity: 0.12;
+}
+
+.h100 {
+ height: 100%;
+}
+
+.h180 {
+ height: 180px;
+}
+
+.donutDot {
+ background: var(--dot-color);
+}
+
 .rptKpiRow {
  display: flex;
  align-items: baseline;
@@ -136,6 +160,11 @@
  font-size: 14px;
  font-weight: 700;
  color: #1A1A1A;
+}
+
+.rptCardBadges {
+ display: flex;
+ gap: 8px;
 }
 
 .rptCardIconBtn {

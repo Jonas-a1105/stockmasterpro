@@ -93,7 +93,7 @@ export const ProductDetail = () => {
                                             <div className={styles.matchRateWrap}>
                                                 <p className={styles.matchRateLabel}>{matchRate}% Match Rate</p>
                                                 <div className={styles.matchRateBar}>
-                                                    <div className={styles.matchRateProgress} style={{ width: `${matchRate}%`, backgroundColor: isPositive ? '#65A30D' : '#F97316' }}></div>
+                                                    <div className={styles.matchRateProgress} style={{ '--progress': `${matchRate}%`, '--bg-color': isPositive ? '#65A30D' : '#F97316' }}></div>
                                                     <div className={styles.matchRateDotted}></div>
                                                 </div>
                                             </div>
@@ -254,26 +254,26 @@ export const ProductDetail = () => {
                             </div>
 
                             {/* Middle: Barra Segmentada */}
-                            <div className="flex flex-col justify-center w-full">
+                            <div className={styles.segmentedBarContainer}>
                                 <div className={styles.segmentedBarWrapper}>
                                     <div className={styles.barLabels}>
-                                        <div style={{ width: '30%' }}>Experience</div>
-                                        <div style={{ width: '20%' }}>Skills</div>
-                                        <div style={{ width: '26%' }}>Interview</div>
-                                        <div style={{ width: '24%' }}>Testing</div>
+                                        <div className={styles.barLabel} style={{ '--width': '30%' }}>Experience</div>
+                                        <div className={styles.barLabel} style={{ '--width': '20%' }}>Skills</div>
+                                        <div className={styles.barLabel} style={{ '--width': '26%' }}>Interview</div>
+                                        <div className={styles.barLabel} style={{ '--width': '24%' }}>Testing</div>
                                     </div>
                                     <div className={styles.barMain}>
-                                        <div className={`${styles.barSegment} ${styles.barSegmentYellow}`} style={{ width: '30%' }}>
+                                        <div className={`${styles.barSegment} ${styles.barSegmentYellow}`} style={{ '--width': '30%' }}>
                                             <span>{prod.stock}</span>
                                         </div>
-                                        <div className={`${styles.barSegment} ${styles.barSegmentBlack}`} style={{ width: '20%' }}>
+                                        <div className={`${styles.barSegment} ${styles.barSegmentBlack}`} style={{ '--width': '20%' }}>
                                             <span>1.855</span>
                                         </div>
-                                        <div className={`${styles.barSegment} ${styles.barSegmentStriped}`} style={{ width: '26%' }}>
+                                        <div className={`${styles.barSegment} ${styles.barSegmentStriped}`} style={{ '--width': '26%' }}>
                                             <div className={styles.stripeOverlay}></div>
                                             <span>3.072</span>
                                         </div>
-                                        <div className={`${styles.barSegment} ${styles.barSegmentGrey}`} style={{ width: '24%' }}>
+                                        <div className={`${styles.barSegment} ${styles.barSegmentGrey}`} style={{ '--width': '24%' }}>
                                             <span>2.651</span>
                                         </div>
                                     </div>
@@ -300,7 +300,7 @@ export const ProductDetail = () => {
                                             <line x1="200" y1="40" x2="200" y2="120" stroke="#9CA3AF" strokeWidth="1"></line>
                                             <circle cx="200" cy="40" r="3.5" fill="#FCE260" stroke="#fff" strokeWidth="1.5"></circle>
                                         </svg>
-                                        <div className={styles.tooltip} style={{ left: 'calc(50% - 35px)', top: '-2px' }}>
+                                        <div className={styles.tooltip} style={{ '--left': '50%', '--top': '-2px' }}>
                                             294 points
                                             <div className={styles.tooltipArrow}></div>
                                         </div>

@@ -4,6 +4,7 @@
  width: 100%;
  max-width: var(--db-layout-max-width);
  animation: slideIn 0.3s ease;
+ margin: 0 auto;
 }
 
 @keyframes slideIn {
@@ -32,8 +33,16 @@
 }
 
 .loadingText {
- color: #64748b;
- font-weight: 500;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.loadingIcon {
+  margin: 0 auto;
+  height: 3rem;
+  width: 3rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
 }
 
 /* Header */
@@ -153,19 +162,23 @@
 }
 
 .btnPill {
- display: flex;
- align-items: center;
- justify-content: center;
- gap: 0.625rem;
- padding: 0.625rem 1.5rem;
- font-weight: 600;
- transition: all 0.2s;
- box-shadow: none;
- border-radius: var(--radius-pill);
- font-family: var(--font-display);
- font-size: 13.5px;
- cursor: pointer;
- white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  box-shadow: none;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btnText {
+  font-size: 0.875rem;
 }
 
 .btnPill:active {
@@ -394,11 +407,16 @@
 }
 
 .orderDate {
- font-family: var(--font-primary);
- font-size: 13px;
- font-weight: 600;
- text-transform: none;
- color: #94a3b8;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: none;
+  color: #94a3b8;
+}
+
+.orderInfo {
+  display: flex;
+  flex-direction: column;
 }
 
 .itemsStack {
@@ -437,9 +455,15 @@
 }
 
 .priceSecondary {
- font-size: 0.625rem;
- font-weight: 700;
- color: #94a3b8;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.priceInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
 .statusBadge {
@@ -477,14 +501,28 @@
 }
 
 .loadingRow {
- text-align: center;
- padding: 3rem 0;
- animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  text-align: center;
+  padding: 3rem 0;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.loadingHistoryText {
+  color: #cbd5e1;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .emptyRow {
- text-align: center;
- padding: 4rem 0;
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.emptyHistoryText {
+  color: #64748b;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .emptyContent {

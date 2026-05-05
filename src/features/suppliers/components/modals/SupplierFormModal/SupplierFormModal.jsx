@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
 import { useSupplierForm } from '@/features/suppliers/hooks/useSupplierForm.js';
+import { useCreateSupplierMutation, useUpdateSupplierMutation } from '@/features/clients/services/useContacts.js';
 import { Button } from '@/components/shared/Button/Button.jsx';
 import { Input } from '@/components/shared/Input/Input.jsx';
 import { Select } from '@/components/shared/Select/Select.jsx';
@@ -61,8 +62,8 @@ export const SupplierFormModal = () => {
   const supplierModalState = useStore(state => state.modals.supplierForm);
   const closeModal = useStore(state => state.closeModal);
   const addNotification = useStore(state => state.addNotification);
-  const createSupplier = useStore(state => state.createSupplier);
-  const updateSupplier = useStore(state => state.updateSupplier);
+  const createSupplierMutation = useCreateSupplierMutation();
+  const updateSupplierMutation = useUpdateSupplierMutation();
   
   const { isOpen, mode, supplier } = supplierModalState;
   const { expandedSection, toggleSection, setExpandedSection } = useSupplierForm();
@@ -125,18 +126,15 @@ export const SupplierFormModal = () => {
 
   const onSubmit = async (data) => {
     try {
-      const res = mode === 'create'
-        ? await createSupplier(data)
-        : await updateSupplier(supplier.id, data);
-
-      if (res.success) {
-        closeModal('supplierForm');
-        addNotification(t('modals.generic.success'), t(`modals.supplier_form.notif_${mode}_success`), 'success');
+      if (mode === 'create') {
+        await createSupplierMutation.mutateAsync(data);
       } else {
-        addNotification(t('modals.generic.error'), res.message || t('modals.supplier_form.notif_error'), 'alert');
+        await updateSupplierMutation.mutateAsync({ id: supplier.id, data });
       }
+      closeModal('supplierForm');
+      addNotification(t('modals.generic.success'), t(`modals.supplier_form.notif_${mode}_success`), 'success');
     } catch (error) {
-      addNotification(t('modals.generic.error'), t('modals.generic.server_error'), 'alert');
+      addNotification(t('modals.generic.error'), error.message || t('modals.supplier_form.notif_error'), 'alert');
     }
   };
 

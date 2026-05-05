@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DollarSign, Calendar, CreditCard, FileText, CheckCircle2, Landmark } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
+import { useCreateClientPaymentMutation } from '@/features/clients/services/useContacts.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { Button } from '@/components/shared/Button/Button.jsx';
 import { Input } from '@/components/shared/Input/Input.jsx';
@@ -10,7 +11,8 @@ import { Modal } from '@/components/shared/Modal/Modal.jsx';
 import styles from './ClientPaymentModal.module.css';
 
 export const ClientPaymentModal = () => {
-  const { modals, closeModal, selectedClient, createClientPayment } = useStore();
+  const { modals, closeModal, selectedClient } = useStore();
+  const createClientPayment = useCreateClientPaymentMutation();
   const { t } = useTranslation('common');
   const isOpen = modals.clientPayment?.isOpen;
   const client = modals.clientPayment?.client || selectedClient;
@@ -40,17 +42,17 @@ export const ClientPaymentModal = () => {
 
     setIsSubmitting(true);
     try {
-      const result = await createClientPayment(client.id, {
-        monto: parseFloat(formData.monto),
-        metodoPago: formData.metodo,
-        referencia: formData.referencia,
-        notas: formData.notas,
-        fecha: formData.fecha
+      await createClientPayment.mutateAsync({
+        clientId: client.id,
+        paymentData: {
+          monto: parseFloat(formData.monto),
+          metodoPago: formData.metodo,
+          referencia: formData.referencia,
+          notas: formData.notas,
+          fecha: formData.fecha
+        }
       });
-
-      if (result.success) {
-        closeModal('clientPayment');
-      }
+      closeModal('clientPayment');
     } finally {
       setIsSubmitting(false);
     }

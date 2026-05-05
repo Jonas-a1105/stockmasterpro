@@ -4,10 +4,12 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { purchaseSchema } from '@/utils/validators.js';
 import { useStore } from '@/store/useStore.js';
 import { useNotify } from '@/hooks/useNotify.js';
+import { useProcessPurchaseMutation } from '@/features/purchases/services/usePurchases.js';
 
 export const useOrderForm = (supplier) => {
   const products = useStore(state => state.products);
-  const { createPurchase, closeModal } = useStore();
+  const { closeModal } = useStore();
+  const { mutateAsync: processPurchase } = useProcessPurchaseMutation();
   const notify = useNotify();
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -93,16 +95,11 @@ export const useOrderForm = (supplier) => {
 
   const onSubmit = async (data) => {
     try {
-      const res = await createPurchase(data);
-      if (res.success) {
-        closeModal('orderForm');
-        notify.success('Éxito', 'Orden de compra procesada correctamente.');
-        reset();
-      } else {
-        notify.alert('Error', res.message || 'No se pudo procesar la orden.');
-      }
+      await processPurchase(data);
+      closeModal('orderForm');
+      reset();
     } catch (error) {
-      notify.alert('Error', 'Error de conexión con el servidor.');
+      // Error handled by mutation onError
     }
   };
 

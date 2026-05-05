@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DollarSign, Calendar, Landmark, FileText, CheckCircle2, Wallet } from 'lucide-react';
 import { useStore } from '@/store/useStore.js';
+import { useCreateSupplierPaymentMutation } from '@/features/clients/services/useContacts.js';
 import { formatPrice } from '@/utils/formatters.js';
 import { Modal, Button, Input, Select } from '@/components/shared';
 import styles from './SupplierPaymentModal.module.css';
 
 export const SupplierPaymentModal = () => {
-  const { modals, closeModal, selectedSupplier, createSupplierPayment } = useStore();
+  const { modals, closeModal, selectedSupplier } = useStore();
+  const createSupplierPayment = useCreateSupplierPaymentMutation();
   const { t } = useTranslation('common');
   const isOpen = modals.supplierPayment?.isOpen;
   const supplier = modals.supplierPayment?.supplier || selectedSupplier;
@@ -37,17 +39,17 @@ export const SupplierPaymentModal = () => {
 
     setIsSubmitting(true);
     try {
-      const result = await createSupplierPayment(supplier.id, {
-        monto: parseFloat(formData.monto),
-        metodoPago: formData.metodo,
-        referencia: formData.referencia,
-        notas: formData.notas,
-        fecha: formData.fecha
+      await createSupplierPayment.mutateAsync({
+        supplierId: supplier.id,
+        paymentData: {
+          monto: parseFloat(formData.monto),
+          metodoPago: formData.metodo,
+          referencia: formData.referencia,
+          notas: formData.notas,
+          fecha: formData.fecha
+        }
       });
-
-      if (result.success) {
-        closeModal('supplierPayment');
-      }
+      closeModal('supplierPayment');
     } finally {
       setIsSubmitting(false);
     }

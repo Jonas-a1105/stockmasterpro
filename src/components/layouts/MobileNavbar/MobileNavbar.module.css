@@ -168,13 +168,14 @@
 
 .tabBarVisible {
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0);
+  pointer-events: auto;
   transition-delay: 0.1s;
 }
 
 .tabBarHidden {
   opacity: 0;
-  transform: scale(0.95);
+  transform: translateY(10px);
   pointer-events: none;
 }
 

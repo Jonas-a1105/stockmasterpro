@@ -14,7 +14,7 @@ import { ClientPaymentModal } from './features/clients/components/modals/ClientP
 import { SupplierPaymentModal } from './features/suppliers/components/modals/SupplierPaymentModal/SupplierPaymentModal.jsx';
 import { ClientStatementModal } from './features/clients/components/modals/ClientStatementModal/ClientStatementModal.jsx';
 import { ClientDetail } from './features/clients/components/ClientDetail/ClientDetail.jsx';
-import { AjusteModal } from './features/payroll/components/modals/AjusteModal.jsx';
+import { AjusteModal } from './features/inventory/components/modals/AjusteModal/AjusteModal.jsx';
 import { EtiquetaModal } from './features/inventory/components/modals/EtiquetaModal/EtiquetaModal.jsx';
 import { KardexModal } from './features/inventory/components/modals/KardexModal/KardexModal.jsx';
 import { SalesDashboard } from './features/sales/components/SalesDashboard/SalesDashboard.jsx';
@@ -40,6 +40,8 @@ import {
   Menu, Bell, User
 } from 'lucide-react';
 import { Logo } from './components/shared/Logo/Logo.jsx';
+import { formatPriceVES } from './utils/formatters';
+import styles from './App.module.css';
 
 // Component to handle route synchronization with the store
 function RouteSync() {
@@ -86,6 +88,8 @@ function Layout({ children }) {
   const setNotificationModalOpen = useStore(state => state.setNotificationModalOpen);
   const isNotificationModalOpen = useStore(state => state.isNotificationModalOpen);
   const isSidebarCollapsed = useStore(state => state.isSidebarCollapsed);
+  const systemSettings = useStore(state => state.systemSettings);
+  const bcvRate = systemSettings?.tasaBcv || 1;
 
   const location = useLocation();
 
@@ -97,57 +101,55 @@ function Layout({ children }) {
 
   return (
     <div
-      className="flex h-[100dvh] w-full bg-[#1e1b1a] text-slate-800 font-sans lg:p-6 lg:gap-6"
+      className={`${styles.appContainer} bg-studio-master`}
       onClick={handleGlobalClick}
       style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` }}
     >
       <Sidebar />
       <div
-        className="main-island flex-1 h-full flex flex-col rounded-none lg:rounded-[48px] relative"
-        style={{ zIndex: 10 }}
+        className={`main-island ${styles.mainIsland}`}
       >
-        {/* ═══ GLOBAL HEADER BAR ═══ */}
-        <header className="flex items-center justify-between py-4 bg-[#f4f7fa] sticky top-0 z-40 lg:absolute lg:top-0 lg:left-0 lg:right-0 lg:bg-transparent lg:border-none lg:pointer-events-none lg:z-50">
-          <div className="flex items-center gap-2">
-            <div className="lg:hidden">
+        <header className={styles.header}>
+          <div className={styles.headerLeft}>
+            <div className={styles.headerLogo}>
               <Logo variant="inline" size="sm" />
             </div>
-            {/* Espacio para títulos dinámicos si se desea en el futuro */}
           </div>
 
-          <div className="flex items-center gap-3 lg:pointer-events-auto">
-            <div className="relative">
-              <div
-                onClick={() => setNotificationModalOpen(true)}
-                className={`w-10 h-10 rounded-full bg-[#f97316] flex items-center justify-center relative cursor-pointer hover:scale-105 active:scale-95 transition-all duration-150 ${isNotificationModalOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+          <div className={styles.headerRight}>
+            <div className={styles.bcvBadge} title="Tasa BCV del día">
+              <span className={styles.bcvLabel}>BCV</span>
+              <span className={styles.bcvValue}>{formatPriceVES(bcvRate)}</span>
+            </div>
+
+            <div
+              onClick={() => setNotificationModalOpen(true)}
+                className={`${styles.notificationBtn} ${isNotificationModalOpen ? styles.notificationBtnHidden : styles.notificationBtnVisible}`}
               >
-                <Bell size={18} className={`text-white ${unreadCount > 0 ? 'animate-wiggle' : ''}`} />
+                <Bell size={18} className={`${styles.notificationIcon} ${unreadCount > 0 ? styles.animateWiggle : ''}`} />
 
                 {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4.5 w-4.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#facc15] opacity-50"></span>
-                    <span className="relative inline-flex rounded-full h-4.5 w-4.5 bg-[#facc15] text-white text-[10px] font-bold items-center justify-center border-2 border-white">
+                  <span className={styles.notificationBadge}>
+                    <span className={styles.notificationBadgeDot}></span>
+                    <span className={styles.notificationBadgeCount}>
                       {unreadCount > 9 ? '9+' : unreadCount}
                     </span>
                   </span>
                 )}
               </div>
-            </div>
 
-            <div className="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center border border-slate-200 cursor-pointer hover:bg-slate-100 transition-colors">
-              <User size={18} className="text-slate-600" />
+            <div className={styles.userBtn}>
+              <User size={18} className={styles.userIcon} />
             </div>
           </div>
         </header>
 
         <main
-          className="main-app-content custom-scrollbar flex-1 flex flex-col"
-          style={{ minHeight: 0 }}
+          className={`custom-scrollbar ${styles.mainContent}`}
         >
           <div 
             key={location.pathname} 
-            className="animate-entrance flex-1 flex flex-col min-h-0 w-full h-full"
-            style={{ maxWidth: '100%' }}
+            className={`${styles.contentWrapper} ${styles.contentAnimated}`}
           >
             {children}
           </div>
@@ -180,19 +182,20 @@ function Layout({ children }) {
 }
 
 function App() {
-  const { init, checkForUpdates, selectedProduct, selectedClient, selectedSupplier } = useStore();
+  const init = useStore(state => state.init);
+  const checkForUpdates = useStore(state => state.checkForUpdates);
+  const selectedProduct = useStore(state => state.selectedProduct);
+  const selectedClient = useStore(state => state.selectedClient);
+  const selectedSupplier = useStore(state => state.selectedSupplier);
   useThemeSync();
 
-  const [showSplash, setShowSplash] = useState(() => {
-    return !localStorage.getItem('hasSeenSplash');
-  });
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     init();
   }, [init]);
 
   const handleSplashComplete = () => {
-    localStorage.setItem('hasSeenSplash', 'true');
     setShowSplash(false);
     checkForUpdates();
   };

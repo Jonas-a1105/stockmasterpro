@@ -301,15 +301,15 @@ export const SettingsDashboard = () => {
           {/* COLUMN 2: EXCHANGE RATE & CALCULATOR (Main content) */}
           <div className={styles.bentoCol}>
             <div className={styles.card}>
-              <div className={styles.cardHeader} style={{ justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div className={`${styles.cardHeader} ${styles.headerSpread}`}>
+                <div className={styles.headerGroup}>
                   <div className={styles.cardIcon}>
                     <DollarSign size={20} />
                   </div>
                   <h3 className={styles.cardTitle}>{t('settings.rate.title', 'Tasa BCV')}</h3>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                   <span className={styles.labelMatte} style={{ margin: 0 }}>{t('common.auto', 'AUTO')}</span>
+                <div className={styles.headerGroupSmall}>
+                   <span className={`${styles.labelMatte} ${styles.m0}`}>{t('common.auto', 'AUTO')}</span>
                    <label className={styles.toggleWrapper}>
                       <input 
                         type="checkbox" 
@@ -372,8 +372,8 @@ export const SettingsDashboard = () => {
                     <div 
                       className={styles.chartTooltip}
                       style={{ 
-                        left: `${(hoverIndex / (bcvChartData.length - 1)) * 100}%`,
-                        transform: `translateX(${hoverIndex > bcvChartData.length / 2 ? '-100%' : '0'})`
+                        '--tooltip-left': `${(hoverIndex / (bcvChartData.length - 1)) * 100}%`,
+                        '--tooltip-transform': `translateX(${hoverIndex > bcvChartData.length / 2 ? '-100%' : '0'})`
                       }}
                     >
                       <span className={styles.tooltipValue}>
@@ -419,7 +419,7 @@ export const SettingsDashboard = () => {
 
                 <div className={styles.syncBox}>
                   <div className={styles.syncIcon}>
-                    <ArrowRightLeft size={14} style={{ transform: 'rotate(90deg)' }} />
+                    <ArrowRightLeft size={14} className={styles.rotatedIcon} />
                   </div>
                 </div>
 
@@ -454,7 +454,7 @@ export const SettingsDashboard = () => {
                   <TrendingUp size={14} />
                   <span>Spread: 0.15%</span>
                 </div>
-                <p className={styles.healthDesc} style={{ marginTop: '12px' }}>
+                <p className={`${styles.healthDesc} ${styles.mt12}`}>
                   {t('settings.impact.desc', 'Valor total del inventario proyectado a la tasa actual.')}
                 </p>
               </div>
