@@ -60,6 +60,7 @@ export const useStore = create(
         user: state.user, 
         token: state.token,
         isAuthenticated: state.isAuthenticated,
+        appInitialized: state.appInitialized,
         theme: state.systemSettings?.theme || 'dark'
       }),
     }

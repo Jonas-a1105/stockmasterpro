@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { API_BASE, authFetch } from '@/store/api.js';
-import { useNotify } from '@/hooks/useNotify.js';
+import { useStore } from '@/store/useStore.js';
+import { useTranslation } from 'react-i18next';
 
 export const usePurchasesQuery = (params = {}) => {
   return useQuery({
@@ -17,7 +18,8 @@ export const usePurchasesQuery = (params = {}) => {
 
 export const useProcessPurchaseMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async (purchaseData) => {
@@ -32,10 +34,13 @@ export const useProcessPurchaseMutation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['purchases'] });
       queryClient.invalidateQueries({ queryKey: ['products'] });
-      notify.success('Compra Exitosa', 'La compra se procesó correctamente.');
     },
     onError: (error) => {
-      notify.alert('Error', error.message);
+      addNotification({
+        title: t('common.error'),
+        message: error.message,
+        type: 'error'
+      });
     }
   });
 };

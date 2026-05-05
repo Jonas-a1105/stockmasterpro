@@ -190,6 +190,7 @@ model settings {
   exchangeRateMode      String? @default("manual")
   manualExchangeRate    Float?  @default(45.00)
   automaticExchangeRate Float?  @default(45.00)
+  taxRate               Float?  @default(16.0)
   notificationsEnabled  Int?    @default(1)
   theme                 String? @default("dark")
   inventoryLayout       String? @default("bento")

@@ -26,6 +26,7 @@ export class SettingsService {
           exchangeRateMode: 'manual',
           manualExchangeRate: 36.5,
           automaticExchangeRate: 36.5,
+          taxRate: 16.0,
           notificationsEnabled: 1,
           lastUpdated: new Date().toISOString(),
         },

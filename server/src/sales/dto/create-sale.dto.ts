@@ -48,4 +48,15 @@ export class CreateSaleDto {
   @IsString()
   @IsOptional()
   nota?: string;
+
+  @IsString()
+  @IsOptional()
+  referencia?: string;
+
+  @IsOptional()
+  isBcv?: boolean;
+
+  @IsNumber()
+  @IsOptional()
+  tasaCambio?: number;
 }

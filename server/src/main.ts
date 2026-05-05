@@ -15,7 +15,7 @@ async function bootstrap() {
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
-      forbidNonWhitelisted: false, // Changed from true to be more permissive
+      forbidNonWhitelisted: true,
       transform: true,
       transformOptions: {
         enableImplicitConversion: true, // Allow automatic conversion of query strings to numbers
@@ -32,8 +32,14 @@ async function bootstrap() {
       contentSecurityPolicy: false,
     }),
   );
-  app.enableCors();
-  // app.use(compression());
+  
+  app.enableCors({
+    origin: '*', // For development, but could be restricted further
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
+    credentials: true,
+  });
+  
+  app.use(compression());
 
   // Configuración de Swagger
   const config = new DocumentBuilder()

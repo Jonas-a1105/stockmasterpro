@@ -27,4 +27,8 @@ export class UpdateSettingsDto {
   @IsString()
   @IsOptional()
   inventoryLayout?: string;
+
+  @IsNumber()
+  @IsOptional()
+  taxRate?: number;
 }

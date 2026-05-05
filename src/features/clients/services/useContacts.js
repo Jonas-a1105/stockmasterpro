@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { API_BASE, authFetch } from '@/store/api.js';
-import { useNotify } from '@/hooks/useNotify.js';
+import { useStore } from '@/store/useStore.js';
+import { useTranslation } from 'react-i18next';
 
 // --- Clients ---
 
@@ -18,7 +19,8 @@ export const useClientsQuery = () => {
 
 export const useCreateClientMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async (clientData) => {
@@ -31,14 +33,19 @@ export const useCreateClientMutation = () => {
     },
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
-      notify.success('Cliente Registrado', `${variables.nombre} añadido.`);
+      addNotification({
+        title: t('common.success'),
+        message: `${variables.nombre} ${t('common.added')}`,
+        type: 'success'
+      });
     }
   });
 };
 
 export const useUpdateClientMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async ({ id, data }) => {
@@ -51,14 +58,19 @@ export const useUpdateClientMutation = () => {
     },
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
-      notify.info('Cliente Actualizado', `${variables.data.nombre} actualizado.`);
+      addNotification({
+        title: t('common.info'),
+        message: `${variables.data.nombre} ${t('common.updated')}`,
+        type: 'info'
+      });
     }
   });
 };
 
 export const useDeleteClientMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async (id) => {
@@ -68,7 +80,11 @@ export const useDeleteClientMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
-      notify.info('Cliente Eliminado', 'El registro ha sido borrado.');
+      addNotification({
+        title: t('common.info'),
+        message: t('common.deleted'),
+        type: 'info'
+      });
     }
   });
 };
@@ -89,7 +105,8 @@ export const useSuppliersQuery = () => {
 
 export const useCreateSupplierMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async (supplierData) => {
@@ -102,14 +119,19 @@ export const useCreateSupplierMutation = () => {
     },
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      notify.success('Proveedor Registrado', `${variables.nombre} añadido.`);
+      addNotification({
+        title: t('common.success'),
+        message: `${variables.nombre} ${t('common.added')}`,
+        type: 'success'
+      });
     }
   });
 };
 
 export const useUpdateSupplierMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async ({ id, data }) => {
@@ -122,14 +144,19 @@ export const useUpdateSupplierMutation = () => {
     },
     onSuccess: (data, variables) => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      notify.info('Proveedor Actualizado', `${variables.data.nombre} actualizado.`);
+      addNotification({
+        title: t('common.info'),
+        message: `${variables.data.nombre} ${t('common.updated')}`,
+        type: 'info'
+      });
     }
   });
 };
 
 export const useDeleteSupplierMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async (id) => {
@@ -139,7 +166,11 @@ export const useDeleteSupplierMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      notify.info('Proveedor Eliminado', 'El registro ha sido borrado.');
+      addNotification({
+        title: t('common.info'),
+        message: t('common.deleted'),
+        type: 'info'
+      });
     }
   });
 };
@@ -148,7 +179,8 @@ export const useDeleteSupplierMutation = () => {
 
 export const useCreateClientPaymentMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async ({ clientId, paymentData }) => {
@@ -161,14 +193,19 @@ export const useCreateClientPaymentMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['clients'] });
-      notify.success('Pago Registrado', 'Abono procesado correctamente.');
+      addNotification({
+        title: t('common.success'),
+        message: t('sales.notif.success_msg'),
+        type: 'success'
+      });
     }
   });
 };
 
 export const useCreateSupplierPaymentMutation = () => {
   const queryClient = useQueryClient();
-  const notify = useNotify();
+  const { t } = useTranslation();
+  const addNotification = useStore(state => state.addNotification);
 
   return useMutation({
     mutationFn: async ({ supplierId, paymentData }) => {
@@ -181,7 +218,11 @@ export const useCreateSupplierPaymentMutation = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['suppliers'] });
-      notify.success('Pago Registrado', 'Pago a proveedor procesado.');
+      addNotification({
+        title: t('common.success'),
+        message: t('common.success'),
+        type: 'success'
+      });
     }
   });
 };

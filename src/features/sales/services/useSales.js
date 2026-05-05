@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { API_BASE, authFetch } from '@/store/api.js';
 import { useStore } from '@/store/useStore.js';
+import { useTranslation } from 'react-i18next';
 
 export const useSalesQuery = (params = {}) => {
   return useQuery({
@@ -18,6 +19,7 @@ export const useSalesQuery = (params = {}) => {
 
 export const useProcessSaleMutation = () => {
   const queryClient = useQueryClient();
+  const { t } = useTranslation();
   const addNotification = useStore(state => state.addNotification);
   const clearCart = useStore(state => state.clearCart);
 
@@ -31,14 +33,14 @@ export const useProcessSaleMutation = () => {
       if (!res.ok) throw new Error(result.error || 'Error al procesar venta');
       return result;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['sales'] });
-      queryClient.invalidateQueries({ queryKey: ['products'] }); // Stock updated
-      addNotification('Venta Exitosa', 'La transacción se ha procesado correctamente.', 'mail');
+      queryClient.invalidateQueries({ queryKey: ['products'] }); 
       clearCart();
     },
     onError: (error) => {
-      addNotification('Error de Venta', error.message, 'alert');
+      // We let the component handle the specific error notification for better UX
+      console.error('Mutation Error:', error);
     }
   });
 };

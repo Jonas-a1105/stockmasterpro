@@ -12,6 +12,8 @@ export const createSystemSlice = (set, get) => ({
     automaticExchangeRate: 1,
     notificationsEnabled: true,
     theme: 'dark',
+    inventoryLayout: 'bento',
+    taxRate: 16.0,
     lastUpdated: null
   },
 
@@ -25,10 +27,42 @@ export const createSystemSlice = (set, get) => ({
     error: null
   },
 
-  addNotification: (title, message, type = 'info') => {
-    const id = Date.now().toString();
+  addNotification: (titleOrObj, message, type = 'info') => {
+    const { notifications } = get();
+    
+    let title = titleOrObj;
+    let msg = message;
+    let t = type;
+
+    // Handle object argument pattern used in some services
+    if (typeof titleOrObj === 'object' && titleOrObj !== null) {
+      title = titleOrObj.title;
+      msg = titleOrObj.message;
+      t = titleOrObj.type || 'info';
+    }
+
+    // Logic to avoid redundant notifications (identical and recent)
+    // We ignore identical notifications if they are still unread OR were added in the last 5 seconds
+    const isDuplicate = notifications.some(n => {
+      const isIdentical = n.title === title && n.message === msg;
+      const isRecent = (Date.now() - new Date(n.timestamp).getTime()) < 5000;
+      return isIdentical && (isRecent || !n.read);
+    });
+
+    if (isDuplicate) return;
+
+    const id = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
     const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    const notification = { id, title, message, type, time, read: false };
+    
+    const notification = { 
+      id, 
+      title, 
+      message: msg, 
+      type: t, 
+      time, 
+      read: false,
+      timestamp: new Date() 
+    };
 
     set((state) => ({
       notifications: [notification, ...state.notifications].slice(0, 50)

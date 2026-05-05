@@ -251,7 +251,9 @@
       "critical_stock": "Stock Crítico",
       "stock_health": "Salud Stock",
       "updated": "Actualizado",
-      "no_records": "Sin registros"
+      "no_records": "Sin registros",
+      "all_months": "Todos los meses",
+      "logs": "Logs"
     },
     "status": {
       "active": "Activo",
@@ -1133,6 +1135,9 @@
       "3M": "3M",
       "6M": "6M"
     },
+    "dashboard": {
+      "title": "Panel de Reportes e Inteligencia"
+    },
     "title": "Gestión de Reportes",
     "trends": {
       "expenses": "Gastos",
@@ -1143,6 +1148,7 @@
     }
   },
   "sales": {
+    "search_placeholder": "Buscar por nombre, SKU o categoría...",
     "actions": {
       "add": "Añadir",
       "add_to_cart": "Añadir al Carrito",
@@ -1181,6 +1187,16 @@
       "avg_ticket": "Ticket Promedio"
     },
     "checkout": {
+      "title": "Facturación",
+      "client": "Cliente",
+      "select_client": "Seleccionar Cliente",
+      "payment_method": "Método de Pago",
+      "payment_methods": {
+        "cash": "Efectivo",
+        "card": "Tarjeta / Débito",
+        "transfer": "Transferencia",
+        "credit": "Crédito"
+      },
       "empty_cart": "El carrito está vacío.\nSeleccione productos.",
       "empty_cart_button": "Limpiar",
       "customer_guest": "Consumidor Final",
@@ -1188,18 +1204,12 @@
       "finish_sale": "Finalizar venta",
       "label_client": "Cliente",
       "label_method": "Método",
-      "payment_methods": {
-        "cash": "Efectivo",
-        "card": "Tarjeta / Débito",
-        "transfer": "Transferencia",
-        "credit": "Crédito"
-      },
       "products_in_cart": "Productos en carrito",
       "status": {
         "processing": "Procesando venta...",
-        "processing_subtitle": "Imprimiendo recibo, no cierres.",
+        "processing_subtitle": "Estamos registrando la transacción y actualizando el inventario.",
         "success": "¡Venta Exitosa!",
-        "success_subtitle": "El recibo ha sido generado correctamente."
+        "success_subtitle": "La operación se ha completado correctamente."
       },
       "summary": {
         "subtotal": "Subtotal",
@@ -1207,8 +1217,7 @@
         "tax_rate": "{{rate}}",
         "total": "Total final",
         "bcv_rate": "Tasa BCV"
-      },
-      "title": "Facturación"
+      }
     },
     "confirm": {
       "empty_cart_msg": "¿Está seguro de que desea eliminar todos los productos seleccionados?",
@@ -1232,7 +1241,6 @@
       "scanner_ready": "Modo Escáner Activo",
       "not_found": "Producto no encontrado"
     },
-    "search_placeholder": "Buscar por nombre, SKU o categoría...",
     "subtitle": "Gestión de transacciones y facturación en tiempo real",
     "tabs": {
       "alimentos": "Alimentos",
@@ -1240,33 +1248,9 @@
       "general": "General",
       "limpieza": "Limpieza"
     },
-    "checkout": {
-      "title": "Facturación",
-      "client": "Cliente",
-      "select_client": "Seleccionar Cliente",
-      "payment_method": "Método de Pago",
-      "payment_methods": {
-        "cash": "Efectivo",
-        "transfer": "Transferencia",
-        "credit": "Crédito"
-      },
-      "empty_cart": "El carrito está vacío",
-      "products_in_cart": "Productos en carrito",
-      "summary": {
-        "subtotal": "Subtotal",
-        "bcv_rate": "Tasa BCV",
-        "total": "Total final"
-      },
-      "finish_sale": "Finalizar venta",
-      "status": {
-        "processing": "Procesando venta...",
-        "processing_subtitle": "Estamos registrando la transacción y actualizando el inventario.",
-        "success": "¡Venta Exitosa!",
-        "success_subtitle": "La operación se ha completado correctamente."
-      }
-    },
     "catalog": {
       "title": "Ventas y Catálogo",
+      "search_placeholder": "Buscar por nombre, SKU o categoría...",
       "subtitle": "Seleccione items para añadir a la orden",
       "products_available": "Productos disponibles"
     },
@@ -1448,5 +1432,19 @@
   "views": {
     "table": "Tabla",
     "cards": "Tarjetas"
+  },
+  "days_short": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
+  "common": {
+    "errors": {
+      "error_title": "Error en la operación",
+      "validation_error": "Error de validación",
+      "connection_error": "Error de conexión con el servidor",
+      "unexpected_error": "Ha ocurrido un error inesperado"
+    },
+    "success": {
+      "success_title": "Operación Exitosa",
+      "saved_correctly": "Datos guardados correctamente",
+      "deleted_correctly": "Registro eliminado con éxito"
+    }
   }
 }

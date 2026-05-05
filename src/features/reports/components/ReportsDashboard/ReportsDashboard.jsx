@@ -156,7 +156,7 @@ const ReportsDashboard = () => {
   const DONUT_COLORS = ['#FBBF24', '#2C2C2C', '#94a3b8', '#10B981', '#f59e0b', '#6366f1'];
 
   const today = new Date();
-  const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  const dayNames = t('days_short', { returnObjects: true }) || ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   const weekDays = Array.from({ length: 7 }, (_, i) => {
     const d = new Date(today);
     d.setDate(today.getDate() - today.getDay() + i);
@@ -227,7 +227,7 @@ const ReportsDashboard = () => {
             <div className={styles.rptCardBadges}>
               <span className="ftui-status-pill ftui-status--success">
                 <AuditIcon size={12} />
-                {auditLogs.length} Logs
+                {auditLogs.length} {t('common.labels.logs', { defaultValue: 'Logs' })}
               </span>
             </div>
           </div>

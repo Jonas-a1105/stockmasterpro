@@ -36,20 +36,7 @@ export const OrderFormModal = () => {
 
   const onHandleSubmit = async (e) => {
     e.preventDefault();
-    try {
-      const res = await handleSubmit();
-      if (res.success) {
-        const { addNotification } = useStore.getState();
-        addNotification(t('modals.generic.success'), t('modals.order_form.notif_success'), 'success');
-        closeModal('orderForm');
-      } else if (res.message) {
-        const { addNotification } = useStore.getState();
-        addNotification(t('modals.generic.error'), res.message, 'alert');
-      }
-    } catch (err) {
-      const { addNotification } = useStore.getState();
-      addNotification(t('modals.generic.error'), t('modals.generic.server_error'), 'alert');
-    }
+    handleSubmit();
   };
 
   if (!isOpen) return null;

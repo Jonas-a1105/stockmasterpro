@@ -28,7 +28,6 @@ import { SupplierFormModal } from './features/suppliers/components/modals/Suppli
 import { OrderFormModal } from './features/sales/components/modals/OrderFormModal/OrderFormModal.jsx';
 import { ConfirmModal } from './features/reports/components/modals/ConfirmModal/ConfirmModal.jsx';
 import { UpdateModal } from './features/reports/components/modals/UpdateModal/UpdateModal.jsx';
-import { MobileCartOverlay } from './components/shared/MobileCartOverlay/index.jsx';
 import { SettingsDashboard } from './features/settings/components/SettingsDashboard/SettingsDashboard.jsx';
 import { MainDashboard } from './features/dashboard/components/MainDashboard/MainDashboard.jsx';
 import { Login } from './features/auth/components/Login/Login.jsx';
@@ -172,9 +171,9 @@ function Layout({ children }) {
 
       <MobileNavbar />
       <SidebarToolbar />
-      <MobileCartOverlay />
 
       <ConfirmModal />
+
       <UpdateModal />
     </div>
   );

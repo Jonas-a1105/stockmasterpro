@@ -43,16 +43,17 @@ export const useOrderForm = (supplier) => {
     name: "items"
   });
 
+  const taxRate = useStore(state => state.systemSettings.taxRate) || 16.0;
   const totals = useMemo(() => {
     const subtotal = watchedItems?.reduce((acc, item) => {
       const q = parseFloat(item.cantidad) || 0;
       const c = parseFloat(item.costo) || 0;
       return acc + (q * c);
     }, 0) || 0;
-    const iva = subtotal * 0.16;
+    const iva = subtotal * (taxRate / 100);
     const total = subtotal + iva;
     return { subtotal, iva, total };
-  }, [watchedItems]);
+  }, [watchedItems, taxRate]);
 
   // Sincronizar el campo 'total' del formulario con el cálculo reactivo
   useEffect(() => {
@@ -96,6 +97,7 @@ export const useOrderForm = (supplier) => {
   const onSubmit = async (data) => {
     try {
       await processPurchase(data);
+      notify.success('modals.generic.success', 'modals.order_form.notif_success');
       closeModal('orderForm');
       reset();
     } catch (error) {
