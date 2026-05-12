@@ -1,4 +1,9 @@
-import { Injectable, OnModuleInit, OnModuleDestroy, Logger } from '@nestjs/common';
+import {
+  Injectable,
+  OnModuleInit,
+  OnModuleDestroy,
+  Logger,
+} from '@nestjs/common';
 import { PrismaClient } from '@prisma/client';
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import * as os from 'os';
@@ -6,12 +11,15 @@ import * as path from 'path';
 import * as fs from 'fs';
 
 @Injectable()
-export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
+export class PrismaService
+  extends PrismaClient
+  implements OnModuleInit, OnModuleDestroy
+{
   private readonly logger = new Logger(PrismaService.name);
 
   constructor() {
     const dbPath = PrismaService.getPersistentDbPath();
-    
+
     // In Prisma 7, we use the adapter explicitly for SQLite with dynamic paths
     const adapter = new PrismaBetterSqlite3({
       url: dbPath,
@@ -56,7 +64,12 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
         appName,
       );
     } else if (platform === 'darwin') {
-      dbDir = path.join(os.homedir(), 'Library', 'Application Support', appName);
+      dbDir = path.join(
+        os.homedir(),
+        'Library',
+        'Application Support',
+        appName,
+      );
     } else {
       // Linux / Unix
       dbDir = path.join(os.homedir(), '.local', 'share', appName);
@@ -70,4 +83,3 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
     return path.join(dbDir, 'stockmaster.db');
   }
 }
-

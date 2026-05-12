@@ -32,13 +32,13 @@ async function bootstrap() {
       contentSecurityPolicy: false,
     }),
   );
-  
+
   app.enableCors({
     origin: '*', // For development, but could be restricted further
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });
-  
+
   app.use(compression());
 
   // Configuración de Swagger

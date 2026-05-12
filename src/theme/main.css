@@ -6,7 +6,7 @@
 
 /* Island floating effect */
 .main-island {
-    background: #f4f7fa !important;
+    background: #f5f5f5 !important;
     box-shadow: var(--island-shadow) !important;
     border-radius: 48px !important;
     padding: 0 !important;
@@ -207,7 +207,7 @@ h1,
     :root,
     [data-theme="light"] {
         --db-card-radius: var(--radius-system-card);
-        --db-card-blur: 24px;
+        --db-card-blur: 0px;
         --db-card-padding: 24px;
 
         /* Typography Tokens */
@@ -221,8 +221,8 @@ h1,
         --db-text-label: #000000;
 
         /* Modal specific */
-        --modal-backdrop: rgba(26, 24, 23, 0.4);
-        --modal-backdrop-blur: 8px;
+        --modal-backdrop: rgba(0, 0, 0, 0.089);
+        --modal-backdrop-blur: 0px;
         --db-card-bg: #f2f2f2;
         --modal-content-bg: #f2f2f2;
         --modal-content-bg-start: #f2f2f2;
@@ -284,7 +284,7 @@ h1,
 
     [data-theme="dark"] {
         --db-card-radius: 16px;
-        --db-card-blur: 16px;
+        --db-card-blur: 0px;
         --db-card-padding: 24px;
 
         /* Typography */
@@ -297,10 +297,10 @@ h1,
         --db-card-border: none;
 
         /* Modal specific */
-        --modal-backdrop: rgba(15, 12, 12, 0.7);
-        --modal-backdrop-blur: 8px;
-        --modal-content-bg: linear-gradient(145deg, rgba(26, 26, 26, 0.8) 0%, rgba(45, 45, 45, 0.8) 100%);
-        --modal-content-bg-start: rgba(26, 26, 26, 0.8);
+        --modal-backdrop: rgba(0, 0, 0, 0.75);
+        --modal-backdrop-blur: 0px;
+        --modal-content-bg: #1a1a1a;
+        --modal-content-bg-start: #1a1a1a;
         --modal-content-border: transparent;
         --modal-header-border: #ffffff;
         --modal-footer-bg: #000000;

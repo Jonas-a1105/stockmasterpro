@@ -39,4 +39,9 @@ export class CreateClientDto {
   @IsString()
   @IsOptional()
   estado?: string;
+
+  @IsNumber()
+  @IsOptional()
+  @Min(0)
+  limiteCredito?: number;
 }

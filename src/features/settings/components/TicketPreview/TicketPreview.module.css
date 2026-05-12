@@ -1,0 +1,229 @@
+.container {
+  background: var(--db-bg-card);
+  border: 1px solid var(--db-border-color);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.titleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon {
+  color: var(--db-color-primary);
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--db-text-primary);
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--db-text-secondary);
+  margin: 0;
+}
+
+.previewScroll {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.ticket {
+  background: white;
+  width: 280px; /* Simulated 80mm */
+  padding: 1.25rem;
+  font-family: 'Courier New', Courier, monospace;
+  color: #000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.ticketHeader {
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.logoContainer {
+  margin-bottom: 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.logo {
+  max-width: 60px;
+  max-height: 60px;
+  object-fit: contain;
+  filter: grayscale(100%);
+}
+
+.companyName {
+  font-size: 0.9rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0 0 0.25rem 0;
+}
+
+.companyInfo {
+  font-size: 0.65rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.companyInfo p {
+  margin: 0;
+}
+
+.ticketMeta {
+  font-size: 0.7rem;
+  margin-top: 0.5rem;
+}
+
+.ticketMeta p {
+  margin: 0;
+}
+
+.divider {
+  border-top: 1px dashed #000;
+  margin: 0.75rem 0;
+}
+
+.section {
+  font-size: 0.7rem;
+}
+
+.sectionTitle {
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.6rem;
+  margin-bottom: 0.15rem;
+}
+
+.clientName {
+  font-weight: bold;
+  margin: 0;
+}
+
+.clientInfo {
+  margin: 0;
+}
+
+.itemsList {
+  font-size: 0.7rem;
+}
+
+.itemRow {
+  display: grid;
+  grid-template-columns: 1fr 30px 60px;
+  padding: 0.25rem 0;
+}
+
+.itemName {
+  font-weight: bold;
+  margin: 0;
+}
+
+.itemUnitPrice {
+  font-size: 0.6rem;
+  color: #444;
+  margin: 0;
+}
+
+.qty {
+  text-align: center;
+}
+
+.price {
+  text-align: right;
+  font-weight: bold;
+}
+
+.totalsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+}
+
+.grandTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: bold;
+  margin-top: 0.25rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid #000;
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.65rem;
+  margin-top: 1rem;
+}
+
+.thanks {
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 0.25rem !important;
+}
+
+.website {
+  margin: 0 !important;
+  font-style: italic;
+}
+
+.usdTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-style: italic;
+  margin-top: 0.15rem;
+  color: #444;
+}
+
+.logo {
+  max-width: 120px;
+  max-height: 40px;
+  object-fit: contain;
+  filter: grayscale(100%);
+}
+
+.infoBox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--db-color-primary-transparent);
+  border: 1px solid var(--db-color-primary);
+  border-radius: 1rem;
+  color: var(--db-color-primary);
+}
+
+.infoBox p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+}

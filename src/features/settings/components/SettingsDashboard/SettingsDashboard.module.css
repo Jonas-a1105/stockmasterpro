@@ -50,12 +50,13 @@
 
 /* --- PREMIUM HEADER --- */
 .header {
- display: flex;
- flex-wrap: wrap;
- align-items: center;
- justify-content: space-between;
- gap: 16px;
- margin-bottom: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 0 var(--app-px-mobile, 16px);
 }
 
 .headerLeft {
@@ -470,7 +471,196 @@
  font-weight: 600;
  color: var(--db-text-primary);
  outline: none;
- transition: all 0.2s;
+  transition: all 0.2s ease;
+}
+
+/* System Tab Specifics */
+.updateStatus {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.updateInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.versionTag {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.tagStable {
+  font-size: 0.7rem;
+  padding: 0.15rem 0.5rem;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.availableBox {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.availableInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #10b981;
+  font-weight: 500;
+}
+
+.progressBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.progressBar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #4f46e5, #0ea5e9);
+  transition: width 0.3s ease;
+}
+
+.actionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.actionBtn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btnPrimary {
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.techInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+}
+
+.infoLabel {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.infoValue {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.statusError {
+  color: #ef4444;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabsNav {
+    width: calc(100% - (var(--app-px-mobile, 16px) * 2));
+    margin-left: var(--app-px-mobile, 16px);
+    margin-right: var(--app-px-mobile, 16px);
+    overflow-x: auto;
+    padding: 8px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    justify-content: flex-start;
+    border-radius: 14px;
+  }
+  
+  .tabsNav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tabBtn {
+    white-space: nowrap;
+    padding: 0.8rem 1.2rem;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .headerActions {
+    width: 100%;
+  }
+
+  .saveBtn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .matteInput:focus {
@@ -604,5 +794,201 @@
 }
 
 .mtAuto {
- margin-top: auto;
+  margin-top: auto;
+}
+
+/* --- TABS NAVIGATION --- */
+.tabsNav {
+  display: flex;
+  background: rgba(0, 0, 0, 0.03);
+  padding: 6px;
+  border-radius: 18px;
+  gap: 8px;
+  margin-bottom: 24px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.tabBtn {
+  border: none;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.19, 1, 0.22, 1);
+  color: var(--db-text-secondary);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tabBtn:hover:not(.tabBtnActive) {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--db-text-primary);
+}
+
+.tabBtnActive {
+  background: #ffffff !important;
+  color: var(--db-text-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* --- TAB CONTENT ANIMATION --- */
+.tabContent {
+  animation: tabFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ticketSection {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .ticketSection {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+.ticketControls {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionHeader {
+  margin-bottom: 8px;
+}
+
+.sectionHeader h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--db-text-primary);
+  margin: 0;
+}
+
+.sectionHeader p {
+  font-size: 14px;
+  color: var(--db-text-secondary);
+  margin: 4px 0 0 0;
+}
+
+.controlsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .controlsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.numberInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.numberInputWrapper input {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  box-shadow: var(--premium-shadow);
+  border-radius: 12px;
+  padding: 12px 16px;
+  padding-right: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+}
+
+.inputAdornment {
+  position: absolute;
+  right: 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--db-text-muted);
+}
+
+.toggleGrid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+@media (min-width: 640px) {
+  .toggleGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.toggleItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.toggleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toggleLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--db-text-primary);
+}
+
+.toggleDescription {
+  font-size: 12px;
+  color: var(--db-text-secondary);
+}
+
+.ticketPreviewContainer {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Custom inputs for settings */
+.controlsGrid input[type="text"] {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  box-shadow: var(--premium-shadow);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.controlsGrid input[type="text"]:focus {
+  box-shadow: 0 0 0 2px var(--db-color-success);
 }

@@ -1,0 +1,179 @@
+/* Modal content specific styles */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.searchSection {
+  display: flex;
+  gap: 1rem;
+}
+
+.searchBar {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  color: var(--db-text-muted);
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border, var(--db-border-color));
+  border-radius: 12px;
+  color: var(--input-color, var(--db-text-primary));
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  background: var(--input-focus-bg, var(--input-bg));
+  box-shadow: 0 0 0 4px var(--db-bg-accent-soft);
+}
+
+.tableContainer {
+  border: 1px solid var(--db-border-color);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.th {
+  background: var(--db-bg-muted);
+  padding: 1rem;
+  text-align: left;
+  color: var(--db-text-secondary);
+  font-weight: 500;
+  border-bottom: 1px solid var(--db-border-color);
+}
+
+.td {
+  padding: 1rem;
+  color: var(--db-text-primary);
+  border-bottom: 1px solid var(--db-border-color);
+}
+
+.productName {
+  font-weight: 500;
+  color: var(--db-text-primary);
+}
+
+.sku {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--db-text-muted);
+}
+
+.stockInput {
+  width: 80px;
+  padding: 0.5rem;
+  background: var(--db-bg-muted);
+  border: 1px solid var(--db-border-color);
+  border-radius: 8px;
+  color: var(--db-text-primary);
+  text-align: center;
+}
+
+.stockInput:focus {
+  outline: none;
+  border-color: var(--color-brand);
+}
+
+.diffPositive {
+  color: var(--db-color-success);
+  font-weight: 600;
+}
+
+.diffNegative {
+  color: var(--db-color-danger);
+  font-weight: 600;
+}
+
+.diffNeutral {
+  color: var(--db-text-muted);
+}
+
+/* Buttons */
+.btnCancel {
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  background: var(--db-bg-muted);
+  border: 1px solid var(--db-border-color);
+  color: var(--db-text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnCancel:hover {
+  background: var(--db-bg-muted);
+  color: var(--db-text-primary);
+}
+
+.btnApply {
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  background: var(--color-brand);
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btnApply:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--db-color-success-glow, rgba(0,0,0,0.1));
+}
+
+.btnSuccess {
+  padding: 0.75rem 1.5rem;
+  border-radius: 99px;
+  background: var(--db-color-success);
+  border: none;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btnSuccess:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--db-color-success-glow);
+}
+
+.btnApply:disabled, .btnSuccess:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Class to remove blur and ensure screen centering if Modal component class allows it */
+.modalStandard {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}

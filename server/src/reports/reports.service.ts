@@ -1,4 +1,8 @@
-import { Injectable, Logger, InternalServerErrorException } from '@nestjs/common';
+import {
+  Injectable,
+  Logger,
+  InternalServerErrorException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { MovementsService } from '../movements/movements.service';
 
@@ -15,7 +19,15 @@ export class ReportsService {
     try {
       const today = new Date().toISOString().split('T')[0];
 
-      const [totalSales, todaySales, creditSales, methods, productCount] = await Promise.all([
+      const [
+        totalSales,
+        todaySales,
+        creditSales,
+        methods,
+        productCount,
+        allExpenses,
+        todayExp,
+      ] = await Promise.all([
         this.prisma.sales.aggregate({
           _count: true,
           _sum: { total: true },
@@ -35,6 +47,13 @@ export class ReportsService {
           _count: true,
         }),
         this.prisma.products.count(),
+        this.prisma.expense.aggregate({
+          _sum: { amount: true },
+        }),
+        this.prisma.expense.aggregate({
+          where: { date: { gte: new Date(today) } },
+          _sum: { amount: true },
+        }),
       ]);
 
       // Count low stock using raw SQL as Prisma doesn't support column-to-column comparison in SQLite easily
@@ -92,10 +111,17 @@ export class ReportsService {
         lowStockProducts,
         methodMap: formatMethods,
         topProducts,
+        totalExpenses: Number(allExpenses._sum.amount || 0),
+        todayExpenses: Number(todayExp._sum.amount || 0),
       };
     } catch (error) {
-      this.logger.error(`Error in getGlobalStats: ${error.message}`, error.stack);
-      throw new InternalServerErrorException('Error al calcular estadísticas globales');
+      this.logger.error(
+        `Error in getGlobalStats: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(
+        'Error al calcular estadísticas globales',
+      );
     }
   }
 
@@ -103,10 +129,18 @@ export class ReportsService {
     try {
       const today = new Date();
       const currentMonthStr = today.toISOString().slice(0, 7);
-      const lastMonthStr = new Date(today.getFullYear(), today.getMonth() - 1, 1)
+      const lastMonthStr = new Date(
+        today.getFullYear(),
+        today.getMonth() - 1,
+        1,
+      )
         .toISOString()
         .slice(0, 7);
-      const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 5, 1)
+      const sixMonthsAgo = new Date(
+        today.getFullYear(),
+        today.getMonth() - 5,
+        1,
+      )
         .toISOString()
         .slice(0, 7);
 
@@ -117,6 +151,7 @@ export class ReportsService {
         lastMonthSales,
         purchaseStats,
         inventoryStats,
+        expenseStats,
       ] = await Promise.all([
         this.prisma.sales.aggregate({ _count: true, _sum: { total: true } }),
         this.prisma.sales.aggregate({
@@ -129,6 +164,7 @@ export class ReportsService {
         }),
         this.prisma.purchases.aggregate({ _sum: { total: true } }),
         this.prisma.products.findMany({ select: { stock: true, costo: true } }),
+        this.prisma.expense.aggregate({ _sum: { amount: true } }),
       ]);
 
       const totalRevenue = salesStats._sum.total || 0;
@@ -139,6 +175,7 @@ export class ReportsService {
       );
       const lastMonthRevenue = lastMonthSales._sum.total || 0;
       const currentMonthRevenue = currentMonthSales._sum.total || 0;
+      const totalExpensesValue = Number(expenseStats._sum.amount || 0);
 
       // 2. Tendencias de los últimos 6 meses
       const rawTrends: any[] = await this.prisma.$queryRaw`
@@ -148,7 +185,8 @@ export class ReportsService {
         SELECT 
           m as mes_raw,
           (SELECT ROUND(COALESCE(SUM(total), 0), 2) FROM sales WHERE fecha LIKE m || '%') as sales,
-          (SELECT ROUND(COALESCE(SUM(total), 0), 2) FROM purchases WHERE fecha LIKE m || '%') as purchases
+          (SELECT ROUND(COALESCE(SUM(total), 0), 2) FROM purchases WHERE fecha LIKE m || '%') as purchases,
+          (SELECT ROUND(COALESCE(SUM(amount), 0), 2) FROM Expense WHERE date LIKE m || '%') as expenses
         FROM months
       `;
 
@@ -159,7 +197,8 @@ export class ReportsService {
           mes_key: `month_${monthDate.getMonth()}`,
           sales: Number(t.sales),
           purchases: Number(t.purchases),
-          profit: Number(t.sales) - Number(t.purchases),
+          expenses: Number(t.expenses),
+          profit: Number(t.sales) - Number(t.purchases) - Number(t.expenses),
         };
       });
 
@@ -207,7 +246,9 @@ export class ReportsService {
         ]);
 
       // Optimize Top Clients (Bulk fetch)
-      const clientIds = topClients.map((c) => c.clientId).filter(Boolean) as number[];
+      const clientIds = topClients
+        .map((c) => c.clientId)
+        .filter(Boolean) as number[];
       const clients = await this.prisma.clients.findMany({
         where: { id: { in: clientIds } },
         select: { id: true, nombre: true },
@@ -266,12 +307,14 @@ export class ReportsService {
         overview: {
           totalSales: totalRevenue,
           totalPurchases: purchasesTotal,
-          netProfit: totalRevenue - purchasesTotal,
+          totalExpenses: totalExpensesValue,
+          netProfit: totalRevenue - purchasesTotal - totalExpensesValue,
           inventoryValue,
           revenueGrowth:
             lastMonthRevenue > 0
               ? (
-                  ((currentMonthRevenue - lastMonthRevenue) / lastMonthRevenue) *
+                  ((currentMonthRevenue - lastMonthRevenue) /
+                    lastMonthRevenue) *
                   100
                 ).toFixed(1)
               : '0.0',
@@ -281,9 +324,10 @@ export class ReportsService {
               : '0.00',
           profitMargin:
             totalRevenue > 0
-              ? (((totalRevenue - purchasesTotal) / totalRevenue) * 100).toFixed(
-                  1,
-                )
+              ? (
+                  ((totalRevenue - purchasesTotal) / totalRevenue) *
+                  100
+                ).toFixed(1)
               : '0.0',
         },
         categoryDistribution,
@@ -307,8 +351,13 @@ export class ReportsService {
         trends,
       };
     } catch (error) {
-      this.logger.error(`Error in getFullDashboardReport: ${error.message}`, error.stack);
-      throw new InternalServerErrorException('Error al generar reporte detallado');
+      this.logger.error(
+        `Error in getFullDashboardReport: ${error.message}`,
+        error.stack,
+      );
+      throw new InternalServerErrorException(
+        'Error al generar reporte detallado',
+      );
     }
   }
 

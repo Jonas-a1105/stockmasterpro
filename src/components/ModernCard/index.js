@@ -1,1 +1,0 @@
-export { ModernCard } from './ModernCard.jsx';

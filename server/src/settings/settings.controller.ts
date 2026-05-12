@@ -2,12 +2,14 @@ import { Controller, Get, Post, Put, Body } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { SettingsService } from './settings.service';
 import { UpdateSettingsDto } from './dto/update-settings.dto';
+import { Public } from '../auth/decorators/public.decorator';
 
 @ApiTags('Configuración')
 @Controller('settings')
 export class SettingsController {
   constructor(private readonly settingsService: SettingsService) {}
 
+  @Public()
   @Get()
   @ApiOperation({ summary: 'Obtener la configuración global del sistema' })
   async getSettings() {
@@ -33,6 +35,7 @@ export class SettingsController {
     return { success: !!rate, rate };
   }
 
+  @Public()
   @Get('warmup')
   @ApiOperation({ summary: 'Pre-calentar el sistema (Prisma/DB)' })
   async warmup() {

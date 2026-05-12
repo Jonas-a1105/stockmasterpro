@@ -8,13 +8,17 @@ export class MovementsController {
   constructor(private readonly movementsService: MovementsService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Obtener historial completo de movimientos de inventario' })
+  @ApiOperation({
+    summary: 'Obtener historial completo de movimientos de inventario',
+  })
   async findAll() {
     return this.movementsService.findAll();
   }
 
   @Get('product/:id')
-  @ApiOperation({ summary: 'Obtener el Kardex (historial) de un producto específico' })
+  @ApiOperation({
+    summary: 'Obtener el Kardex (historial) de un producto específico',
+  })
   async findByProduct(@Param('id', ParseIntPipe) id: number) {
     return this.movementsService.findByProduct(id);
   }

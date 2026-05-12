@@ -17,14 +17,33 @@ export class ClientsService {
     const where: any = {};
     if (search) {
       where.OR = [
-        { nombre: { contains: search } },
-        { rif: { contains: search } },
+        { nombre: { contains: search, mode: 'insensitive' } },
+        { rif: { contains: search, mode: 'insensitive' } },
       ];
     }
 
-    return this.prisma.clients.findMany({
+    const clients = await this.prisma.clients.findMany({
       where,
+      include: {
+        client_transactions: {
+          where: { tipo: 'VENTA_CREDITO' },
+          orderBy: { id: 'desc' },
+          take: 1,
+        },
+      },
       orderBy: { id: 'desc' },
+    });
+
+    return clients.map((client) => {
+      const lastTx = client.client_transactions[0];
+      const isOverdue =
+        lastTx?.fechaVencimiento &&
+        new Date(lastTx.fechaVencimiento) < new Date();
+      return {
+        ...client,
+        isOverdue: !!isOverdue,
+        lastDueDate: lastTx?.fechaVencimiento,
+      };
     });
   }
 
@@ -88,7 +107,13 @@ export class ClientsService {
   async remove(id: number, tx?: any) {
     const prisma = tx || this.prisma;
     await prisma.clients.delete({ where: { id } });
-    await this.common.logAudit(null, 'ELIMINACIÓN_CLIENTE', 'CLIENTES', { id }, tx);
+    await this.common.logAudit(
+      null,
+      'ELIMINACIÓN_CLIENTE',
+      'CLIENTES',
+      { id },
+      tx,
+    );
     return { success: true };
   }
 
@@ -103,12 +128,28 @@ export class ClientsService {
     });
   }
 
-  async createPayment(clientId: number, dto: CreatePaymentDto, tx?: any) {
+  async createPayment(
+    clientId: number,
+    dto: CreatePaymentDto,
+    userId?: number,
+    tx?: any,
+  ) {
     const executeAction = async (prismaTx: any) => {
       const client = await prismaTx.clients.findUnique({
         where: { id: clientId },
       });
       if (!client) throw new NotFoundException('Cliente no encontrado');
+
+      // Buscar sesión de caja activa para este usuario
+      let activeCashSession = null;
+      if (userId) {
+        activeCashSession = await prismaTx.cashSession.findFirst({
+          where: {
+            userId,
+            status: 'OPEN',
+          },
+        });
+      }
 
       const monto = new Decimal(dto.monto);
       const currentBalance = new Decimal(client.saldo || 0);
@@ -125,8 +166,20 @@ export class ClientsService {
             `Pago: ${dto.metodoPago || 'N/A'} - Ref: ${dto.referencia || 'N/A'}`,
           fecha: dto.fecha || new Date().toISOString(),
           saldoResultante: newBalance.toNumber(),
+          cashSessionId: activeCashSession?.id,
         },
       });
+
+      if (dto.metodoPago === 'EFECTIVO' && activeCashSession) {
+        await prismaTx.cash_movements.create({
+          data: {
+            cashSessionId: activeCashSession.id,
+            type: 'IN',
+            amount: monto.toNumber(),
+            description: `Abono de Cliente #${clientId} en Efectivo`,
+          },
+        });
+      }
 
       // Update client balance
       await prismaTx.clients.update({
@@ -157,4 +210,21 @@ export class ClientsService {
     }
   }
 
+  async getDebtorsReport() {
+    return this.prisma.clients.findMany({
+      where: {
+        saldo: { gt: 0 },
+      },
+      include: {
+        client_transactions: {
+          where: {
+            tipo: 'VENTA_CREDITO',
+          },
+          orderBy: { id: 'desc' },
+          take: 1,
+        },
+      },
+      orderBy: { saldo: 'desc' },
+    });
+  }
 }

@@ -1,0 +1,279 @@
+/* === Tabs === */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--db-border-color);
+  padding: 0 1rem;
+  background: var(--db-bg-primary);
+}
+
+.tab {
+  padding: 1rem 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--db-text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--db-text-primary);
+  background: var(--db-bg-muted);
+}
+
+.tabActive {
+  color: var(--color-brand);
+  border-bottom-color: var(--color-brand);
+}
+
+/* === Search bar === */
+.searchBar {
+  padding: 1rem;
+  background: var(--db-bg-secondary);
+  border-bottom: 1px solid var(--db-border-color);
+}
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.85rem;
+  color: var(--db-text-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.5rem;
+  background: var(--input-bg);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--slate-800);
+  font-size: 0.85rem;
+  font-weight: 500;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.searchInput::placeholder {
+  color: var(--db-text-muted);
+}
+
+.searchInput:focus {
+  border-color: var(--color-brand);
+  background: var(--input-focus-bg);
+}
+
+/* === Content area === */
+.content {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.listArea {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 50vh;
+}
+
+/* === Sales list === */
+.saleRow {
+  display: grid;
+  grid-template-columns: 60px 1fr 100px 100px 60px;
+  align-items: center;
+  padding: 0.85rem 1.25rem;
+  border-bottom: 1px solid var(--db-border-color);
+  transition: all 0.2s;
+  cursor: default;
+}
+
+.saleRow:hover {
+  background: var(--db-bg-muted);
+}
+
+.saleId {
+  font-weight: 700;
+  color: var(--color-brand);
+  font-size: 0.75rem;
+  font-family: var(--font-mono, monospace);
+}
+
+.saleClient {
+  color: var(--db-text-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.15rem;
+}
+
+.saleDate {
+  color: var(--db-text-muted);
+  font-size: 0.75rem;
+}
+
+.saleTotal {
+  font-weight: 700;
+  color: var(--db-text-primary);
+  text-align: right;
+  font-size: 0.95rem;
+}
+
+.saleMethod {
+  font-size: 0.65rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2rem;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  width: fit-content;
+  justify-self: center;
+}
+
+.methodCash { background: rgba(34, 197, 94, 0.1); color: #22c55e; border: 1px solid rgba(34, 197, 94, 0.2); }
+.methodCard { background: rgba(14, 165, 164, 0.1); color: var(--color-brand); border: 1px solid rgba(14, 165, 164, 0.2); }
+.methodTransfer { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+.methodCredit { background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2); }
+.methodDefault { background: var(--db-bg-muted); color: var(--db-text-muted); border: 1px solid var(--db-border-color); }
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  color: var(--db-text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actionBtn:hover {
+  color: var(--color-brand);
+  background: var(--db-bg-primary);
+  transform: scale(1.1);
+}
+
+/* === Cash history === */
+.sessionRow {
+  display: grid;
+  grid-template-columns: 60px 1fr 120px 80px 60px;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--db-border-color);
+  transition: all 0.2s;
+}
+
+.sessionRow:hover {
+  background: var(--db-bg-muted);
+}
+
+.sessionId {
+  font-weight: 700;
+  color: var(--color-brand);
+  font-size: 0.75rem;
+  font-family: var(--font-mono, monospace);
+}
+
+.sessionInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sessionDate {
+  font-weight: 600;
+  color: var(--db-text-primary);
+  font-size: 0.9rem;
+}
+
+.sessionTime {
+  font-size: 0.75rem;
+  color: var(--db-text-muted);
+}
+
+.sessionTotal {
+  font-weight: 700;
+  text-align: right;
+  color: var(--db-text-primary);
+  font-size: 0.95rem;
+}
+
+.sessionSales {
+  text-align: center;
+  color: var(--db-text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.diffPositive { color: #22c55e; }
+.diffNegative { color: #ef4444; }
+.diffZero { color: var(--db-text-muted); }
+
+/* === Empty state === */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 2rem;
+  color: var(--db-text-muted);
+  text-align: center;
+}
+
+.emptyIcon {
+  opacity: 0.2;
+  color: var(--db-color-primary, var(--color-brand));
+}
+
+/* === Loading === */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  color: var(--db-text-muted);
+  gap: 1rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  animation: spin 1s linear infinite;
+  color: var(--db-color-primary, var(--color-brand));
+}
+
+/* === Responsive === */
+@media (max-width: 640px) {
+  .saleRow {
+    grid-template-columns: 50px 1fr 100px 40px;
+    padding: 0.85rem 1rem;
+  }
+  .saleMethod { display: none; }
+  
+  .sessionRow {
+    grid-template-columns: 50px 1fr 100px 40px;
+    padding: 1rem;
+  }
+  .sessionSales { display: none; }
+  
+  .listArea {
+    max-height: 60vh;
+  }
+}
+

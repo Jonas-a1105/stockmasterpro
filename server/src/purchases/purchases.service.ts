@@ -23,8 +23,19 @@ export class PurchasesService {
     });
   }
 
-  async create(dto: CreatePurchaseDto) {
+  async create(dto: CreatePurchaseDto, userId?: number) {
     const fecha = new Date().toISOString().split('T')[0];
+
+    // Buscar sesión de caja activa para este usuario
+    let activeCashSession = null;
+    if (userId) {
+      activeCashSession = await this.prisma.cashSession.findFirst({
+        where: {
+          userId,
+          status: 'OPEN',
+        },
+      });
+    }
 
     return this.prisma.$transaction(async (tx) => {
       // 1. Crear la compra
@@ -37,6 +48,7 @@ export class PurchasesService {
           referencia: dto.referencia || '',
           notas: dto.notas || '',
           status: 'COMPLETADO',
+          cashSessionId: activeCashSession?.id,
         },
       });
 
@@ -84,13 +96,38 @@ export class PurchasesService {
         );
       }
 
+      const supplier = await tx.suppliers.findUnique({
+        where: { id: dto.supplierId },
+      });
+      if (!supplier) throw new NotFoundException('Proveedor no encontrado');
+
+      const currentSaldo = supplier.saldo || 0;
+      let creditAmount = 0;
+
+      if (dto.metodoPago === 'CRÉDITO') {
+        creditAmount = dto.total;
+      }
+
+      const newSaldo = new Decimal(currentSaldo).plus(creditAmount).toNumber();
+
+      let fechaVencimiento = null;
+      if (creditAmount > 0) {
+        const diasCredito = supplier.diasCredito || 0;
+        const dueDate = new Date();
+        dueDate.setDate(dueDate.getDate() + diasCredito);
+        fechaVencimiento = dueDate.toISOString().split('T')[0];
+      }
+
       await tx.supplier_transactions.create({
         data: {
           supplierId: dto.supplierId,
           fecha,
-          descripcion: `Orden de Compra #${purchase.id}`,
+          descripcion: `Compra #${purchase.id} ${creditAmount > 0 ? '(A CRÉDITO)' : ''}`,
           monto: dto.total,
           tipo: 'COMPRA',
+          saldoResultante: newSaldo,
+          fechaVencimiento,
+          cashSessionId: activeCashSession?.id,
         },
       });
 
@@ -99,8 +136,21 @@ export class PurchasesService {
         data: {
           totalSuministrado: { increment: dto.total },
           ultimaCompra: fecha,
+          saldo: newSaldo,
         },
       });
+
+      // Si es en efectivo y hay caja abierta, registrar la salida
+      if (dto.metodoPago === 'EFECTIVO' && activeCashSession) {
+        await tx.cash_movements.create({
+          data: {
+            cashSessionId: activeCashSession.id,
+            type: 'OUT',
+            amount: dto.total,
+            description: `Compra en Efectivo #${purchase.id} a ${dto.supplierId ? 'Proveedor' : 'Sin Proveedor'}`,
+          },
+        });
+      }
 
       await this.common.logAudit(
         null,

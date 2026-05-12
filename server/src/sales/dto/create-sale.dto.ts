@@ -23,6 +23,28 @@ export class CreateSaleItemDto {
   precio: number;
 }
 
+export class CreatePaymentDto {
+  @IsString()
+  @IsNotEmpty()
+  metodoPago: string;
+
+  @IsNumber()
+  @Min(0)
+  monto: number;
+
+  @IsString()
+  @IsOptional()
+  referencia?: string;
+
+  @IsNumber()
+  @IsOptional()
+  montoVES?: number;
+
+  @IsNumber()
+  @IsOptional()
+  tasa?: number;
+}
+
 export class CreateSaleDto {
   @IsNumber()
   @IsOptional()
@@ -40,6 +62,12 @@ export class CreateSaleDto {
   @IsString()
   @IsNotEmpty()
   metodoPago: string;
+
+  @IsArray()
+  @IsOptional()
+  @ValidateNested({ each: true })
+  @Type(() => CreatePaymentDto)
+  payments?: CreatePaymentDto[];
 
   @IsString()
   @IsOptional()

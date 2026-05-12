@@ -22,9 +22,47 @@ export class SuppliersService {
       ];
     }
 
-    return this.prisma.suppliers.findMany({
+    const suppliers = await this.prisma.suppliers.findMany({
       where,
       orderBy: { id: 'desc' },
+      include: {
+        supplier_transactions: {
+          where: { tipo: 'COMPRA', fechaVencimiento: { not: null } },
+          orderBy: { id: 'desc' },
+          take: 1,
+        },
+      },
+    });
+
+    const today = new Date();
+    return suppliers.map((s) => {
+      let isOverdue = false;
+      if ((s.saldo || 0) > 0 && s.supplier_transactions.length > 0) {
+        const lastTx = s.supplier_transactions[0];
+        if (
+          lastTx.fechaVencimiento &&
+          new Date(lastTx.fechaVencimiento) < today
+        ) {
+          isOverdue = true;
+        }
+      }
+      return { ...s, isOverdue };
+    });
+  }
+
+  async getDebtReport() {
+    return this.prisma.suppliers.findMany({
+      where: {
+        saldo: { gt: 0 },
+      },
+      orderBy: { saldo: 'desc' },
+      include: {
+        supplier_transactions: {
+          where: { tipo: 'COMPRA', fechaVencimiento: { not: null } },
+          orderBy: { id: 'desc' },
+          take: 1,
+        },
+      },
     });
   }
 
@@ -88,7 +126,13 @@ export class SuppliersService {
   async remove(id: number, tx?: any) {
     const prisma = tx || this.prisma;
     await prisma.suppliers.delete({ where: { id } });
-    await this.common.logAudit(null, 'ELIMINACIÓN_PROVEEDOR', 'PROVEEDORES', { id }, tx);
+    await this.common.logAudit(
+      null,
+      'ELIMINACIÓN_PROVEEDOR',
+      'PROVEEDORES',
+      { id },
+      tx,
+    );
     return { success: true };
   }
 
@@ -103,14 +147,32 @@ export class SuppliersService {
     });
   }
 
-  async createPayment(supplierId: number, dto: CreatePaymentDto, tx?: any) {
+  async createPayment(
+    supplierId: number,
+    dto: CreatePaymentDto,
+    userId?: number,
+    tx?: any,
+  ) {
     const executeAction = async (prismaTx: any) => {
       const supplier = await prismaTx.suppliers.findUnique({
         where: { id: supplierId },
       });
       if (!supplier) throw new NotFoundException('Proveedor no encontrado');
 
+      // Buscar sesión de caja activa para este usuario
+      let activeCashSession = null;
+      if (userId) {
+        activeCashSession = await prismaTx.cashSession.findFirst({
+          where: {
+            userId,
+            status: 'OPEN',
+          },
+        });
+      }
+
       const monto = new Decimal(dto.monto);
+      const currentSaldo = supplier.saldo || 0;
+      const newSaldo = new Decimal(currentSaldo).minus(monto).toNumber();
 
       // Create transaction record
       const transaction = await prismaTx.supplier_transactions.create({
@@ -121,9 +183,27 @@ export class SuppliersService {
           descripcion:
             dto.notas ||
             `Pago: ${dto.metodoPago || 'N/A'} - Ref: ${dto.referencia || 'N/A'}`,
-          fecha: dto.fecha || new Date().toISOString(),
-          saldoResultante: 0,
+          fecha: dto.fecha || new Date().toISOString().split('T')[0],
+          saldoResultante: newSaldo,
+          cashSessionId: activeCashSession?.id,
         },
+      });
+
+      if (dto.metodoPago === 'EFECTIVO' && activeCashSession) {
+        await prismaTx.cash_movements.create({
+          data: {
+            cashSessionId: activeCashSession.id,
+            type: 'OUT',
+            amount: monto.toNumber(),
+            description: `Pago a Proveedor #${supplierId} en Efectivo`,
+          },
+        });
+      }
+
+      // Update supplier balance
+      await prismaTx.suppliers.update({
+        where: { id: supplierId },
+        data: { saldo: newSaldo },
       });
 
       await this.common.logAudit(
@@ -135,6 +215,7 @@ export class SuppliersService {
           monto: dto.monto,
           metodoPago: dto.metodoPago,
           referencia: dto.referencia,
+          nuevoSaldo: newSaldo,
         },
         prismaTx,
       );
@@ -148,5 +229,4 @@ export class SuppliersService {
       return this.prisma.$transaction((prismaTx) => executeAction(prismaTx));
     }
   }
-
 }

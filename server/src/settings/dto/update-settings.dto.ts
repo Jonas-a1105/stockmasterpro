@@ -16,9 +16,9 @@ export class UpdateSettingsDto {
   @IsOptional()
   manualExchangeRate?: number;
 
-  @IsBoolean()
+  @IsNumber()
   @IsOptional()
-  notificationsEnabled?: boolean;
+  notificationsEnabled?: number;
 
   @IsString()
   @IsOptional()
@@ -31,4 +31,44 @@ export class UpdateSettingsDto {
   @IsNumber()
   @IsOptional()
   taxRate?: number;
+
+  @IsString()
+  @IsOptional()
+  businessName?: string;
+
+  @IsString()
+  @IsOptional()
+  businessId?: string;
+
+  @IsString()
+  @IsOptional()
+  businessAddress?: string;
+
+  @IsString()
+  @IsOptional()
+  businessPhone?: string;
+
+  @IsString()
+  @IsOptional()
+  businessEmail?: string;
+
+  @IsString()
+  @IsOptional()
+  businessLogo?: string;
+
+  @IsString()
+  @IsOptional()
+  ticketMessage?: string;
+
+  @IsString()
+  @IsOptional()
+  ticketFooter?: string;
+
+  @IsNumber()
+  @IsOptional()
+  showLogoOnTicket?: number;
+
+  @IsNumber()
+  @IsOptional()
+  showUSDOnTicket?: number;
 }

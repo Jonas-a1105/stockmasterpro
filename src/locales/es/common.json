@@ -155,11 +155,14 @@
     "save_changes": "Guardar Cambios",
     "payment_methods": {
       "cash": "Efectivo",
-      "debit": "Débito",
-      "credit": "Crédito",
-      "transfer": "Transferencia",
+      "efectivo": "Efectivo",
       "pago_movil": "Pago Móvil",
-      "zelle": "Zelle"
+      "otro": "Otro",
+      "credit": "Crédito",
+      "percentage_of_total": "{{percentage}}% del total",
+      "records_count": "{{count}} FACTS",
+      "transfer": "Transferencia",
+      "transferencia": "Transferencia"
     },
     "day": "Día",
     "delete": "Eliminar",
@@ -168,7 +171,6 @@
     "enabled": "Activado",
     "error_generic": "Ocurrió un error inesperado",
     "remove": "Quitar",
-
     "export": "Exportar",
     "export_excel": "Exportar Excel",
     "export_pdf": "Exportar PDF",
@@ -256,10 +258,8 @@
       "logs": "Logs"
     },
     "status": {
-      "active": "Activo",
-      "inactive": "Inactivo",
-      "pending": "Pendiente",
-      "registered": "Registrado"
+      "active": "Sistema Activo",
+      "inactive": "Sistema Inactivo"
     },
     "loading": "Cargando sistema...",
     "minutes_ago": "Hace {{count}} min",
@@ -285,13 +285,6 @@
     "order_statuses": {
       "PENDIENTE": "PENDIENTE",
       "RECIBIDO": "RECIBIDO"
-    },
-    "payment_methods": {
-      "cash": "Efectivo",
-      "credit": "Crédito",
-      "percentage_of_total": "{{percentage}}% del total",
-      "records_count": "{{count}} FACTS",
-      "transfer": "Transferencia"
     },
     "preparing": "Preparando...",
     "prepositions": {
@@ -342,14 +335,9 @@
       }
     },
     "save": "Guardar",
-    "save_changes": "Guardar Cambios",
     "saving": "Guardando...",
     "search": {
       "results_found": "Se encontraron {{count}} resultados"
-    },
-    "status": {
-      "active": "Sistema Activo",
-      "inactive": "Sistema Inactivo"
     },
     "summary": "Resumen",
     "today": "Hoy",
@@ -378,7 +366,18 @@
       "sun": "Dom"
     },
     "week": "Semana",
-    "year": "Año"
+    "year": "Año",
+    "errors": {
+      "error_title": "Error en la operación",
+      "validation_error": "Error de validación",
+      "connection_error": "Error de conexión con el servidor",
+      "unexpected_error": "Ha ocurrido un error inesperado"
+    },
+    "success": {
+      "success_title": "Operación Exitosa",
+      "saved_correctly": "Datos guardados correctamente",
+      "deleted_correctly": "Registro eliminado con éxito"
+    }
   },
   "dashboard": {
     "active": "Activo",
@@ -769,6 +768,7 @@
         "pago_movil": "Pago Móvil",
         "pos": "Punto de Venta",
         "transfer": "Transferencia",
+        "transferencia": "Transferencia",
         "zelle": "Zelle"
       },
       "metodo_label": "Método de Pago",
@@ -1041,8 +1041,12 @@
     "tabs": {
       "all": "Todo",
       "cash": "Efectivo",
+      "efectivo": "Efectivo",
+      "pago_movil": "Pago Móvil",
+      "otro": "Otro",
       "credit": "Crédito",
-      "transfer": "Transferencia"
+      "transfer": "Transferencia",
+      "transferencia": "Transferencia"
     },
     "title": "Gestión de Compras"
   },
@@ -1050,14 +1054,9 @@
     "badge_analytics": "Analítica y BI",
     "badge_strategic": "Modo Estratégico",
     "bi": {
+      "recent_activity": "Actividad Reciente",
       "avg_ticket": "Ticket Promedio",
-      "avg_ticket_val": "$42.5",
-      "goal": "Meta Mensual",
-      "goal_val": "82%",
-      "growth": "Crecimiento",
-      "growth_val": "+14.2%",
-      "margin": "Margen BI",
-      "margin_val": "24.8%"
+      "margin": "Margen Bruto"
     },
     "distribution": {
       "badge": "Métrica Clave",
@@ -1117,11 +1116,6 @@
       "transactions": "Transacciones",
       "transactions_val": "1,240"
     },
-    "bi": {
-      "recent_activity": "Actividad Reciente",
-      "avg_ticket": "Ticket Promedio",
-      "margin": "Margen Bruto"
-    },
     "subtitle": "Panel Estratégico - StockMaster Pro",
     "tabs": {
       "general": "General",
@@ -1160,6 +1154,7 @@
       "stop_scan": "Detener Escaneo",
       "cashier_open": "Apertura de Caja",
       "sale_history": "Historial de Ventas",
+      "config": "Configuración",
       "title": "Centro de Operaciones"
     },
     "ticket": {
@@ -1193,8 +1188,12 @@
       "payment_method": "Método de Pago",
       "payment_methods": {
         "cash": "Efectivo",
+        "efectivo": "Efectivo",
+        "pago_movil": "Pago Móvil",
+        "otro": "Otro",
         "card": "Tarjeta / Débito",
         "transfer": "Transferencia",
+        "transferencia": "Transferencia",
         "credit": "Crédito"
       },
       "empty_cart": "El carrito está vacío.\nSeleccione productos.",
@@ -1320,6 +1319,8 @@
     "purchases": "Compras",
     "reports": "Reportes",
     "sales": "Ventas",
+    "pos": "Punto de Venta",
+    "cash": "Control de Caja",
     "sections": {
       "general": "GENERAL",
       "contacts": "CONTACTOS",
@@ -1331,7 +1332,8 @@
     "overview": "Vista General",
     "cta_title": "¡Empecemos!",
     "cta_desc": "Gestionar tu inventario nunca fue tan sencillo",
-    "cta_action": "Nuevo Producto"
+    "cta_action": "Nuevo Producto",
+    "expenses": "Gastos"
   },
   "suppliers": {
     "actions": {
@@ -1433,18 +1435,47 @@
     "table": "Tabla",
     "cards": "Tarjetas"
   },
-  "days_short": ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"],
-  "common": {
-    "errors": {
-      "error_title": "Error en la operación",
-      "validation_error": "Error de validación",
-      "connection_error": "Error de conexión con el servidor",
-      "unexpected_error": "Ha ocurrido un error inesperado"
+  "days_short": [
+    "Dom",
+    "Lun",
+    "Mar",
+    "Mié",
+    "Jue",
+    "Vie",
+    "Sáb"
+  ],
+  "expenses": {
+    "title": "Gestión de Gastos",
+    "subtitle": "Control y seguimiento de egresos operativos",
+    "add_btn": "Nuevo Gasto",
+    "total_expenses": "Total Gastos",
+    "count": "Registros",
+    "empty": "No hay gastos registrados para este periodo",
+    "confirm_delete": "¿Está seguro de eliminar este registro de gasto?",
+    "search_placeholder": "Buscar por descripción o categoría...",
+    "method": "Método de Pago",
+    "cash_warning": "Los gastos en efectivo afectarán el saldo de caja actual.",
+    "categories": {
+      "rent": "Alquiler",
+      "electricity": "Luz",
+      "internet": "Internet",
+      "salaries": "Sueldos",
+      "cleaning": "Limpieza",
+      "maintenance": "Mantenimiento",
+      "packaging": "Bolsas/Empaque",
+      "transport": "Transporte",
+      "others": "Otros"
     },
-    "success": {
-      "success_title": "Operación Exitosa",
-      "saved_correctly": "Datos guardados correctamente",
-      "deleted_correctly": "Registro eliminado con éxito"
+    "table": {
+      "description": "Descripción",
+      "category": "Categoría",
+      "method": "Método",
+      "amount": "Monto",
+      "date": "Fecha"
+    },
+    "modal": {
+      "new_title": "Registrar Gasto",
+      "new_subtitle": "Complete los datos del egreso"
     }
   }
 }

@@ -78,7 +78,13 @@ export class SettingsService {
         await tx.$executeRaw`UPDATE products SET precioVES = precio * ${rateToApply}`;
       }
 
-      await this.common.logAudit(null, 'ACTUALIZACIÓN', 'CONFIGURACIÓN', dto, tx);
+      await this.common.logAudit(
+        null,
+        'ACTUALIZACIÓN',
+        'CONFIGURACIÓN',
+        dto,
+        tx,
+      );
       return updated;
     });
   }
@@ -142,7 +148,10 @@ export class SettingsService {
       this.logger.log(`✅ Sistema pre-calentado con éxito en ${duration}ms`);
       return { status: 'ready', duration };
     } catch (error) {
-      this.logger.error('❌ Error durante el pre-calentamiento:', error.message);
+      this.logger.error(
+        '❌ Error durante el pre-calentamiento:',
+        error.message,
+      );
       return { status: 'error', message: error.message };
     }
   }

@@ -8,22 +8,35 @@ import {
   Delete,
   Query,
   ParseIntPipe,
+  UseGuards,
 } from '@nestjs/common';
-import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { ClientsService } from './clients.service';
 import { CreateClientDto } from './dto/create-client.dto';
 import { UpdateClientDto } from './dto/update-client.dto';
 import { CreatePaymentDto } from './dto/create-payment.dto';
+import { AuthGuard } from '../auth/auth.guard';
+import { GetUser } from '../auth/decorators/get-user.decorator';
+import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 
 @ApiTags('Clientes')
+@ApiBearerAuth()
+@UseGuards(AuthGuard)
 @Controller('clients')
 export class ClientsController {
   constructor(private readonly clientsService: ClientsService) {}
 
   @Get()
-  @ApiOperation({ summary: 'Obtener todos los clientes con opción de búsqueda' })
+  @ApiOperation({
+    summary: 'Obtener todos los clientes con opción de búsqueda',
+  })
   async findAll(@Query('search') search?: string) {
     return this.clientsService.findAll(search);
+  }
+
+  @Get('debtors/report')
+  @ApiOperation({ summary: 'Obtener listado de deudores para reporte' })
+  async getDebtorsReport() {
+    return this.clientsService.getDebtorsReport();
   }
 
   @Get(':id')
@@ -60,11 +73,14 @@ export class ClientsController {
   }
 
   @Post(':id/payments')
-  @ApiOperation({ summary: 'Registrar un pago de un cliente (Cuenta por cobrar)' })
+  @ApiOperation({
+    summary: 'Registrar un pago de un cliente (Cuenta por cobrar)',
+  })
   async createPayment(
+    @GetUser('id') userId: number,
     @Param('id', ParseIntPipe) id: number,
     @Body() createPaymentDto: CreatePaymentDto,
   ) {
-    return this.clientsService.createPayment(id, createPaymentDto);
+    return this.clientsService.createPayment(id, createPaymentDto, userId);
   }
 }

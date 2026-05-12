@@ -19,12 +19,13 @@ import { AuthGuard } from './auth.guard';
   ],
   providers: [
     AuthService,
+    AuthGuard,
     {
       provide: APP_GUARD,
       useClass: AuthGuard,
     },
   ],
   controllers: [AuthController],
-  exports: [AuthService],
+  exports: [AuthService, JwtModule, AuthGuard],
 })
 export class AuthModule {}

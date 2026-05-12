@@ -2,8 +2,6 @@
  position: fixed;
  inset: 0;
  background-color: var(--modal-backdrop);
- backdrop-filter: blur(4px);
- -webkit-backdrop-filter: blur(4px);
  display: flex;
  align-items: center;
  justify-content: center;
@@ -14,11 +12,8 @@
 
 @media (min-width: 1024px) {
  .backdrop {
- /* Offset to center modal over the main content "Island" */
-
- padding-right: 24px;
- padding-top: 24px;
- padding-bottom: 24px;
+  /* Removed off-center offsets to ensure perfect centering */
+  padding: 1.5rem;
  }
 }
 

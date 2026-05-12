@@ -63,9 +63,13 @@ export class ProductsService {
       // Nuevos campos de precios y márgenes
       precioMinimo: product.precioMinimo ? Number(product.precioMinimo) : 0,
       precioMayoreo: product.precioMayoreo ? Number(product.precioMayoreo) : 0,
-      cantidadMayoreo: product.cantidadMayoreo ? Number(product.cantidadMayoreo) : 1,
+      cantidadMayoreo: product.cantidadMayoreo
+        ? Number(product.cantidadMayoreo)
+        : 1,
       margenMayoreo: product.margenMayoreo ? Number(product.margenMayoreo) : 0,
-      margenSeguridad: product.margenSeguridad ? Number(product.margenSeguridad) : 0,
+      margenSeguridad: product.margenSeguridad
+        ? Number(product.margenSeguridad)
+        : 0,
 
       variaciones,
       historial,
@@ -82,7 +86,14 @@ export class ProductsService {
 
   async findAll(params: GetProductsDto) {
     try {
-      const { page = 1, limit = 50, search, categoria, status, exactSku } = params;
+      const {
+        page = 1,
+        limit = 50,
+        search,
+        categoria,
+        status,
+        exactSku,
+      } = params;
 
       const skip = (page - 1) * limit;
       const where: any = {};
@@ -324,8 +335,11 @@ export class ProductsService {
       const adjustment = new Decimal(quantity);
       let newStock: Decimal;
 
-      const isPositive = [AdjustmentType.ENTRADA, AdjustmentType.CORRECCION_SUMA].includes(tipo);
-      
+      const isPositive = [
+        AdjustmentType.ENTRADA,
+        AdjustmentType.CORRECCION_SUMA,
+      ].includes(tipo);
+
       if (isPositive) {
         newStock = currentStock.plus(adjustment);
       } else {

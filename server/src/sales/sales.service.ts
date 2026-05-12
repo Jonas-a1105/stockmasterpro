@@ -66,8 +66,19 @@ export class SalesService {
     };
   }
 
-  async create(dto: CreateSaleDto) {
+  async create(dto: CreateSaleDto, userId?: number) {
     const fecha = new Date().toISOString().split('T')[0];
+
+    // Buscar sesión de caja activa para este usuario
+    let activeCashSession = null;
+    if (userId) {
+      activeCashSession = await this.prisma.cashSession.findFirst({
+        where: {
+          userId,
+          status: 'OPEN',
+        },
+      });
+    }
 
     return this.prisma.$transaction(async (tx) => {
       // 1. Validar stock
@@ -93,8 +104,40 @@ export class SalesService {
           metodoPago: dto.metodoPago,
           status: dto.status || 'COMPLETADO',
           nota: dto.nota || '',
+          vendedorId: userId,
+          cashSessionId: activeCashSession?.id,
         },
       });
+
+      // 2.5 Registrar pagos
+      if (dto.payments && dto.payments.length > 0) {
+        for (const payment of dto.payments) {
+          await tx.sale_payments.create({
+            data: {
+              saleId: sale.id,
+              metodoPago: payment.metodoPago,
+              monto: payment.monto,
+              montoVES: payment.montoVES,
+              tasa: payment.tasa,
+              referencia: payment.referencia,
+            },
+          });
+        }
+      } else {
+        // Fallback para pagos simples (retrocompatibilidad)
+        await tx.sale_payments.create({
+          data: {
+            saleId: sale.id,
+            metodoPago: dto.metodoPago,
+            monto: dto.total,
+            montoVES: dto.isBcv
+              ? new Decimal(dto.total).mul(dto.tasaCambio || 1).toNumber()
+              : null,
+            tasa: dto.tasaCambio || 1,
+            referencia: dto.referencia,
+          },
+        });
+      }
 
       // 3. Procesar ítems
       for (const item of dto.cart) {
@@ -119,7 +162,8 @@ export class SalesService {
 
         let nuevoEstado = 'DISPONIBLE';
         if (product.stock === 0) nuevoEstado = 'AGOTADO';
-        else if (product.stock <= product.stockMin) nuevoEstado = 'BAJO_STOCK';
+        else if (product.stock <= (product.puntoReorden || 5))
+          nuevoEstado = 'BAJO_STOCK';
 
         await tx.products.update({
           where: { id: item.id },
@@ -139,30 +183,69 @@ export class SalesService {
       }
 
       if (dto.clientId) {
+        const client = await tx.clients.findUnique({
+          where: { id: dto.clientId },
+        });
+        if (!client) throw new NotFoundException('Cliente no encontrado');
+
+        const currentSaldo = client.saldo || 0;
+        let creditAmount = 0;
+
+        // Calculamos cuánto de esta venta es a CRÉDITO
+        if (dto.payments && dto.payments.length > 0) {
+          const creditPayment = dto.payments.find(
+            (p) => p.metodoPago === 'CRÉDITO',
+          );
+          if (creditPayment) {
+            creditAmount = creditPayment.monto;
+          }
+        } else if (dto.metodoPago === 'CRÉDITO') {
+          creditAmount = dto.total;
+        }
+
+        const newSaldo = new Decimal(currentSaldo)
+          .plus(creditAmount)
+          .toNumber();
+
+        // Calculate due date if it's a credit sale
+        let fechaVencimiento = null;
+        if (creditAmount > 0) {
+          const diasCredito = client.diasCredito || 0;
+          const dueDate = new Date();
+          dueDate.setDate(dueDate.getDate() + diasCredito);
+          fechaVencimiento = dueDate.toISOString().split('T')[0];
+        }
+
+        // VALIDACIÓN: Límite de crédito
+        const limit = client.limiteCredito || 0;
+        if (creditAmount > 0 && limit > 0) {
+          if (newSaldo > limit) {
+            throw new BadRequestException(
+              `Límite de crédito excedido. Disponible: ${limit - currentSaldo}`,
+            );
+          }
+        }
+
         await tx.client_transactions.create({
           data: {
             clientId: dto.clientId,
             fecha,
             descripcion: `Factura #${sale.id}`,
-            monto: dto.total,
-            tipo: 'VENTA',
-            saldoResultante: 0, // This could be updated if needed
+            monto: creditAmount > 0 ? creditAmount : dto.total,
+            tipo: creditAmount > 0 ? 'VENTA_CREDITO' : 'VENTA',
+            saldoResultante: newSaldo,
+            fechaVencimiento,
           },
         });
 
-        // Update client balance if payment method is CREDIT
-        const clientUpdateData: any = {
-          totalCompras: { increment: dto.total },
-          ultimaCompra: fecha,
-        };
-
-        if (dto.metodoPago === 'CRÉDITO') {
-          clientUpdateData.saldo = { increment: dto.total };
-        }
-
+        // Update client balance and stats
         await tx.clients.update({
           where: { id: dto.clientId },
-          data: clientUpdateData,
+          data: {
+            totalCompras: { increment: dto.total },
+            ultimaCompra: fecha,
+            saldo: newSaldo,
+          },
         });
       }
 

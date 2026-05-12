@@ -20,8 +20,11 @@ import { AuditModule } from './audit/audit.module';
 import { TraceabilityMiddleware } from './common/middleware/traceability.middleware';
 import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
+import { CashModule } from './cash/cash.module';
 import * as path from 'path';
 import * as fs from 'fs';
+import { InventoryAuditModule } from './inventory-audit/inventory-audit.module';
+import { ExpensesModule } from './expenses/expenses.module';
 
 @Module({
   imports: [
@@ -45,6 +48,9 @@ import * as fs from 'fs';
     MovementsModule,
     ReportsModule,
     AuditModule,
+    CashModule,
+    InventoryAuditModule,
+    ExpensesModule,
   ],
   controllers: [AppController],
   providers: [

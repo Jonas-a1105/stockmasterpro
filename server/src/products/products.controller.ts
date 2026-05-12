@@ -75,6 +75,12 @@ export class ProductsController {
     return this.productsService.findAll(query);
   }
 
+  @Get(':id')
+  @ApiOperation({ summary: 'Obtener un producto por ID' })
+  async findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.productsService.findOne(id);
+  }
+
   @Post()
   @ApiOperation({ summary: 'Crear un producto' })
   async create(@Body() createProductDto: CreateProductDto) {

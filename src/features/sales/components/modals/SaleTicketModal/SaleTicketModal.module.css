@@ -99,16 +99,37 @@
 
 
 
-.companyInfo {
-  font-size: 0.65rem;
-  line-height: 1.2;
+.logoContainer {
+  display: flex;
+  justify-content: center;
   margin-bottom: 0.5rem;
-  color: #333;
+}
+
+.ticketLogo {
+  max-width: 60mm;
+  max-height: 20mm;
+  object-fit: contain;
+}
+
+.companyName {
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-bottom: 0.2rem;
+  text-transform: uppercase;
 }
 
 .ticketMeta {
   font-size: 0.7rem;
   margin-top: 0.5rem;
+}
+
+.usdTotal {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-style: italic;
+  margin-top: 0.2rem;
+  color: #444;
 }
 
 .ticketId {

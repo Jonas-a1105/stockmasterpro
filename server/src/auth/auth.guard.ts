@@ -30,7 +30,9 @@ export class AuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest();
     const token = this.extractTokenFromHeader(request);
     if (!token) {
-      throw new UnauthorizedException('No se proporcionó un token de autenticación');
+      throw new UnauthorizedException(
+        'No se proporcionó un token de autenticación',
+      );
     }
     try {
       const payload = await this.jwtService.verifyAsync(token, {
