@@ -1,8 +1,13 @@
 /* SettingsDashboard.module.css - Metallic Studio Premium Edition */
 
 .root {
- position: relative;
- color: var(--db-text-primary);
+  position: relative;
+  color: var(--db-text-primary);
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+  width: 100%;
+  min-height: 100%;
 }
 
 @keyframes animateIn {
@@ -21,17 +26,20 @@
 }
 
 .container {
- width: 100%;
- display: flex;
- flex-direction: column;
- gap: 12px;
- padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+  gap: var(--db-grid-gap, 16px);
+  padding: 0 var(--app-px-mobile, 16px) 32px;
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 1024px) {
- .container {
- padding: 0;
- }
+  .container {
+    padding: 0 var(--db-grid-gap, 24px) 40px;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -55,8 +63,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
-  padding: 0 var(--app-px-mobile, 16px);
+  margin-bottom: 8px;
+  padding: 16px var(--app-px-mobile, 16px);
+  background: transparent !important;
+  position: relative;
+  z-index: 20;
+  flex-shrink: 0;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    padding: 0 var(--db-grid-gap, 24px) 24px;
+    margin-bottom: 0;
+  }
 }
 
 .headerLeft {
@@ -97,35 +118,58 @@
 }
 
 .saveBtn {
- background: var(--db-color-success);
- color: #fff;
- font-size: 13px;
- font-weight: 700;
- padding: 10px 32px;
- border-radius: var(--db-btn-radius);
- border: none;
- cursor: pointer;
- display: flex;
- align-items: center;
- gap: 10px;
- box-shadow: none;
- transition: all 0.2s cubic-bezier(0.19, 1, 0.22, 1);
+  background: var(--db-color-success);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 32px;
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2);
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .saveBtn:hover:not(:disabled) {
- background: #059669;
- transform: translateY(-2px);
- box-shadow: none;
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
 }
 
-.saveBtn:active {
- transform: scale(0.97);
+.warmupBtn {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
 }
 
-.saveBtn:disabled {
- opacity: 0.6;
- cursor: not-allowed;
- box-shadow: none;
+.warmupBtn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.saveBtn:active, .warmupBtn:active {
+  transform: scale(0.97);
+}
+
+.saveBtn:disabled, .warmupBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 /* --- BENTO GRID --- */
@@ -625,15 +669,15 @@
 
 @media (max-width: 768px) {
   .tabsNav {
-    width: calc(100% - (var(--app-px-mobile, 16px) * 2));
-    margin-left: var(--app-px-mobile, 16px);
-    margin-right: var(--app-px-mobile, 16px);
+    width: 100%;
+    margin: 0;
     overflow-x: auto;
-    padding: 8px;
+    padding: 6px 24px 6px 6px; /* Extra padding on the right for scroll */
     scrollbar-width: none;
     -ms-overflow-style: none;
     justify-content: flex-start;
     border-radius: 14px;
+    box-sizing: border-box;
   }
   
   .tabsNav::-webkit-scrollbar {
@@ -650,7 +694,20 @@
   .header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    padding: 12px 16px;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .headerTitle {
+    font-size: 1.25rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .headerSubtitle {
+    font-size: 13px;
+    line-height: 1.4;
   }
 
   .headerActions {
@@ -801,14 +858,15 @@
 .tabsNav {
   display: flex;
   background: rgba(0, 0, 0, 0.03);
-  padding: 6px;
+  padding: 6px 12px; /* Symmetrical horizontal padding for desktop */
   border-radius: 18px;
   gap: 8px;
   margin-bottom: 24px;
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   border: 1px solid rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
+  box-sizing: border-box;
 }
 
 .tabBtn {

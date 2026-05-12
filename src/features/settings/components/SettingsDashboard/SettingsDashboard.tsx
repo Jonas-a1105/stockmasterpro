@@ -177,30 +177,39 @@ export const SettingsDashboard: React.FC = () => {
   const fillColor = isUp ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)';
   const pathString = useMemo(() => createSmoothPath(bcvChartData), [bcvChartData]);
   const fillString = pathString ? `${pathString} L 100 40 L 0 40 Z` : '';
-
   return (
     <div className={`${styles.root} ${styles.animateIn}`}>
+      <div className={styles.header}>
+        <div className={styles.headerLeft}>
+          <h1 className={styles.headerTitle}>{t('settings.title', 'Preferencias del Sistema')}</h1>
+          <p className={styles.headerSubtitle}>
+            {t('settings.subtitle', 'Configure su entorno de trabajo. Ajuste la visualización, formatos regionales y parámetros operativos.')}
+          </p>
+        </div>
+
+        <div className={styles.headerActions}>
+          <button
+            onClick={handleWarmup}
+            disabled={isWarmingUp}
+            className={styles.warmupBtn}
+            title="Optimizar base de datos y caché"
+          >
+            <RefreshCw size={18} className={isWarmingUp ? styles.spin : ''} />
+            {isWarmingUp ? 'Optimizando...' : 'Mantenimiento'}
+          </button>
+          
+          <button
+            onClick={handleSave}
+            disabled={isSaving}
+            className={styles.saveBtn}
+          >
+            {isSaving ? <RefreshCw size={18} className={styles.spin} /> : <Save size={18} />}
+            {isSaving ? t('common.saving') : t('common.save_changes')}
+          </button>
+        </div>
+      </div>
+
       <div className={styles.container}>
-        <header className={styles.header}>
-          <div className={styles.headerLeft}>
-            <h1 className={styles.headerTitle}>{t('settings.title', 'Preferencias del Sistema')}</h1>
-            <p className={styles.headerSubtitle}>
-              {t('settings.subtitle', 'Configure su entorno de trabajo. Ajuste la visualización, formatos regionales y parámetros operativos.')}
-            </p>
-          </div>
-
-          <div className={styles.headerActions}>
-            <button
-              onClick={handleSave}
-              disabled={isSaving}
-              className={styles.saveBtn}
-            >
-              {isSaving ? <RefreshCw size={18} className={styles.spin} /> : <Save size={18} />}
-              {isSaving ? t('common.saving') : t('common.save_changes')}
-            </button>
-          </div>
-        </header>
-
         <div className={styles.tabsNav}>
           <button
             className={`${styles.tabBtn} ${activeTab === 'general' ? styles.tabBtnActive : ''}`}
