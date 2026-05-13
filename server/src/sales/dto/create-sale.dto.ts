@@ -48,6 +48,10 @@ export class CreatePaymentDto {
 export class CreateSaleDto {
   @IsNumber()
   @IsOptional()
+  saleId?: number;
+
+  @IsNumber()
+  @IsOptional()
   clientId?: number;
 
   @IsArray()

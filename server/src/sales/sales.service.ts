@@ -22,6 +22,7 @@ export class SalesService {
     limit?: number;
     search?: string;
     metodoPago?: string;
+    status?: string;
   }) {
     const { page = 1, limit = 50, search, metodoPago } = params;
     const skip = (page - 1) * limit;
@@ -35,6 +36,9 @@ export class SalesService {
     }
     if (metodoPago) {
       where.metodoPago = metodoPago;
+    }
+    if (params.status) {
+      where.status = params.status;
     }
 
     const [total, rows] = await Promise.all([
@@ -81,35 +85,81 @@ export class SalesService {
     }
 
     return this.prisma.$transaction(async (tx) => {
-      // 1. Validar stock
-      for (const item of dto.cart) {
-        const product = await tx.products.findUnique({
-          where: { id: item.id },
-        });
-        if (!product)
-          throw new NotFoundException(`Producto #${item.id} no encontrado`);
-        if (product.stock < item.quantity) {
-          throw new BadRequestException(
-            `Stock insuficiente para ${product.nombre}. Disponible: ${product.stock}`,
-          );
+      // 1. Validar stock (Solo si no es PENDIENTE)
+      if (dto.status !== 'PENDIENTE') {
+        for (const item of dto.cart) {
+          const product = await tx.products.findUnique({
+            where: { id: item.id },
+          });
+          if (!product)
+            throw new NotFoundException(`Producto #${item.id} no encontrado`);
+          if (product.stock < item.quantity) {
+            throw new BadRequestException(
+              `Stock insuficiente para ${product.nombre}. Disponible: ${product.stock}`,
+            );
+          }
         }
       }
 
-      // 2. Crear la venta
-      const sale = await tx.sales.create({
-        data: {
-          fecha,
-          clientId: dto.clientId,
-          total: dto.total,
-          metodoPago: dto.metodoPago,
-          status: dto.status || 'COMPLETADO',
-          nota: dto.nota || '',
-          vendedorId: userId,
-          cashSessionId: activeCashSession?.id,
-        },
-      });
+      // 0. Si viene un saleId y es PENDIENTE, la actualizamos
+      let sale;
+      if (dto.saleId) {
+        const existingSale = await tx.sales.findUnique({ where: { id: dto.saleId } });
+        if (!existingSale) throw new NotFoundException('Venta pendiente no encontrada');
+        if (existingSale.status !== 'PENDIENTE') throw new BadRequestException('La venta ya fue procesada');
+        
+        // Limpiar items anteriores
+        await tx.sale_items.deleteMany({ where: { saleId: existingSale.id } });
+        
+        sale = await tx.sales.update({
+          where: { id: existingSale.id },
+          data: {
+            fecha,
+            clientId: dto.clientId,
+            total: dto.total,
+            metodoPago: dto.metodoPago,
+            status: dto.status || 'COMPLETADA',
+            nota: dto.nota || '',
+            vendedorId: userId,
+            cashSessionId: activeCashSession?.id,
+          }
+        });
+      } else {
+        // 2. Crear la venta
+        sale = await tx.sales.create({
+          data: {
+            fecha,
+            clientId: dto.clientId,
+            total: dto.total,
+            metodoPago: dto.metodoPago || 'PENDIENTE',
+            status: dto.status || 'COMPLETADA',
+            nota: dto.nota || '',
+            vendedorId: userId,
+            cashSessionId: activeCashSession?.id,
+          },
+        });
+      }
 
-      // 2.5 Registrar pagos
+      // Si es PENDIENTE, solo guardamos los ítems y retornamos
+      if (dto.status === 'PENDIENTE') {
+        for (const item of dto.cart) {
+          await tx.sale_items.create({
+            data: {
+              saleId: sale.id,
+              productId: item.id,
+              cantidad: item.quantity,
+              precioUnitario: item.precio,
+              subtotal: new Decimal(item.quantity).mul(item.precio).toNumber(),
+            },
+          });
+        }
+        return tx.sales.findUnique({
+          where: { id: sale.id },
+          include: { sale_items: true }
+        });
+      }
+
+      // 2.5 Registrar pagos (solo si se completa)
       if (dto.payments && dto.payments.length > 0) {
         for (const payment of dto.payments) {
           await tx.sale_payments.create({
@@ -123,7 +173,7 @@ export class SalesService {
             },
           });
         }
-      } else {
+      } else if (dto.metodoPago && dto.metodoPago !== 'PENDIENTE') {
         // Fallback para pagos simples (retrocompatibilidad)
         await tx.sale_payments.create({
           data: {
@@ -139,20 +189,91 @@ export class SalesService {
         });
       }
 
-      // 3. Procesar ítems
+      // 3. Procesar ítems con trazabilidad de lotes (FIFO/FEFO)
       for (const item of dto.cart) {
-        const subtotal = new Decimal(item.quantity).mul(item.precio).toNumber();
-
-        await tx.sale_items.create({
-          data: {
-            saleId: sale.id,
+        const subtotalTotal = new Decimal(item.quantity).mul(item.precio).toNumber();
+        
+        // Buscar lotes disponibles para el producto
+        const availableBatches = await tx.product_batches.findMany({
+          where: { 
             productId: item.id,
-            cantidad: item.quantity,
-            precioUnitario: item.precio,
-            subtotal,
+            stock: { gt: 0 }
           },
+          orderBy: [
+            { expirationDate: 'asc' }, // FEFO (Vencimiento más cercano primero)
+            { createdAt: 'asc' }      // FIFO (Más antiguo primero)
+          ]
         });
 
+        let remainingToDeduct = item.quantity;
+
+        // Si hay lotes, descontar de ellos
+        if (availableBatches.length > 0) {
+          for (const batch of availableBatches) {
+            if (remainingToDeduct <= 0) break;
+
+            const deduction = Math.min(batch.stock, remainingToDeduct);
+            
+            // Actualizar stock del lote
+            await tx.product_batches.update({
+              where: { id: batch.id },
+              data: { stock: { decrement: deduction } }
+            });
+
+            // Crear ítem de venta vinculado al lote
+            await tx.sale_items.create({
+              data: {
+                saleId: sale.id,
+                productId: item.id,
+                batchId: batch.id,
+                cantidad: deduction,
+                precioUnitario: item.precio,
+                subtotal: new Decimal(deduction).mul(item.precio).toNumber(),
+              },
+            });
+
+            // Registrar movimiento vinculado al lote
+            await this.movements.create(
+              {
+                productId: item.id,
+                batchId: batch.id,
+                tipo: 'SALIDA',
+                cantidad: deduction,
+                motivo: `Venta #${sale.id} (Lote: ${batch.batchNumber})`,
+                referenciaId: String(sale.id),
+              },
+              tx,
+            );
+
+            remainingToDeduct -= deduction;
+          }
+        }
+
+        // Si aún queda por descontar (stock sin lote o error de integridad), o si no había lotes
+        if (remainingToDeduct > 0) {
+          await tx.sale_items.create({
+            data: {
+              saleId: sale.id,
+              productId: item.id,
+              cantidad: remainingToDeduct,
+              precioUnitario: item.precio,
+              subtotal: new Decimal(remainingToDeduct).mul(item.precio).toNumber(),
+            },
+          });
+
+          await this.movements.create(
+            {
+              productId: item.id,
+              tipo: 'SALIDA',
+              cantidad: remainingToDeduct,
+              motivo: `Venta #${sale.id} (Sin lote especificado)`,
+              referenciaId: String(sale.id),
+            },
+            tx,
+          );
+        }
+
+        // Actualizar stock global del producto
         const product = await tx.products.update({
           where: { id: item.id },
           data: {
@@ -160,26 +281,48 @@ export class SalesService {
           },
         });
 
+        // Actualizar estado y gestionar notificaciones de stock bajo
         let nuevoEstado = 'DISPONIBLE';
-        if (product.stock === 0) nuevoEstado = 'AGOTADO';
-        else if (product.stock <= (product.puntoReorden || 5))
+        if (product.stock === 0) {
+          nuevoEstado = 'AGOTADO';
+        } else if (product.stock <= (product.puntoReorden || 5)) {
           nuevoEstado = 'BAJO_STOCK';
+          
+          // Crear notificación si no ha sido notificado
+          if (!product.notifiedLowStock) {
+            await tx.audit_log.create({
+              data: {
+                accion: 'ALERTA_STOCK_BAJO',
+                entidad: 'PRODUCTO',
+                detalles: JSON.stringify({
+                  productId: product.id,
+                  nombre: product.nombre,
+                  stockActual: product.stock,
+                  puntoReorden: product.puntoReorden
+                }),
+                fecha: new Date().toISOString()
+              }
+            });
+            
+            await tx.products.update({
+              where: { id: product.id },
+              data: { notifiedLowStock: true }
+            });
+          }
+        } else {
+          // Resetear flag si el stock vuelve a estar bien (en caso de devolución o compra)
+          if (product.notifiedLowStock) {
+            await tx.products.update({
+              where: { id: product.id },
+              data: { notifiedLowStock: false }
+            });
+          }
+        }
 
         await tx.products.update({
           where: { id: item.id },
           data: { estado: nuevoEstado },
         });
-
-        await this.movements.create(
-          {
-            productId: item.id,
-            tipo: 'SALIDA',
-            cantidad: item.quantity,
-            motivo: `Venta #${sale.id}`,
-            referenciaId: String(sale.id),
-          },
-          tx,
-        );
       }
 
       if (dto.clientId) {
@@ -279,5 +422,14 @@ export class SalesService {
       take: 100,
       include: { client: true },
     });
+  }
+
+  async removePendingSale(id: number) {
+    const sale = await this.prisma.sales.findUnique({ where: { id } });
+    if (!sale) throw new NotFoundException('Venta no encontrada');
+    if (sale.status !== 'PENDIENTE') {
+      throw new BadRequestException('Solo se pueden eliminar ventas pendientes');
+    }
+    return this.prisma.sales.delete({ where: { id } });
   }
 }

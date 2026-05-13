@@ -29,8 +29,10 @@ export const CashControl: React.FC = () => {
 
   const [isOpeningModal, setIsOpeningModal] = useState(false);
   const [isClosingModal, setIsClosingModal] = useState(false);
+  const [closingStep, setClosingStep] = useState<'summary' | 'breakdown'>('summary');
   const [amount, setAmount] = useState('');
   const [notes, setNotes] = useState('');
+  const [declaredAmounts, setDeclaredAmounts] = useState<Record<string, string>>({});
 
   const bcvRate = systemSettings?.exchangeRateMode === 'auto'
     ? systemSettings?.automaticExchangeRate
@@ -49,16 +51,22 @@ export const CashControl: React.FC = () => {
   };
 
   const handleClose = async () => {
-    const numAmount = parseFloat(amount);
-    if (isNaN(numAmount)) return;
-
-    const result = await closeCashSession(numAmount, notes);
+    const cashAmount = parseFloat(amount) || 0;
+    
+    // We send the cash amount to the backend as "actualAmount"
+    const result = await closeCashSession(cashAmount, notes);
     if (result) {
       setIsClosingModal(false);
+      setClosingStep('summary');
       setAmount('');
       setNotes('');
+      setDeclaredAmounts({});
       openModal('zReport', { session: result });
     }
+  };
+
+  const updateDeclaredAmount = (method: string, value: string) => {
+    setDeclaredAmounts(prev => ({ ...prev, [method]: value }));
   };
 
   if (isCashLoading && !activeSession) {
@@ -85,7 +93,11 @@ export const CashControl: React.FC = () => {
           <Button 
             variant="primary" 
             fullWidth 
-            onClick={() => setIsOpeningModal(true)}
+            onClick={() => {
+              setAmount('');
+              setNotes('');
+              setIsOpeningModal(true);
+            }}
             className={styles.openBtn}
           >
             Abrir Caja
@@ -117,17 +129,18 @@ export const CashControl: React.FC = () => {
               onClick={() => openModal('cashMovementForm')}
               className={styles.movementBtn}
             >
-              Registrar Gasto
+              Movimiento
             </Button>
             <Button 
               variant="outline" 
               onClick={() => {
                 setAmount('');
+                setClosingStep('summary');
                 setIsClosingModal(true);
               }}
               className={styles.closeBtn}
             >
-              Cerrar Caja
+              Cerrar Turno
             </Button>
           </div>
         </div>
@@ -178,116 +191,160 @@ export const CashControl: React.FC = () => {
       <Modal
         isOpen={isClosingModal}
         onClose={() => setIsClosingModal(false)}
-        maxWidth="max-w-lg"
+        maxWidth="max-w-xl"
       >
         <Modal.Header
-          title="Cierre de Caja / Arqueo"
-          subtitle="Cuenta el efectivo físico en gaveta y regístralo"
+          title={closingStep === 'summary' ? "Resumen de Turno" : "Validación de Métodos de Pago"}
+          subtitle={closingStep === 'summary' ? "Revisa los totales esperados antes de cerrar" : "Ingresa el monto real contado para cada método"}
           icon={Lock}
           onClose={() => setIsClosingModal(false)}
         />
         <Modal.Body className={styles.modalBody}>
-          <div className={styles.summaryGrid}>
-            <div className={styles.summaryBox}>
-              <h4 className={styles.summaryTitle}>Movimiento de Efectivo</h4>
-              <div className={styles.summaryList}>
-                <div className={styles.summaryItem}>
-                  <span>Efectivo Inicial:</span>
-                  <span>{formatPrice(activeSession?.initialAmount || 0)}</span>
+          {closingStep === 'summary' ? (
+            <div className={styles.summaryContainer}>
+              <div className={styles.summaryGrid}>
+                <div className={styles.summaryBox}>
+                  <h4 className={styles.summaryTitle}>Movimiento de Efectivo</h4>
+                  <div className={styles.summaryList}>
+                    <div className={styles.summaryItem}>
+                      <span>Efectivo Inicial:</span>
+                      <span>{formatPrice(activeSession?.initialAmount || 0)}</span>
+                    </div>
+                    <div className={styles.summaryItem}>
+                      <span>Ventas en Efectivo:</span>
+                      <span>{formatPrice(activeSession?.summaries?.totalSalesCash || 0)}</span>
+                    </div>
+                    <div className={styles.summaryItem}>
+                      <span>Ingresos/Egresos:</span>
+                      <span className={((activeSession?.summaries?.totalIncome || 0) - (activeSession?.summaries?.totalOutcome || 0)) >= 0 ? styles.textGreen : styles.textRed}>
+                        {formatPrice((activeSession?.summaries?.totalIncome || 0) - (activeSession?.summaries?.totalOutcome || 0))}
+                      </span>
+                    </div>
+                    <div className={styles.summaryItem}>
+                      <span>Gastos:</span>
+                      <span className={styles.textRed}>
+                        -{formatPrice(activeSession?.summaries?.totalExpensesCash || 0)}
+                      </span>
+                    </div>
+                    <div className={clsx(styles.summaryItem, styles.summaryTotal)}>
+                      <span>Efectivo Esperado:</span>
+                      <span className={styles.totalValue}>{formatPrice(activeSession?.expectedAmount || 0)}</span>
+                    </div>
+                  </div>
                 </div>
-                <div className={styles.summaryItem}>
-                  <span>Ventas en Efectivo:</span>
-                  <span>{formatPrice(activeSession?.summaries?.totalSalesCash || 0)}</span>
-                </div>
-                <div className={styles.summaryItem}>
-                  <span>Ingresos Extra:</span>
-                  <span className={styles.textGreen}>
-                    +{formatPrice(activeSession?.summaries?.totalIncome || 0)}
-                  </span>
-                </div>
-                <div className={styles.summaryItem}>
-                  <span>Egresos / Movs:</span>
-                  <span className={styles.textRed}>
-                    -{formatPrice(activeSession?.summaries?.totalOutcome || 0)}
-                  </span>
-                </div>
-                <div className={styles.summaryItem}>
-                  <span>Gastos Operativos:</span>
-                  <span className={styles.textRed}>
-                    -{formatPrice(activeSession?.summaries?.totalExpensesCash || 0)}
-                  </span>
-                </div>
-                <div className={clsx(styles.summaryItem, styles.summaryTotal)}>
-                  <span>Monto Esperado:</span>
-                  <span>{formatPrice(activeSession?.expectedAmount || 0)}</span>
+
+                <div className={styles.extraSummary}>
+                  <h4 className={styles.summaryTitle}>Otros Métodos de Pago</h4>
+                  <div className={styles.summaryList}>
+                    {Object.entries(activeSession?.summaries?.methodBreakdown || {})
+                      .filter(([method]) => method !== 'EFECTIVO')
+                      .map(([method, total]) => (
+                        <div key={method} className={styles.summaryItem}>
+                          <span>{method}:</span>
+                          <span>{formatPrice(total)}</span>
+                        </div>
+                      ))}
+                    {Object.keys(activeSession?.summaries?.methodBreakdown || {}).length <= 1 && (
+                      <div className={styles.emptyMethods}>No hubo otros pagos</div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <div className={styles.extraSummary}>
-              <h4 className={styles.summaryTitle}>Actividad Financiera</h4>
-              <div className={styles.summaryList}>
-                <div className={styles.summaryItem}>
-                  <span>Créditos Otorgados:</span>
-                  <span className={styles.textRed}>-{formatPrice(activeSession?.summaries?.totalCreditSales || 0)}</span>
-                </div>
-                <div className={styles.summaryItem}>
-                  <span>Abonos Recibidos:</span>
-                  <span className={styles.textGreen}>+{formatPrice(activeSession?.summaries?.totalAbonosClients || 0)}</span>
-                </div>
-                <div className={styles.summaryItem}>
-                  <span>Compras Crédito:</span>
-                  <span className={styles.textRed}>-{formatPrice(activeSession?.summaries?.totalCreditPurchases || 0)}</span>
-                </div>
-                <div className={styles.summaryItem}>
-                  <span>Pagos Proveedores:</span>
-                  <span className={styles.textGreen}>+{formatPrice(activeSession?.summaries?.totalPagosSuppliers || 0)}</span>
-                </div>
-                <div className={clsx(styles.summaryItem, styles.summaryTotal)}>
-                  <span>Total No-Efectivo:</span>
-                  <span>{formatPrice((activeSession?.summaries?.totalAbonosClients || 0) + (activeSession?.summaries?.totalPagosSuppliers || 0) - (activeSession?.summaries?.totalCreditSales || 0) - (activeSession?.summaries?.totalCreditPurchases || 0))}</span>
-                </div>
+              
+              <div className={styles.infoBox}>
+                <AlertCircle size={16} />
+                <span>Al continuar deberás ingresar el conteo físico de cada método para detectar faltantes.</span>
               </div>
             </div>
-          </div>
-          
-          <div className={styles.closingInputs}>
-            <Input
-              label="Efectivo Real Contado (USD)"
-              placeholder="0.00"
-              type="number"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-              icon={DollarSign}
-              autoFocus
-            />
-            
-            <Input
-              label="Notas de Cierre"
-              placeholder="Ej. Diferencia por redondeo"
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              icon={FileText}
-            />
-          </div>
+          ) : (
+            <div className={styles.breakdownContainer}>
+              <div className={styles.breakdownGrid}>
+                {/* Always show Cash (EFECTIVO) first */}
+                <div className={styles.breakdownItem}>
+                  <div className={styles.breakdownHeader}>
+                    <span className={styles.methodName}>EFECTIVO (USD)</span>
+                    <span className={styles.expectedSmall}>Esperado: {formatPrice(activeSession?.expectedAmount || 0)}</span>
+                  </div>
+                  <Input
+                    placeholder="0.00"
+                    type="number"
+                    value={amount}
+                    onChange={(e) => setAmount(e.target.value)}
+                    icon={DollarSign}
+                    autoFocus
+                  />
+                  {amount && (
+                    <div className={clsx(
+                      styles.itemDiff,
+                      (parseFloat(amount) - (activeSession?.expectedAmount || 0)) >= 0 ? styles.diffPositive : styles.diffNegative
+                    )}>
+                      Dif: {formatPrice(parseFloat(amount) - (activeSession?.expectedAmount || 0))}
+                    </div>
+                  )}
+                </div>
 
-          {amount && (
-            <div className={clsx(
-              styles.diffBox,
-              (parseFloat(amount) - (activeSession?.expectedAmount || 0)) >= 0 ? styles.diffPositive : styles.diffNegative
-            )}>
-              <AlertCircle size={16} />
-              <span>
-                Diferencia: {formatPrice((parseFloat(amount) || 0) - (activeSession?.expectedAmount || 0))}
-              </span>
+                {/* Show other methods */}
+                {Object.entries(activeSession?.summaries?.methodBreakdown || {})
+                  .filter(([method]) => method !== 'EFECTIVO' && method !== 'CRÉDITO')
+                  .map(([method, expected]) => (
+                    <div key={method} className={styles.breakdownItem}>
+                      <div className={styles.breakdownHeader}>
+                        <span className={styles.methodName}>{method}</span>
+                        <span className={styles.expectedSmall}>Esperado: {formatPrice(expected)}</span>
+                      </div>
+                      <Input
+                        placeholder="0.00"
+                        type="number"
+                        value={declaredAmounts[method] || ''}
+                        onChange={(e) => updateDeclaredAmount(method, e.target.value)}
+                        icon={DollarSign}
+                      />
+                      {declaredAmounts[method] && (
+                        <div className={clsx(
+                          styles.itemDiff,
+                          (parseFloat(declaredAmounts[method]) - expected) >= 0 ? styles.diffPositive : styles.diffNegative
+                        )}>
+                          Dif: {formatPrice(parseFloat(declaredAmounts[method]) - expected)}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+              </div>
+
+              <div className={styles.notesSection}>
+                <Input
+                  label="Observaciones del Cierre"
+                  placeholder="Ej. Diferencia por redondeo o billetes en mal estado"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  icon={FileText}
+                />
+              </div>
             </div>
           )}
         </Modal.Body>
         <Modal.Footer>
-          <Button variant="ghost" onClick={() => setIsClosingModal(false)}>Atrás</Button>
-          <Button variant="danger" onClick={handleClose} disabled={!amount}>Finalizar Turno</Button>
+          {closingStep === 'summary' ? (
+            <>
+              <Button variant="ghost" onClick={() => setIsClosingModal(false)}>Atrás</Button>
+              <Button variant="primary" onClick={() => setClosingStep('breakdown')}>Continuar al Arqueo</Button>
+            </>
+          ) : (
+            <>
+              <Button variant="ghost" onClick={() => setClosingStep('summary')}>Regresar</Button>
+              <Button 
+                variant="danger" 
+                onClick={handleClose} 
+                disabled={!amount}
+              >
+                Finalizar Turno
+              </Button>
+            </>
+          )}
         </Modal.Footer>
       </Modal>
     </div>
   );
 };
+
+export default CashControl;

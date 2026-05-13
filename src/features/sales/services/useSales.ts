@@ -9,6 +9,7 @@ interface SaleParams {
   endDate?: string;
   clientId?: number;
   metodoPago?: string;
+  status?: string;
 }
 
 interface SaleItem {
@@ -61,11 +62,41 @@ export const useProcessSaleMutation = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['sales'] });
       queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['pendingSales'] });
       useStore.getState().fetchActiveSession();
       clearCart();
     },
     onError: (error: Error) => {
       console.error('Mutation Error:', error);
+    },
+  });
+};
+
+export const usePendingSalesQuery = () => {
+  return useQuery({
+    queryKey: ['pendingSales'],
+    queryFn: async () => {
+      const res = await authFetch(`${API_BASE}/api/sales?status=PENDIENTE&limit=50`);
+      if (!res.ok) throw new Error('Error al cargar ventas pendientes');
+      return res.json();
+    },
+    staleTime: 1000 * 60,
+  });
+};
+
+export const useDeleteSaleMutation = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (id: number) => {
+      const res = await authFetch(`${API_BASE}/api/sales/${id}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) throw new Error('Error al eliminar venta');
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['pendingSales'] });
     },
   });
 };

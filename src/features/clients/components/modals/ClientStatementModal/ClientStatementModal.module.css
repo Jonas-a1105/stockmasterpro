@@ -344,3 +344,61 @@
 }
 
 
+
+@media print {
+  .modalContainer {
+    max-width: 100% !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .headerBtnPrint,
+  .headerBtnPdf,
+  .footer,
+  .tableEmpty {
+    display: none !important;
+  }
+
+  .body {
+    padding: 0 !important;
+  }
+
+  .summaryGrid {
+    gap: 10px !important;
+    margin-bottom: 20px !important;
+  }
+
+  .summaryCard {
+    border: 1px solid #e2e8f0 !important;
+    background: white !important;
+    padding: 10px !important;
+  }
+
+  .tableWrapper {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+  }
+
+  .tableHeaderCell,
+  .tableCell {
+    padding: 8px 12px !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+  }
+
+  .tableDot {
+    display: none !important;
+  }
+
+  .tableBadge {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* Hide app elements */
+  :global(#root > div > *:not(.modal-overlay)) {
+    display: none !important;
+  }
+}

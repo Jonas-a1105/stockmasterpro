@@ -209,6 +209,107 @@
   border-color: rgba(239, 68, 68, 0.2);
 }
 
+/* Payment Breakdown Grid */
+.paymentGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  padding: 0.5rem;
+}
+
+.methodCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.methodCard:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(var(--primary-rgb), 0.08);
+}
+
+.methodHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.methodIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.methodName {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.methodInput {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.methodInput label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.diffRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--border-color);
+}
+
+.diffLabel {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.diffValue {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.summaryTotalRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  background: var(--bg-body);
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  margin-top: 1rem;
+}
+
+.totalLabel {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.totalValue {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
 .cashCardLoading {
   height: 120px;
   background: var(--bg-card);

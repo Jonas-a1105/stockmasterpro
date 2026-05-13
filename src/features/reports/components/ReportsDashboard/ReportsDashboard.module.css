@@ -22,10 +22,39 @@
 
 .rptHeader {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 0 var(--app-px-mobile);
-  margin-bottom: 20px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-right: 0.5rem;
+}
+
+.auditNavBtn {
+  background: var(--bg-island);
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.auditNavBtn:hover {
+  background: var(--primary);
+  color: var(--bg-main);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
+}
+
+.auditNavBtn svg {
+  color: var(--primary);
+  transition: color 0.3s ease;
+}
+
+.auditNavBtn:hover svg {
+  color: var(--bg-main);
 }
 
 .rptTitle {

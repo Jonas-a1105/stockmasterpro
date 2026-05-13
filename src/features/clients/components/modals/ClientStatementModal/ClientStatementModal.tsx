@@ -1,49 +1,36 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { FileText, Download, Printer, ArrowUpRight, ArrowDownRight, History } from 'lucide-react';
+import { FileText, Download, Printer, ArrowUpRight, ArrowDownRight, History, Loader2 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPrice } from '@/utils/formatters';
 import { Modal } from '@/components/shared';
+import { useClientStatement } from '@/features/debts/services/useDebts';
 import styles from './ClientStatementModal.module.css';
-
-interface Transaction {
-  id: string | number;
-  clientId?: number | string;
-  tipo: string;
-  monto: string | number;
-  saldo?: string | number;
-  fecha?: string | Date;
-  desc?: string;
-}
 
 export const ClientStatementModal = () => {
   const modals = useStore(state => state.modals);
   const closeModal = useStore(state => state.closeModal);
   const selectedClient = useStore(state => state.selectedClient);
-  const transactions = useStore(state => state.transactions) as Transaction[];
   const { t } = useTranslation('common');
+  
   const isOpen = modals.clientStatement?.isOpen;
-  const client = modals.clientStatement?.client || selectedClient;
+  const clientData = modals.clientStatement?.client || selectedClient;
+  
+  const { data: statement, isLoading } = useClientStatement(clientData?.id);
 
-  if (!isOpen || !client) return null;
+  if (!isOpen || !clientData) return null;
 
-  const clientTransactions = transactions.filter(trans => trans.clientId === client.id);
+  const client = statement?.client || clientData;
+  const transactions = statement?.transactions || [];
+  const stats = statement?.stats || { totalBilled: 0, totalPaid: 0, finalBalance: client.saldo };
 
-  const totals = clientTransactions.reduce((acc, trans) => {
-    const isPayment = trans.tipo === 'Pago';
-    const amount = parseFloat(String(trans.monto).replace(/[^0-9.-]+/g, '')) || 0;
-    
-    if (isPayment) {
-      acc.payments += Math.abs(amount);
-    } else {
-      acc.billed += Math.abs(amount);
-    }
-    return acc;
-  }, { billed: 0, payments: 0 });
+  const handlePrint = () => {
+    window.print();
+  };
 
   return (
     <Modal
-      isOpen={true}
+      isOpen={isOpen}
       onClose={() => closeModal('clientStatement')}
       className={styles.modalContainer}
     >
@@ -53,7 +40,7 @@ export const ClientStatementModal = () => {
         icon={History}
         onClose={() => closeModal('clientStatement')}
       >
-        <button className={styles.headerBtnPrint}>
+        <button className={styles.headerBtnPrint} onClick={handlePrint}>
           <Printer size={18} /> <span className={styles.headerBtnText}>{t('modals.client_statement.btn_print')}</span>
         </button>
         <button className={styles.headerBtnPdf}>
@@ -62,71 +49,80 @@ export const ClientStatementModal = () => {
       </Modal.Header>
 
       <Modal.Body className={styles.body}>
-        <div className={styles.summaryGrid}>
-          <div className={`${styles.summaryCard} ${styles.summaryCardBilled}`}>
-            <span className="matte-label text-slate-400 block mb-1">{t('modals.client_statement.summary.total_billed')}</span>
-            <div className={styles.summaryValue}>{formatPrice(totals.billed)}</div>
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-20 gap-4">
+            <Loader2 className="animate-spin text-brand" size={40} />
+            <p className="matte-label text-slate-400">{t('common.loading')}</p>
           </div>
-          <div className={`${styles.summaryCard} ${styles.summaryCardPayments}`}>
-            <span className="matte-label text-emerald-600 block mb-1">{t('modals.client_statement.summary.payments_received')}</span>
-            <div className={`${styles.summaryValue} ${styles.summaryValueEmerald}`}>{formatPrice(totals.payments)}</div>
-          </div>
-          <div className={`${styles.summaryCard} ${styles.summaryCardBalance}`}>
-            <span className="matte-label text-brand block mb-1">{t('modals.client_statement.summary.final_balance')}</span>
-            <div className={`${styles.summaryValue} ${styles.summaryValueBrand}`}>{formatPrice(client.saldo)}</div>
-          </div>
-        </div>
-
-        <div className={styles.tableContainer}>
-          <h3 className={styles.tableTitle}>{t('modals.client_statement.transactions.title')}</h3>
-          <div className={styles.tableWrapper}>
-            <table className={styles.table}>
-              <thead>
-                <tr className={styles.tableHeader}>
-                  <th className={styles.tableHeaderCell}>{t('modals.client_statement.transactions.col_date')}</th>
-                  <th className={styles.tableHeaderCell}>{t('modals.client_statement.transactions.col_desc')}</th>
-                  <th className={styles.tableHeaderCell}>{t('modals.client_statement.transactions.col_type')}</th>
-                  <th className={`${styles.tableHeaderCell} ${styles.tableHeaderCellRight}`}>{t('modals.client_statement.transactions.col_amount')}</th>
-                  <th className={`${styles.tableHeaderCell} ${styles.tableHeaderCellRight}`}>{t('modals.client_statement.transactions.col_partial_balance')}</th>
-                </tr>
-              </thead>
-              <tbody className={styles.tableBody}>
-                {clientTransactions.map((trans) => (
-                  <tr key={trans.id} className={styles.tableRow}>
-                    <td className={styles.tableCell}>
-                      <div className={styles.tableCellDate}>
-                        <div className={`${styles.tableDot} ${trans.tipo === 'Pago' ? styles.tableDotPayment : styles.tableDotInvoice}`}></div>
-                        <span className={styles.tableDateText}>
-                          {trans.fecha ? new Date(trans.fecha as string).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' }) : '---'}
-                        </span>
-                      </div>
-                    </td>
-                    <td className={styles.tableCell}>
-                      <span className={styles.tableDesc}>{trans.desc}</span>
-                    </td>
-                    <td className={styles.tableCell}>
-                      <span className={`${styles.tableBadge} ${trans.tipo === 'Pago' ? styles.tableBadgePayment : styles.tableBadgeInvoice}`}>
-                        {trans.tipo === 'Pago' ? t('modals.client_statement.transactions.type_payment') : t('modals.client_statement.transactions.type_invoice')}
-                      </span>
-                    </td>
-                    <td className={`${styles.tableCell} ${styles.tableAmount} ${String(trans.monto).includes('-') ? styles.tableAmountNegative : styles.tableAmountPositive}`}>
-                      {formatPrice(trans.monto)}
-                    </td>
-                    <td className={`${styles.tableCell} ${styles.tableBalance}`}>
-                      {formatPrice(trans.saldo)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {clientTransactions.length === 0 && (
-            <div className={styles.tableEmpty}>
-              <FileText size={48} className={styles.tableEmptyIcon} />
-              <p className="matte-label text-slate-400">{t('modals.client_statement.transactions.empty')}</p>
+        ) : (
+          <>
+            <div className={styles.summaryGrid}>
+              <div className={`${styles.summaryCard} ${styles.summaryCardBilled}`}>
+                <span className="matte-label text-slate-400 block mb-1">{t('modals.client_statement.summary.total_billed')}</span>
+                <div className={styles.summaryValue}>{formatPrice(stats.totalBilled)}</div>
+              </div>
+              <div className={`${styles.summaryCard} ${styles.summaryCardPayments}`}>
+                <span className="matte-label text-emerald-600 block mb-1">{t('modals.client_statement.summary.payments_received')}</span>
+                <div className={`${styles.summaryValue} ${styles.summaryValueEmerald}`}>{formatPrice(stats.totalPaid)}</div>
+              </div>
+              <div className={`${styles.summaryCard} ${styles.summaryCardBalance}`}>
+                <span className="matte-label text-brand block mb-1">{t('modals.client_statement.summary.final_balance')}</span>
+                <div className={`${styles.summaryValue} ${styles.summaryValueBrand}`}>{formatPrice(stats.finalBalance)}</div>
+              </div>
             </div>
-          )}
-        </div>
+
+            <div className={styles.tableContainer}>
+              <h3 className={styles.tableTitle}>{t('modals.client_statement.transactions.title')}</h3>
+              <div className={styles.tableWrapper}>
+                <table className={styles.table}>
+                  <thead>
+                    <tr className={styles.tableHeader}>
+                      <th className={styles.tableHeaderCell}>{t('modals.client_statement.transactions.col_date')}</th>
+                      <th className={styles.tableHeaderCell}>{t('modals.client_statement.transactions.col_desc')}</th>
+                      <th className={styles.tableHeaderCell}>{t('modals.client_statement.transactions.col_type')}</th>
+                      <th className={`${styles.tableHeaderCell} ${styles.tableHeaderCellRight}`}>{t('modals.client_statement.transactions.col_amount')}</th>
+                      <th className={`${styles.tableHeaderCell} ${styles.tableHeaderCellRight}`}>{t('modals.client_statement.transactions.col_partial_balance')}</th>
+                    </tr>
+                  </thead>
+                  <tbody className={styles.tableBody}>
+                    {transactions.map((trans: any) => (
+                      <tr key={trans.id} className={styles.tableRow}>
+                        <td className={styles.tableCell}>
+                          <div className={styles.tableCellDate}>
+                            <div className={`${styles.tableDot} ${trans.tipo === 'PAGO' ? styles.tableDotPayment : styles.tableDotInvoice}`}></div>
+                            <span className={styles.tableDateText}>
+                              {new Date(trans.fecha).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })}
+                            </span>
+                          </div>
+                        </td>
+                        <td className={styles.tableCell}>
+                          <span className={styles.tableDesc}>{trans.desc}</span>
+                        </td>
+                        <td className={styles.tableCell}>
+                          <span className={`${styles.tableBadge} ${trans.tipo === 'PAGO' ? styles.tableBadgePayment : styles.tableBadgeInvoice}`}>
+                            {trans.tipo === 'PAGO' ? t('modals.client_statement.transactions.type_payment') : t('modals.client_statement.transactions.type_invoice')}
+                          </span>
+                        </td>
+                        <td className={`${styles.tableCell} ${styles.tableAmount} ${trans.tipo === 'PAGO' ? styles.tableAmountPositive : styles.tableAmountNegative}`}>
+                          {trans.tipo === 'PAGO' ? '+' : '-'}{formatPrice(trans.monto)}
+                        </td>
+                        <td className={`${styles.tableCell} ${styles.tableBalance}`}>
+                          {formatPrice(trans.saldo)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {transactions.length === 0 && (
+                <div className={styles.tableEmpty}>
+                  <FileText size={48} className={styles.tableEmptyIcon} />
+                  <p className="matte-label text-slate-400">{t('modals.client_statement.transactions.empty')}</p>
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </Modal.Body>
 
       <Modal.Footer className={styles.footer}>

@@ -178,6 +178,13 @@ const ReportsDashboard = () => {
       <SyncIndicator isFetching={isFetching} hasData={reportData !== null} />
       <div className={styles.rptHeader}>
         <h1 className="ftui-heading">{t('reports.dashboard.title')}</h1>
+        <button 
+          className={`${styles.auditNavBtn} ftui-pill h-shadow-ui`}
+          onClick={() => window.location.href = '#/audit'}
+        >
+          <Activity size={14} />
+          {t('reports.nav.audit', 'Ver Auditoría (Time Machine)')}
+        </button>
       </div>
 
       <StatsBar stats={stats} />

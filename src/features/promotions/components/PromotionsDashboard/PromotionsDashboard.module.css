@@ -1,0 +1,112 @@
+.container { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
+.header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+.title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.subtitle { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+.newBtn { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background: var(--accent-primary); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-size: 0.875rem; font-weight: 600; transition: opacity 0.2s; }
+.newBtn:hover { opacity: 0.85; }
+
+.statsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.statCard { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.statIcon { color: var(--accent-primary); flex-shrink: 0; }
+.statValue { font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.statLabel { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+.tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0; }
+.tab { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 1.25rem; border: none; background: none; cursor: pointer; font-size: 0.875rem; color: var(--text-muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all 0.15s; }
+.tab:hover { color: var(--text-primary); }
+.tabActive { color: var(--accent-primary); border-bottom-color: var(--accent-primary); font-weight: 600; }
+
+.promoGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.promoCard { position: relative; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; transition: all 0.2s; }
+.promoCard:hover { border-color: var(--accent-primary); }
+.promoCardActive { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.03); }
+
+.promoCardHeader { display: flex; justify-content: space-between; align-items: center; }
+.promoType { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+.liveBadge { font-size: 0.7rem; font-weight: 700; color: #10b981; }
+
+.promoName { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.promoDesc { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+.promoValue { display: flex; align-items: baseline; gap: 0.2rem; }
+.promoValueNum { font-size: 2rem; font-weight: 800; color: var(--accent-primary); }
+.promoValueUnit { font-size: 1rem; color: var(--text-muted); }
+
+.promoDates { display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-muted); }
+
+.promoProducts { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.productChip { background: var(--bg-subtle); padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.7rem; color: var(--text-secondary); }
+.productChipMore { background: var(--bg-subtle); padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.7rem; color: var(--text-muted); }
+
+.deleteBtn { position: absolute; top: 0.75rem; right: 0.75rem; background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 0.25rem; border-radius: 6px; opacity: 0; transition: opacity 0.15s; }
+.promoCard:hover .deleteBtn { opacity: 1; }
+.deleteBtn:hover { color: #ef4444; background: rgba(239,68,68,0.1); }
+
+.loading { text-align: center; padding: 3rem; color: var(--text-muted); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 3rem; color: var(--text-muted); text-align: center; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; }
+
+.smartHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem; }
+.smartDesc { font-size: 0.875rem; color: var(--text-muted); margin: 0; }
+.applyBtn { display: flex; align-items: center; gap: 0.4rem; padding: 0.5rem 1rem; background: rgba(99,102,241,0.1); color: var(--accent-primary); border: 1px solid var(--accent-primary); border-radius: 10px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all 0.15s; }
+.applyBtn:hover { background: var(--accent-primary); color: #fff; }
+.applyBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.rulesTable { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; overflow: hidden; }
+.rulesHeader { display: grid; grid-template-columns: 2fr 1fr 1fr 80px 60px; padding: 0.75rem 1.25rem; background: var(--bg-subtle); font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-subtle); }
+.ruleRow { display: grid; grid-template-columns: 2fr 1fr 1fr 80px 60px; padding: 0.875rem 1.25rem; align-items: center; border-bottom: 1px solid var(--border-subtle); transition: background 0.15s; }
+.ruleRow:last-child { border-bottom: none; }
+.ruleRow:hover { background: var(--bg-subtle); }
+.ruleProd { font-size: 0.875rem; font-weight: 600; color: var(--text-primary); margin: 0 0 0.2rem; }
+.rulePrice { font-size: 0.75rem; color: var(--text-muted); margin: 0; }
+.ruleCondition { font-size: 0.8rem; color: var(--text-secondary); }
+.ruleAction { font-size: 0.875rem; font-weight: 700; color: var(--accent-primary); }
+.toggleBtn { background: none; border: none; cursor: pointer; display: flex; justify-content: center; }
+
+/* Modal */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); padding: 1rem; }
+.modal { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 18px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.45); }
+.modalHeader { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; background: var(--bg-card); z-index: 1; }
+.modalTitle { display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.closeBtn { background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 0.25rem; border-radius: 6px; display: flex; }
+.closeBtn:hover { background: var(--bg-subtle); }
+.modalBody { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.1rem; }
+
+/* Form */
+.formGroup { display: flex; flex-direction: column; gap: 0.4rem; }
+.formRow { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.label { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.input { width: 100%; padding: 0.65rem 0.875rem; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 0.875rem; transition: border-color 0.15s; box-sizing: border-box; }
+.input:focus { outline: none; border-color: var(--accent-primary); }
+
+/* Product picker */
+.productSearchWrap { position: relative; display: flex; align-items: center; margin-top: 0.4rem; }
+.searchIcon { position: absolute; left: 0.75rem; color: var(--text-muted); pointer-events: none; flex-shrink: 0; }
+.productSearchInput { width: 100%; padding: 0.6rem 0.875rem 0.6rem 2.25rem; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 0.875rem; transition: border-color 0.15s; box-sizing: border-box; }
+.productSearchInput:focus { outline: none; border-color: var(--accent-primary); }
+
+.productList { border: 1px solid var(--border-subtle); border-radius: 10px; max-height: 200px; overflow-y: auto; background: var(--bg-card); margin-top: 0.4rem; }
+.productItem { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.875rem; cursor: pointer; transition: background 0.1s; }
+.productItem:hover { background: var(--bg-subtle); }
+.productItem:not(:last-child) { border-bottom: 1px solid var(--border-subtle); }
+.productItemSelected { background: rgba(99,102,241,0.07); }
+.productItemInfo { display: flex; flex-direction: column; }
+.productItemName { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.productItemSku { font-size: 0.75rem; color: var(--text-muted); }
+.productItemCheck { width: 20px; height: 20px; background: var(--accent-primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+.noProducts { padding: 1rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+
+.hintText { display: flex; align-items: center; gap: 0.35rem; font-size: 0.75rem; color: var(--text-muted); margin: 0; }
+
+.selectedProductBadge { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.875rem; background: rgba(99,102,241,0.08); border: 1px solid var(--accent-primary); border-radius: 10px; font-size: 0.85rem; color: var(--text-primary); margin-top: 0.4rem; }
+.selectedProductBadge span { flex: 1; }
+.clearProductBtn { background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex; padding: 0.1rem; border-radius: 4px; }
+.clearProductBtn:hover { color: #ef4444; }
+
+.rulePreview { display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; background: rgba(99,102,241,0.06); border: 1px dashed rgba(99,102,241,0.3); border-radius: 10px; font-size: 0.8rem; color: var(--accent-primary); font-weight: 500; }
+
+.submitBtn { width: 100%; padding: 0.875rem; background: var(--accent-primary); color: #fff; border: none; border-radius: 12px; cursor: pointer; font-size: 0.95rem; font-weight: 700; transition: opacity 0.2s; margin-top: 0.25rem; }
+.submitBtn:hover:not(:disabled) { opacity: 0.88; }
+.submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.exportBtn { display: flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; background: var(--bg-card); color: var(--text-muted); border: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all 0.15s; }
+.exportBtn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }

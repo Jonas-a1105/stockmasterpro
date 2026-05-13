@@ -36,4 +36,10 @@ export class ReportsController {
   async getProductMovements(@Param('id', ParseIntPipe) id: number) {
     return this.reportsService.getProductMovements(id);
   }
+
+  @Get('time-machine/:date')
+  @ApiOperation({ summary: 'Obtener inventario histórico (Time Machine)' })
+  async getInventoryAtDate(@Param('date') date: string) {
+    return this.reportsService.getInventoryAtDate(date);
+  }
 }

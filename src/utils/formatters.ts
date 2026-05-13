@@ -48,6 +48,20 @@ export const formatDate = (value: string | Date | null | undefined): string => {
   });
 };
 
+export const formatDateTime = (value: string | Date | null | undefined): string => {
+  if (!value) return '-';
+  const date = value instanceof Date ? value : new Date(value);
+  if (isNaN(date.getTime())) return '-';
+
+  return date.toLocaleString('es-ES', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
+
 export const getGreeting = (name: string = ''): string => {
   const hour = new Date().getHours();
   let greeting = 'Buenos Días';

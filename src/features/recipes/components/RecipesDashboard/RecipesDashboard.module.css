@@ -1,0 +1,112 @@
+.container { display: flex; flex-direction: column; gap: 1.5rem; padding: 1.5rem; }
+.header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; }
+.title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.subtitle { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+.statsGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+.statCard { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.25rem; display: flex; align-items: center; gap: 1rem; }
+.statIcon { color: var(--accent-primary); flex-shrink: 0; }
+.statValue { font-size: 1.75rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.statLabel { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+
+.loading { text-align: center; padding: 3rem; color: var(--text-muted); }
+.empty { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 3rem; color: var(--text-muted); text-align: center; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; }
+.emptyIcon { opacity: 0.25; }
+
+.recipesGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.recipeCard { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.875rem; transition: all 0.2s; }
+.recipeCard:hover { border-color: var(--accent-primary); }
+
+.recipeCardHeader { display: flex; justify-content: space-between; align-items: flex-start; }
+.recipeName { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0 0 0.25rem; }
+.recipeProd { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
+.okIcon { color: #10b981; flex-shrink: 0; }
+.warnIcon { color: #f59e0b; flex-shrink: 0; }
+.recipeDesc { font-size: 0.8rem; color: var(--text-muted); }
+
+.ingredientsList { display: flex; flex-direction: column; gap: 0.3rem; background: var(--bg-subtle); border-radius: 10px; padding: 0.75rem; }
+.ingredientsLabel { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); margin: 0 0 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.ingredientRow { display: flex; justify-content: space-between; align-items: center; }
+.ingName { font-size: 0.8rem; color: var(--text-primary); }
+.ingQty { font-size: 0.75rem; font-weight: 500; }
+
+.recipeCardFooter { display: flex; justify-content: space-between; align-items: center; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); }
+.finalStock { font-size: 0.8rem; color: var(--text-muted); }
+.produceCardBtn { display: flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.875rem; background: var(--accent-primary); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: opacity 0.2s; }
+.produceCardBtn:hover { opacity: 0.85; }
+.produceBtnDisabled { background: var(--bg-subtle); color: var(--text-muted); cursor: not-allowed; }
+.produceBtnDisabled:hover { opacity: 1; }
+
+/* Modal */
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); }
+.modal { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; width: 90%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+.modalHeader { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-subtle); }
+.modalTitle { display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0; }
+.closeBtn { background: none; border: none; cursor: pointer; color: var(--text-muted); padding: 0.25rem; border-radius: 6px; }
+.closeBtn:hover { background: var(--bg-subtle); }
+.modalBody { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+
+.capacityInfo { background: var(--bg-subtle); border-radius: 10px; padding: 1rem; text-align: center; }
+.capacityLabel { font-size: 0.8rem; color: var(--text-muted); margin: 0 0 0.25rem; }
+.capacityValue { font-size: 1.75rem; font-weight: 800; margin: 0; }
+
+.ingList { display: flex; flex-direction: column; gap: 0.4rem; }
+.ingRow { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; }
+.ingName { color: var(--text-primary); }
+.ingStock { color: var(--text-muted); }
+
+.label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+.qtyControls { display: flex; align-items: center; justify-content: center; gap: 1rem; }
+.qtyBtn { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 8px; cursor: pointer; font-size: 1.25rem; color: var(--text-primary); transition: all 0.15s; }
+.qtyBtn:hover { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+.qtyValue { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); min-width: 40px; text-align: center; }
+
+.produceBtn { width: 100%; padding: 0.875rem; background: var(--accent-primary); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-size: 0.9rem; font-weight: 700; transition: opacity 0.2s; }
+.produceBtn:hover:not(:disabled) { opacity: 0.85; }
+.produceBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Create button in header */
+.createNewBtn { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background: var(--accent-primary); color: #fff; border: none; border-radius: 10px; cursor: pointer; font-size: 0.875rem; font-weight: 600; transition: opacity 0.2s; }
+.createNewBtn:hover { opacity: 0.85; }
+
+/* Delete button on card */
+.deleteRecipeBtn { display: flex; align-items: center; justify-content: center; padding: 0.45rem 0.6rem; background: rgba(239,68,68,0.08); color: #ef4444; border: 1px solid rgba(239,68,68,0.2); border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+.deleteRecipeBtn:hover { background: rgba(239,68,68,0.15); }
+
+/* Create Recipe Modal — form styles */
+.createFormGroup { display: flex; flex-direction: column; gap: 0.4rem; }
+.createLabel { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.createInput { width: 100%; padding: 0.65rem 0.875rem; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 0.875rem; transition: border-color 0.15s; box-sizing: border-box; }
+.createInput:focus { outline: none; border-color: var(--accent-primary); }
+
+.createSearchWrap { position: relative; display: flex; align-items: center; }
+.createSearchIcon { position: absolute; left: 0.75rem; color: var(--text-muted); pointer-events: none; flex-shrink: 0; }
+.createSearchInput { width: 100%; padding: 0.6rem 0.875rem 0.6rem 2.25rem; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 10px; color: var(--text-primary); font-size: 0.875rem; transition: border-color 0.15s; box-sizing: border-box; }
+.createSearchInput:focus { outline: none; border-color: var(--accent-primary); }
+
+.createProductList { border: 1px solid var(--border-subtle); border-radius: 10px; max-height: 200px; overflow-y: auto; background: var(--bg-card); margin-top: 0.35rem; }
+.createProductItem { display: flex; flex-direction: column; padding: 0.6rem 0.875rem; cursor: pointer; transition: background 0.1s; }
+.createProductItem:not(:last-child) { border-bottom: 1px solid var(--border-subtle); }
+.createProductItem:hover { background: var(--bg-subtle); }
+.createProductName { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.createProductSku { font-size: 0.75rem; color: var(--text-muted); }
+.createNoResult { padding: 0.875rem; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
+
+.createSelectedBadge { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.875rem; background: rgba(16,185,129,0.07); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; font-size: 0.875rem; color: var(--text-primary); margin-top: 0.35rem; }
+.createSelectedBadge span { flex: 1; }
+.createClearBtn { background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex; padding: 0; }
+.createClearBtn:hover { color: #ef4444; }
+
+.createIngList { display: flex; flex-direction: column; gap: 0.4rem; background: var(--bg-subtle); border-radius: 10px; padding: 0.75rem; }
+.createIngRow { display: flex; align-items: center; gap: 0.5rem; }
+.createIngName { flex: 1; font-size: 0.85rem; color: var(--text-primary); }
+.createIngQtyWrap { display: flex; align-items: center; gap: 0.3rem; }
+.createQtyBtn { background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex; padding: 0; }
+.createQtyBtn:hover { color: var(--accent-primary); }
+.createQtyInput { width: 60px; text-align: center; padding: 0.3rem 0.4rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 6px; color: var(--text-primary); font-size: 0.85rem; }
+.createRemoveBtn { background: none; border: none; cursor: pointer; color: #ef4444; display: flex; padding: 0.2rem; border-radius: 4px; opacity: 0.6; }
+.createRemoveBtn:hover { opacity: 1; background: rgba(239,68,68,0.08); }
+
+.createSubmitBtn { width: 100%; padding: 0.875rem; background: var(--accent-primary); color: #fff; border: none; border-radius: 12px; cursor: pointer; font-size: 0.95rem; font-weight: 700; transition: opacity 0.2s; margin-top: 0.25rem; }
+.createSubmitBtn:hover:not(:disabled) { opacity: 0.88; }
+.createSubmitBtn:disabled { opacity: 0.5; cursor: not-allowed; }

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useForm, useWatch, UseFormRegister, UseFormSetValue, UseFormGetValues, FieldErrors, Control } from 'react-hook-form';
+import { useForm, useWatch, UseFormRegister, UseFormSetValue, UseFormGetValues, FieldErrors, Control, useFieldArray } from 'react-hook-form';
 import { motion, AnimatePresence } from 'framer-motion';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
@@ -8,7 +8,7 @@ import {
   AlertTriangle, Calendar as CalendarIcon, ShieldCheck, Loader2,
   Camera, Upload, Image as ImageIcon, RotateCcw,
   Sparkles, Search, Info, TrendingUp, Target,
-  ShoppingBag, ShieldAlert, AlertOctagon
+  ShoppingBag, ShieldAlert, AlertOctagon, Plus, Trash2
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { useProductForm, calculatePrices } from '@/features/inventory/hooks/useProductForm';
@@ -21,6 +21,13 @@ import { formatPrice } from '@/utils/formatters';
 import { ProductImage } from '@/features/inventory/components/ProductImage/ProductImage';
 import { BarcodeScannerModal } from '@/features/inventory/components/modals/BarcodeScannerModal/BarcodeScannerModal';
 import styles from './ProductFormModal.module.css';
+
+interface BatchData {
+  id?: number;
+  batchNumber: string;
+  expirationDate?: string | null;
+  stock: number;
+}
 
 interface ProductFormData {
   nombre?: string;
@@ -46,6 +53,7 @@ interface ProductFormData {
   marca?: string;
   descripcionLarga?: string;
   puntoReorden?: number;
+  batches?: BatchData[];
 }
 
 interface ImagePreviewProps {
@@ -154,8 +162,18 @@ export const ProductFormModal = () => {
       margenSeguridad: 5,
       margenMayoreo: 10,
       precioMayoreo: 0,
-      cantidadMayoreo: 1
+      cantidadMayoreo: 1,
+      batches: []
     }
+  });
+
+  const {
+    fields: batchFields,
+    append: appendBatch,
+    remove: removeBatch
+  } = useFieldArray({
+    control,
+    name: "batches"
   });
 
   const watchedFields = useWatch({
@@ -1011,72 +1029,135 @@ export const ProductFormModal = () => {
             icon={Truck}
             isExpanded={expandedSection === 'inventario'}
             onToggle={toggleSection}
-            hasError={!!(errors.stock || errors.stockMin || (errors as Record<string, unknown>).puntoReorden || errors.unidad)}
+            hasError={!!(errors.stock || errors.stockMin || (errors as Record<string, unknown>).puntoReorden || errors.unidad || errors.batches)}
           >
-            <div className={styles.gridCols1Md2}>
-              <Input
-                label={t('modals.product_form.label_stock_initial')}
-                type="number"
-                placeholder="0"
-                {...register('stock')}
-                icon={Package}
-                error={(errors.stock as { message?: string })?.message}
-              />
-              <Select
-                label={t('modals.product_form.label_unit')}
-                {...register('unidad')}
-                value={unidad}
-                icon={Layers}
-                options={[
-                  { label: t('inventory.units.und'), value: 'und' },
-                  { label: t('inventory.units.cja'), value: 'cja' },
-                  { label: t('inventory.units.blt'), value: 'blt' },
-                  { label: t('inventory.units.kg'), value: 'kg' },
-                  { label: t('inventory.units.gr'), value: 'gr' },
-                  { label: t('inventory.units.l'), value: 'l' },
-                  { label: t('inventory.units.ml'), value: 'ml' },
-                  { label: t('inventory.units.pza'), value: 'pza' },
-                  { label: t('inventory.units.service'), value: 'service' },
-                ]}
-              />
+            <div className={styles.spaceY6}>
+              <div className={styles.gridCols1Md2}>
+                <Input
+                  label={t('modals.product_form.label_stock_initial')}
+                  type="number"
+                  placeholder="0"
+                  {...register('stock')}
+                  icon={Package}
+                  error={(errors.stock as { message?: string })?.message}
+                />
+                <Select
+                  label={t('modals.product_form.label_unit')}
+                  {...register('unidad')}
+                  value={unidad}
+                  icon={Layers}
+                  options={[
+                    { label: t('inventory.units.und'), value: 'und' },
+                    { label: t('inventory.units.cja'), value: 'cja' },
+                    { label: t('inventory.units.blt'), value: 'blt' },
+                    { label: t('inventory.units.kg'), value: 'kg' },
+                    { label: t('inventory.units.gr'), value: 'gr' },
+                    { label: t('inventory.units.l'), value: 'l' },
+                    { label: t('inventory.units.ml'), value: 'ml' },
+                    { label: t('inventory.units.pza'), value: 'pza' },
+                    { label: t('inventory.units.service'), value: 'service' },
+                  ]}
+                />
 
-              <Input
-                label={t('modals.product_form.label_stock_min')}
-                type="number"
-                placeholder="10"
-                {...register('stockMin')}
-                icon={AlertTriangle}
-                error={(errors.stockMin as { message?: string })?.message}
-              />
-              <Input
-                label={t('modals.product_form.label_reorder_point')}
-                type="number"
-                placeholder="20"
-                {...register('puntoReorden')}
-                icon={RotateCcw}
-                error={((errors as Record<string, { message?: string }>).puntoReorden)?.message}
-              />
-              <Input
-                label={t('modals.product_form.label_location')}
-                placeholder={t('modals.product_form.placeholder_location')}
-                {...register('ubicacion')}
-                icon={MapPin}
-                error={(errors.ubicacion as { message?: string })?.message}
-              />
-              <Input
-                label={t('modals.product_form.label_expiry')}
-                type="date"
-                {...register('vencimiento')}
-                icon={CalendarIcon}
-                error={(errors.vencimiento as { message?: string })?.message}
-              />
-              <Input
-                label={t('modals.product_form.label_supplier')}
-                placeholder={t('modals.product_form.placeholder_supplier')}
-                {...register('proveedor')}
-                icon={Truck}
-                error={(errors.proveedor as { message?: string })?.message}
-              />
+                <Input
+                  label={t('modals.product_form.label_stock_min')}
+                  type="number"
+                  placeholder="10"
+                  {...register('stockMin')}
+                  icon={AlertTriangle}
+                  error={(errors.stockMin as { message?: string })?.message}
+                />
+                <Input
+                  label={t('modals.product_form.label_reorder_point')}
+                  type="number"
+                  placeholder="20"
+                  {...register('puntoReorden')}
+                  icon={RotateCcw}
+                  error={((errors as Record<string, { message?: string }>).puntoReorden)?.message}
+                />
+              </div>
+
+              <div className={styles.sectionDivider} />
+
+              <div className={styles.batchesHeader}>
+                <div className={styles.flexItemsCenterGap2}>
+                  <ShieldCheck size={18} className={styles.textBrand} />
+                  <h3 className={styles.sectionTitle}>{t('modals.product_form.label_batches_title') || 'Gestión de Lotes / Trazabilidad'}</h3>
+                </div>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => appendBatch({ batchNumber: `LOTE-${Date.now().toString().slice(-4)}`, stock: 0 })}
+                  icon={Plus}
+                  className={styles.addBatchBtn}
+                >
+                  {t('modals.product_form.button_add_batch') || 'Agregar Lote'}
+                </Button>
+              </div>
+
+              <div className={styles.batchesList}>
+                {batchFields.length === 0 ? (
+                  <div className={styles.noBatchesInfo}>
+                    <Info size={16} />
+                    <p>{t('modals.product_form.no_batches_info') || 'No hay lotes registrados para este producto.'}</p>
+                  </div>
+                ) : (
+                  batchFields.map((field, index) => (
+                    <div key={field.id} className={styles.batchCard}>
+                      <div className={styles.batchCardHeader}>
+                        <span className={styles.batchIndex}>#{index + 1}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeBatch(index)}
+                          className={styles.removeBatchBtn}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                      <div className={styles.batchGrid}>
+                        <Input
+                          label={t('modals.product_form.label_batch_number') || 'Número de Lote'}
+                          {...register(`batches.${index}.batchNumber` as const)}
+                          placeholder="LOTE-001"
+                        />
+                        <Input
+                          label={t('modals.product_form.label_batch_stock') || 'Stock en Lote'}
+                          type="number"
+                          {...register(`batches.${index}.stock` as const)}
+                          placeholder="0"
+                        />
+                        <Input
+                          label={t('modals.product_form.label_expiry') || 'Vencimiento'}
+                          type="date"
+                          className={styles.colSpan2}
+                          {...register(`batches.${index}.expirationDate` as const)}
+                          icon={CalendarIcon}
+                        />
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className={styles.sectionDivider} />
+
+              <div className={styles.gridCols1Md2}>
+                <Input
+                  label={t('modals.product_form.label_location')}
+                  placeholder={t('modals.product_form.placeholder_location')}
+                  {...register('ubicacion')}
+                  icon={MapPin}
+                  error={(errors.ubicacion as { message?: string })?.message}
+                />
+                <Input
+                  label={t('modals.product_form.label_supplier')}
+                  placeholder={t('modals.product_form.placeholder_supplier')}
+                  {...register('proveedor')}
+                  icon={Truck}
+                  error={(errors.proveedor as { message?: string })?.message}
+                />
+              </div>
             </div>
           </Accordion>
         </Modal.Body>

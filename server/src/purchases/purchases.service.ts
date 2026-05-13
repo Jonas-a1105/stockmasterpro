@@ -52,14 +52,28 @@ export class PurchasesService {
         },
       });
 
-      // 2. Procesar ítems e incrementar stock
+      // 2. Procesar ítems e incrementar stock con trazabilidad de lotes
       for (const item of dto.items) {
         const subtotal = new Decimal(item.cantidad).mul(item.costo).toNumber();
+
+        // Crear o identificar el lote
+        const batchNumber = item.lote || `LOT-${new Date().toISOString().replace(/[-:T.Z]/g, '').slice(0, 14)}`;
+        const expirationDate = item.vencimiento ? new Date(item.vencimiento) : null;
+
+        const batch = await tx.product_batches.create({
+          data: {
+            productId: item.id,
+            batchNumber,
+            expirationDate,
+            stock: item.cantidad,
+          },
+        });
 
         await tx.purchase_items.create({
           data: {
             purchaseId: purchase.id,
             productId: item.id,
+            batchId: batch.id,
             cantidad: item.cantidad,
             costoUnitario: item.costo,
             subtotal,
@@ -71,6 +85,7 @@ export class PurchasesService {
           data: {
             stock: { increment: item.cantidad },
             costo: item.costo,
+            notifiedLowStock: false, // Resetear alerta al recibir stock
           },
         });
 
@@ -79,7 +94,7 @@ export class PurchasesService {
             where: { id: item.id },
             data: {
               estado:
-                product.stock <= product.stockMin ? 'BAJO_STOCK' : 'DISPONIBLE',
+                product.stock <= (product.puntoReorden || 5) ? 'BAJO_STOCK' : 'DISPONIBLE',
             },
           });
         }
@@ -87,9 +102,10 @@ export class PurchasesService {
         await this.movements.create(
           {
             productId: item.id,
+            batchId: batch.id,
             tipo: 'ENTRADA',
             cantidad: item.cantidad,
-            motivo: `Compra #${purchase.id}`,
+            motivo: `Compra #${purchase.id} (Lote: ${batchNumber})`,
             referenciaId: String(purchase.id),
           },
           tx,

@@ -26,17 +26,17 @@ model categories {
 }
 
 model client_transactions {
-  id              Int     @id @default(autoincrement())
-  clientId        Int     @map("client_id")
-  fecha           String?
-  descripcion     String?
-  monto           Float
-  tipo            String
-  saldoResultante Float?  @map("saldo_resultante")
-  fechaVencimiento String? @map("fecha_vencimiento")
-  client          clients @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  cashSessionId   Int?    @map("cash_session_id")
-  cash_session    CashSession? @relation(fields: [cashSessionId], references: [id])
+  id               Int          @id @default(autoincrement())
+  clientId         Int          @map("client_id")
+  fecha            String?
+  descripcion      String?
+  monto            Float
+  tipo             String
+  saldoResultante  Float?       @map("saldo_resultante")
+  fechaVencimiento String?      @map("fecha_vencimiento")
+  client           clients      @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  cashSessionId    Int?         @map("cash_session_id")
+  cash_session     CashSession? @relation(fields: [cashSessionId], references: [id])
 
   @@index([fecha], map: "idx_client_transactions_fecha")
   @@index([clientId], map: "idx_client_transactions_client_id")
@@ -60,6 +60,7 @@ model clients {
   tipoIdentificacion  String?               @default("RIF")
   client_transactions client_transactions[]
   sales               sales[]
+  credit_notes        credit_notes[]
 
   @@index([email], map: "idx_clients_email")
   @@index([nombre], map: "idx_clients_nombre")
@@ -73,15 +74,17 @@ model exchange_history {
 }
 
 model product_movements {
-  id           Int      @id @default(autoincrement())
-  productId    Int      @map("product_id")
+  id           Int              @id @default(autoincrement())
+  productId    Int              @map("product_id")
+  batchId      Int?             @map("batch_id")
   tipo         String
   cantidad     Int
   motivo       String?
-  referenciaId String?  @map("referencia_id")
+  referenciaId String?          @map("referencia_id")
   usuario      String?
   fecha        String?
-  product      products @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product      products         @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  batch        product_batches? @relation(fields: [batchId], references: [id])
 
   @@index([tipo], map: "idx_product_movements_tipo")
   @@index([fecha], map: "idx_product_movements_fecha")
@@ -89,41 +92,50 @@ model product_movements {
 }
 
 model products {
-  id                Int                 @id @default(autoincrement())
-  nombre            String
-  sku               String              @unique(map: "sqlite_autoindex_products_1")
-  precio            Float
-  precioVES         Float?
-  costo             Float?
-  margen            String?
-  alertaCosto       Int?                @default(0)
-  categoria         String?
-  stock             Int                 @default(0)
-  stockMin          Int                 @default(0)
-  unidad            String?
-  presentacion      String?
-  vencimiento       String?
-  ubicacion         String?
-  proveedor         String?
-  contactoProveedor String?
-  iva               String?
-  estado            String?
-  image             String?             @map("img")
-  variaciones       String?
-  historial         String?
-  cantidadMayoreo   Int?                @default(1)
-  descripcionLarga  String?
-  marca             String?
-  margenMayoreo     Float?              @default(10)
-  margenSeguridad   Float?              @default(5)
-  precioMayoreo     Float?              @default(0)
-  precioMinimo      Float?              @default(0)
-  puntoReorden      Int?                @default(0)
-  subcategoria      String?
-  product_movements product_movements[]
-  purchase_items    purchase_items[]
-  sale_items        sale_items[]
-  inventory_audit_items inventory_audit_items[]
+  id                     Int                      @id @default(autoincrement())
+  nombre                 String
+  sku                    String                   @unique(map: "sqlite_autoindex_products_1")
+  precio                 Float
+  precioVES              Float?
+  costo                  Float?
+  margen                 String?
+  alertaCosto            Int?                     @default(0)
+  categoria              String?
+  stock                  Int                      @default(0)
+  stockMin               Int                      @default(0)
+  unidad                 String?
+  presentacion           String?
+  vencimiento            String?
+  ubicacion              String?
+  proveedor              String?
+  contactoProveedor      String?
+  iva                    String?
+  estado                 String?
+  image                  String?                  @map("img")
+  variaciones            String?
+  historial              String?
+  cantidadMayoreo        Int?                     @default(1)
+  descripcionLarga       String?
+  marca                  String?
+  margenMayoreo          Float?                   @default(10)
+  margenSeguridad        Float?                   @default(5)
+  precioMayoreo          Float?                   @default(0)
+  precioMinimo           Float?                   @default(0)
+  puntoReorden           Int?                     @default(0)
+  subcategoria           String?
+  notifiedLowStock       Boolean                  @default(false)
+  product_movements      product_movements[]
+  purchase_items         purchase_items[]
+  sale_items             sale_items[]
+  inventory_audit_items  inventory_audit_items[]
+  batches                product_batches[]
+  credit_note_items      credit_note_items[]
+  product_serial_numbers product_serial_numbers[]
+  promotionProducts      promotion_products[]
+  smartPricingRules      smart_pricing_rules[]
+  recipes                recipes?
+  recipeIngredients      recipe_ingredients[]
+  purchaseOrderItems     purchase_order_items[]
 
   @@index([proveedor], map: "idx_products_proveedor")
   @@index([nombre], map: "idx_products_nombre")
@@ -133,14 +145,16 @@ model products {
 }
 
 model purchase_items {
-  id            Int       @id @default(autoincrement())
-  purchaseId    Int       @map("purchase_id")
-  productId     Int       @map("product_id")
+  id            Int              @id @default(autoincrement())
+  purchaseId    Int              @map("purchase_id")
+  productId     Int              @map("product_id")
   cantidad      Int
-  costoUnitario Float     @map("costo_unitario")
-  subtotal      Float     @default(0)
-  purchase      purchases @relation(fields: [purchaseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  product       products  @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  costoUnitario Float            @map("costo_unitario")
+  subtotal      Float            @default(0)
+  purchase      purchases        @relation(fields: [purchaseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product       products         @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  batchId       Int?             @map("batch_id")
+  batch         product_batches? @relation(fields: [batchId], references: [id])
 
   @@index([productId], map: "idx_purchase_items_product_id")
   @@index([purchaseId], map: "idx_purchase_items_purchase_id")
@@ -168,31 +182,36 @@ model purchases {
 }
 
 model sale_items {
-  id             Int      @id @default(autoincrement())
-  saleId         Int      @map("sale_id")
-  productId      Int      @map("product_id")
+  id             Int              @id @default(autoincrement())
+  saleId         Int              @map("sale_id")
+  productId      Int              @map("product_id")
   cantidad       Int
-  precioUnitario Float    @map("precio_unitario")
-  subtotal       Float    @default(0)
-  sale           sales    @relation(fields: [saleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  product        products @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  precioUnitario Float            @map("precio_unitario")
+  subtotal       Float            @default(0)
+  sale           sales            @relation(fields: [saleId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  product        products         @relation(fields: [productId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  batchId        Int?             @map("batch_id")
+  batch          product_batches? @relation(fields: [batchId], references: [id])
 }
 
 model sales {
-  id         Int          @id @default(autoincrement())
-  total      Float
-  metodoPago String?
-  fecha      String?
-  clientId   Int?         @map("cliente_id")
-  vendedorId Int?         @map("vendedor_id")
-  status     String?      @default("COMPLETADA")
-  nota       String?
-  createdAt      String?      @map("created_at")
-  cashSessionId  Int?         @map("cash_session_id")
-  sale_items     sale_items[]
-  client         clients?     @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  cash_session   CashSession? @relation(fields: [cashSessionId], references: [id])
-  sale_payments  sale_payments[]
+  id                     Int                      @id @default(autoincrement())
+  total                  Float
+  metodoPago             String?
+  fecha                  String?
+  clientId               Int?                     @map("cliente_id")
+  vendedorId             Int?                     @map("vendedor_id")
+  status                 String?                  @default("COMPLETADA")
+  nota                   String?
+  createdAt              String?                  @map("created_at")
+  cashSessionId          Int?                     @map("cash_session_id")
+  sale_items             sale_items[]
+  client                 clients?                 @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  cash_session           CashSession?             @relation(fields: [cashSessionId], references: [id])
+  sale_payments          sale_payments[]
+  credit_notes           credit_notes[]
+  product_serial_numbers product_serial_numbers[]
+  delivery               deliveries?
 
   @@index([clientId], map: "idx_sales_cliente_id")
   @@index([fecha], map: "idx_sales_fecha")
@@ -222,17 +241,17 @@ model settings {
 }
 
 model supplier_transactions {
-  id              Int       @id @default(autoincrement())
-  supplierId      Int       @map("supplier_id")
-  fecha           String?
-  descripcion     String?
-  monto           Float
-  tipo            String
-  saldoResultante Float?    @map("saldo_resultante")
-  fechaVencimiento String? @map("fecha_vencimiento")
-  supplier        suppliers @relation(fields: [supplierId], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  cashSessionId   Int?      @map("cash_session_id")
-  cash_session    CashSession? @relation(fields: [cashSessionId], references: [id])
+  id               Int          @id @default(autoincrement())
+  supplierId       Int          @map("supplier_id")
+  fecha            String?
+  descripcion      String?
+  monto            Float
+  tipo             String
+  saldoResultante  Float?       @map("saldo_resultante")
+  fechaVencimiento String?      @map("fecha_vencimiento")
+  supplier         suppliers    @relation(fields: [supplierId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  cashSessionId    Int?         @map("cash_session_id")
+  cash_session     CashSession? @relation(fields: [cashSessionId], references: [id])
 
   @@index([fecha], map: "idx_supplier_transactions_fecha")
   @@index([supplierId], map: "idx_supplier_transactions_supplier_id")
@@ -247,8 +266,8 @@ model suppliers {
   telefono              String?
   direccion             String?
   categoria             String?
-  saldo                 Float?                 @default(0)
-  diasCredito           Int?                  @default(0) @map("dias_credito")
+  saldo                 Float?                  @default(0)
+  diasCredito           Int?                    @default(0) @map("dias_credito")
   estado                String?                 @default("ACTIVO")
   createdAt             String?                 @map("created_at")
   totalSuministrado     Float?                  @default(0) @map("totalSuministrado")
@@ -262,86 +281,110 @@ model suppliers {
 }
 
 model cash_movements {
-  id             Int          @id @default(autoincrement())
-  cashSessionId  Int          @map("cash_session_id")
-  type           String       @default("OUT")
-  amount         Float
-  description    String
-  createdAt      DateTime     @default(now()) @map("created_at")
-  cash_session   CashSession  @relation(fields: [cashSessionId], references: [id], onDelete: Cascade)
+  id            Int         @id @default(autoincrement())
+  cashSessionId Int         @map("cash_session_id")
+  type          String      @default("OUT")
+  amount        Float
+  description   String
+  createdAt     DateTime    @default(now()) @map("created_at")
+  cash_session  CashSession @relation(fields: [cashSessionId], references: [id], onDelete: Cascade)
 
   @@index([cashSessionId], map: "idx_cash_movements_session_id")
 }
 
 model CashSession {
-  id             Int       @id @default(autoincrement())
-  userId         Int       @map("user_id")
-  openingTime    DateTime  @default(now()) @map("opening_time")
-  closingTime    DateTime? @map("closing_time")
-  initialAmount  Float     @map("initial_amount")
-  expectedAmount Float     @default(0) @map("expected_amount")
-  actualAmount   Float?    @map("actual_amount")
-  difference     Float?    @map("difference")
-  status         String    @default("OPEN")
-  notes          String?
-  user           users     @relation(fields: [userId], references: [id])
-  sales          sales[]
-  purchases      purchases[]
+  id                    Int                     @id @default(autoincrement())
+  userId                Int                     @map("user_id")
+  openingTime           DateTime                @default(now()) @map("opening_time")
+  closingTime           DateTime?               @map("closing_time")
+  initialAmount         Float                   @map("initial_amount")
+  expectedAmount        Float                   @default(0) @map("expected_amount")
+  actualAmount          Float?                  @map("actual_amount")
+  difference            Float?                  @map("difference")
+  status                String                  @default("OPEN")
+  notes                 String?
+  user                  users                   @relation(fields: [userId], references: [id])
+  sales                 sales[]
+  purchases             purchases[]
   client_transactions   client_transactions[]
   supplier_transactions supplier_transactions[]
-  movements      cash_movements[]
-  expenses       Expense[]
+  movements             cash_movements[]
+  expenses              Expense[]
+  credit_notes          credit_notes[]
+  fundTransfers         fund_transfers[]
 
   @@index([userId], map: "idx_cash_sessions_user_id")
   @@index([status], map: "idx_cash_sessions_status")
 }
 
 model sale_payments {
-  id           Int      @id @default(autoincrement())
-  saleId       Int      @map("sale_id")
-  metodoPago   String   @map("metodo_pago")
-  monto        Float
-  montoVES     Float?   @map("monto_ves")
-  tasa         Float?   @default(1)
-  referencia   String?
-  sale         sales    @relation(fields: [saleId], references: [id], onDelete: Cascade)
-  
+  id         Int     @id @default(autoincrement())
+  saleId     Int     @map("sale_id")
+  metodoPago String  @map("metodo_pago")
+  monto      Float
+  montoVES   Float?  @map("monto_ves")
+  tasa       Float?  @default(1)
+  referencia String?
+  sale       sales   @relation(fields: [saleId], references: [id], onDelete: Cascade)
+
   @@index([saleId], map: "idx_sale_payments_sale_id")
 }
 
 model users {
-  id        Int     @id @default(autoincrement())
-  nombre    String
-  username  String? @unique
-  email     String  @unique(map: "sqlite_autoindex_users_1")
-  password  String
-  role          String?       @default("ADMIN")
-  createdAt     String?       @map("created_at")
-  cash_sessions CashSession[]
-  expenses      Expense[]
+  id              Int               @id @default(autoincrement())
+  nombre          String
+  username        String?           @unique
+  email           String            @unique(map: "sqlite_autoindex_users_1")
+  password        String
+  role            String?           @default("ADMIN")
+  avatar          String?
+  phone           String?
+  address         String?
+  baseSalary      Float?            @default(0) @map("base_salary")
+  status          String?           @default("active")
+  createdAt       String?           @map("created_at")
+  cash_sessions   CashSession[]
+  expenses        Expense[]
+  salary_payments salary_payments[]
+}
+
+model salary_payments {
+  id         Int      @id @default(autoincrement())
+  userId     Int      @map("user_id")
+  monto      Float
+  fecha      DateTime @default(now())
+  periodo    String // e.g. "2025-12"
+  metodoPago String   @map("metodo_pago")
+  referencia String?
+  notas      String?
+  user       users    @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([fecha])
 }
 
 model inventory_audits {
-  id              Int                   @id @default(autoincrement())
-  fechaInicio     DateTime              @default(now()) @map("fecha_inicio")
-  fechaFin        DateTime?             @map("fecha_fin")
-  estado          String                @default("EN_PROGRESO") // EN_PROGRESO, COMPLETADA, CANCELADA
-  usuario         String?
-  notas           String?
-  items           inventory_audit_items[]
+  id          Int                     @id @default(autoincrement())
+  fechaInicio DateTime                @default(now()) @map("fecha_inicio")
+  fechaFin    DateTime?               @map("fecha_fin")
+  estado      String                  @default("EN_PROGRESO") // EN_PROGRESO, COMPLETADA, CANCELADA
+  usuario     String?
+  notas       String?
+  blindAudit  Boolean                 @default(false) @map("blind_audit")
+  items       inventory_audit_items[]
 
   @@index([estado], map: "idx_inventory_audits_estado")
 }
 
 model inventory_audit_items {
-  id              Int              @id @default(autoincrement())
-  auditId         Int              @map("audit_id")
-  productId       Int              @map("product_id")
-  stockEsperado   Int              @map("stock_esperado")
-  stockFisico     Int              @map("stock_fisico")
-  discrepancia    Int
-  audit           inventory_audits @relation(fields: [auditId], references: [id], onDelete: Cascade)
-  product         products         @relation(fields: [productId], references: [id])
+  id            Int              @id @default(autoincrement())
+  auditId       Int              @map("audit_id")
+  productId     Int              @map("product_id")
+  stockEsperado Int              @map("stock_esperado")
+  stockFisico   Int              @map("stock_fisico")
+  discrepancia  Int
+  audit         inventory_audits @relation(fields: [auditId], references: [id], onDelete: Cascade)
+  product       products         @relation(fields: [productId], references: [id])
 
   @@unique([auditId, productId])
   @@index([auditId], map: "idx_inventory_audit_items_audit_id")
@@ -349,19 +392,252 @@ model inventory_audit_items {
 }
 
 model Expense {
-  id              Int          @id @default(autoincrement())
-  description     String
-  amount          Float
-  category        String       // Alquiler, Luz, Internet, Sueldos, Limpieza, Mantenimiento, Otros
-  date            DateTime     @default(now())
-  paymentMethod   String       @default("EFECTIVO") // EFECTIVO, TRANSFERENCIA, PAGO_MOVIL, etc.
-  cashSessionId   Int?         @map("cash_session_id")
-  userId          Int          @map("user_id")
-  
-  cashSession     CashSession? @relation(fields: [cashSessionId], references: [id])
-  user            users        @relation(fields: [userId], references: [id])
+  id            Int      @id @default(autoincrement())
+  description   String
+  amount        Float
+  category      String // Alquiler, Luz, Internet, Sueldos, Limpieza, Mantenimiento, Otros
+  date          DateTime @default(now())
+  paymentMethod String   @default("EFECTIVO") // EFECTIVO, TRANSFERENCIA, PAGO_MOVIL, etc.
+  cashSessionId Int?     @map("cash_session_id")
+  userId        Int      @map("user_id")
+
+  cashSession CashSession? @relation(fields: [cashSessionId], references: [id])
+  user        users        @relation(fields: [userId], references: [id])
 
   @@index([category])
   @@index([date])
+  @@index([cashSessionId])
+}
+
+model product_batches {
+  id             Int       @id @default(autoincrement())
+  productId      Int       @map("product_id")
+  batchNumber    String    @map("batch_number")
+  expirationDate DateTime? @map("expiration_date")
+  stock          Int       @default(0)
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @default(now()) @map("updated_at")
+
+  product           products            @relation(fields: [productId], references: [id], onDelete: Cascade)
+  purchase_items    purchase_items[]
+  sale_items        sale_items[]
+  product_movements product_movements[]
+
+  @@index([productId])
+  @@index([expirationDate])
+}
+
+model credit_notes {
+  id            Int      @id @default(autoincrement())
+  saleId        Int      @map("sale_id")
+  clientId      Int?     @map("client_id")
+  fecha         DateTime @default(now())
+  total         Float
+  motivo        String?
+  estado        String   @default("APLICADA")
+  createdAt     DateTime @default(now()) @map("created_at")
+  cashSessionId Int?     @map("cash_session_id")
+
+  sale         sales               @relation(fields: [saleId], references: [id])
+  client       clients?            @relation(fields: [clientId], references: [id])
+  cash_session CashSession?        @relation(fields: [cashSessionId], references: [id])
+  items        credit_note_items[]
+
+  @@index([saleId])
+  @@index([clientId])
+}
+
+model credit_note_items {
+  id             Int   @id @default(autoincrement())
+  creditNoteId   Int   @map("credit_note_id")
+  productId      Int   @map("product_id")
+  cantidad       Int
+  precioUnitario Float @map("precio_unitario")
+  subtotal       Float
+
+  credit_note credit_notes @relation(fields: [creditNoteId], references: [id], onDelete: Cascade)
+  product     products     @relation(fields: [productId], references: [id])
+
+  @@index([creditNoteId])
+  @@index([productId])
+}
+
+model product_serial_numbers {
+  id              Int       @id @default(autoincrement())
+  productId       Int       @map("product_id")
+  serial          String    @unique
+  status          String    @default("EN_STOCK") // EN_STOCK, VENDIDO, DEVUELTO, GARANTIA
+  saleId          Int?      @map("sale_id")
+  warrantyEndDate DateTime? @map("warranty_end_date")
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  product products @relation(fields: [productId], references: [id])
+  sale    sales?   @relation(fields: [saleId], references: [id])
+
+  @@index([productId])
+  @@index([saleId])
+}
+
+model drivers {
+  id           Int          @id @default(autoincrement())
+  name         String
+  phone        String?
+  vehiclePlate String?      @map("vehicle_plate")
+  status       String       @default("DISPONIBLE") // DISPONIBLE, EN_RUTA, INACTIVO
+  deliveries   deliveries[]
+}
+
+model deliveries {
+  id              Int       @id @default(autoincrement())
+  saleId          Int       @unique @map("sale_id")
+  driverId        Int?      @map("driver_id")
+  status          String    @default("PENDIENTE") // PENDIENTE, PREPARANDO, EN_CAMINO, ENTREGADO, CANCELADO
+  deliveryAddress String?   @map("delivery_address")
+  deliveryCost    Float     @default(0) @map("delivery_cost")
+  estimatedTime   DateTime? @map("estimated_time")
+  deliveryTime    DateTime? @map("delivery_time")
+  notes           String?
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  sale   sales    @relation(fields: [saleId], references: [id])
+  driver drivers? @relation(fields: [driverId], references: [id])
+
+  @@index([driverId])
+}
+
+// ==========================================
+// FASE 2: Fidelización, Marketing y Precios
+// ==========================================
+
+model promotions {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  type        String // DISCOUNT_PERCENTAGE, DISCOUNT_FIXED, BOGO (Buy One Get One)
+  value       Float
+  startDate   DateTime @map("start_date")
+  endDate     DateTime @map("end_date")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  products promotion_products[]
+}
+
+model promotion_products {
+  id          Int @id @default(autoincrement())
+  promotionId Int @map("promotion_id")
+  productId   Int @map("product_id")
+
+  promotion promotions @relation(fields: [promotionId], references: [id], onDelete: Cascade)
+  product   products   @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([promotionId])
+  @@index([productId])
+}
+
+model smart_pricing_rules {
+  id             Int      @id @default(autoincrement())
+  productId      Int      @map("product_id")
+  conditionType  String // LOW_STOCK, LOW_ROTATION, EXPIRING_SOON
+  conditionValue Float // ej. 10 (dias), 5 (unidades)
+  actionType     String // INCREASE_PERCENTAGE, DECREASE_PERCENTAGE
+  actionValue    Float // ej. 5 (%)
+  isActive       Boolean  @default(true) @map("is_active")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  product products @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+}
+
+// ==========================================
+// FASE 3: Supply Chain y Producción
+// ==========================================
+
+model recipes {
+  id             Int      @id @default(autoincrement())
+  finalProductId Int      @unique @map("final_product_id")
+  name           String
+  description    String?
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  finalProduct products             @relation(fields: [finalProductId], references: [id], onDelete: Cascade)
+  ingredients  recipe_ingredients[]
+}
+
+model recipe_ingredients {
+  id           Int   @id @default(autoincrement())
+  recipeId     Int   @map("recipe_id")
+  ingredientId Int   @map("ingredient_id")
+  quantity     Float // Cantidad de ingrediente a descontar
+
+  recipe     recipes  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  ingredient products @relation(fields: [ingredientId], references: [id]) // The product used as ingredient
+
+  @@index([recipeId])
+  @@index([ingredientId])
+}
+
+model purchase_orders {
+  id           Int       @id @default(autoincrement())
+  supplierId   Int?      @map("supplier_id")
+  status       String    @default("PENDIENTE") // PENDIENTE, RECIBIDO, CANCELADO
+  total        Float     @default(0)
+  expectedDate DateTime? @map("expected_date")
+  receivedDate DateTime? @map("received_date")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  items purchase_order_items[]
+}
+
+model purchase_order_items {
+  id              Int   @id @default(autoincrement())
+  purchaseOrderId Int   @map("purchase_order_id")
+  productId       Int   @map("product_id")
+  expectedQty     Int   @map("expected_qty")
+  receivedQty     Int   @default(0) @map("received_qty")
+  unitCost        Float @map("unit_cost")
+
+  purchaseOrder purchase_orders @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  product       products        @relation(fields: [productId], references: [id])
+
+  @@index([purchaseOrderId])
+  @@index([productId])
+}
+
+// ==========================================
+// Tesorería Corporativa
+// ==========================================
+
+model bank_accounts {
+  id            Int      @id @default(autoincrement())
+  name          String // Ej. "Cuenta Banesco", "Zelle", "Caja Fuerte"
+  currency      String   @default("VES")
+  balance       Float    @default(0)
+  accountNumber String?  @map("account_number")
+  isActive      Boolean  @default(true) @map("is_active")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  transfersFrom fund_transfers[] @relation("sourceAccount")
+  transfersTo   fund_transfers[] @relation("destinationAccount")
+}
+
+model fund_transfers {
+  id            Int      @id @default(autoincrement())
+  sourceId      Int?     @map("source_id") // Null if from CashSession
+  destinationId Int?     @map("destination_id") // Null if to CashSession
+  cashSessionId Int?     @map("cash_session_id")
+  amount        Float
+  currency      String   @default("VES")
+  reference     String?
+  notes         String?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  sourceAccount bank_accounts? @relation("sourceAccount", fields: [sourceId], references: [id])
+  destAccount   bank_accounts? @relation("destinationAccount", fields: [destinationId], references: [id])
+  cashSession   CashSession?   @relation(fields: [cashSessionId], references: [id])
+
+  @@index([sourceId])
+  @@index([destinationId])
   @@index([cashSessionId])
 }

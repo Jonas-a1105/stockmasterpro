@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
-  Plus, Search, Download, Box, Zap, AlertTriangle, TrendingUp, X, Filter
+  Plus, Search, Download, Box, Zap, AlertTriangle, TrendingUp, X, Filter, FileUp
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import clsx from 'clsx';
@@ -18,6 +18,7 @@ import {
 import { useMobile } from '@/hooks/useMobile';
 import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import { InventoryCard } from '../InventoryCard/InventoryCard';
+import BulkImportModal from '../modals/BulkImportModal/BulkImportModal';
 import styles from './InventoryDashboard.module.css';
 
 interface Product {
@@ -195,6 +196,13 @@ export const InventoryDashboard = () => {
                 <Download size={20} />
               </button>
               <button
+                className={styles.iconActionBtn}
+                onClick={() => openModal('importProducts')}
+                title="Carga Masiva"
+              >
+                <FileUp size={20} />
+              </button>
+              <button
                 className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)}
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
                 title={t('common.actions.filter')}
@@ -264,6 +272,7 @@ export const InventoryDashboard = () => {
         </button>,
         document.body
       )}
+      <BulkImportModal />
     </div>
   );
 };

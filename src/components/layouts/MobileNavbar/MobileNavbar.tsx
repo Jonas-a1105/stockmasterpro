@@ -18,7 +18,8 @@ import {
   LogOut,
   HelpCircle,
   ArrowLeftRight,
-  Wallet
+  Wallet,
+  Landmark
 } from 'lucide-react';
 import { useStore } from '../../../store/useStore';
 import styles from './MobileNavbar.module.css';
@@ -73,6 +74,7 @@ const MobileNavbar = () => {
     { id: 'suppliers', icon: Truck, label: t('sidebar.suppliers'), path: '/suppliers' },
     { id: 'reports', icon: BarChart3, label: t('sidebar.reports'), path: '/reports' },
     { id: 'salary', icon: Wallet, label: t('sidebar.salary'), path: '/salary' },
+    { id: 'treasury', icon: Landmark, label: t('sidebar.treasury', 'Tesorería'), path: '/treasury' },
     { id: 'movements', icon: ArrowLeftRight, label: t('sidebar.movements'), path: '/movements' },
     { id: 'settings', icon: Settings, label: t('sidebar.settings'), path: '/settings' },
     { id: 'help', icon: HelpCircle, label: t('sidebar.help'), path: '/help' },

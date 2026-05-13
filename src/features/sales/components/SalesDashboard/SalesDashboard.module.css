@@ -795,6 +795,34 @@
     flex-shrink: 0;
 }
 
+.expiringBadge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(245, 158, 11, 0.9);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    z-index: 5;
+    animation: pulse-amber 2s infinite;
+}
+
+@keyframes pulse-amber {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
 .productImage {
     display: block;
     width: 100%;
@@ -2417,4 +2445,182 @@
     display: block;
     font-weight: 700;
     font-size: 14px;
+}
+
+.heldBadge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #f59e0b;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.activeHeldBtn {
+    border-color: #f59e0b !important;
+    color: #f59e0b !important;
+    background: rgba(245, 158, 11, 0.05) !important;
+}
+
+.heldSalesModal {
+    background: white;
+    border-radius: 24px;
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPop {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.heldSalesModal .modalHeader {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.heldSalesModal .modalHeader h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    color: #1e293b;
+}
+
+.closeBtn {
+    background: #f8fafc;
+    border: none;
+    border-radius: 12px;
+    padding: 8px;
+    cursor: pointer;
+    color: #64748b;
+    transition: all 0.2s;
+}
+
+.closeBtn:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.heldSalesModal .modalBody {
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.heldList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.heldItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1px solid #f1f5f9;
+    transition: all 0.2s;
+}
+
+.heldItem:hover {
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.heldInfo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.heldClient {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+.heldMeta {
+    display: flex;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.heldTotal {
+    font-weight: 700;
+    color: #0ea5e9;
+    font-size: 1.1rem;
+}
+
+.heldActions {
+    display: flex;
+    gap: 8px;
+}
+
+.resumeBtn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.resumeBtn:hover {
+    transform: scale(1.05);
+    background: #0284c7;
+}
+
+.deleteHeldBtn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #f87171;
+    border: 1px solid #fee2e2;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.deleteHeldBtn:hover {
+    background: #fef2f2;
+    border-color: #f87171;
+}
+
+.emptyMsg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+    gap: 16px;
+    text-align: center;
 }

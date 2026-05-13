@@ -215,6 +215,7 @@ export class CashService {
       cashSales,
       movementsIn,
       movementsOut,
+      methodBreakdown,
     ] = await Promise.all([
       this.prisma.sale_payments.aggregate({
         where: { sale: { cashSessionId: sessionId }, metodoPago: 'CRÉDITO' },
@@ -256,7 +257,17 @@ export class CashService {
         where: { cashSessionId: sessionId, type: 'OUT' },
         _sum: { amount: true },
       }),
+      this.prisma.sale_payments.groupBy({
+        by: ['metodoPago'],
+        where: { sale: { cashSessionId: sessionId } },
+        _sum: { monto: true },
+      }),
     ]);
+
+    const breakdown = methodBreakdown.reduce((acc, curr) => {
+      acc[curr.metodoPago] = curr._sum.monto || 0;
+      return acc;
+    }, {} as Record<string, number>);
 
     return {
       totalCreditSales: creditSales._sum.monto || 0,
@@ -269,6 +280,7 @@ export class CashService {
       totalSalesCash: cashSales._sum.monto || 0,
       totalIncome: movementsIn._sum.amount || 0,
       totalOutcome: movementsOut._sum.amount || 0,
+      methodBreakdown: breakdown,
     };
   }
 

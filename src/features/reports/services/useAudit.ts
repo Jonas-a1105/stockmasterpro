@@ -22,3 +22,16 @@ export const useAuditQuery = (params: AuditParams = {}) => {
     staleTime: 1000 * 60,
   });
 };
+export const useInventorySnapshot = (date: string) => {
+  return useQuery({
+    queryKey: ['inventory-snapshot', date],
+    queryFn: async () => {
+      if (!date) return [];
+      const res = await authFetch(`${API_BASE}/api/audit/snapshot?date=${date}`);
+      if (!res.ok) throw new Error('Error al cargar snapshot de inventario');
+      return res.json();
+    },
+    enabled: !!date,
+    staleTime: 0, // Ensure we get fresh reconstructions
+  });
+};

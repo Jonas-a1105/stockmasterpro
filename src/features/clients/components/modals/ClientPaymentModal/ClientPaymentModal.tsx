@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DollarSign, Calendar, CreditCard, FileText, CheckCircle2, Landmark } from 'lucide-react';
 import { useStore } from '@/store/useStore';
-import { useCreateClientPaymentMutation } from '@/features/clients/services/useContacts';
+import { useAddPayment } from '@/features/debts/services/useDebts';
 import { formatPrice } from '@/utils/formatters';
 import { Button } from '@/components/shared/Button/Button';
 import { Input } from '@/components/shared/Input/Input';
@@ -26,7 +26,7 @@ interface Client {
 
 export const ClientPaymentModal = () => {
   const { modals, closeModal, selectedClient } = useStore();
-  const createClientPayment = useCreateClientPaymentMutation();
+  const addPayment = useAddPayment();
   const { t } = useTranslation('common');
   const isOpen = (modals as { clientPayment?: { isOpen: boolean; client?: Client } }).clientPayment?.isOpen;
   const client = (modals as { clientPayment?: { isOpen: boolean; client?: Client } }).clientPayment?.client || selectedClient;
@@ -56,21 +56,20 @@ export const ClientPaymentModal = () => {
 
     setIsSubmitting(true);
     try {
-      await createClientPayment.mutateAsync({
-        clientId: client.id,
-        paymentData: {
-          monto: parseFloat(formData.monto),
-          metodoPago: formData.metodo,
-          referencia: formData.referencia,
-          notas: formData.notas,
-          fecha: formData.fecha
-        }
+      await addPayment.mutateAsync({
+        type: 'client',
+        id: client.id,
+        amount: parseFloat(formData.monto),
+        method: formData.metodo,
+        reference: formData.referencia,
+        date: formData.fecha,
+        note: formData.notas
       });
       closeModal('clientPayment');
     } finally {
       setIsSubmitting(false);
     }
-  }, [isSubmitting, client, formData, createClientPayment, closeModal]);
+  }, [isSubmitting, client, formData, addPayment, closeModal]);
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;

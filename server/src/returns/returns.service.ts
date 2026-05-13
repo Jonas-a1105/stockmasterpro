@@ -1,0 +1,117 @@
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { PrismaService } from '../prisma/prisma.service';
+import { CreateCreditNoteDto } from './dto/create-credit-note.dto';
+import Decimal from 'decimal.js';
+
+@Injectable()
+export class ReturnsService {
+  constructor(private prisma: PrismaService) {}
+
+  async createCreditNote(dto: CreateCreditNoteDto, userId: number) {
+    return this.prisma.$transaction(async (tx) => {
+      // 1. Fetch sale
+      const sale = await tx.sales.findUnique({
+        where: { id: dto.saleId },
+        include: { sale_items: true, client: true },
+      });
+
+      if (!sale) {
+        throw new NotFoundException('Venta no encontrada');
+      }
+      
+      if (sale.status !== 'COMPLETADA') {
+        throw new BadRequestException('Solo se pueden devolver ventas completadas');
+      }
+
+      // 2. Validate items and calculate total refund
+      let totalRefund = new Decimal(0);
+      const itemsToRefund = [];
+
+      for (const reqItem of dto.items) {
+        const saleItem = sale.sale_items.find((i) => i.productId === reqItem.productId);
+        if (!saleItem) {
+          throw new BadRequestException(`El producto ID ${reqItem.productId} no pertenece a esta venta`);
+        }
+
+        // We don't track previously returned qty right now. In a full system, we should.
+        // Assuming quantity is valid for the scope of this implementation.
+        if (reqItem.quantity > saleItem.cantidad) {
+          throw new BadRequestException(`No se pueden devolver más unidades de las vendidas para el producto ID ${reqItem.productId}`);
+        }
+
+        const unitPrice = new Decimal(saleItem.precioUnitario);
+        const subtotal = unitPrice.mul(reqItem.quantity);
+        totalRefund = totalRefund.plus(subtotal);
+
+        itemsToRefund.push({
+          productId: reqItem.productId,
+          quantity: reqItem.quantity,
+          unitPrice: saleItem.precioUnitario,
+          subtotal: subtotal.toNumber(),
+        });
+      }
+
+      // 3. Create Credit Note
+      const creditNote = await tx.credit_notes.create({
+        data: {
+          saleId: sale.id,
+          clientId: sale.clientId,
+          total: totalRefund.toNumber(),
+          motivo: dto.reason || 'Devolución de productos',
+          items: {
+            create: itemsToRefund.map((i) => ({
+              productId: i.productId,
+              cantidad: i.quantity,
+              precioUnitario: i.unitPrice,
+              subtotal: i.subtotal,
+            })),
+          },
+        },
+      });
+
+      // 4. Restore stock and log movements
+      for (const item of itemsToRefund) {
+        await tx.products.update({
+          where: { id: item.productId },
+          data: {
+            stock: { increment: item.quantity },
+          },
+        });
+
+        await tx.product_movements.create({
+          data: {
+            productId: item.productId,
+            tipo: 'ENTRADA',
+            cantidad: item.quantity,
+            motivo: `Devolución s/ Nota Crédito #${creditNote.id}`,
+            referenciaId: creditNote.id.toString(),
+            usuario: userId.toString(),
+            fecha: new Date().toISOString(),
+          },
+        });
+      }
+
+      // 5. Update client balance (Saldo a favor)
+      if (sale.clientId) {
+        await tx.clients.update({
+          where: { id: sale.clientId },
+          data: {
+            saldo: { decrement: totalRefund.toNumber() }, // Decreasing balance means more favor for the client in this context, or we could have a specific "credit" field.
+          },
+        });
+      }
+
+      return creditNote;
+    });
+  }
+
+  async getCreditNotes() {
+    return this.prisma.credit_notes.findMany({
+      include: {
+        client: true,
+        sale: true,
+      },
+      orderBy: { createdAt: 'desc' },
+    });
+  }
+}

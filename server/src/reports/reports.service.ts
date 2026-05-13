@@ -375,4 +375,50 @@ export class ReportsService {
       take: 200, // Limit to recent logs
     });
   }
+
+  async getInventoryAtDate(date: string) {
+    try {
+      const products = await this.prisma.products.findMany({
+        select: {
+          id: true,
+          nombre: true,
+          sku: true,
+          stock: true,
+        }
+      });
+
+      const movements = await this.prisma.product_movements.findMany({
+        where: {
+          fecha: { gte: date }
+        },
+        orderBy: { fecha: 'desc' }
+      });
+
+      const historicalInventory = products.map(product => {
+        const productMovements = movements.filter(m => m.productId === product.id);
+        let historicalStock = product.stock;
+
+        // Si retrocedemos en el tiempo:
+        // Una ENTRADA reduce el stock histórico (porque en el pasado no había entrado aún)
+        // Una SALIDA aumenta el stock histórico (porque en el pasado no había salido aún)
+        productMovements.forEach(m => {
+          if (m.tipo === 'ENTRADA') {
+            historicalStock -= m.cantidad;
+          } else {
+            historicalStock += m.cantidad;
+          }
+        });
+
+        return {
+          ...product,
+          historicalStock
+        };
+      });
+
+      return historicalInventory;
+    } catch (error) {
+      this.logger.error(`Error in getInventoryAtDate: ${error.message}`);
+      throw new InternalServerErrorException('Error al calcular inventario histórico');
+    }
+  }
 }

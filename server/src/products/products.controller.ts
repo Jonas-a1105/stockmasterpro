@@ -132,4 +132,10 @@ export class ProductsController {
     await this.productsService.remove(id);
     return { success: true };
   }
+
+  @Post('import')
+  @ApiOperation({ summary: 'Importar productos masivamente' })
+  async importProducts(@Body() items: any[]) {
+    return this.productsService.importProducts(items);
+  }
 }

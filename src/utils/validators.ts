@@ -33,6 +33,12 @@ export const productSchema = z.object({
     .optional()
     .default(1),
   margenMayoreo: z.coerce.number().nonnegative().optional().default(10),
+  batches: z.array(z.object({
+    id: z.coerce.number().optional(),
+    batchNumber: z.string().min(1, 'Número de lote obligatorio'),
+    expirationDate: z.string().optional().nullable(),
+    stock: z.coerce.number().int().nonnegative(),
+  })).optional().default([]),
 });
 
 export const clientSchema = z.object({

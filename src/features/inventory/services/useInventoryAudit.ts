@@ -2,7 +2,9 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { authFetch, API_BASE } from '@/store/api';
 
 interface AuditData {
+  usuario: string;
   notes?: string;
+  blindAudit?: boolean;
 }
 
 interface AddItemData {

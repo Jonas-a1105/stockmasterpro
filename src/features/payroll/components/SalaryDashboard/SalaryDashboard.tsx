@@ -1,426 +1,214 @@
-import React, { useState } from 'react';
-import {
-  Search
+import { 
+  Search, 
+  ChevronLeft, 
+  ChevronRight, 
+  FileText, 
+  Calendar, 
+  DollarSign,
+  Clock,
+  User,
+  MoreVertical,
+  Download,
+  Loader2
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useQuery } from '@tanstack/react-query';
+import { payrollService } from '../../services/payroll.service';
 import styles from './SalaryDashboard.module.css';
 
-interface CurvaValues {
-  tabWidth: number;
-  curveWidth: number;
-  valleyDepth: number;
-  curveTopFluidity: number;
-  curveTopRound: number;
-  curveBottomFluidity: number;
-  curveBottomRound: number;
+interface TeamMember {
+  id: number;
+  nombre: string;
+  role: string;
+  avatar: string | null;
+  email: string;
+  phone: string | null;
+  address: string | null;
+  baseSalary: number;
+  status: string;
+  salary_payments?: any[];
 }
-
-interface CurvaEditorProps {
-  values: CurvaValues;
-  onChange: (key: keyof CurvaValues, value: number) => void;
-}
-
-const CurvaEditor = ({ values, onChange }: CurvaEditorProps) => {
-  const controls: Array<{ key: keyof CurvaValues; label: string; min: number; max: number; step: number }> = [
-    { key: 'tabWidth', label: 'Ancho Pestaña', min: 0.05, max: 0.40, step: 0.005 },
-    { key: 'curveWidth', label: 'Transición Curva', min: 0.01, max: 0.30, step: 0.005 },
-    { key: 'valleyDepth', label: 'Profundidad Valle', min: 0.01, max: 0.25, step: 0.005 },
-    { key: 'curveTopFluidity', label: 'Curva Arriba', min: 0.0, max: 2.0, step: 0.02 },
-    { key: 'curveTopRound', label: 'Redondear Arriba', min: 0.0, max: 2.0, step: 0.02 },
-    { key: 'curveBottomFluidity', label: 'Curva Abajo', min: 0.0, max: 2.0, step: 0.02 },
-    { key: 'curveBottomRound', label: 'Redondear Abajo', min: 0.0, max: 2.0, step: 0.02 },
-  ];
-
-  const tabLeft = 0.5 - values.tabWidth;
-  const tabRight = 0.5 + values.tabWidth;
-  const curveInStart = tabLeft;
-  const curveInEnd = tabLeft + values.curveWidth;
-  const curveOutStart = tabRight - values.curveWidth;
-  const curveOutEnd = tabRight;
-
-  const depth = values.valleyDepth;
-  const fluidityTop = values.curveTopFluidity;
-  const fluidityBottom = values.curveBottomFluidity;
-  const roundTop = values.curveTopRound * 0.1;
-  const roundBottom = values.curveBottomRound * 0.1;
-
-  const curveLeft1Y = depth * fluidityTop * (0.5 + roundTop);
-  const curveLeft2Y = depth * fluidityBottom * (0.5 + roundBottom);
-  const curveRight1Y = depth * fluidityBottom * (0.5 + roundBottom);
-  const curveRight2Y = depth * fluidityTop * (0.5 + roundTop);
-
-  const curveLeft1 = curveInStart + values.curveWidth * (0.5 + roundTop);
-  const curveLeft2 = curveInStart + values.curveWidth * (0.5 + roundBottom);
-  const curveRight1 = curveOutEnd - values.curveWidth * (0.5 + roundBottom);
-  const curveRight2 = curveOutEnd - values.curveWidth * (0.5 + roundTop);
-
-  const path = `
-    M 0 0
-    L ${curveInStart} 0
-    C ${curveLeft1} ${curveLeft1Y} ${curveLeft2} ${curveLeft2Y} ${curveInEnd} ${values.valleyDepth}
-    L ${curveOutStart} ${values.valleyDepth}
-    C ${curveRight1} ${curveRight1Y} ${curveRight2} ${curveRight2Y} ${curveOutEnd} 0
-    L 1 0
-    L 1 1
-    L 0 1
-    Z
-  `.replace(/\s+/g, ' ').trim();
-
-  return (
-    <div className={styles.curvaEditor}>
-      <h3 className={styles.curvaEditorTitle}>
-        Editor Curva
-      </h3>
-      {controls.map(ctrl => (
-        <div key={ctrl.key} className={styles.curvaEditorControl}>
-          <div className={styles.curvaEditorControlHeader}>
-            <span>{ctrl.label}</span>
-            <span className={styles.curvaEditorControlValue}>{values[ctrl.key].toFixed(3)}</span>
-          </div>
-          <input
-            type="range"
-            min={ctrl.min}
-            max={ctrl.max}
-            step={ctrl.step}
-            value={values[ctrl.key]}
-            onChange={(e) => onChange(ctrl.key, parseFloat(e.target.value))}
-            className={styles.curvaEditorSlider}
-          />
-        </div>
-      ))}
-      <svg width="0" height="0" className={styles.hiddenSvg}>
-        <clipPath id="curva-valle" clipPathUnits="objectBoundingBox">
-          <path d={path} />
-        </clipPath>
-      </svg>
-    </div>
-  );
-};
-
-const TEAM_MEMBERS = [
-  { name: 'Kate Fuller', role: 'UX Designer', avatar: 'https://i.pravatar.cc/150?img=1', yellowPct: 66, darkPct: 0, hasDotted: false },
-  { name: 'Jonathan Kelly', role: 'Frontend Dev', avatar: 'https://i.pravatar.cc/150?img=2', yellowPct: 50, darkPct: 0, hasDotted: true },
-  { name: 'Sarah Page', role: 'Product Manager', avatar: 'https://i.pravatar.cc/150?img=3', yellowPct: 33, darkPct: 0, hasDotted: false },
-  { name: 'Brian West', role: 'Backend Dev', avatar: 'https://i.pravatar.cc/150?img=4', yellowPct: 25, darkPct: 25, hasDotted: false },
-];
-
-const STORAGE_KEY = 'sl_curve_config';
 
 const SalaryDashboard = () => {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
-  const [currentPage] = useState(2);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const [curva, setCurva] = useState<CurvaValues>(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        console.error('Error loading curve config:', e);
+  const { data: employees = [], isLoading } = useQuery({
+    queryKey: ['employees'],
+    queryFn: payrollService.getEmployees,
+    onSuccess: (data) => {
+      if (data.length > 0 && !selectedId) {
+        setSelectedId(data[0].id);
       }
     }
-    return {
-      tabWidth: 0.25,
-      curveWidth: 0.02,
-      valleyDepth: 0.045,
-      curveTopFluidity: 1.5,
-      curveTopRound: 0.0,
-      curveBottomFluidity: 1.5,
-      curveBottomRound: 0.0,
-    };
   });
 
-  const updateCurva = (key: keyof CurvaValues, value: number) => {
-    setCurva(prev => {
-      const next = { ...prev, [key]: value };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      return next;
-    });
+  const filteredMembers = useMemo(() => {
+    return employees.filter((m: any) => 
+      m.nombre.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (m.role && m.role.toLowerCase().includes(searchQuery.toLowerCase()))
+    );
+  }, [employees, searchQuery]);
+
+  const selectedEmployee = useMemo(() => {
+    return employees.find((m: any) => m.id === selectedId) || employees[0] || null;
+  }, [employees, selectedId]);
+
+  // Generate calendar days for December
+  const days = Array.from({ length: 31 }, (_, i) => i + 1);
+  const weekDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'active': return styles.statusWork;
+      case 'on_vacation': return styles.statusVacation;
+      case 'absent': return styles.statusAbsent;
+      default: return '';
+    }
   };
 
-  const tabLeft = 0.5 - curva.tabWidth;
-  const tabRight = 0.5 + curva.tabWidth;
-  const tabWidthPct = (tabRight - tabLeft) * 100;
-  const tabLeftPct = tabLeft * 100;
-  const curveInStart = tabLeft;
-  const curveInEnd = tabLeft + curva.curveWidth;
-  const curveOutStart = tabRight - curva.curveWidth;
-  const curveOutEnd = tabRight;
-
-  const depth = curva.valleyDepth;
-  const fluidityTop = curva.curveTopFluidity;
-  const fluidityBottom = curva.curveBottomFluidity;
-  const roundTop = (curva.curveTopRound || 0) * 0.1;
-  const roundBottom = (curva.curveBottomRound || 0) * 0.1;
-
-  const curveLeft1Y = depth * fluidityTop * (0.5 + roundTop);
-  const curveLeft2Y = depth * fluidityBottom * (0.5 + roundBottom);
-  const curveRight1Y = depth * fluidityBottom * (0.5 + roundBottom);
-  const curveRight2Y = depth * fluidityTop * (0.5 + roundTop);
-
-  const curveLeft1 = curveInStart + curva.curveWidth * (0.5 + roundTop);
-  const curveLeft2 = curveInStart + curva.curveWidth * (0.5 + roundBottom);
-  const curveRight1 = curveOutEnd - curva.curveWidth * (0.5 + roundBottom);
-  const curveRight2 = curveOutEnd - curva.curveWidth * (0.5 + roundTop);
-
-  const path = `
-    M 0 0
-    L ${curveInStart} 0
-    C ${curveLeft1} ${curveLeft1Y} ${curveLeft2} ${curveLeft2Y} ${curveInEnd} ${curva.valleyDepth}
-    L ${curveOutStart} ${curva.valleyDepth}
-    C ${curveRight1} ${curveRight1Y} ${curveRight2} ${curveRight2Y} ${curveOutEnd} 0
-    L 1 0
-    L 1 1
-    L 0 1
-    Z
-  `.replace(/\s+/g, ' ').trim();
-
   return (
-    <div
-      className={`${styles.root} ${styles.animateIn}`}
-      style={{
-        '--tab-left': `${tabLeftPct}%`,
-        '--tab-width': `${tabWidthPct}%`
-      } as React.CSSProperties}
-    >
-      <svg width="0" height="0" className={styles.hiddenSvg}>
-        <clipPath id="curva-valle" clipPathUnits="objectBoundingBox">
-          <path d={path} />
-        </clipPath>
-      </svg>
-      <CurvaEditor values={curva} onChange={updateCurva} />
-
-      <h1 className="ftui-heading">{t('salary.title')}</h1>
-
-      <div
-        className={styles.toolbarFloating}
-        style={{
-          '--tab-left-pos': `calc(var(--tab-left, 25%) + 24px)`,
-          '--tab-width-pos': `calc(var(--tab-width, 50%) - 48px)`
-        } as React.CSSProperties}
-      >
-        <div className={styles.toolbarSearch}>
-          <div className={styles.searchIcon}>
-            <Search size={16} />
+    <div className={`${styles.root} ${styles.animateIn}`}>
+      <div className={styles.container}>
+        
+        {/* Header Area */}
+        <header className={styles.header}>
+          <div className={styles.headerLeft}>
+            <h1 className={styles.title}>{t('salary.title', 'Nómina & Sueldos')}</h1>
+            <p className={styles.subtitle}>{t('salary.subtitle', 'Gestión integral de personal y compensaciones')}</p>
           </div>
-          <input
-            type="text"
-            placeholder="Search"
-            className={styles.toolbarInput}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-        </div>
-      </div>
-      <div
-        className={styles.pageContainer}
-        style={{
-          '--tab-left': `${tabLeftPct}%`,
-          '--tab-width': `${tabWidthPct}%`
-        } as React.CSSProperties}
-      >
+          <div className={styles.monthPicker}>
+            <Calendar size={16} />
+            <span>Diciembre 2025</span>
+          </div>
+        </header>
+
         <div className={styles.mainGrid}>
-          <aside className={styles.left}>
-            <div className={styles.userCardMain}>
-              <div className={styles.userCardRow}>
-                <img alt="Harry Bender" className={styles.avatarUser} src="https://i.pravatar.cc/150?img=11" />
-                <div>
-                  <h2 className={styles.textUserName}>Harry Bender</h2>
-                  <p className={styles.textUserRole}>Head of Design</p>
+          
+          {/* LEFT: Team List */}
+          <aside className={`${styles.bentoBlock} ${styles.leftSidebar}`}>
+            <div className={styles.teamListHeader}>
+              <h2 className={styles.sectionTitle}>{t('salary.team', 'Equipo')}</h2>
+              <span className={styles.memberCount}>{filteredMembers.length}</span>
+            </div>
+            
+            <div className={styles.searchWrapper}>
+              <Search className={styles.searchIcon} size={16} />
+              <input 
+                type="text" 
+                className={styles.searchInput}
+                placeholder={t('salary.search_placeholder', 'Buscar empleado...')}
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.teamMembers}>
+              {isLoading ? (
+                <div className={styles.loaderWrapper}>
+                  <Loader2 className={styles.spinner} />
                 </div>
-              </div>
-              <div className={styles.progressMain}>
-                <div className={styles.progressFillYellow} style={{ '--progress': '50%' } as React.CSSProperties} />
-                <div className={styles.progressFillDark} style={{ '--progress': '25%' } as React.CSSProperties} />
-                <div className={styles.progressDotted} style={{ '--progress': '25%' } as React.CSSProperties} />
-              </div>
-            </div>
-
-            <div className={styles.teamList}>
-              <div className={styles.teamMembers}>
-                {TEAM_MEMBERS.map((member, idx) => (
-                  <div key={idx} className={styles.memberItem}>
-                    <div className={styles.memberCardRow}>
-                      <img alt={member.name} className={styles.avatarMember} src={member.avatar} />
-                      <div>
-                        <h3 className={styles.textMemberName}>{member.name}</h3>
-                        <p className={styles.textMemberRole}>{member.role}</p>
-                      </div>
-                    </div>
-                    <div className={styles.memberProgress}>
-                      <div className={styles.memberBar} style={{ '--progress': `${member.yellowPct}%` } as React.CSSProperties} />
-                      {member.darkPct && (
-                        <div className={styles.progressFillDark} style={{ '--progress': `${member.darkPct}%` } as React.CSSProperties} />
-                      )}
-                      {member.hasDotted && <div className={`${styles.progressDotted} ${styles.flex1}`} />}
-                    </div>
+              ) : filteredMembers.map((member: any) => (
+                <div 
+                  key={member.id}
+                  className={`${styles.memberItem} ${selectedId === member.id ? styles.memberItemActive : ''}`}
+                  onClick={() => setSelectedId(member.id)}
+                >
+                  <img src={member.avatar || 'https://i.pravatar.cc/150?u=' + member.id} alt={member.nombre} className={styles.avatar} />
+                  <div className={styles.memberInfo}>
+                    <span className={styles.memberName}>{member.nombre}</span>
+                    <span className={styles.memberRole}>{member.role || 'Empleado'}</span>
                   </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.pagination}>
-              <button className={styles.pageButton}>‹</button>
-              <button className={styles.pageNum}>1</button>
-              <button className={styles.pageNumActive}>{currentPage}</button>
-              <span className={styles.pageEllipsis}>...</span>
-              <button className={styles.pageNum}>8</button>
-              <button className={styles.pageButton}>›</button>
+                  <div className={`${styles.dayStatus} ${getStatusColor(member.status)}`} style={{ width: '4px', height: '100%', borderRadius: '2px' }} />
+                </div>
+              ))}
             </div>
           </aside>
 
-          <main className={styles.center}>
-            <div className={styles.kpiRow}>
-              <h2 className={styles.textKpi}>
-                <span className={styles.textKpiVal}>264.00</span> hrs{' '}
-                <span className={styles.textKpiSep}>/</span>{' '}
-                <span className={styles.textKpiUnit}>$2,647</span>
-              </h2>
-              <button className={styles.dropdownMonth}>
-                December ▼
-              </button>
-            </div>
-
-            <div className={styles.legendRow}>
-              <div className={styles.legendCol}>
-                <span className={styles.textLegendLabel}>Work day</span>
-                <div className={styles.legendPillWork}>167 hrs</div>
+          {/* CENTER: Stats & Calendar */}
+          <main className={`${styles.bentoBlock} ${styles.mainContent}`}>
+            <div className={styles.calendarHeader}>
+              <div className={styles.kpiDisplay}>
+                <span className={styles.kpiValue}>160.00</span>
+                <span className={styles.kpiLabel}>{t('salary.hours_worked', 'hrs trabajadas')}</span>
+                <div style={{ width: '1px', height: '24px', background: 'var(--slate-200)', margin: '0 8px' }} />
+                <span className={styles.kpiValue}>${selectedEmployee?.baseSalary?.toLocaleString() || '0'}</span>
+                <span className={styles.kpiLabel}>{t('salary.estimated_payout', 'pago estimado')}</span>
               </div>
-              <div className={styles.legendColSm}>
-                <span className={styles.textLegendLabel}>Truancy</span>
-                <div className={styles.legendPillDark}>43 hrs</div>
-              </div>
-              <div className={styles.legendColSm}>
-                <span className={styles.textLegendLabel}>Vocation</span>
-                <div className={styles.legendPillGray}>74 hrs</div>
+              <div className={styles.actionGroup} style={{ display: 'flex', gap: '8px' }}>
+                <button className={styles.monthPicker}><Download size={16} /> {t('salary.export', 'Exportar')}</button>
               </div>
             </div>
 
             <div className={styles.calendarContainer}>
-              <div className={styles.calendarHeaders}>
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div className={styles.weekend}>Sat</div>
-                <div className={styles.weekend}>Sun</div>
-              </div>
-
               <div className={styles.calendarGrid}>
-                <div className={styles.calCellOutside}>29</div>
-                <div className={styles.calCellOutside}>30</div>
-                <div className={styles.calCell}>1</div>
-                <div className={styles.calCell}>2</div>
-                <div className={styles.calCell}>3</div>
-                <div className={styles.calCell}>4</div>
-                <div className={styles.calCell}>5</div>
-
-                <div className={styles.calCell}>6</div>
-                <div className={styles.calCell}>7</div>
-                <div className={styles.calCell}>8</div>
-                <div className={styles.calCell}>9</div>
-                <div className={styles.calCell}>10</div>
-                <div className={styles.calCell}>11</div>
-                <div className={styles.calCellOutside}>12</div>
-
-                <div className={styles.calCell}>13</div>
-                <div className={styles.calCell}>14</div>
-                <div className={styles.calCell}>15</div>
-                <div className={styles.calCell}>16</div>
-                <div className={styles.calCell}>17</div>
-                <div className={styles.calCell}>18</div>
-                <div className={styles.calCell}>19</div>
-
-                <div className={styles.calCell}>20</div>
-                <div className={styles.calCell}>21</div>
-                <div className={styles.calCell}>22</div>
-                <div className={styles.calCell}>23</div>
-                <div className={styles.calCell}>24</div>
-                <div className={styles.calCell}>25</div>
-                <div className={styles.calCell}>26</div>
-
-                <div className={styles.calCell}>27</div>
-                <div className={styles.calCell}>28</div>
-                <div className={styles.calCell}>29</div>
-                <div className={styles.calCell}>30</div>
-                <div className={styles.calCell}>31</div>
-                <div className={styles.calCellOutside}>1</div>
-                <div className={styles.calCellOutside}>2</div>
+                {weekDays.map(d => <div key={d} className={styles.weekday}>{d}</div>)}
+                
+                {/* Dummy offset for start of month */}
+                <div className={styles.calCell} style={{ opacity: 0.3 }}><span className={styles.dayNum}>30</span></div>
+                
+                {days.map(day => (
+                  <div key={day} className={styles.calCell}>
+                    <span className={styles.dayNum}>{day}</span>
+                    <div className={`${styles.dayStatus} ${day < 20 ? styles.statusWork : day < 25 ? styles.statusVacation : ''}`} />
+                  </div>
+                ))}
               </div>
             </div>
           </main>
 
-          <aside className={styles.right}>
-            <div className={styles.profileCard}>
-              <div className={styles.profileHeader}>
-                <div className={styles.profileGlow} />
-                <div className={styles.profileAvatarWrap}>
-                  <img alt="Amélie" className={styles.profileAvatar} src="https://i.pravatar.cc/150?img=5" />
-                </div>
-              </div>
-
-              <div className={styles.profileContent}>
-                <div>
-                  <h2 className={styles.profileName}>Amélie Laurent</h2>
-                  <p className={styles.profileRole}>UX Designer</p>
+          {/* RIGHT: Profile & Docs */}
+          <aside className={`${styles.bentoBlock} ${styles.rightSidebar}`}>
+            {selectedEmployee ? (
+              <>
+                <div className={styles.profileHeader}>
+                  <img src={selectedEmployee.avatar || 'https://i.pravatar.cc/150?u=' + selectedEmployee.id} alt={selectedEmployee.nombre} className={styles.largeAvatar} />
+                  <div className={styles.profileInfo}>
+                    <h2 className={styles.profileName}>{selectedEmployee.nombre}</h2>
+                    <span className={styles.profileRole}>{selectedEmployee.role || 'Empleado'}</span>
+                  </div>
                 </div>
 
                 <div className={styles.infoSection}>
-                  <h3 className={styles.textSection}>Basic Information</h3>
-                  <div className={styles.infoContent}>
-                    <div className={styles.infoRow}>
-                      <span className={styles.infoLabel}>Birthday</span>
-                      <span className={styles.infoDotted} />
-                      <span className={styles.infoValue}>26 September 1998</span>
-                    </div>
-                    <div className={styles.infoRow}>
-                      <span className={styles.infoLabel}>Phone</span>
-                      <span className={styles.infoDotted} />
-                      <span className={styles.infoValue}>+1 234 567 890</span>
-                    </div>
-                    <div className={styles.infoRow}>
-                      <span className={styles.infoLabel}>Email</span>
-                      <span className={styles.infoDotted} />
-                      <span className={styles.infoValue}>amelie@email.com</span>
-                    </div>
-                    <div className={styles.infoRow}>
-                      <span className={styles.infoLabel}>Address</span>
-                      <span className={styles.infoDotted} />
-                      <span className={styles.infoValue}>Paris, France</span>
-                    </div>
+                  <h3 className={styles.sectionTitle}>{t('salary.basic_info', 'Información Básica')}</h3>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Email</span>
+                    <span className={styles.infoValue}>{selectedEmployee.email}</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Teléfono</span>
+                    <span className={styles.infoValue}>{selectedEmployee.phone || 'No asignado'}</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Dirección</span>
+                    <span className={styles.infoValue}>{selectedEmployee.address || 'No asignada'}</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Salario Base</span>
+                    <span className={styles.infoValue}>${selectedEmployee.baseSalary?.toLocaleString()}</span>
                   </div>
                 </div>
 
-                <div className={styles.docsSection}>
-                  <h3 className={styles.textSection}>Documents</h3>
-                  <div className={styles.docCard}>
-                    <div className={styles.docCardRow}>
-                      <div className={styles.docIconBlue}>
-                        📄
-                      </div>
-                      <div>
-                        <h4 className={styles.docName}>Contract</h4>
-                        <p className={styles.docSize}>2.5 mb</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={styles.docCard}>
-                    <div className={styles.docCardRow}>
-                      <div className={styles.docIconOrange}>
-                        📁
-                      </div>
-                      <div>
-                        <h4 className={styles.docName}>Resume</h4>
-                        <p className={styles.docSize}>7.6 mb</p>
-                      </div>
+                <div className={styles.infoSection} style={{ marginTop: '16px' }}>
+                  <h3 className={styles.sectionTitle}>{t('salary.documents', 'Documentos')}</h3>
+                  <div className={styles.documentCard}>
+                    <div className={styles.docIcon} style={{ color: '#3b82f6' }}><FileText size={18} /></div>
+                    <div className={styles.memberInfo}>
+                      <span className={styles.memberName}>Contrato_Laboral.pdf</span>
+                      <span className={styles.memberRole}>2.4 MB</span>
                     </div>
                   </div>
                 </div>
+              </>
+            ) : (
+              <div className={styles.noSelection}>
+                <User size={48} opacity={0.2} />
+                <p>Selecciona un empleado para ver detalles</p>
               </div>
-            </div>
+            )}
           </aside>
+
         </div>
       </div>
     </div>

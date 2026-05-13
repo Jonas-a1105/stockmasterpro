@@ -105,6 +105,9 @@ export class SuppliersService {
 
   async update(id: number, dto: UpdateSupplierDto, tx?: any) {
     const prisma = tx || this.prisma;
+    const existing = await prisma.suppliers.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('Proveedor no encontrado');
+
     const updated = await prisma.suppliers.update({
       where: { id },
       data: dto,
@@ -115,8 +118,8 @@ export class SuppliersService {
       'EDICIÓN_PROVEEDOR',
       'PROVEEDORES',
       {
-        id,
-        nombre: updated.nombre,
+        before: existing,
+        after: updated,
       },
       tx,
     );

@@ -676,6 +676,32 @@
         "type_payment": "Pago"
       }
     },
+    "supplier_statement": {
+      "btn_pdf": "PDF",
+      "btn_print": "Imprimir",
+      "footer": {
+        "generated_by": "Generado automáticamente por",
+        "legend_invoices": "Compras",
+        "legend_payments": "Pagos"
+      },
+      "summary": {
+        "final_balance": "Saldo Final",
+        "payments_sent": "Pagos Enviados",
+        "total_billed": "Total Comprado"
+      },
+      "title": "Estado de Cuenta (Proveedor)",
+      "transactions": {
+        "col_amount": "Monto",
+        "col_date": "Fecha",
+        "col_desc": "Descripción",
+        "col_partial_balance": "Saldo Parcial",
+        "col_type": "Tipo",
+        "empty": "No hay movimientos registrados",
+        "title": "Movimientos Registrados",
+        "type_invoice": "Compra",
+        "type_payment": "Pago"
+      }
+    },
     "confirm": {
       "cancel_btn": "Cancelar",
       "confirm_btn": "Confirmar Acción",
@@ -1476,6 +1502,22 @@
     "modal": {
       "new_title": "Registrar Gasto",
       "new_subtitle": "Complete los datos del egreso"
+    },
+    "salary": {
+      "title": "Nómina & Sueldos",
+      "subtitle": "Gestión integral de personal y compensaciones",
+      "team": "Equipo",
+      "search_placeholder": "Buscar empleado...",
+      "hours_worked": "hrs trabajadas",
+      "estimated_payout": "pago estimado",
+      "export": "Exportar",
+      "basic_info": "Información Básica",
+      "documents": "Documentos",
+      "status": {
+        "active": "Activo",
+        "on_vacation": "En Vacaciones",
+        "absent": "Ausente"
+      }
     }
   }
-}
+}

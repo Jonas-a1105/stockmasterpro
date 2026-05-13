@@ -3,7 +3,7 @@ import {
   LayoutDashboard, Package, Users, BarChart3, Settings,
   LogOut, ChevronRight, ChevronLeft, ChevronDown,
   X, Plus, ShoppingCart, Truck, Briefcase,
-  DollarSign, Receipt
+  DollarSign, Receipt, RotateCcw, Tag, ChefHat, Landmark
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -66,6 +66,7 @@ export const Sidebar = React.memo(() => {
           children: [
             { id: 'dashboard', label: t('sidebar.overview') },
             { id: 'reports', label: t('sidebar.reports') },
+            { id: 'audit', label: t('sidebar.audit', 'Auditoría') },
           ]
         },
         { id: 'inventory', label: t('sidebar.inventory'), icon: Package },
@@ -77,11 +78,17 @@ export const Sidebar = React.memo(() => {
           hasChildren: true,
           children: [
             { id: 'sales', label: t('sidebar.pos') },
+            { id: 'debts', label: t('sidebar.debts', 'Deudas') },
             { id: 'cash', label: t('sidebar.cash') },
           ]
         },
         { id: 'purchases', label: t('sidebar.purchases'), icon: Briefcase },
         { id: 'expenses', label: t('sidebar.expenses'), icon: Receipt },
+        { id: 'returns', label: t('sidebar.returns', 'Devoluciones'), icon: RotateCcw },
+        { id: 'deliveries', label: t('sidebar.deliveries', 'Despachos'), icon: Truck },
+        { id: 'promotions', label: t('sidebar.promotions', 'Promociones'), icon: Tag },
+        { id: 'recipes', label: t('sidebar.recipes', 'Producción'), icon: ChefHat },
+        { id: 'treasury', label: t('sidebar.treasury', 'Tesorería'), icon: Landmark },
       ]
     },
     {
@@ -134,6 +141,7 @@ export const Sidebar = React.memo(() => {
       'cash': ['cash-sessions', {}],
       'purchases': ['purchases', {}],
       'reports': ['reports', undefined],
+      'audit': ['audit', { limit: 100 }],
       'clients': ['contacts', { type: 'client' }],
       'suppliers': ['contacts', { type: 'supplier' }],
     };

@@ -21,6 +21,14 @@ export class CreatePurchaseItemDto {
   @IsNumber()
   @Min(0)
   costo: number;
+
+  @IsString()
+  @IsOptional()
+  lote?: string;
+
+  @IsString()
+  @IsOptional()
+  vencimiento?: string;
 }
 
 export class CreatePurchaseDto {

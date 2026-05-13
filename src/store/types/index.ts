@@ -79,23 +79,36 @@ export interface UpdateState {
   error: string | null;
 }
 
+export interface SessionSummaries {
+  totalSalesCash: number;
+  totalExpensesCash: number;
+  totalCreditSales: number;
+  totalAbonosClients: number;
+  totalCreditPurchases: number;
+  totalPagosSuppliers: number;
+  totalIncome: number;
+  totalOutcome: number;
+  methodBreakdown: Record<string, number>;
+}
+
 export interface CashSession {
   id: number;
   userId: number;
-  openedAt: string;
-  closedAt?: string;
+  openingTime: string;
+  closingTime?: string;
   initialAmount: number;
-  finalAmount?: number;
-  expectedAmount?: number;
+  actualAmount?: number;
+  expectedAmount: number;
   difference?: number;
   notes?: string;
-  status: 'open' | 'closed';
+  status: 'OPEN' | 'CLOSED';
   movements?: CashMovement[];
+  summaries?: SessionSummaries;
 }
 
 export interface CashMovement {
   id: number;
-  sessionId: number;
+  cashSessionId: number;
   type: 'IN' | 'OUT';
   amount: number;
   description: string;
@@ -109,7 +122,7 @@ export interface ModalState {
   client?: Client | null;
   supplier?: Supplier | null;
   expense?: Expense | null;
-  session?: CashSession | null;
+  session?: any | null;
 }
 
 export interface Product {
@@ -164,4 +177,20 @@ export interface AuthResponse {
   user?: User;
   token?: string;
   error?: string;
+}
+
+export interface HeldSale {
+  id: string;
+  cart: CartItem[];
+  client: Client | null;
+  timestamp: number;
+  total: number;
+}
+
+export interface PaymentPart {
+  metodoPago: string;
+  monto: number;
+  referencia?: string;
+  montoVES?: number;
+  tasa?: number;
 }

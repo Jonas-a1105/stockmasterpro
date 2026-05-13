@@ -9,7 +9,7 @@ import { PrismaService } from '../prisma/prisma.service';
 export class InventoryAuditService {
   constructor(private prisma: PrismaService) {}
 
-  async startAudit(data: { usuario: string; notas?: string }) {
+  async startAudit(data: { usuario: string; notas?: string; blindAudit?: boolean }) {
     const openAudit = await this.prisma.inventory_audits.findFirst({
       where: { estado: 'EN_PROGRESO' },
     });
@@ -22,6 +22,7 @@ export class InventoryAuditService {
       data: {
         usuario: data.usuario,
         notas: data.notas,
+        blindAudit: !!data.blindAudit,
         estado: 'EN_PROGRESO',
       },
     });

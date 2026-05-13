@@ -1187,3 +1187,27 @@
  left: var(--left, 0%);
  bottom: var(--bottom, 0%);
 }
+
+/* ===== KPI Gerencial Row ===== */
+.kpiRow { display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 1rem; margin-top: 0; }
+@media (max-width: 900px) { .kpiRow { grid-template-columns: 1fr; } }
+
+.kpiCard { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; min-height: 130px; }
+.kpiCardWide { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem; }
+.kpiCardHeader { display: flex; align-items: center; gap: 0.65rem; }
+.kpiIcon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.kpiLabel { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.kpiValue { font-size: 1.8rem; font-weight: 800; color: var(--text-primary); }
+.kpiDesc { font-size: 0.78rem; color: var(--text-muted); margin: 0; }
+
+/* Reorder list */
+.reorderList { display: flex; flex-direction: column; gap: 0.6rem; }
+.reorderItem { display: flex; flex-direction: column; gap: 0.25rem; }
+.reorderInfo { display: flex; align-items: center; justify-content: space-between; }
+.reorderName { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+.reorderSku { font-size: 0.72rem; color: var(--text-muted); font-family: monospace; }
+.reorderMeta { display: flex; gap: 0.75rem; }
+.reorderStock { font-size: 0.78rem; color: #ef4444; font-weight: 600; }
+.reorderPoint { font-size: 0.78rem; color: var(--text-muted); }
+.reorderBar { height: 4px; background: rgba(245,158,11,0.15); border-radius: 99px; overflow: hidden; }
+.reorderBarFill { height: 100%; background: #ef4444; border-radius: 99px; transition: width 0.6s ease; max-width: 100%; }

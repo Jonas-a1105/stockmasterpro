@@ -86,6 +86,9 @@ export class ClientsService {
 
   async update(id: number, dto: UpdateClientDto, tx?: any) {
     const prisma = tx || this.prisma;
+    const existing = await prisma.clients.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('Cliente no encontrado');
+
     const updated = await prisma.clients.update({
       where: { id },
       data: dto,
@@ -96,8 +99,8 @@ export class ClientsService {
       'EDICIÓN_CLIENTE',
       'CLIENTES',
       {
-        id,
-        nombre: updated.nombre,
+        before: existing,
+        after: updated,
       },
       tx,
     );

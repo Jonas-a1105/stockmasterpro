@@ -21,4 +21,7 @@ export class GetSalesDto {
   @IsOptional()
   @IsString()
   metodoPago?: string;
+  @IsOptional()
+  @IsString()
+  status?: string;
 }

@@ -1309,6 +1309,22 @@
     "modal": {
       "new_title": "Register Expense",
       "new_subtitle": "Complete expenditure data"
+    },
+    "salary": {
+      "title": "Payroll & Salaries",
+      "subtitle": "Comprehensive personnel and compensation management",
+      "team": "Team",
+      "search_placeholder": "Search employee...",
+      "hours_worked": "hrs worked",
+      "estimated_payout": "estimated payout",
+      "export": "Export",
+      "basic_info": "Basic Information",
+      "documents": "Documents",
+      "status": {
+        "active": "Active",
+        "on_vacation": "On Vacation",
+        "absent": "Absent"
+      }
     }
   }
-}
+}

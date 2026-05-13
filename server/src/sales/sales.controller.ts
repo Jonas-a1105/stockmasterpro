@@ -42,4 +42,10 @@ export class SalesController {
   async getHistory() {
     return this.salesService.getHistory();
   }
+
+  @Delete(':id')
+  @ApiOperation({ summary: 'Eliminar una venta pendiente' })
+  async remove(@Param('id') id: string) {
+    return this.salesService.removePendingSale(+id);
+  }
 }

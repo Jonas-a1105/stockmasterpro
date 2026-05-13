@@ -13,6 +13,7 @@ import { ClientFormModal } from './features/clients/components/modals/ClientForm
 import { ClientPaymentModal } from './features/clients/components/modals/ClientPaymentModal/ClientPaymentModal';
 import { SupplierPaymentModal } from './features/suppliers/components/modals/SupplierPaymentModal/SupplierPaymentModal';
 import { ClientStatementModal } from './features/clients/components/modals/ClientStatementModal/ClientStatementModal';
+import { SupplierStatementModal } from './features/suppliers/components/modals/SupplierStatementModal/SupplierStatementModal';
 import { ClientDetail } from './features/clients/components/ClientDetail/ClientDetail';
 import { AjusteModal } from './features/inventory/components/modals/AjusteModal/AjusteModal';
 import { EtiquetaModal } from './features/inventory/components/modals/EtiquetaModal/EtiquetaModal';
@@ -27,6 +28,7 @@ import { ExpensesDashboard } from './features/expenses/components/ExpensesDashbo
 import { ExpenseFormModal } from './features/expenses/components/ExpenseFormModal/ExpenseFormModal';
 
 import ReportsDashboard from './features/reports/components/ReportsDashboard/ReportsDashboard';
+import AuditDashboard from './features/reports/components/AuditDashboard/AuditDashboard';
 import { NotificationSystem } from './features/notification/components/NotificationSystem/NotificationSystem';
 import { SuppliersDashboard } from './features/suppliers/components/SuppliersDashboard/SuppliersDashboard';
 import { SupplierDetail } from './features/suppliers/components/SupplierDetail/SupplierDetail';
@@ -38,8 +40,14 @@ import { SettingsDashboard } from './features/settings/components/SettingsDashbo
 import { MainDashboard } from './features/dashboard/components/MainDashboard/MainDashboard';
 import { Login } from './features/auth/components/Login/Login';
 import SalaryDashboard from './features/payroll/components/SalaryDashboard/SalaryDashboard';
+import DebtsDashboard from './features/debts/components/DebtsDashboard/DebtsDashboard';
 import { Register } from './features/auth/components/Register/Register';
 import { SplashScreen } from './components/shared/SplashScreen/SplashScreen';
+import ReturnsDashboard from './features/returns/components/ReturnsDashboard/ReturnsDashboard';
+import DeliveriesDashboard from './features/deliveries/components/DeliveriesDashboard/DeliveriesDashboard';
+import PromotionsDashboard from './features/promotions/components/PromotionsDashboard/PromotionsDashboard';
+import RecipesDashboard from './features/recipes/components/RecipesDashboard/RecipesDashboard';
+import TreasuryDashboard from './features/treasury/components/TreasuryDashboard/TreasuryDashboard';
 
 import { Bell, User } from 'lucide-react';
 import { Logo } from './components/shared/Logo/Logo';
@@ -57,7 +65,7 @@ function RouteSync() {
     const pathParts = location.pathname.split('/').filter(Boolean);
     const module = pathParts[0] || 'dashboard';
 
-    const validModules = ['dashboard', 'inventory', 'clients', 'sales', 'cash', 'purchases', 'expenses', 'reports', 'suppliers', 'settings', 'salary'];
+    const validModules = ['dashboard', 'inventory', 'clients', 'sales', 'debts', 'cash', 'purchases', 'expenses', 'reports', 'audit', 'suppliers', 'settings', 'salary', 'returns', 'deliveries', 'promotions', 'recipes', 'treasury'];
 
     if (validModules.includes(module)) {
       setActiveModule(module);
@@ -177,6 +185,7 @@ function Layout({ children }: LayoutProps) {
       <ClientPaymentModal />
       <SupplierPaymentModal />
       <ClientStatementModal />
+      <SupplierStatementModal />
       <AjusteModal />
       <EtiquetaModal />
       <KardexModal />
@@ -291,6 +300,12 @@ function App() {
           </ProtectedRoute>
         } />
 
+        <Route path="/audit" element={
+          <ProtectedRoute>
+            <Layout><AuditDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
         <Route path="/suppliers" element={
           <ProtectedRoute>
             <Layout><SuppliersDashboard /></Layout>
@@ -312,6 +327,42 @@ function App() {
         <Route path="/salary" element={
           <ProtectedRoute>
             <Layout><SalaryDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/debts" element={
+          <ProtectedRoute>
+            <Layout><DebtsDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/returns" element={
+          <ProtectedRoute>
+            <Layout><ReturnsDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/deliveries" element={
+          <ProtectedRoute>
+            <Layout><DeliveriesDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/promotions" element={
+          <ProtectedRoute>
+            <Layout><PromotionsDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/recipes" element={
+          <ProtectedRoute>
+            <Layout><RecipesDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/treasury" element={
+          <ProtectedRoute>
+            <Layout><TreasuryDashboard /></Layout>
           </ProtectedRoute>
         } />
 

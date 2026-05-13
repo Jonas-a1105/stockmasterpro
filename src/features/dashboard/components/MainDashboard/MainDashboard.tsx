@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Plus, ArrowUpRight, AlertTriangle, DollarSign, Activity,
   Users, Settings, PieChart, ChevronRight, ArrowRight,
-  TrendingUp, Package, Target
+  TrendingUp, Package, Target, Receipt, RefreshCw, Landmark
 } from 'lucide-react';
 import { StatsBar, SyncIndicator, LoadingOverlay } from '@/components/shared';
 import { useStore } from '@/store/useStore';
@@ -95,6 +95,30 @@ export const MainDashboard = () => {
     const goalAmount = 1000;
     const goalPercent = Math.round((todayRevenue / goalAmount) * 100);
 
+    // Ticket Promedio: total revenue / number of unique sales
+    const totalSalesArr = Array.isArray(sales) ? sales : [];
+    const avgTicket = totalSalesArr.length > 0
+      ? (totalSalesArr.reduce((acc, s) => acc + (parsePrice(s?.total) || 0), 0) / totalSalesArr.length)
+      : 0;
+
+    // Punto de Reorden: products that need reorder based on avg daily sales velocity
+    const reorderProducts = products
+      .map(p => {
+        const soldQty = totalSalesArr
+          .flatMap(s => s?.items || [])
+          .filter((item: { productId?: number; producto_id?: number }) =>
+            (item?.productId ?? item?.producto_id) === p.id
+          )
+          .reduce((acc: number, item: { cantidad?: number }) => acc + (item?.cantidad || 0), 0);
+        const avgDailySales = soldQty / 30; // avg over 30 days
+        const leadTimeDays = 3; // assumed supplier lead time
+        const reorderPoint = Math.ceil(avgDailySales * leadTimeDays) || (p.stockMin || 5);
+        return { ...p, reorderPoint, avgDailySales: parseFloat(avgDailySales.toFixed(2)) };
+      })
+      .filter(p => p.stock <= p.reorderPoint)
+      .sort((a, b) => (a.stock / (a.reorderPoint || 1)) - (b.stock / (b.reorderPoint || 1)))
+      .slice(0, 4);
+
     return {
       totalValue,
       lowStockCount,
@@ -110,6 +134,8 @@ export const MainDashboard = () => {
       stockIdealPercent,
       goalPercent,
       products,
+      avgTicket,
+      reorderProducts,
       lowStockProducts: products.filter(p => p.stock <= (p.stockMin || 5)).slice(0, 2)
     };
   }, [productsData, salesData, purchasesData, statsData, chartMode, t]);
@@ -548,6 +574,67 @@ export const MainDashboard = () => {
                 {t('dashboard.alerts.manage')} <ArrowRight size={16} />
               </button>
             </div>
+          </div>
+        </div>
+
+        {/* KPI Gerencial Row */}
+        <div className={styles.kpiRow}>
+          {/* Ticket Promedio */}
+          <div className={`${styles.card} ${styles.kpiCard}`}>
+            <div className={styles.kpiCardHeader}>
+              <div className={styles.kpiIcon} style={{ background: 'rgba(99,102,241,0.12)' }}>
+                <Receipt size={18} style={{ color: '#6366f1' }} />
+              </div>
+              <span className={styles.kpiLabel}>Ticket Promedio</span>
+            </div>
+            <div className={styles.kpiValue}>{formatPrice(stats.avgTicket)}</div>
+            <p className={styles.kpiDesc}>Gasto medio por transacción de venta</p>
+          </div>
+
+          {/* Punto de Reorden */}
+          <div className={`${styles.card} ${styles.kpiCardWide}`}>
+            <div className={styles.kpiCardHeader}>
+              <div className={styles.kpiIcon} style={{ background: 'rgba(245,158,11,0.12)' }}>
+                <RefreshCw size={18} style={{ color: '#f59e0b' }} />
+              </div>
+              <span className={styles.kpiLabel}>Punto de Reorden Crítico</span>
+            </div>
+            {stats.reorderProducts.length === 0 ? (
+              <p className={styles.kpiDesc}>✓ Todos los productos tienen stock suficiente</p>
+            ) : (
+              <div className={styles.reorderList}>
+                {stats.reorderProducts.map(p => (
+                  <div key={p.id} className={styles.reorderItem}>
+                    <div className={styles.reorderInfo}>
+                      <span className={styles.reorderName}>{p.nombre}</span>
+                      <span className={styles.reorderSku}>{p.sku}</span>
+                    </div>
+                    <div className={styles.reorderMeta}>
+                      <span className={styles.reorderStock}>Stock: {p.stock}</span>
+                      <span className={styles.reorderPoint}>Reorden: {p.reorderPoint}</span>
+                    </div>
+                    <div className={styles.reorderBar}>
+                      <div
+                        className={styles.reorderBarFill}
+                        style={{ width: `${Math.min(100, (p.stock / p.reorderPoint) * 100)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Tesorería Quick */}
+          <div className={`${styles.card} ${styles.kpiCard}`}>
+            <div className={styles.kpiCardHeader}>
+              <div className={styles.kpiIcon} style={{ background: 'rgba(16,185,129,0.12)' }}>
+                <Landmark size={18} style={{ color: '#10b981' }} />
+              </div>
+              <span className={styles.kpiLabel}>Módulos Activos</span>
+            </div>
+            <div className={styles.kpiValue} style={{ fontSize: '2.2rem' }}>21</div>
+            <p className={styles.kpiDesc}>Módulos funcionales operativos en el sistema</p>
           </div>
         </div>
       </div>

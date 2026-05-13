@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Camera, X, FileText, ArrowRight, Minus, Plus,
-  ShoppingBag, Trash2, User, CreditCard, Search, CheckCircle2, Printer, Eye, Clock, Wallet, Filter
+  ShoppingBag, Trash2, User, CreditCard, Search, CheckCircle2, Printer, Eye, Clock, Wallet, Filter,
+  Pause, Play
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPriceVES } from '@/utils/formatters';
@@ -17,12 +18,13 @@ import {
 } from '@/components/shared';
 import { useNotify } from '@/hooks/useNotify';
 import { useClientsQuery } from '@/features/clients/services/useContacts';
-import { useProcessSaleMutation } from '../../services/useSales';
+import { useProcessSaleMutation, usePendingSalesQuery, useDeleteSaleMutation } from '../../services/useSales';
 import { useMobile } from '@/hooks/useMobile';
 import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import { ProductImage } from '@/features/inventory/components/ProductImage/ProductImage';
 import { BarcodeScannerModal } from '@/features/inventory/components/modals/BarcodeScannerModal/BarcodeScannerModal';
 import { SaleTicketModal } from '../modals/SaleTicketModal/SaleTicketModal';
+import { MixedPaymentModal } from '../modals/MixedPaymentModal/MixedPaymentModal';
 import styles from './SalesDashboard.module.css';
 import clsx from 'clsx';
 
@@ -44,6 +46,7 @@ interface Product {
   stock: number;
   stockMin?: number;
   unidad?: string;
+  hasExpiringBatch?: boolean;
 }
 
 interface CartContentProps {
@@ -66,6 +69,7 @@ interface CartContentProps {
   bcvRate: number;
   saleStatus: string;
   setMobileCartOpen: (open: boolean) => void;
+  onHoldSale: () => void;
 }
 
 const ProductCard = React.memo(({ product, cartItem, onAdd, onView, t, bcvRate }: {
@@ -78,6 +82,7 @@ const ProductCard = React.memo(({ product, cartItem, onAdd, onView, t, bcvRate }
 }) => {
   const isLowStock = product.stock > 0 && product.stock <= (product.stockMin || 5);
   const isOutStock = product.stock <= 0;
+  const isExpiring = product.hasExpiringBatch;
 
   return (
     <div className={clsx(styles.productCard, isOutStock && styles.outOfStock)}>
@@ -91,6 +96,12 @@ const ProductCard = React.memo(({ product, cartItem, onAdd, onView, t, bcvRate }
         {isLowStock && (
           <div className={styles.lowStockBadge}>
             <span>{t('inventory.status.low_stock')}</span>
+          </div>
+        )}
+        {isExpiring && (
+          <div className={styles.expiringBadge}>
+            <Clock size={12} />
+            <span>Vence Pronto</span>
           </div>
         )}
         {isOutStock && (
@@ -168,7 +179,8 @@ const CartContent = ({
   taxRate,
   bcvRate,
   saleStatus,
-  setMobileCartOpen
+  setMobileCartOpen,
+  onHoldSale
 }: CartContentProps) => (
   <div className={clsx(styles.newCartContainer, isMobileView && styles.mobileCartInner)}>
     <div className={styles.newHeader}>
@@ -182,6 +194,14 @@ const CartContent = ({
             <X size={24} />
           </button>
         )}
+        <button
+          className={clsx(styles.p2, styles.textGray400, styles.hoverTextAmber500, styles.roundedFull, styles.transitionAll)}
+          onClick={onHoldSale}
+          disabled={cart.length === 0}
+          title="Pausar Venta"
+        >
+          <Pause size={20} />
+        </button>
         <button
           className={clsx(styles.p2, styles.textGray400, styles.hoverTextRed500, styles.roundedFull, styles.transitionAll)}
           onClick={clearCart}
@@ -330,7 +350,11 @@ export const SalesDashboard = () => {
     systemSettings,
     taxRate: storeTaxRate,
     isMobileCartOpen,
-    setMobileCartOpen
+    setMobileCartOpen,
+    activePendingSaleId,
+    setCartFromPending,
+    setCartClient,
+    setActivePendingSaleId
   } = useStore();
 
   const bcvRate = systemSettings?.exchangeRateMode === 'auto'
@@ -352,8 +376,10 @@ export const SalesDashboard = () => {
   const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [isFilterBarVisible, setIsFilterBarVisible] = useState(!isMobile);
   const [isTicketOpen, setIsTicketOpen] = useState(false);
+  const [isMixedPaymentOpen, setIsMixedPaymentOpen] = useState(false);
   const [lastSale, setLastSale] = useState<any>(null);
   const [saleStatus, setSaleStatus] = useState('idle');
+  const [isHeldSalesOpen, setIsHeldSalesOpen] = useState(false);
 
   const {
     data,
@@ -371,6 +397,10 @@ export const SalesDashboard = () => {
   const clients = Array.isArray(clientsData) ? clientsData : [];
 
   const processSaleMutation = useProcessSaleMutation();
+  const deleteSaleMutation = useDeleteSaleMutation();
+
+  const { data: pendingSalesData } = usePendingSalesQuery();
+  const pendingSales = Array.isArray(pendingSalesData?.data) ? pendingSalesData.data : (Array.isArray(pendingSalesData) ? pendingSalesData : []);
 
   const products = useMemo(() => data?.pages.flatMap(page => page.items || page.data) || [], [data]);
 
@@ -414,6 +444,11 @@ export const SalesDashboard = () => {
       credit: 'CRÉDITO'
     };
 
+    if (metodoPago === 'mixed') {
+      setIsMixedPaymentOpen(true);
+      return;
+    }
+
     setSaleStatus('processing');
     const saleData = {
       clientId: parseInt(selectedClientId),
@@ -429,9 +464,10 @@ export const SalesDashboard = () => {
     };
 
     try {
-      const result = await processSaleMutation.mutateAsync(saleData);
+      const result = await processSaleMutation.mutateAsync({ ...saleData, saleId: activePendingSaleId || undefined } as any);
       setLastSale(result);
       setSaleStatus('success');
+      clearCart(); // Make sure to clear cart on success
     } catch (error) {
       setSaleStatus('idle');
       console.error('Sale confirmation error:', error);
@@ -439,11 +475,110 @@ export const SalesDashboard = () => {
     }
   };
 
+  const handleMixedPaymentConfirm = async (payments: any[]) => {
+    setIsMixedPaymentOpen(false);
+    setSaleStatus('processing');
+
+    const saleData = {
+      clientId: parseInt(selectedClientId),
+      metodoPago: 'MIXTO',
+      cart: cart.map(item => ({
+        id: item.id,
+        quantity: item.cantidad,
+        precio: item.precio
+      })),
+      total,
+      tasaCambio: bcvRate,
+      status: 'COMPLETADA',
+      payments: payments.map(p => ({
+        metodoPago: p.metodoPago.toUpperCase(),
+        monto: p.monto,
+        referencia: p.referencia,
+        montoVES: p.montoVES,
+        tasa: p.tasa
+      }))
+    };
+
+    try {
+      const result = await processSaleMutation.mutateAsync({ ...saleData, saleId: activePendingSaleId || undefined } as any);
+      setLastSale(result);
+      setSaleStatus('success');
+      clearCart();
+    } catch (error) {
+      setSaleStatus('idle');
+      notify.error(t('common.errors.error_title'), error instanceof Error ? error.message : t('common.errors.unexpected'));
+    }
+  };
+
+  const handleHoldSale = async () => {
+    if (cart.length === 0 || saleStatus === 'processing') return;
+    if (!selectedClientId) {
+      notify.warning(t('sales.notifications.client_required', 'Seleccione un cliente para pausar la venta.'));
+      return;
+    }
+
+    setSaleStatus('processing');
+    const paymentMapping: Record<string, string> = {
+      cash: 'EFECTIVO',
+      card: 'TARJETA',
+      transfer: 'TRANSFERENCIA',
+      credit: 'CRÉDITO'
+    };
+
+    const saleData = {
+      clientId: parseInt(selectedClientId),
+      metodoPago: paymentMapping[metodoPago] || metodoPago.toUpperCase(),
+      cart: cart.map(item => ({
+        id: item.id,
+        quantity: item.cantidad,
+        precio: item.precio
+      })),
+      total,
+      tasaCambio: bcvRate,
+      status: 'PENDIENTE',
+      saleId: activePendingSaleId || undefined,
+    };
+
+    try {
+      await processSaleMutation.mutateAsync(saleData as any);
+      setSaleStatus('idle');
+      notify.success('Venta guardada en pausa');
+      clearCart();
+      setSelectedClientId('');
+    } catch (error) {
+      setSaleStatus('idle');
+      console.error('Hold sale error:', error);
+      notify.error(t('common.errors.error_title'), error instanceof Error ? error.message : t('common.errors.unexpected'));
+    }
+  };
+
+  const handleResumeSale = (sale: any) => {
+    if (!sale || !sale.items) return;
+    const client = clients.find(c => c.id === sale.cliente_id) || null;
+    if (client) {
+      setSelectedClientId(String(client.id));
+      setCartClient(client as any);
+    }
+
+    const mappedCart = sale.items.map((i: any) => ({
+      id: i.producto_id,
+      nombre: i.producto?.nombre || 'Producto',
+      precio: i.precio_unitario,
+      cantidad: i.cantidad,
+      sku: i.producto?.sku,
+      img: i.producto?.img
+    }));
+
+    setCartFromPending(mappedCart, client as any, sale.id);
+    setIsHeldSalesOpen(false);
+  };
+
   const paymentMethods = [
     { id: 'cash', name: t('sales.checkout.payment_methods.cash') },
     { id: 'card', name: t('sales.checkout.payment_methods.card') },
     { id: 'transfer', name: t('sales.checkout.payment_methods.transfer') },
-    { id: 'credit', name: t('sales.checkout.payment_methods.credit') }
+    { id: 'credit', name: t('sales.checkout.payment_methods.credit') },
+    { id: 'mixed', name: 'Mixto / Múltiple' }
   ];
 
   const categories = [
@@ -500,6 +635,14 @@ export const SalesDashboard = () => {
                   title="Historial de Ventas"
                 >
                   <Clock size={22} />
+                </button>
+                <button
+                  className={clsx(styles.iconActionBtn, pendingSales.length > 0 && styles.activeHeldBtn)}
+                  onClick={() => setIsHeldSalesOpen(true)}
+                  title={`Ventas en Pausa (${pendingSales.length})`}
+                >
+                  <Pause size={22} />
+                  {pendingSales.length > 0 && <span className={styles.heldBadge}>{pendingSales.length}</span>}
                 </button>
                 <button
                   className={styles.iconActionBtn}
@@ -581,6 +724,7 @@ export const SalesDashboard = () => {
                 bcvRate={bcvRate}
                 saleStatus={saleStatus}
                 setMobileCartOpen={setMobileCartOpen}
+                onHoldSale={handleHoldSale}
               />
             </aside>
           )}
@@ -625,7 +769,61 @@ export const SalesDashboard = () => {
               bcvRate={bcvRate}
               saleStatus={saleStatus}
               setMobileCartOpen={setMobileCartOpen}
+              onHoldSale={handleHoldSale}
             />
+          </div>
+        </div>,
+        document.body
+      )}
+
+      <MixedPaymentModal
+        isOpen={isMixedPaymentOpen}
+        onClose={() => setIsMixedPaymentOpen(false)}
+        total={total}
+        onConfirm={handleMixedPaymentConfirm}
+      />
+
+      {isHeldSalesOpen && createPortal(
+        <div className="modal-overlay" onClick={() => setIsHeldSalesOpen(false)}>
+          <div className={styles.heldSalesModal} onClick={e => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3>Ventas en Pausa</h3>
+              <button onClick={() => setIsHeldSalesOpen(false)} className={styles.closeBtn}>
+                <X size={20} />
+              </button>
+            </div>
+            <div className={styles.modalBody}>
+              {pendingSales.length === 0 ? (
+                <div className={styles.emptyMsg}>
+                  <Clock size={40} />
+                  <p>No hay ventas pausadas</p>
+                </div>
+              ) : (
+                <div className={styles.heldList}>
+                  {pendingSales.map((sale: any) => (
+                    <div key={sale.id} className={styles.heldItem}>
+                      <div className={styles.heldInfo}>
+                        <span className={styles.heldClient}>{sale.cliente?.nombre || 'Cliente General'}</span>
+                        <div className={styles.heldMeta}>
+                          <span>{sale.items?.length || 0} productos</span>
+                          <span>•</span>
+                          <span>{new Date(sale.fecha).toLocaleTimeString()}</span>
+                        </div>
+                      </div>
+                      <div className={styles.heldTotal}>{formatPriceVES(sale.total)}</div>
+                      <div className={styles.heldActions}>
+                        <button className={styles.resumeBtn} onClick={() => handleResumeSale(sale)}>
+                          <Play size={16} fill="currentColor" />
+                        </button>
+                        <button className={styles.deleteHeldBtn} onClick={() => deleteSaleMutation.mutate(sale.id)}>
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>,
         document.body

@@ -31,6 +31,13 @@ interface SessionSummaries {
   totalAbonosClients?: number;
   totalCreditPurchases?: number;
   totalPagosSuppliers?: number;
+  methodBreakdown?: Array<{
+    method: string;
+    total: number;
+    count: number;
+    counted?: number;
+    difference?: number;
+  }>;
 }
 
 interface SessionData {
@@ -80,7 +87,13 @@ export const ZReportModal: React.FC = () => {
   const totalSalesCash = session.summaries?.totalSalesCash || 0;
   const totalExpensesCash = session.summaries?.totalExpensesCash || 0;
 
-  const byMethod = useMemo(() => {
+  // Use breakdown from session if available, otherwise calculate from sales
+  const paymentBreakdown = useMemo(() => {
+    if (session.summaries?.methodBreakdown && session.summaries.methodBreakdown.length > 0) {
+      return session.summaries.methodBreakdown;
+    }
+    
+    // Fallback to manual calculation
     const methods: Record<string, { count: number; total: number }> = {};
     salesList.forEach((sale) => {
       const method = sale.metodoPago || 'Efectivo';
@@ -88,8 +101,13 @@ export const ZReportModal: React.FC = () => {
       methods[method].count += 1;
       methods[method].total += sale.total || 0;
     });
-    return methods;
-  }, [salesList]);
+    
+    return Object.entries(methods).map(([method, info]) => ({
+      method,
+      total: info.total,
+      count: info.count
+    }));
+  }, [session.summaries, salesList]);
 
   const totalIn = useMemo(() => 
     movements.filter((m) => m.type === 'IN').reduce((s, m) => s + m.amount, 0),
@@ -255,10 +273,17 @@ export const ZReportModal: React.FC = () => {
 
             <div className={styles.summarySection}>
               <div className={styles.sectionTitle}>Desglose por Método de Pago</div>
-              {Object.entries(byMethod).map(([method, info]) => (
-                <div key={method} className={styles.summaryRow}>
-                  <span>{method} ({info.count}):</span>
-                  <span>{formatPrice(info.total)}</span>
+              {paymentBreakdown.map((info) => (
+                <div key={info.method} className={styles.summaryRow}>
+                  <span>{info.method} ({info.count}):</span>
+                  <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                    <span>{formatPrice(info.total)}</span>
+                    {info.counted !== undefined && info.counted !== info.total && (
+                      <span className={info.difference && info.difference < 0 ? styles.negative : styles.positive} style={{ fontSize: '0.65rem' }}>
+                        Contado: {formatPrice(info.counted)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

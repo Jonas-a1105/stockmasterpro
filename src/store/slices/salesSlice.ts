@@ -1,10 +1,19 @@
-import { CartItem, Client } from '../types';
+import { CartItem, Client, HeldSale } from '../types';
 
 interface SalesState {
   cart: CartItem[];
   cartClient: Client | null;
   cartTotal: number;
   cartTotalVES: number;
+  activePendingSaleId: number | null;
+  
+  addToCart: (product: any, cantidad?: number) => void;
+  removeFromCart: (productId: number) => void;
+  updateCartQuantity: (productId: number, cantidad: number) => void;
+  setCartClient: (client: Client | null) => void;
+  clearCart: () => void;
+  setActivePendingSaleId: (id: number | null) => void;
+  setCartFromPending: (cartItems: any[], client: Client | null, id: number) => void;
 }
 
 export const createSalesSlice = (set: any, get: any): SalesState => ({
@@ -12,8 +21,9 @@ export const createSalesSlice = (set: any, get: any): SalesState => ({
   cartClient: null,
   cartTotal: 0,
   cartTotalVES: 0,
+  activePendingSaleId: null,
 
-  addToCart: (product: CartItem, cantidad: number = 1) => {
+  addToCart: (product: any, cantidad: number = 1) => {
     set((state: SalesState) => {
       const existing = state.cart.find((item) => item.id === product.id);
       let newCart: CartItem[];
@@ -25,14 +35,21 @@ export const createSalesSlice = (set: any, get: any): SalesState => ({
             : item
         );
       } else {
-        newCart = [...state.cart, { ...product, cantidad }];
+        newCart = [...state.cart, { 
+          id: product.id,
+          nombre: product.nombre,
+          precio: product.precio,
+          cantidad: cantidad,
+          sku: product.sku,
+          img: product.img || product.image
+        }];
       }
 
       const total = newCart.reduce(
         (sum, item) => sum + item.precio * item.cantidad,
         0
       );
-      const rate = get().systemSettings?.tasaCambio || get().systemSettings?.manualExchangeRate || 1;
+      const rate = get().systemSettings?.automaticExchangeRate || get().systemSettings?.manualExchangeRate || 1;
 
       return {
         cart: newCart,
@@ -49,7 +66,7 @@ export const createSalesSlice = (set: any, get: any): SalesState => ({
         (sum, item) => sum + item.precio * item.cantidad,
         0
       );
-      const rate = get().systemSettings?.tasaCambio || get().systemSettings?.manualExchangeRate || 1;
+      const rate = get().systemSettings?.automaticExchangeRate || get().systemSettings?.manualExchangeRate || 1;
 
       return {
         cart: newCart,
@@ -70,7 +87,7 @@ export const createSalesSlice = (set: any, get: any): SalesState => ({
         (sum, item) => sum + item.precio * item.cantidad,
         0
       );
-      const rate = get().systemSettings?.tasaCambio || get().systemSettings?.manualExchangeRate || 1;
+      const rate = get().systemSettings?.automaticExchangeRate || get().systemSettings?.manualExchangeRate || 1;
 
       return {
         cart: newCart,
@@ -83,5 +100,24 @@ export const createSalesSlice = (set: any, get: any): SalesState => ({
   setCartClient: (client: Client | null) => set({ cartClient: client }),
 
   clearCart: () =>
-    set({ cart: [], cartClient: null, cartTotal: 0, cartTotalVES: 0 }),
+    set({ cart: [], cartClient: null, cartTotal: 0, cartTotalVES: 0, activePendingSaleId: null }),
+
+  setActivePendingSaleId: (id: number | null) => set({ activePendingSaleId: id }),
+
+  setCartFromPending: (cartItems: any[], client: Client | null, id: number) => {
+    const total = cartItems.reduce(
+      (sum, item) => sum + item.precio * item.cantidad,
+      0
+    );
+    const rate = get().systemSettings?.automaticExchangeRate || get().systemSettings?.manualExchangeRate || 1;
+    
+    set({
+      cart: cartItems,
+      cartClient: client,
+      cartTotal: total,
+      cartTotalVES: total * rate,
+      activePendingSaleId: id,
+    });
+  },
+
 });

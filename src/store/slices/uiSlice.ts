@@ -21,11 +21,13 @@ interface ModalsState {
   clientPayment: ModalConfig;
   supplierForm: ModalConfig;
   supplierProfile: ModalConfig;
+  supplierStatement: ModalConfig;
   supplierPayment: ModalConfig;
   orderForm: ModalConfig;
   expenseForm: ModalConfig;
   cashMovementForm: ModalConfig;
   zReport: ModalConfig;
+  importProducts: ModalConfig;
 }
 
 interface UISliceState {
@@ -93,11 +95,13 @@ const defaultModals: ModalsState = {
   clientPayment: { isOpen: false, client: null },
   supplierForm: { isOpen: false, mode: 'create', supplier: null },
   supplierProfile: { isOpen: false, supplier: null },
+  supplierStatement: { isOpen: false, supplier: null },
   supplierPayment: { isOpen: false, supplier: null },
   orderForm: { isOpen: false, supplier: null },
   expenseForm: { isOpen: false, expense: null },
   cashMovementForm: { isOpen: false },
   zReport: { isOpen: false, session: null },
+  importProducts: { isOpen: false },
 };
 
 export const createUISlice = (set: any, get: any): UISliceState => ({

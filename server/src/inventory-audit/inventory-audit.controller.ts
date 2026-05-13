@@ -16,7 +16,7 @@ export class InventoryAuditController {
   constructor(private readonly auditService: InventoryAuditService) {}
 
   @Post('start')
-  startAudit(@Body() data: { usuario: string; notas?: string }) {
+  startAudit(@Body() data: { usuario: string; notas?: string; blindAudit?: boolean }) {
     return this.auditService.startAudit(data);
   }
 

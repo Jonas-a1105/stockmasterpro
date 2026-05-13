@@ -48,6 +48,7 @@ export class MovementsService {
   async create(
     data: {
       productId: number;
+      batchId?: number;
       tipo: string;
       cantidad: number;
       motivo: string;
@@ -59,6 +60,7 @@ export class MovementsService {
     return client.product_movements.create({
       data: {
         productId: data.productId,
+        batchId: data.batchId || null,
         tipo: data.tipo,
         cantidad: data.cantidad,
         motivo: data.motivo,

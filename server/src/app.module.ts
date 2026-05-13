@@ -4,7 +4,7 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import { APP_FILTER } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
 import { AuthModule } from './auth/auth.module';
 import { ProductsModule } from './products/products.module';
@@ -19,12 +19,18 @@ import { ReportsModule } from './reports/reports.module';
 import { AuditModule } from './audit/audit.module';
 import { TraceabilityMiddleware } from './common/middleware/traceability.middleware';
 import { ServeStaticModule } from '@nestjs/serve-static';
-import { join } from 'path';
 import { CashModule } from './cash/cash.module';
 import * as path from 'path';
-import * as fs from 'fs';
 import { InventoryAuditModule } from './inventory-audit/inventory-audit.module';
 import { ExpensesModule } from './expenses/expenses.module';
+import { DebtsModule } from './debts/debts.module';
+import { PayrollModule } from './payroll/payroll.module';
+import { BatchesModule } from './batches/batches.module';
+import { ReturnsModule } from './returns/returns.module';
+import { DeliveriesModule } from './deliveries/deliveries.module';
+import { PromotionsModule } from './promotions/promotions.module';
+import { RecipesModule } from './recipes/recipes.module';
+import { TreasuryModule } from './treasury/treasury.module';
 
 @Module({
   imports: [
@@ -51,6 +57,14 @@ import { ExpensesModule } from './expenses/expenses.module';
     CashModule,
     InventoryAuditModule,
     ExpensesModule,
+    DebtsModule,
+    PayrollModule,
+    BatchesModule,
+    ReturnsModule,
+    DeliveriesModule,
+    PromotionsModule,
+    RecipesModule,
+    TreasuryModule,
   ],
   controllers: [AppController],
   providers: [

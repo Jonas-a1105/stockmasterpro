@@ -122,11 +122,35 @@ export class ProductsService {
           skip,
           take: limit,
           orderBy: { id: 'desc' },
+          include: {
+            batches: {
+              where: {
+                stock: { gt: 0 },
+                expirationDate: { not: null }
+              },
+              select: { expirationDate: true }
+            }
+          }
         }),
       ]);
 
+      const today = new Date();
+      const thirtyDaysFromNow = new Date();
+      thirtyDaysFromNow.setDate(today.getDate() + 30);
+
       return {
-        data: rows.map((r) => this.mapProduct(r)),
+        data: rows.map((r) => {
+          const hasExpiringBatch = r.batches.some(b => {
+            if (!b.expirationDate) return false;
+            const expiryDate = new Date(b.expirationDate);
+            return expiryDate <= thirtyDaysFromNow;
+          });
+          
+          return {
+            ...this.mapProduct(r),
+            hasExpiringBatch
+          };
+        }),
         pagination: {
           total,
           page,
@@ -307,8 +331,8 @@ export class ProductsService {
         'EDICIÓN',
         'PRODUCTOS',
         {
-          id,
-          nombre: updated.nombre,
+          before: existing,
+          after: updated,
         },
         tx,
       );
@@ -509,5 +533,86 @@ export class ProductsService {
     if (contentType?.includes('image/webp')) return '.webp';
     if (contentType?.includes('image/gif')) return '.gif';
     return '.jpg';
+  }
+
+  async importProducts(items: any[]) {
+    const rate = await this.common.getCurrentExchangeRate();
+    const results = {
+      total: items.length,
+      success: 0,
+      errors: [] as any[],
+    };
+
+    for (const item of items) {
+      try {
+        const sku = String(item.sku || '').trim();
+        if (!sku) throw new Error('SKU requerido');
+
+        const existing = await this.prisma.products.findUnique({ where: { sku } });
+        if (existing) {
+          throw new Error(`Producto con SKU ${sku} ya existe`);
+        }
+
+        const precio = new Decimal(item.precio || 0);
+        const precioVES = precio.mul(rate).toDecimalPlaces(2);
+        const stock = parseInt(item.stock) || 0;
+        const stockMin = parseInt(item.stockMin) || 0;
+
+        let estado = 'DISPONIBLE';
+        if (stock === 0) estado = 'AGOTADO';
+        else if (stock <= stockMin) estado = 'BAJO_STOCK';
+
+        await this.prisma.$transaction(async (tx) => {
+          const product = await tx.products.create({
+            data: {
+              nombre: String(item.nombre || 'Producto sin nombre'),
+              sku,
+              categoria: String(item.categoria || 'General'),
+              precio: precio.toNumber(),
+              precioVES: precioVES.toNumber(),
+              stock,
+              stockMin,
+              unidad: String(item.unidad || 'UND'),
+              estado,
+            }
+          });
+
+          if (stock > 0) {
+            const batch = await tx.product_batches.create({
+              data: {
+                productId: product.id,
+                batchNumber: 'INICIAL',
+                stock,
+              }
+            });
+
+            await this.movements.create({
+              productId: product.id,
+              batchId: batch.id,
+              tipo: 'ENTRADA',
+              cantidad: stock,
+              motivo: 'Carga inicial masiva',
+            }, tx);
+          }
+        });
+
+        results.success++;
+      } catch (err) {
+        results.errors.push({ item: item.nombre || 'Desconocido', error: err.message });
+      }
+    }
+
+    if (results.success > 0) {
+      await this.prisma.audit_log.create({
+        data: {
+          accion: 'IMPORTACIÓN MASIVA',
+          entidad: 'PRODUCTOS',
+          detalles: `Importación exitosa de ${results.success} productos. Fallidos: ${results.errors.length}`,
+          fecha: new Date().toISOString(),
+        }
+      });
+    }
+
+    return results;
   }
 }
