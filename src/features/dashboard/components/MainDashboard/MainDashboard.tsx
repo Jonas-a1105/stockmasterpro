@@ -14,6 +14,7 @@ import { useProductsQuery } from '@/features/inventory/services/useProducts';
 import { useSalesQuery } from '@/features/sales/services/useSales';
 import { usePurchasesQuery } from '@/features/purchases/services/usePurchases';
 import styles from './MainDashboard.module.css';
+import { PredictionWidget } from '../PredictionWidget/PredictionWidget';
 
 interface ChartDataPoint {
   name: string;
@@ -638,6 +639,9 @@ export const MainDashboard = () => {
           </div>
         </div>
       </div>
+
+      {/* AI Prediction Widget */}
+      <PredictionWidget />
     </div>
   );
 };

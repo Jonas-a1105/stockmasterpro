@@ -20,7 +20,11 @@ import {
   Monitor,
   LayoutGrid,
   RefreshCw,
-  Globe
+  Globe,
+  Send,
+  Wifi,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { useTranslation } from 'react-i18next';
@@ -88,12 +92,23 @@ export const SettingsDashboard: React.FC = () => {
   const updateSettings = useStore(state => state.updateSettings);
   const addNotification = useStore(state => state.addNotification);
 
-  const [activeTab, setActiveTab] = useState<'general' | 'business' | 'appearance' | 'ticket' | 'system'>('general');
+  const [activeTab, setActiveTab] = useState<'general' | 'business' | 'appearance' | 'ticket' | 'system' | 'notifications'>('general');
   const [localSettings, setLocalSettings] = useState(systemSettings);
   const [calcUSD, setCalcUSD] = useState('100');
   const [calcVES, setCalcVES] = useState('');
   const [isSaving, setIsSaving] = useState(false);
   const [isWarmingUp, setIsWarmingUp] = useState(false);
+
+  // Telegram config local state
+  const [tgToken, setTgToken] = useState('');
+  const [tgChatId, setTgChatId] = useState('');
+  const [showToken, setShowToken] = useState(false);
+  const [tgSaleAnomaly, setTgSaleAnomaly] = useState(true);
+  const [tgLowStock, setTgLowStock] = useState(true);
+  const [tgCashClose, setTgCashClose] = useState(true);
+  const [isTesting, setIsTesting] = useState(false);
+  const [testResult, setTestResult] = useState<{ ok: boolean; botName?: string; error?: string } | null>(null);
+  const [isSavingTg, setIsSavingTg] = useState(false);
 
   const updateState = useStore(state => state.updateState);
   const checkForUpdates = useStore(state => state.checkForUpdates);
@@ -245,6 +260,13 @@ export const SettingsDashboard: React.FC = () => {
           >
             <ShieldCheck size={18} />
             Sistema
+          </button>
+          <button
+            className={`${styles.tabBtn} ${activeTab === 'notifications' ? styles.tabBtnActive : ''}`}
+            onClick={() => setActiveTab('notifications')}
+          >
+            <Bell size={18} />
+            Notificaciones
           </button>
         </div>
 
@@ -758,6 +780,197 @@ export const SettingsDashboard: React.FC = () => {
                   <div className={styles.infoRow}>
                     <span className={styles.infoLabel}>Plataforma</span>
                     <span className={styles.infoValue}>Tauri Desktop v2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ─── NOTIFICATIONS TAB ─────────────────────────────────────── */}
+        {activeTab === 'notifications' && (
+          <div className={`${styles.bento} ${styles.tabContent}`}>
+            <div className={styles.bentoCol}>
+              {/* Telegram Config Card */}
+              <div className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}>
+                    <Send size={20} />
+                  </div>
+                  <h3 className={styles.cardTitle}>Configuración de Telegram</h3>
+                </div>
+                <div className={styles.interfaceBody}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 14 }}>
+                    Recibe alertas automáticas en tu bot de Telegram. Crea un bot con <code>@BotFather</code> y pega el token aquí.
+                  </p>
+
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Bot Token</label>
+                    <div style={{ position: 'relative' }}>
+                      <input
+                        type={showToken ? 'text' : 'password'}
+                        placeholder="123456789:ABCdef..."
+                        value={tgToken}
+                        onChange={e => setTgToken(e.target.value)}
+                        className={styles.inputField}
+                        style={{ paddingRight: 40 }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowToken(v => !v)}
+                        style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
+                      >
+                        {showToken ? <EyeOff size={15} /> : <Eye size={15} />}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Chat ID</label>
+                    <input
+                      type="text"
+                      placeholder="-1001234567890"
+                      value={tgChatId}
+                      onChange={e => setTgChatId(e.target.value)}
+                      className={styles.inputField}
+                    />
+                    <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                      Usa <code>@userinfobot</code> o <code>@getidsbot</code> para obtener tu Chat ID
+                    </span>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
+                    <button
+                      className={styles.actionBtn}
+                      disabled={isTesting || !tgToken || !tgChatId}
+                      onClick={async () => {
+                        setIsTesting(true);
+                        setTestResult(null);
+                        try {
+                          const res = await fetch('/api/notifications/test', { method: 'POST' });
+                          const data = await res.json();
+                          setTestResult(data);
+                        } catch (e) {
+                          setTestResult({ ok: false, error: 'Error de conexión al servidor' });
+                        } finally {
+                          setIsTesting(false);
+                        }
+                      }}
+                      style={{ flex: 1 }}
+                    >
+                      <Wifi size={16} className={isTesting ? styles.spin : ''} />
+                      {isTesting ? 'Probando...' : 'Probar Conexión'}
+                    </button>
+
+                    <button
+                      className={styles.saveBtn}
+                      disabled={isSavingTg}
+                      onClick={async () => {
+                        setIsSavingTg(true);
+                        try {
+                          await updateSettings({
+                            ...localSettings,
+                            telegramBotToken: tgToken,
+                            telegramChatId: tgChatId,
+                            alertOnSaleAnomaly: tgSaleAnomaly,
+                            alertOnLowStock: tgLowStock,
+                            alertOnCashClose: tgCashClose,
+                          } as any);
+                          addNotification('Telegram', 'Configuración guardada correctamente', 'success');
+                        } catch (e) {
+                          addNotification('Error', 'No se pudo guardar la configuración', 'error');
+                        } finally {
+                          setTimeout(() => setIsSavingTg(false), 800);
+                        }
+                      }}
+                      style={{ flex: 1 }}
+                    >
+                      {isSavingTg ? <RefreshCw size={16} className={styles.spin} /> : <Save size={16} />}
+                      {isSavingTg ? 'Guardando...' : 'Guardar'}
+                    </button>
+                  </div>
+
+                  {testResult && (
+                    <div style={{
+                      marginTop: 12,
+                      padding: '10px 14px',
+                      borderRadius: 10,
+                      background: testResult.ok ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
+                      border: `1px solid ${testResult.ok ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}`,
+                      fontSize: '0.78rem',
+                      color: testResult.ok ? '#10b981' : '#ef4444',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 8,
+                    }}>
+                      {testResult.ok
+                        ? <><CheckCircle2 size={15} /> Conectado — Bot: @{testResult.botName}</>
+                        : <><AlertTriangle size={15} /> {testResult.error}</>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.bentoCol}>
+              {/* Alert Toggles Card */}
+              <div className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}>
+                    <Bell size={20} />
+                  </div>
+                  <h3 className={styles.cardTitle}>Alertas Automáticas</h3>
+                </div>
+                <div className={styles.interfaceBody}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 14 }}>
+                    Activa qué eventos disparan una notificación en Telegram.
+                  </p>
+                  <Switch
+                    enabled={tgSaleAnomaly}
+                    onChange={setTgSaleAnomaly}
+                    label="⚠️ Venta anómala (más de 3× el promedio diario)"
+                  />
+                  <Switch
+                    enabled={tgLowStock}
+                    onChange={setTgLowStock}
+                    label="📦 Stock bajo el punto de reorden"
+                  />
+                  <Switch
+                    enabled={tgCashClose}
+                    onChange={setTgCashClose}
+                    label="🏦 Cierre de caja (Reporte Z)"
+                  />
+                </div>
+              </div>
+
+              {/* Info Card */}
+              <div className={styles.card} style={{ marginTop: 16 }}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}>
+                    <ShieldCheck size={20} />
+                  </div>
+                  <h3 className={styles.cardTitle}>Cómo Configurar</h3>
+                </div>
+                <div className={styles.techInfo}>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Paso 1</span>
+                    <span className={styles.infoValue}>Habla con @BotFather en Telegram</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Paso 2</span>
+                    <span className={styles.infoValue}>Escribe /newbot y sigue las instrucciones</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Paso 3</span>
+                    <span className={styles.infoValue}>Copia el token y pégalo arriba</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Paso 4</span>
+                    <span className={styles.infoValue}>Obtén tu Chat ID con @getidsbot</span>
+                  </div>
+                  <div className={styles.infoRow}>
+                    <span className={styles.infoLabel}>Paso 5</span>
+                    <span className={styles.infoValue}>Guarda y prueba la conexión</span>
                   </div>
                 </div>
               </div>

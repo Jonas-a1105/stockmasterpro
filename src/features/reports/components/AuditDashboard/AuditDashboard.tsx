@@ -13,7 +13,9 @@ import {
   AlertCircle,
   CheckCircle2,
   XCircle,
-  RefreshCw
+  RefreshCw,
+  Monitor,
+  Globe
 } from 'lucide-react';
 import { useAuditQuery } from '@/features/reports/services/useAudit';
 import { formatDateTime } from '@/utils/formatters';
@@ -26,6 +28,8 @@ interface AuditLog {
   entidad: string;
   detalles: string | null;
   fecha: string;
+  ipAddress?: string | null;
+  userAgent?: string | null;
   user?: {
     nombre: string;
   };
@@ -233,6 +237,32 @@ export const AuditDashboard: React.FC = () => {
                     <User size={12} className="text-gray-400" />
                     <span className={styles.user}>{log.user?.nombre || 'Usuario Desconocido'}</span>
                   </div>
+                  {(log.ipAddress || log.userAgent) && (
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
+                      {log.ipAddress && (
+                        <span style={{
+                          display: 'inline-flex', alignItems: 'center', gap: 3,
+                          fontSize: '0.62rem', padding: '1px 6px', borderRadius: 4,
+                          background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)',
+                          color: '#818cf8', fontFamily: 'monospace',
+                        }}>
+                          <Globe size={9} />{log.ipAddress}
+                        </span>
+                      )}
+                      {log.userAgent && (
+                        <span style={{
+                          display: 'inline-flex', alignItems: 'center', gap: 3,
+                          fontSize: '0.62rem', padding: '1px 6px', borderRadius: 4,
+                          background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)',
+                          color: '#6ee7b7', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+                        }}
+                          title={log.userAgent}
+                        >
+                          <Monitor size={9} />{log.userAgent.split(' ')[0].slice(0, 20)}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

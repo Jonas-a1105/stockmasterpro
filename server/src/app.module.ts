@@ -31,6 +31,7 @@ import { DeliveriesModule } from './deliveries/deliveries.module';
 import { PromotionsModule } from './promotions/promotions.module';
 import { RecipesModule } from './recipes/recipes.module';
 import { TreasuryModule } from './treasury/treasury.module';
+import { NotificationsModule } from './notifications/notifications.module';
 
 @Module({
   imports: [
@@ -65,6 +66,7 @@ import { TreasuryModule } from './treasury/treasury.module';
     PromotionsModule,
     RecipesModule,
     TreasuryModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [

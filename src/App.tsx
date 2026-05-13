@@ -48,6 +48,7 @@ import DeliveriesDashboard from './features/deliveries/components/DeliveriesDash
 import PromotionsDashboard from './features/promotions/components/PromotionsDashboard/PromotionsDashboard';
 import RecipesDashboard from './features/recipes/components/RecipesDashboard/RecipesDashboard';
 import TreasuryDashboard from './features/treasury/components/TreasuryDashboard/TreasuryDashboard';
+import { ConnectivityBanner } from './components/shared/ConnectivityBanner/ConnectivityBanner';
 
 import { Bell, User } from 'lucide-react';
 import { Logo } from './components/shared/Logo/Logo';
@@ -229,6 +230,7 @@ function App() {
 
   return (
     <BrowserRouter>
+      <ConnectivityBanner />
       <RouteSync />
       <Routes>
         <Route path="/login" element={<Login />} />

@@ -7,12 +7,14 @@ datasource db {
 }
 
 model audit_log {
-  id       Int     @id @default(autoincrement())
-  userId   Int?    @map("user_id")
-  accion   String
-  entidad  String
-  detalles String?
-  fecha    String? @default("CURRENT_TIMESTAMP")
+  id         Int     @id @default(autoincrement())
+  userId     Int?    @map("user_id")
+  accion     String
+  entidad    String
+  detalles   String?
+  fecha      String? @default("CURRENT_TIMESTAMP")
+  ipAddress  String?
+  userAgent  String?
 
   @@index([fecha], map: "idx_audit_log_fecha")
   @@index([userId], map: "idx_audit_log_user_id")
@@ -237,6 +239,11 @@ model settings {
   ticketFooter          String? @default("www.stockmasterpro.com")
   showLogoOnTicket      Int?    @default(1)
   showUSDOnTicket       Int?    @default(0)
+  telegramBotToken      String?
+  telegramChatId        String?
+  alertOnSaleAnomaly    Int?    @default(0)
+  alertOnLowStock       Int?    @default(1)
+  alertOnCashClose      Int?    @default(0)
   lastUpdated           String?
 }
 
