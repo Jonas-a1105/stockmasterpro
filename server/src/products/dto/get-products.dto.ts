@@ -1,5 +1,5 @@
 import { IsOptional, IsString, IsInt, Min } from 'class-validator';
-import { Type } from 'class-transformer';
+import { Type, Transform } from 'class-transformer';
 
 export class GetProductsDto {
   @IsOptional()
@@ -19,7 +19,10 @@ export class GetProductsDto {
   exactSku?: string;
 
   @IsOptional()
-  @Type(() => Number)
+  @Transform(({ value }) => {
+    if (value === 'null' || value === 'undefined' || value === '') return undefined;
+    return Number(value);
+  })
   @IsInt()
   branchId?: number;
 
