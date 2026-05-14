@@ -20,8 +20,9 @@ export class GetProductsDto {
 
   @IsOptional()
   @Transform(({ value }) => {
-    if (value === 'null' || value === 'undefined' || value === '') return undefined;
-    return Number(value);
+    if (value === undefined || value === null || value === 'null' || value === 'undefined' || value === '') return undefined;
+    const parsed = Number(value);
+    return isNaN(parsed) ? undefined : parsed;
   })
   @IsInt()
   branchId?: number;
