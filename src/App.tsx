@@ -151,7 +151,7 @@ function Layout({ children }: LayoutProps) {
     <div
       className={`${styles.appContainer} bg-studio-master`}
       onClick={handleGlobalClick}
-      style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` }}
+      style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` } as React.CSSProperties}
     >
       {(!isFocusMode) && <Sidebar />}
       <div

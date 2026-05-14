@@ -29,11 +29,14 @@ export class SalesService {
     const skip = (page - 1) * limit;
 
     const where: any = { deletedAt: null };
-    if (search) {
+    if (search && search !== 'undefined') {
+      const searchNum = Number(search);
       where.OR = [
-        { id: isNaN(Number(search)) ? undefined : Number(search) },
         { client: { nombre: { contains: search } } },
       ];
+      if (!isNaN(searchNum)) {
+        where.OR.push({ id: searchNum });
+      }
     }
     if (metodoPago) {
       where.metodoPago = metodoPago;

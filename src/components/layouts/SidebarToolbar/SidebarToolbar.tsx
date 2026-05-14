@@ -116,7 +116,7 @@ export const SidebarToolbar = () => {
       <div className={styles.dockBg} />
 
       {/* Shadow Mode Slot */}
-      <div className={styles.widgetSlot} style={{ '--z-index': 20 }}>
+      <div className={styles.widgetSlot} style={{  } as React.CSSProperties}>
         <button 
           className={`${styles.iconBtn} ${styles.collapsed} ${isShadowMode ? styles.shadowActive : ''}`}
           onClick={() => setShadowMode(!isShadowMode)}
@@ -129,7 +129,7 @@ export const SidebarToolbar = () => {
       <div className={styles.separator} />
 
       {/* Notification Slot */}
-      <div className={styles.widgetSlot} style={{ '--z-index': 15 }}>
+      <div className={styles.widgetSlot} style={{  } as React.CSSProperties}>
         <button 
           className={`${styles.iconBtn} ${styles.collapsed}`}
           onClick={() => setNotificationModalOpen(true)}
@@ -143,7 +143,7 @@ export const SidebarToolbar = () => {
       <div className={styles.separator} />
 
       {/* BCV Slot */}
-      <div className={styles.widgetSlot} style={{ '--z-index': 10 }}>
+      <div className={styles.widgetSlot} style={{  } as React.CSSProperties}>
         <div className={`${styles.widgetContainer} ${getStateClass(bcvStep)}`}>
           <div className={styles.widgetHeader}>
             <button
@@ -210,7 +210,7 @@ export const SidebarToolbar = () => {
                       strokeWidth="2.5"
                       vectorEffect="non-scaling-stroke"
                       className={`${styles.drawLine} ${styles.livePath}`}
-                      style={{ '--stroke-color': strokeColor }}
+                      style={{  } as React.CSSProperties}
                     />
                   </svg>
                 </div>

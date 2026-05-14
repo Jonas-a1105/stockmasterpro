@@ -80,7 +80,7 @@ export const SimpleGrid = ({
     <div ref={viewportRef} className={clsx(styles.viewport, className)}>
       <div
         className={clsx(styles.grid, gridClassName)}
-        style={{ '--grid-cols': cols }}
+        style={{  } as React.CSSProperties}
       >
         {items.map((item: unknown, index: number) => (
           <div
