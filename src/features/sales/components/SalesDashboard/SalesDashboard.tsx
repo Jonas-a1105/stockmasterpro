@@ -186,6 +186,7 @@ const CartContent = ({
   saleStatus,
   setMobileCartOpen,
   onHoldSale,
+  onAirDrop,
   allProducts,
   onAdd
 }: CartContentProps) => (
