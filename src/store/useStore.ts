@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { persist, StateStorage } from 'zustand/middleware';
+import { persist } from 'zustand/middleware';
 
 import { createAuthSlice } from './slices/authSlice';
 import { createUISlice } from './slices/uiSlice';
@@ -7,19 +7,6 @@ import { createInventorySlice } from './slices/inventorySlice';
 import { createSalesSlice } from './slices/salesSlice';
 import { createSystemSlice } from './slices/systemSlice';
 import { createCashSlice } from './slices/cashSlice';
-
-const storage: StateStorage = {
-  getItem: (name: string): string | null => {
-    const value = localStorage.getItem(name);
-    return value || null;
-  },
-  setItem: (name: string, value: string): void => {
-    localStorage.setItem(name, value);
-  },
-  removeItem: (name: string): void => {
-    localStorage.removeItem(name);
-  },
-};
 
 export const useStore = create(
   persist(
@@ -78,7 +65,6 @@ export const useStore = create(
     }),
     {
       name: 'stock-master-storage',
-      storage,
       partialize: (state: any) => ({
         user: state.user,
         token: state.token,
