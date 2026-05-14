@@ -43,6 +43,18 @@ export class SalesController {
     return this.salesService.getHistory();
   }
 
+  @Post('recommendations')
+  @ApiOperation({ summary: 'Obtener sugerencias de productos basadas en co-compras' })
+  async getRecommendations(@Body() body: { productIds: number[] }) {
+    return this.salesService.getRecommendations(body.productIds || []);
+  }
+
+  @Post(':id/validate-shadow')
+  @ApiOperation({ summary: 'Validar una venta registrada en modo shadow' })
+  async validateShadowSale(@Param('id') id: string, @GetUser('id') userId: number) {
+    return this.salesService.validateShadowSale(+id, userId);
+  }
+
   @Delete(':id')
   @ApiOperation({ summary: 'Eliminar una venta pendiente' })
   async remove(@Param('id') id: string) {

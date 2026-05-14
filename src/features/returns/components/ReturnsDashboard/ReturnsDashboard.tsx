@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { RotateCcw, Plus, Search, CheckCircle, AlertTriangle, Package, ChevronRight, X, FileText } from 'lucide-react';
-import { authFetch } from '@/services/authFetch';
-import { API_BASE } from '@/config/api';
+import { authFetch, API_BASE } from '@/store/api';
 import { useNotify } from '@/hooks/useNotify';
 import styles from './ReturnsDashboard.module.css';
 

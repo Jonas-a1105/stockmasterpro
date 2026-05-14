@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import { Portal } from '@/components/shared/Portal/Portal';
-import { Printer, X } from 'lucide-react';
+import { Printer, X, Share2, QrCode } from 'lucide-react';
+import { QRCodeSVG } from 'qrcode.react';
 import { useStore } from '@/store/useStore';
 import { formatPriceVES } from '@/utils/formatters';
 
@@ -47,6 +48,7 @@ export const SaleTicketModal = ({ isOpen, onClose, sale }: SaleTicketModalProps)
   const { t } = useTranslation();
   const printRef = useRef<HTMLDivElement>(null);
   const systemSettings = useStore(state => state.systemSettings);
+  const [showQR, setShowQR] = React.useState(false);
 
   if (!isOpen || !sale) return null;
 
@@ -60,6 +62,25 @@ export const SaleTicketModal = ({ isOpen, onClose, sale }: SaleTicketModalProps)
 
   const saleDate = sale.createdAt || sale.fecha || new Date();
   const formattedDate = format(new Date(saleDate), "dd 'de' MMMM, yyyy HH:mm", { locale: es });
+
+  const shareText = `Ticket #${sale.id}\nFecha: ${formattedDate}\nTotal: Bs. ${formatPriceVES((sale.total || 0) * (systemSettings?.exchangeRateMode === 'automatic' ? (systemSettings?.automaticExchangeRate || 1) : (systemSettings?.manualExchangeRate || 1)))}\nGracias por su compra en ${systemSettings?.businessName || 'StockMaster Pro'}`;
+  const shareUrl = `${window.location.origin}/ticket/${sale.id}`;
+
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `Ticket #${sale.id}`,
+          text: shareText,
+          url: shareUrl
+        });
+      } catch (err) {
+        console.error('Error sharing:', err);
+      }
+    } else {
+      setShowQR(!showQR);
+    }
+  };
 
   const saleItems: SaleItem[] = sale.sale_items || sale.items || [];
   
@@ -182,9 +203,20 @@ export const SaleTicketModal = ({ isOpen, onClose, sale }: SaleTicketModalProps)
                 <p className={styles.website}>{systemSettings?.ticketFooter || ''}</p>
               </div>
             </div>
+            
+            {showQR && (
+              <div className="flex flex-col items-center justify-center p-4 bg-white mt-4 rounded-xl shadow-sm border border-slate-200">
+                <p className="text-sm text-slate-500 mb-2 font-medium">Escanear para ver recibo digital</p>
+                <QRCodeSVG value={shareUrl} size={150} level="M" />
+              </div>
+            )}
           </div>
 
           <div className={styles.actions}>
+            <button onClick={handleShare} className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition-colors">
+              <Share2 size={18} />
+              {t('common.share', 'Compartir')}
+            </button>
             <button onClick={handlePrint} className={styles.printBtn}>
               <Printer size={18} />
               {t('common.print', 'Imprimir')}

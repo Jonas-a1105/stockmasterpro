@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { 
-  Search, Package, CheckCircle2, Loader2, History 
+  Search, Package, CheckCircle2, Loader2, History, Mic 
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { 
@@ -10,7 +10,7 @@ import {
   useFinishAuditMutation 
 } from '../../services/useInventoryAudit';
 import { useStore } from '@/store/useStore';
-import { fetchProductBySku } from '../../services/useProducts';
+import { fetchProductBySku, fetchProducts } from '../../services/useProducts';
 import { Modal } from '@/components/shared/Modal/Modal';
 import { Portal } from '@/components/shared/Portal/Portal';
 import styles from './InventoryAuditModal.module.css';
@@ -55,6 +55,48 @@ export const InventoryAuditModal = ({ isOpen, onClose }: InventoryAuditModalProp
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const [isBlind, setIsBlind] = useState(false);
+  const [isListening, setIsListening] = useState(false);
+
+  const handleVoiceCommand = () => {
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert(t('inventory.audit.voice_not_supported', 'Reconocimiento de voz no soportado en este navegador.'));
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'es-ES';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onstart = () => setIsListening(true);
+    recognition.onend = () => setIsListening(false);
+    recognition.onresult = async (event: any) => {
+      const transcript = event.results[0][0].transcript;
+      const match = transcript.match(/(.+?)\s+(\d+)$/);
+      if (match && activeAudit) {
+        const name = match[1].trim();
+        const qty = parseInt(match[2], 10);
+        try {
+          const result = await fetchProducts({ search: name, limit: 1 });
+          if (result.data && result.data.length > 0) {
+            const product = result.data[0];
+            addItemMutation.mutate({
+              auditId: activeAudit.id,
+              productId: product.id,
+              stockFisico: qty
+            });
+          } else {
+            alert(t('inventory.audit.voice_not_found', 'Producto no encontrado: ') + name);
+          }
+        } catch (err) {
+          console.error(err);
+        }
+      } else {
+        alert(t('inventory.audit.voice_error', 'Comando no entendido. Formato esperado: "Nombre [cantidad]". Escuchado: ') + transcript);
+      }
+    };
+    recognition.start();
+  };
 
   const handleStart = () => {
     startAuditMutation.mutate({ 
@@ -173,13 +215,23 @@ export const InventoryAuditModal = ({ isOpen, onClose }: InventoryAuditModalProp
                     autoFocus
                   />
                 </div>
-                <button 
-                  type="submit" 
-                  className={styles.btnApply} 
-                  disabled={isAddDisabled}
-                >
-                  {isSearching ? <Loader2 className="animate-spin" size={18} /> : t('common.add', 'Agregar')}
-                </button>
+                <div className="flex gap-2">
+                  <button 
+                    type="submit" 
+                    className={styles.btnApply} 
+                    disabled={isAddDisabled}
+                  >
+                    {isSearching ? <Loader2 className="animate-spin" size={18} /> : t('common.add', 'Agregar')}
+                  </button>
+                  <button 
+                    type="button" 
+                    className={`${styles.btnApply} ${isListening ? 'bg-red-500 hover:bg-red-600' : 'bg-slate-700 hover:bg-slate-800'}`} 
+                    onClick={handleVoiceCommand}
+                    title={t('inventory.audit.voice_dictation', 'Dictado por voz: Diga "Producto X"')}
+                  >
+                    {isListening ? <Mic className="animate-pulse" size={18} /> : <Mic size={18} />}
+                  </button>
+                </div>
               </form>
 
               <div className={styles.tableContainer}>

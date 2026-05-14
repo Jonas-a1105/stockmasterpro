@@ -14,7 +14,7 @@ export class ClientsService {
   ) {}
 
   async findAll(search?: string) {
-    const where: any = {};
+    const where: any = { deletedAt: null };
     if (search) {
       where.OR = [
         { nombre: { contains: search, mode: 'insensitive' } },
@@ -48,8 +48,8 @@ export class ClientsService {
   }
 
   async findOne(id: number) {
-    const client = await this.prisma.clients.findUnique({
-      where: { id },
+    const client = await this.prisma.clients.findFirst({
+      where: { id, deletedAt: null },
       include: {
         client_transactions: {
           orderBy: { id: 'desc' },
@@ -86,7 +86,7 @@ export class ClientsService {
 
   async update(id: number, dto: UpdateClientDto, tx?: any) {
     const prisma = tx || this.prisma;
-    const existing = await prisma.clients.findUnique({ where: { id } });
+    const existing = await prisma.clients.findFirst({ where: { id, deletedAt: null } });
     if (!existing) throw new NotFoundException('Cliente no encontrado');
 
     const updated = await prisma.clients.update({
@@ -109,7 +109,7 @@ export class ClientsService {
 
   async remove(id: number, tx?: any) {
     const prisma = tx || this.prisma;
-    await prisma.clients.delete({ where: { id } });
+    await prisma.clients.update({ where: { id }, data: { deletedAt: new Date() } });
     await this.common.logAudit(
       null,
       'ELIMINACIÓN_CLIENTE',
@@ -121,7 +121,7 @@ export class ClientsService {
   }
 
   async getTransactions(id: number) {
-    const client = await this.prisma.clients.findUnique({ where: { id } });
+    const client = await this.prisma.clients.findFirst({ where: { id, deletedAt: null } });
     if (!client) throw new NotFoundException('Cliente no encontrado');
 
     return this.prisma.client_transactions.findMany({
@@ -138,8 +138,8 @@ export class ClientsService {
     tx?: any,
   ) {
     const executeAction = async (prismaTx: any) => {
-      const client = await prismaTx.clients.findUnique({
-        where: { id: clientId },
+      const client = await prismaTx.clients.findFirst({
+        where: { id: clientId, deletedAt: null },
       });
       if (!client) throw new NotFoundException('Cliente no encontrado');
 
@@ -217,6 +217,7 @@ export class ClientsService {
     return this.prisma.clients.findMany({
       where: {
         saldo: { gt: 0 },
+        deletedAt: null,
       },
       include: {
         client_transactions: {

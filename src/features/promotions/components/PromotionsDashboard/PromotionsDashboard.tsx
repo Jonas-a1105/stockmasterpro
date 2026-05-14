@@ -4,8 +4,7 @@ import {
   Tag, Plus, Zap, Calendar, Percent, DollarSign, Trash2, X,
   ToggleLeft, ToggleRight, Play, Package, Search, ChevronDown, AlertCircle, Download
 } from 'lucide-react';
-import { authFetch } from '@/services/authFetch';
-import { API_BASE } from '@/config/api';
+import { authFetch, API_BASE } from '@/store/api';
 import { useNotify } from '@/hooks/useNotify';
 import styles from './PromotionsDashboard.module.css';
 

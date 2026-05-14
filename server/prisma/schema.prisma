@@ -57,12 +57,16 @@ model clients {
   diasCredito         Int?                  @default(0) @map("dias_credito")
   estado              String?               @default("ACTIVO")
   createdAt           String?               @map("created_at")
+  deletedAt           DateTime?             @map("deleted_at")
   totalCompras        Float?                @default(0) @map("totalCompras")
   ultimaCompra        String?               @map("ultimaCompra")
   tipoIdentificacion  String?               @default("RIF")
+  loyaltyPoints       Int                   @default(0) @map("loyalty_points")
+  loyaltyTotal        Float                 @default(0) @map("loyalty_total")
   client_transactions client_transactions[]
   sales               sales[]
   credit_notes        credit_notes[]
+  loyalty_transactions loyalty_transactions[]
 
   @@index([email], map: "idx_clients_email")
   @@index([nombre], map: "idx_clients_nombre")
@@ -113,6 +117,7 @@ model products {
   contactoProveedor      String?
   iva                    String?
   estado                 String?
+  deletedAt              DateTime?                @map("deleted_at")
   image                  String?                  @map("img")
   variaciones            String?
   historial              String?
@@ -138,6 +143,8 @@ model products {
   recipes                recipes?
   recipeIngredients      recipe_ingredients[]
   purchaseOrderItems     purchase_order_items[]
+  branch_stock           product_branch_stock[]
+  branch_transfers       branch_transfers[]
 
   @@index([proveedor], map: "idx_products_proveedor")
   @@index([nombre], map: "idx_products_nombre")
@@ -172,15 +179,19 @@ model purchases {
   status         String?          @default("COMPLETADA") @map("estado")
   fecha          String?
   createdAt      String?          @map("created_at")
+  deletedAt      DateTime?        @map("deleted_at")
   cashSessionId  Int?             @map("cash_session_id")
+  branchId       Int?             @map("branch_id")
   purchase_items purchase_items[]
   supplier       suppliers        @relation(fields: [supplierId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   cash_session   CashSession?     @relation(fields: [cashSessionId], references: [id])
+  branch         branches?        @relation(fields: [branchId], references: [id])
 
   @@index([status], map: "idx_purchases_estado")
   @@index([supplierId], map: "idx_purchases_supplier_id")
   @@index([fecha], map: "idx_purchases_fecha")
   @@index([cashSessionId], map: "idx_purchases_cash_session_id")
+  @@index([branchId])
 }
 
 model sale_items {
@@ -204,12 +215,17 @@ model sales {
   clientId               Int?                     @map("cliente_id")
   vendedorId             Int?                     @map("vendedor_id")
   status                 String?                  @default("COMPLETADA")
+  origen                 String?                  @default("POS") // POS, WHATSAPP, KIOSCO
   nota                   String?
+  isShadow               Boolean                  @default(false) @map("is_shadow")
   createdAt              String?                  @map("created_at")
+  deletedAt              DateTime?                @map("deleted_at")
   cashSessionId          Int?                     @map("cash_session_id")
+  branchId               Int?                     @map("branch_id")
   sale_items             sale_items[]
   client                 clients?                 @relation(fields: [clientId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   cash_session           CashSession?             @relation(fields: [cashSessionId], references: [id])
+  branch                 branches?                @relation(fields: [branchId], references: [id])
   sale_payments          sale_payments[]
   credit_notes           credit_notes[]
   product_serial_numbers product_serial_numbers[]
@@ -218,6 +234,7 @@ model sales {
   @@index([clientId], map: "idx_sales_cliente_id")
   @@index([fecha], map: "idx_sales_fecha")
   @@index([cashSessionId], map: "idx_sales_cash_session_id")
+  @@index([branchId])
 }
 
 model settings {
@@ -244,6 +261,19 @@ model settings {
   alertOnSaleAnomaly    Int?    @default(0)
   alertOnLowStock       Int?    @default(1)
   alertOnCashClose      Int?    @default(0)
+  // SMTP for email receipts
+  smtpHost              String?
+  smtpPort              Int?    @default(587)
+  smtpUser              String?
+  smtpPass              String?
+  smtpFrom              String?
+  // Loyalty program config
+  loyaltyPointsPerDollar Int?   @default(1)   // points earned per $1 spent
+  loyaltyPointValue      Float? @default(0.01) // USD value per point when redeeming
+  // WhatsApp Integration
+  whatsappApiToken       String?
+  whatsappPhoneNumberId  String?
+  whatsappVerifyToken    String?
   lastUpdated           String?
 }
 
@@ -277,6 +307,7 @@ model suppliers {
   diasCredito           Int?                    @default(0) @map("dias_credito")
   estado                String?                 @default("ACTIVO")
   createdAt             String?                 @map("created_at")
+  deletedAt             DateTime?               @map("deleted_at")
   totalSuministrado     Float?                  @default(0) @map("totalSuministrado")
   ultimaCompra          String?                 @map("ultimaCompra")
   tipoIdentificacion    String?                 @default("RIF")
@@ -310,7 +341,9 @@ model CashSession {
   difference            Float?                  @map("difference")
   status                String                  @default("OPEN")
   notes                 String?
+  branchId              Int?                    @map("branch_id")
   user                  users                   @relation(fields: [userId], references: [id])
+  branch                branches?               @relation(fields: [branchId], references: [id])
   sales                 sales[]
   purchases             purchases[]
   client_transactions   client_transactions[]
@@ -322,6 +355,7 @@ model CashSession {
 
   @@index([userId], map: "idx_cash_sessions_user_id")
   @@index([status], map: "idx_cash_sessions_status")
+  @@index([branchId])
 }
 
 model sale_payments {
@@ -353,6 +387,7 @@ model users {
   cash_sessions   CashSession[]
   expenses        Expense[]
   salary_payments salary_payments[]
+  branch_transfers branch_transfers[]
 }
 
 model salary_payments {
@@ -378,9 +413,12 @@ model inventory_audits {
   usuario     String?
   notas       String?
   blindAudit  Boolean                 @default(false) @map("blind_audit")
+  branchId    Int?                    @map("branch_id")
+  branch      branches?               @relation(fields: [branchId], references: [id])
   items       inventory_audit_items[]
 
   @@index([estado], map: "idx_inventory_audits_estado")
+  @@index([branchId])
 }
 
 model inventory_audit_items {
@@ -407,13 +445,16 @@ model Expense {
   paymentMethod String   @default("EFECTIVO") // EFECTIVO, TRANSFERENCIA, PAGO_MOVIL, etc.
   cashSessionId Int?     @map("cash_session_id")
   userId        Int      @map("user_id")
+  branchId      Int?     @map("branch_id")
 
   cashSession CashSession? @relation(fields: [cashSessionId], references: [id])
   user        users        @relation(fields: [userId], references: [id])
+  branch      branches?    @relation(fields: [branchId], references: [id])
 
   @@index([category])
   @@index([date])
   @@index([cashSessionId])
+  @@index([branchId])
 }
 
 model product_batches {
@@ -444,14 +485,17 @@ model credit_notes {
   estado        String   @default("APLICADA")
   createdAt     DateTime @default(now()) @map("created_at")
   cashSessionId Int?     @map("cash_session_id")
+  branchId      Int?     @map("branch_id")
 
   sale         sales               @relation(fields: [saleId], references: [id])
   client       clients?            @relation(fields: [clientId], references: [id])
   cash_session CashSession?        @relation(fields: [cashSessionId], references: [id])
+  branch       branches?           @relation(fields: [branchId], references: [id])
   items        credit_note_items[]
 
   @@index([saleId])
   @@index([clientId])
+  @@index([branchId])
 }
 
 model credit_note_items {
@@ -648,3 +692,84 @@ model fund_transfers {
   @@index([destinationId])
   @@index([cashSessionId])
 }
+
+// ==========================================
+// Programa de Fidelización
+// ==========================================
+
+model loyalty_transactions {
+  id          Int      @id @default(autoincrement())
+  clientId    Int      @map("client_id")
+  saleId      Int?     @map("sale_id")
+  type        String   // EARNED | REDEEMED | ADJUSTED
+  points      Int
+  description String?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  client clients @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@index([saleId])
+  @@index([createdAt])
+}
+
+// ==========================================
+// Sincronización Multi-Sucursal
+// ==========================================
+model branches {
+  id          Int      @id @default(autoincrement())
+  name        String
+  address     String?
+  phone       String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  
+  product_stock   product_branch_stock[]
+  sales           sales[]
+  purchases       purchases[]
+  cash_sessions   CashSession[]
+  expenses        Expense[]
+  audits          inventory_audits[]
+  credit_notes    credit_notes[]
+  transfers_from  branch_transfers[] @relation("sourceBranch")
+  transfers_to    branch_transfers[] @relation("destBranch")
+}
+
+model product_branch_stock {
+  id          Int      @id @default(autoincrement())
+  productId   Int      @map("product_id")
+  branchId    Int      @map("branch_id")
+  stock       Int      @default(0)
+  stockMin    Int      @default(0) @map("stock_min")
+  location    String?
+  
+  product     products @relation(fields: [productId], references: [id], onDelete: Cascade)
+  branch      branches @relation(fields: [branchId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, branchId])
+  @@index([productId])
+  @@index([branchId])
+}
+
+model branch_transfers {
+  id             Int      @id @default(autoincrement())
+  sourceBranchId Int      @map("source_branch_id")
+  destBranchId   Int      @map("dest_branch_id")
+  productId      Int      @map("product_id")
+  quantity       Int
+  status         String   @default("PENDIENTE") // PENDIENTE, EN_TRANSITO, COMPLETADO, CANCELADO
+  reference      String?
+  userId         Int?     @map("user_id") // who initiated it
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  sourceBranch   branches @relation("sourceBranch", fields: [sourceBranchId], references: [id])
+  destBranch     branches @relation("destBranch", fields: [destBranchId], references: [id])
+  product        products @relation(fields: [productId], references: [id])
+  user           users?   @relation(fields: [userId], references: [id])
+
+  @@index([sourceBranchId])
+  @@index([destBranchId])
+  @@index([productId])
+  @@index([userId])
+}
+

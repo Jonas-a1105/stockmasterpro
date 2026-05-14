@@ -93,10 +93,11 @@ export class ProductsService {
         categoria,
         status,
         exactSku,
+        branchId,
       } = params;
 
       const skip = (page - 1) * limit;
-      const where: any = {};
+      const where: any = { deletedAt: null };
 
       if (exactSku) {
         where.sku = exactSku;
@@ -129,7 +130,10 @@ export class ProductsService {
                 expirationDate: { not: null }
               },
               select: { expirationDate: true }
-            }
+            },
+            branch_stock: branchId ? {
+              where: { branchId }
+            } : false,
           }
         }),
       ]);
@@ -146,8 +150,18 @@ export class ProductsService {
             return expiryDate <= thirtyDaysFromNow;
           });
           
+          let productData = this.mapProduct(r);
+          
+          if (branchId && r.branch_stock && r.branch_stock.length > 0) {
+            productData.stock = Number(r.branch_stock[0].stock);
+            productData.stockMin = Number(r.branch_stock[0].stockMin);
+          } else if (branchId) {
+            // If branchId is specified but no stock entry exists, it means 0 stock
+            productData.stock = 0;
+          }
+          
           return {
-            ...this.mapProduct(r),
+            ...productData,
             hasExpiringBatch
           };
         }),
@@ -170,7 +184,7 @@ export class ProductsService {
   }
 
   async findOne(id: number) {
-    const product = await this.prisma.products.findUnique({ where: { id } });
+    const product = await this.prisma.products.findFirst({ where: { id, deletedAt: null } });
     if (!product) throw new NotFoundException('Producto no encontrado');
     return this.mapProduct(product);
   }
@@ -261,7 +275,7 @@ export class ProductsService {
   }
 
   async update(id: number, dto: UpdateProductDto) {
-    const existing = await this.prisma.products.findUnique({ where: { id } });
+    const existing = await this.prisma.products.findFirst({ where: { id, deletedAt: null } });
     if (!existing) throw new NotFoundException('Producto no encontrado');
 
     const rate = await this.common.getCurrentExchangeRate();
@@ -341,8 +355,8 @@ export class ProductsService {
   }
 
   async remove(id: number) {
-    await this.prisma.products.delete({ where: { id } });
-    await this.common.logAudit(null, 'ELIMINACIÓN', 'PRODUCTOS', { id });
+    await this.prisma.products.update({ where: { id }, data: { deletedAt: new Date() } });
+    await this.common.logAudit(null, 'ELIMINACIÓN (Soft)', 'PRODUCTOS', { id });
     return { success: true };
   }
 
@@ -350,8 +364,8 @@ export class ProductsService {
     const { productId, quantity, tipo, motivo } = dto;
 
     return this.prisma.$transaction(async (tx) => {
-      const product = await tx.products.findUnique({
-        where: { id: productId },
+      const product = await tx.products.findFirst({
+        where: { id: productId, deletedAt: null },
       });
       if (!product) throw new NotFoundException('Producto no encontrado');
 
@@ -539,77 +553,113 @@ export class ProductsService {
     const rate = await this.common.getCurrentExchangeRate();
     const results = {
       total: items.length,
-      success: 0,
-      errors: [] as any[],
+      created: 0,
+      updated: 0,
+      errors: [] as { row: number; sku: string; error: string }[],
     };
 
-    for (const item of items) {
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
       try {
         const sku = String(item.sku || '').trim();
-        if (!sku) throw new Error('SKU requerido');
+        if (!sku) throw new Error('SKU es requerido');
 
-        const existing = await this.prisma.products.findUnique({ where: { sku } });
-        if (existing) {
-          throw new Error(`Producto con SKU ${sku} ya existe`);
-        }
+        const nombre = String(item.nombre || '').trim();
+        if (!nombre) throw new Error('Nombre es requerido');
 
-        const precio = new Decimal(item.precio || 0);
+        const precioRaw = parseFloat(String(item.precio).replace(',', '.'));
+        if (isNaN(precioRaw) || precioRaw < 0) throw new Error('Precio inválido');
+
+        const precio = new Decimal(precioRaw);
         const precioVES = precio.mul(rate).toDecimalPlaces(2);
-        const stock = parseInt(item.stock) || 0;
-        const stockMin = parseInt(item.stockMin) || 0;
+        const stock = Math.max(0, parseInt(String(item.stock)) || 0);
+        const stockMin = Math.max(0, parseInt(String(item.stockMin || item.stock_min)) || 0);
+        const costo = parseFloat(String(item.costo || 0).replace(',', '.')) || 0;
 
         let estado = 'DISPONIBLE';
         if (stock === 0) estado = 'AGOTADO';
         else if (stock <= stockMin) estado = 'BAJO_STOCK';
 
-        await this.prisma.$transaction(async (tx) => {
-          const product = await tx.products.create({
+        const existing = await this.prisma.products.findFirst({ where: { sku, deletedAt: null } });
+
+        if (existing) {
+          // UPDATE
+          await this.prisma.products.update({
+            where: { sku },
             data: {
-              nombre: String(item.nombre || 'Producto sin nombre'),
-              sku,
-              categoria: String(item.categoria || 'General'),
+              nombre,
+              categoria: String(item.categoria || existing.categoria || 'General'),
+              subcategoria: item.subcategoria || existing.subcategoria,
+              marca: item.marca || existing.marca,
               precio: precio.toNumber(),
               precioVES: precioVES.toNumber(),
+              costo,
               stock,
               stockMin,
-              unidad: String(item.unidad || 'UND'),
+              unidad: String(item.unidad || existing.unidad || 'UND'),
               estado,
-            }
+              proveedor: item.proveedor || existing.proveedor,
+            },
           });
-
-          if (stock > 0) {
-            const batch = await tx.product_batches.create({
+          results.updated++;
+        } else {
+          // CREATE
+          await this.prisma.$transaction(async (tx) => {
+            const product = await tx.products.create({
               data: {
-                productId: product.id,
-                batchNumber: 'INICIAL',
+                nombre,
+                sku,
+                categoria: String(item.categoria || 'General'),
+                subcategoria: item.subcategoria,
+                marca: item.marca,
+                precio: precio.toNumber(),
+                precioVES: precioVES.toNumber(),
+                costo,
                 stock,
-              }
+                stockMin,
+                unidad: String(item.unidad || 'UND'),
+                estado,
+                proveedor: item.proveedor,
+                variaciones: JSON.stringify([]),
+                historial: JSON.stringify([]),
+              },
             });
 
-            await this.movements.create({
-              productId: product.id,
-              batchId: batch.id,
-              tipo: 'ENTRADA',
-              cantidad: stock,
-              motivo: 'Carga inicial masiva',
-            }, tx);
-          }
-        });
-
-        results.success++;
+            if (stock > 0) {
+              await this.movements.create(
+                {
+                  productId: product.id,
+                  tipo: 'ENTRADA',
+                  cantidad: stock,
+                  motivo: 'Carga masiva CSV',
+                },
+                tx,
+              );
+            }
+          });
+          results.created++;
+        }
       } catch (err) {
-        results.errors.push({ item: item.nombre || 'Desconocido', error: err.message });
+        results.errors.push({
+          row: i + 2, // +2 because row 1 is header, rows are 1-indexed
+          sku: String(item.sku || ''),
+          error: err.message,
+        });
       }
     }
 
-    if (results.success > 0) {
+    if (results.created > 0 || results.updated > 0) {
       await this.prisma.audit_log.create({
         data: {
-          accion: 'IMPORTACIÓN MASIVA',
+          accion: 'IMPORTACIÓN_CSV',
           entidad: 'PRODUCTOS',
-          detalles: `Importación exitosa de ${results.success} productos. Fallidos: ${results.errors.length}`,
+          detalles: JSON.stringify({
+            creados: results.created,
+            actualizados: results.updated,
+            errores: results.errors.length,
+          }),
           fecha: new Date().toISOString(),
-        }
+        },
       });
     }
 

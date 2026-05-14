@@ -110,7 +110,7 @@ export const useOrderForm = (supplier: Supplier | null): UseOrderFormReturn => {
       .slice(0, 5);
   }, [searchTerm, products]);
 
-  const addItem = (product: Product) => {
+  const addItem = (product: Product & { scannedQty?: number }, qty?: number) => {
     if (!product || !product.id) return;
 
     const exists = watchedItems.some(
@@ -118,12 +118,14 @@ export const useOrderForm = (supplier: Supplier | null): UseOrderFormReturn => {
     );
     if (exists) return;
 
+    const defaultQty = qty !== undefined ? qty : (product.scannedQty || 1);
+
     append({
       id: product.id,
       nombre: product.nombre,
       sku: product.sku || 'N/A',
       costo: parseFloat(String(product.costo)) || 0,
-      cantidad: 1,
+      cantidad: defaultQty,
     });
     setSearchTerm('');
   };

@@ -421,4 +421,116 @@ export class ReportsService {
       throw new InternalServerErrorException('Error al calcular inventario histórico');
     }
   }
+
+  async getLeaderboard(period: string = 'month') {
+    try {
+      const now = new Date();
+      let dateFilter: string;
+
+      if (period === 'today') {
+        dateFilter = now.toISOString().split('T')[0];
+      } else if (period === 'week') {
+        const weekAgo = new Date(now);
+        weekAgo.setDate(now.getDate() - 7);
+        dateFilter = weekAgo.toISOString().split('T')[0];
+      } else {
+        dateFilter = now.toISOString().slice(0, 7);
+      }
+
+      const rawLeaderboard: any[] = await this.prisma.$queryRaw`
+        SELECT
+          s.vendedor_id as vendedorId,
+          u.username as username,
+          u.nombre as nombre,
+          COUNT(s.id) as cantidadVentas,
+          ROUND(SUM(s.total), 2) as totalVentas,
+          ROUND(AVG(s.total), 2) as ticketPromedio
+        FROM sales s
+        LEFT JOIN users u ON s.vendedor_id = u.id
+        WHERE s.fecha >= ${dateFilter}
+        GROUP BY s.vendedor_id, u.username, u.nombre
+        ORDER BY totalVentas DESC
+        LIMIT 20
+      `;
+
+      return rawLeaderboard.map((r, index) => ({
+        rank: index + 1,
+        vendedorId: r.vendedorId,
+        vendedor: r.nombre || r.username || `Vendedor #${r.vendedorId || '?'}`,
+        username: r.username || '',
+        cantidadVentas: Number(r.cantidadVentas),
+        totalVentas: Number(r.totalVentas),
+        ticketPromedio: Number(r.ticketPromedio),
+      }));
+    } catch (error) {
+      this.logger.error(`Error in getLeaderboard: ${error.message}`);
+      return [];
+    }
+  }
+
+  async getPredictiveAnalytics() {
+    try {
+      // Simplification: We look at the last 30 days of sales to compute velocity.
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      const dateFilter = thirtyDaysAgo.toISOString().split('T')[0];
+
+      // Query products and their sales in the last 30 days
+      const rawVelocity: any[] = await this.prisma.$queryRaw`
+        SELECT
+          p.id, p.nombre, p.stock, p.costo,
+          COALESCE(SUM(si.cantidad), 0) as totalVendidos
+        FROM products p
+        LEFT JOIN sale_items si ON p.id = si.product_id
+        LEFT JOIN sales s ON si.sale_id = s.id AND s.fecha >= ${dateFilter}
+        WHERE p.deleted_at IS NULL
+        GROUP BY p.id
+        HAVING totalVendidos > 0
+        ORDER BY totalVendidos DESC
+      `;
+
+      const restockVelocity = rawVelocity.map(row => {
+        const totalVendidos = Number(row.totalVendidos);
+        const velocityPerDay = totalVendidos / 30;
+        const daysUntilOut = velocityPerDay > 0 ? Math.floor(row.stock / velocityPerDay) : 999;
+        
+        return {
+          productId: row.id,
+          nombre: row.nombre,
+          stockActual: row.stock,
+          velocityPerDay: parseFloat(velocityPerDay.toFixed(2)),
+          daysUntilOut,
+          status: daysUntilOut <= 7 ? 'CRITICAL' : daysUntilOut <= 14 ? 'WARNING' : 'HEALTHY'
+        };
+      });
+
+      // Anomaly detection: Identify large sudden drops in inventory (e.g. adjustments without sales)
+      // This is simulated here. In a real system we'd compare expected stock via movements with current stock.
+      const rawAnomalies: any[] = await this.prisma.$queryRaw`
+        SELECT p.id, p.nombre, p.stock, COUNT(m.id) as adjustments
+        FROM products p
+        JOIN product_movements m ON p.id = m.product_id
+        WHERE m.tipo = 'AJUSTE' AND m.fecha >= ${dateFilter}
+        GROUP BY p.id
+        HAVING adjustments > 3
+      `;
+
+      const anomalies = rawAnomalies.map(row => ({
+        productId: row.id,
+        nombre: row.nombre,
+        stockActual: row.stock,
+        recentAdjustments: Number(row.adjustments),
+        riskLevel: 'HIGH'
+      }));
+
+      return {
+        restockVelocity,
+        anomalies,
+        analysisDate: new Date().toISOString()
+      };
+    } catch (error) {
+      this.logger.error(`Error in getPredictiveAnalytics: ${error.message}`);
+      throw new InternalServerErrorException('Error al calcular análisis predictivo');
+    }
+  }
 }

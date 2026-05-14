@@ -69,7 +69,16 @@ export const Sidebar = React.memo(() => {
             { id: 'audit', label: t('sidebar.audit', 'Auditoría') },
           ]
         },
-        { id: 'inventory', label: t('sidebar.inventory'), icon: Package },
+        {
+          id: 'inventory_group',
+          label: t('sidebar.inventory'),
+          icon: Package,
+          hasChildren: true,
+          children: [
+            { id: 'inventory', label: 'Catálogo' },
+            { id: 'transfers', label: 'Traslados' },
+          ]
+        },
         { id: 'salary', label: t('sidebar.salary'), icon: DollarSign },
         {
           id: 'sales_group',

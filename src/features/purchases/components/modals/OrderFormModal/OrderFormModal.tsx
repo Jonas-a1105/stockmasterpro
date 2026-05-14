@@ -11,6 +11,8 @@ import { Button } from '@/components/shared/Button/Button';
 import { Input } from '@/components/shared/Input/Input';
 import { Modal } from '@/components/shared/Modal/Modal';
 import { useOrderForm } from '@/features/purchases/hooks/useOrderForm';
+import { InvoiceScannerModal } from './../InvoiceScannerModal';
+import { ScanLine } from 'lucide-react';
 import styles from './OrderFormModal.module.css';
 
 export const OrderFormModal = () => {
@@ -18,6 +20,7 @@ export const OrderFormModal = () => {
   const { data: suppliers = [] } = useSuppliersQuery();
   const closeModal = useStore(state => state.closeModal);
   const { isOpen, supplier } = orderModal;
+  const [isScannerOpen, setIsScannerOpen] = React.useState(false);
 
   const {
     register,
@@ -118,7 +121,19 @@ export const OrderFormModal = () => {
             </div>
 
             <div className={styles.spaceY3}>
-              <label className={`${styles.label} ${styles.labelMuted} ${styles.sectionLabel}`}>{t('modals.order_form.label_items')}</label>
+              <div className="flex items-center justify-between">
+                <label className={`${styles.label} ${styles.labelMuted} ${styles.sectionLabel}`}>{t('modals.order_form.label_items')}</label>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setIsScannerOpen(true)}
+                  icon={ScanLine}
+                  className="!py-1"
+                >
+                  Escanear Factura
+                </Button>
+              </div>
               {errors.items && <p className={styles.errorTextSmall}>{(errors.items as { message?: string })?.message}</p>}
 
               {fields.length === 0 ? (
@@ -271,6 +286,18 @@ export const OrderFormModal = () => {
           </Button>
         </Modal.Footer>
       </form>
+      
+      {isScannerOpen && (
+        <InvoiceScannerModal
+          isOpen={isScannerOpen}
+          onClose={() => setIsScannerOpen(false)}
+          onItemsScanned={(scannedItems) => {
+            scannedItems.forEach(item => {
+              addItem(item, item.scannedQty);
+            });
+          }}
+        />
+      )}
     </Modal>
   );
 };

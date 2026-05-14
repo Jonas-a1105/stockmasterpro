@@ -89,6 +89,87 @@
   }
 }
 
+.branchSelector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 5px 12px;
+  font-size: 13px;
+  color: #64748b;
+  transition: all 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  font-family: var(--font-primary);
+}
+
+.branchSelector:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.branchIcon {
+  color: #8b5cf6;
+}
+
+.branchSelect {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  cursor: pointer;
+  padding-right: 4px;
+}
+
+/* Command Palette trigger button */
+.cmdBtn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  font-family: var(--font-primary);
+}
+
+.cmdBtn:hover {
+  background: #fff;
+  border-color: #c7d2fe;
+  color: #6366f1;
+  box-shadow: 0 2px 8px rgba(99,102,241,0.15);
+}
+
+.cmdBtnText {
+  flex: 1;
+  min-width: 80px;
+}
+
+.cmdKbd {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-family: var(--font-primary);
+  color: #94a3b8;
+}
+
+@media (min-width: 1024px) {
+  .cmdBtn {
+    display: flex;
+  }
+}
+
 .bcvBadge {
   display: flex;
   align-items: center;

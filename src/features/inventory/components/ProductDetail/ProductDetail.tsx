@@ -3,7 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { 
   ArrowLeft, Edit3, History, Package, AlertTriangle, 
-  TrendingUp, DollarSign, BarChart3, Tag, Printer,
+  TrendingUp, DollarSign, BarChart3, Tag, Printer, Clock,
   Layers, Box as BoxIcon, Info, MapPin, Building2,
   Calendar, User as UserIcon, ArrowUpRight, ArrowDownRight
 } from 'lucide-react';
@@ -103,6 +103,13 @@ export const ProductDetail = () => {
                             title="Imprimir Etiqueta"
                         >
                             <Printer size={18} />
+                        </button>
+                        <button 
+                            onClick={() => openModal('timeMachine', prod)} 
+                            className={`${styles.iconBtn} ${styles.timeMachineBtn}`}
+                            title="Time Machine (Auditoría Forense)"
+                        >
+                            <Clock size={18} />
                         </button>
                         <button 
                             onClick={() => openModal('ajuste', prod)} 

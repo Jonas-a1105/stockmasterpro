@@ -15,6 +15,7 @@ export class PurchasesService {
 
   async findAll() {
     return this.prisma.purchases.findMany({
+      where: { deletedAt: null },
       orderBy: { id: 'desc' },
       take: 150,
       include: {
@@ -112,8 +113,8 @@ export class PurchasesService {
         );
       }
 
-      const supplier = await tx.suppliers.findUnique({
-        where: { id: dto.supplierId },
+      const supplier = await tx.suppliers.findFirst({
+        where: { id: dto.supplierId, deletedAt: null },
       });
       if (!supplier) throw new NotFoundException('Proveedor no encontrado');
 
@@ -184,7 +185,7 @@ export class PurchasesService {
 
   async findBySupplier(supplierId: number) {
     return this.prisma.purchases.findMany({
-      where: { supplierId },
+      where: { supplierId, deletedAt: null },
       orderBy: { id: 'desc' },
       take: 50,
     });

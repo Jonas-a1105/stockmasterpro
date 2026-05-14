@@ -10,6 +10,7 @@ interface SaleParams {
   clientId?: number;
   metodoPago?: string;
   status?: string;
+  isShadow?: boolean;
 }
 
 interface SaleItem {
@@ -28,6 +29,7 @@ interface SaleData {
   total: number;
   tasa_cambio?: number;
   total_ves?: number;
+  isShadow?: boolean;
 }
 
 export const useSalesQuery = (params: SaleParams = {}) => {
@@ -124,3 +126,40 @@ export const useCashSessionQuery = (sessionId: number | null) => {
     enabled: !!sessionId,
   });
 };
+
+export const useRecommendationsQuery = (productIds: number[]) => {
+  return useQuery({
+    queryKey: ['recommendations', productIds],
+    queryFn: async () => {
+      if (!productIds || productIds.length === 0) return [];
+      const res = await authFetch(`${API_BASE}/api/sales/recommendations`, {
+        method: 'POST',
+        body: { productIds },
+      });
+      if (!res.ok) throw new Error('Error al cargar recomendaciones');
+      return res.json();
+    },
+    enabled: productIds.length > 0,
+    staleTime: 1000 * 60 * 5, // 5 minutes
+  });
+};
+
+export const useValidateShadowSaleMutation = () => {
+  const queryClient = useQueryClient();
+  
+  return useMutation({
+    mutationFn: async (id: number) => {
+      const res = await authFetch(`${API_BASE}/api/sales/${id}/validate-shadow`, {
+        method: 'POST',
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.message || result.error || 'Error al validar venta en Shadow Mode');
+      return result;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['sales'] });
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+    },
+  });
+};
+

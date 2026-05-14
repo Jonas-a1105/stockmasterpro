@@ -1,11 +1,11 @@
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import {
   X, Search, FileText, Receipt, Clock, Printer,
-  Loader2, ShoppingBag, Wallet
+  Loader2, ShoppingBag, Wallet, Eye, CheckCircle2
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPrice } from '@/utils/formatters';
-import { useSalesQuery, useCashHistoryQuery, useCashSessionQuery } from '../../services/useSales';
+import { useSalesQuery, useCashHistoryQuery, useCashSessionQuery, useValidateShadowSaleMutation } from '../../services/useSales';
 import { SaleTicketModal } from '../modals/SaleTicketModal/SaleTicketModal';
 import { ZReportModal } from '../modals/ZReportModal/ZReportModal';
 import { Modal } from '@/components/shared/Modal/Modal';
@@ -41,13 +41,14 @@ interface SalesHistoryPanelProps {
 }
 
 export const SalesHistoryPanel = ({ isOpen, onClose }: SalesHistoryPanelProps) => {
-  const { openModal } = useStore();
-  const [activeTab, setActiveTab] = useState<'sales' | 'cash'>('sales');
+  const { openModal, isShadowMode } = useStore();
+  const [activeTab, setActiveTab] = useState<'sales' | 'cash' | 'shadow'>('sales');
   const [search, setSearch] = useState('');
   const [ticketSale, setTicketSale] = useState<Sale | null>(null);
 
   const { data: salesData, isLoading: salesLoading } = useSalesQuery(
-    activeTab === 'sales' ? { limit: 100, search: search || undefined } : {}
+    activeTab === 'sales' ? { limit: 100, search: search || undefined, isShadow: false } : 
+    activeTab === 'shadow' ? { limit: 100, search: search || undefined, isShadow: true } : {}
   );
   const { data: cashHistory = [], isLoading: cashLoading } = useCashHistoryQuery();
   const [selectedSessionId, setSelectedSessionId] = useState<number | null>(null);
@@ -95,6 +96,17 @@ export const SalesHistoryPanel = ({ isOpen, onClose }: SalesHistoryPanelProps) =
     setSelectedSessionId(sessionId);
   }, []);
 
+  const validateShadowSaleMutation = useValidateShadowSaleMutation();
+
+  const handleValidateShadow = async (saleId: number) => {
+    try {
+      await validateShadowSaleMutation.mutateAsync(saleId);
+      // Optional notification could go here, but it's handled by mutation if set up.
+    } catch (error) {
+      console.error('Error validating shadow sale:', error);
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -126,10 +138,17 @@ export const SalesHistoryPanel = ({ isOpen, onClose }: SalesHistoryPanelProps) =
               <Wallet size={14} />
               Cierres de Caja
             </button>
+            <button
+              className={clsx(styles.tab, activeTab === 'shadow' && styles.tabActive)}
+              onClick={() => setActiveTab('shadow')}
+            >
+              <Eye size={14} />
+              Entrenamiento (Shadow)
+            </button>
           </div>
 
           <Modal.Body className={styles.content}>
-            {activeTab === 'sales' && (
+            {(activeTab === 'sales' || activeTab === 'shadow') && (
               <div className={styles.searchBar}>
                 <div className={styles.searchWrapper}>
                   <Search size={14} className={styles.searchIcon} />
@@ -144,7 +163,7 @@ export const SalesHistoryPanel = ({ isOpen, onClose }: SalesHistoryPanelProps) =
             )}
 
             <div className={styles.listArea}>
-              {activeTab === 'sales' && (
+              {(activeTab === 'sales' || activeTab === 'shadow') && (
                 <>
                   {salesLoading ? (
                     <div className={styles.loadingState}>
@@ -172,6 +191,16 @@ export const SalesHistoryPanel = ({ isOpen, onClose }: SalesHistoryPanelProps) =
                           {sale.metodoPago || '—'}
                         </span>
                         <span className={styles.saleTotal}>{formatPrice(sale.total)}</span>
+                        {activeTab === 'shadow' && (
+                           <button
+                             className={clsx(styles.actionBtn, styles.textGreen600)}
+                             title="Validar Venta Shadow"
+                             onClick={() => handleValidateShadow(sale.id)}
+                             disabled={validateShadowSaleMutation.isPending}
+                           >
+                             <CheckCircle2 size={15} />
+                           </button>
+                        )}
                         <button
                           className={styles.actionBtn}
                           title="Ver Ticket"

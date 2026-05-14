@@ -6,6 +6,7 @@ import {
   Param,
   ParseIntPipe,
   UseGuards,
+  Query,
 } from '@nestjs/common';
 import { InventoryAuditService } from './inventory-audit.service';
 import { AuthGuard } from '../auth/auth.guard';
@@ -41,6 +42,14 @@ export class InventoryAuditController {
   @Get('history')
   listAudits() {
     return this.auditService.listAudits();
+  }
+
+  @Get('time-machine')
+  timeMachine(@Query('targetDate') targetDate: string) {
+    if (!targetDate) {
+      throw new Error('targetDate is required');
+    }
+    return this.auditService.timeMachine(targetDate);
   }
 
   @Get(':id')

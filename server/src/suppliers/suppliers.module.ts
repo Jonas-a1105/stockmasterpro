@@ -7,5 +7,6 @@ import { AuthModule } from '../auth/auth.module';
   imports: [AuthModule],
   providers: [SuppliersService],
   controllers: [SuppliersController],
+  exports: [SuppliersService],
 })
 export class SuppliersModule {}

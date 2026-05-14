@@ -91,4 +91,7 @@ export class CreateSaleDto {
   @IsNumber()
   @IsOptional()
   tasaCambio?: number;
+
+  @IsOptional()
+  isShadow?: boolean;
 }

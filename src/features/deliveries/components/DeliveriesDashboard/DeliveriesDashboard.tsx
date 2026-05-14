@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Truck, Plus, User, MapPin, Clock, CheckCircle, AlertCircle, Package, X, ChevronDown } from 'lucide-react';
-import { authFetch } from '@/services/authFetch';
-import { API_BASE } from '@/config/api';
+import { authFetch, API_BASE } from '@/store/api';
 import { useNotify } from '@/hooks/useNotify';
 import styles from './DeliveriesDashboard.module.css';
 

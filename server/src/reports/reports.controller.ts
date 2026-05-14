@@ -1,4 +1,4 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
 import { ReportsService } from './reports.service';
 
@@ -25,6 +25,12 @@ export class ReportsController {
     return this.reportsService.getFullDashboardReport();
   }
 
+  @Get('leaderboard')
+  @ApiOperation({ summary: 'Ranking de vendedores por período' })
+  async getLeaderboard(@Query('period') period: string = 'month') {
+    return this.reportsService.getLeaderboard(period);
+  }
+
   @Get('movements')
   @ApiOperation({ summary: 'Obtener historial de movimientos (Kardex)' })
   async getMovements() {
@@ -41,5 +47,11 @@ export class ReportsController {
   @ApiOperation({ summary: 'Obtener inventario histórico (Time Machine)' })
   async getInventoryAtDate(@Param('date') date: string) {
     return this.reportsService.getInventoryAtDate(date);
+  }
+
+  @Get('predictive')
+  @ApiOperation({ summary: 'Análisis predictivo de inventario y detección de anomalías' })
+  async getPredictiveAnalytics() {
+    return this.reportsService.getPredictiveAnalytics();
   }
 }

@@ -4,8 +4,9 @@ import { PrismaModule } from './prisma/prisma.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { APP_FILTER } from '@nestjs/core';
+import { APP_FILTER, APP_INTERCEPTOR } from '@nestjs/core';
 import { AllExceptionsFilter } from './common/filters/http-exception.filter';
+import { ShadowModeInterceptor } from './common/interceptors/shadow-mode.interceptor';
 import { AuthModule } from './auth/auth.module';
 import { ProductsModule } from './products/products.module';
 import { CommonModule } from './common/common.module';
@@ -32,6 +33,10 @@ import { PromotionsModule } from './promotions/promotions.module';
 import { RecipesModule } from './recipes/recipes.module';
 import { TreasuryModule } from './treasury/treasury.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { LoyaltyModule } from './loyalty/loyalty.module';
+import { CronModule } from './cron/cron.module';
+import { BranchesModule } from './branches/branches.module';
+import { WhatsappModule } from './whatsapp/whatsapp.module';
 
 @Module({
   imports: [
@@ -66,7 +71,10 @@ import { NotificationsModule } from './notifications/notifications.module';
     PromotionsModule,
     RecipesModule,
     TreasuryModule,
-    NotificationsModule,
+    LoyaltyModule,
+    CronModule,
+    BranchesModule,
+    WhatsappModule,
   ],
   controllers: [AppController],
   providers: [
@@ -74,6 +82,10 @@ import { NotificationsModule } from './notifications/notifications.module';
     {
       provide: APP_FILTER,
       useClass: AllExceptionsFilter,
+    },
+    {
+      provide: APP_INTERCEPTOR,
+      useClass: ShadowModeInterceptor,
     },
   ],
 })

@@ -6,6 +6,8 @@ import {
   TrendingUp,
   TrendingDown,
   Bell,
+  EyeOff,
+  Eye
 } from 'lucide-react';
 import { useStore } from '../../../store/useStore';
 import { useMobile } from '../../../hooks/useMobile';
@@ -42,6 +44,8 @@ export const SidebarToolbar = () => {
   const fetchAutomaticRate = useStore(state => state.fetchAutomaticRate);
   const notifications = useStore(state => state.notifications);
   const setNotificationModalOpen = useStore(state => state.setNotificationModalOpen);
+  const isShadowMode = useStore(state => state.isShadowMode);
+  const setShadowMode = useStore(state => state.setShadowMode);
   
   const unreadCount = notifications.filter(n => !n.read).length;
 
@@ -110,6 +114,19 @@ export const SidebarToolbar = () => {
   return (
     <div className={`${styles.toolbar} ${isInteracted ? styles.interacted : ''}`}>
       <div className={styles.dockBg} />
+
+      {/* Shadow Mode Slot */}
+      <div className={styles.widgetSlot} style={{ '--z-index': 20 }}>
+        <button 
+          className={`${styles.iconBtn} ${styles.collapsed} ${isShadowMode ? styles.shadowActive : ''}`}
+          onClick={() => setShadowMode(!isShadowMode)}
+          title={isShadowMode ? "Modo Entrenamiento Activo" : "Activar Modo Entrenamiento"}
+        >
+          {isShadowMode ? <EyeOff size={19} color="#ef4444" /> : <Eye size={19} />}
+        </button>
+      </div>
+
+      <div className={styles.separator} />
 
       {/* Notification Slot */}
       <div className={styles.widgetSlot} style={{ '--z-index': 15 }}>

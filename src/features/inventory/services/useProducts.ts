@@ -10,6 +10,8 @@ interface ProductParams {
   sort?: string;
   order?: 'asc' | 'desc';
   lowStock?: boolean;
+  branchId?: number | null;
+  status?: string;
 }
 
 interface ProductsResponse {
@@ -29,7 +31,7 @@ interface AdjustmentData {
   razon: string;
 }
 
-const fetchProducts = async (params: ProductParams): Promise<ProductsResponse> => {
+export const fetchProducts = async (params: ProductParams): Promise<ProductsResponse> => {
   const { category, ...rest } = params;
   const mappedParams = { ...rest };
   if (category) mappedParams.categoria = category;

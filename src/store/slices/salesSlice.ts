@@ -41,6 +41,7 @@ export const createSalesSlice = (set: any, get: any): SalesState => ({
           precio: product.precio,
           cantidad: cantidad,
           sku: product.sku,
+          categoria: product.categoria,
           img: product.img || product.image
         }];
       }

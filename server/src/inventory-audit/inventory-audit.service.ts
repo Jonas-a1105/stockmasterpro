@@ -139,4 +139,59 @@ export class InventoryAuditService {
     if (!audit) throw new NotFoundException('Auditoría no encontrada.');
     return audit;
   }
+
+  async timeMachine(targetDate: string) {
+    // Reconstruir el inventario en una fecha/hora especfica (viajando al pasado)
+    const products = await this.prisma.products.findMany({
+      where: { deleted: false },
+      select: { id: true, nombre: true, sku: true, stock: true, costo: true },
+    });
+
+    // Encontrar todos los movimientos DESPUS de la fecha objetivo
+    const movements = await this.prisma.product_movements.findMany({
+      where: {
+        fecha: {
+          gt: targetDate,
+        },
+      },
+      orderBy: { id: 'desc' },
+    });
+
+    // Mapa para facilitar operaciones
+    const productMap = new Map(
+      products.map((p) => [
+        p.id,
+        {
+          ...p,
+          currentStock: p.stock,
+          historicalStock: p.stock, // Inicia igual, retrocederemos
+          movementsCount: 0,
+        },
+      ]),
+    );
+
+    for (const mov of movements) {
+      const p = productMap.get(mov.productId);
+      if (p) {
+        p.movementsCount++;
+        // Para viajar al pasado, HACE LO CONTRARIO de lo que pas
+        if (mov.tipo === 'ENTRADA') {
+          p.historicalStock -= mov.cantidad;
+        } else if (mov.tipo === 'SALIDA') {
+          p.historicalStock += mov.cantidad;
+        }
+      }
+    }
+
+    return Array.from(productMap.values()).map((p) => ({
+      id: p.id,
+      sku: p.sku,
+      nombre: p.nombre,
+      currentStock: p.currentStock,
+      historicalStock: p.historicalStock,
+      delta: p.historicalStock - p.currentStock,
+      costo: p.costo,
+      movementsReversed: p.movementsCount,
+    }));
+  }
 }

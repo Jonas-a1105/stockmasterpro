@@ -4,7 +4,7 @@ import {
   TrendingUp, DollarSign, ShoppingBag,
   ChevronRight, Package,
   CreditCard, Clock,
-  FileText, Download, Plus, Truck
+  FileText, Download, Plus, Truck, Camera
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -14,6 +14,7 @@ import { Button } from '@/components/shared/Button/Button';
 import { useStore } from '@/store/useStore';
 import { usePurchasesQuery } from '@/features/purchases/services/usePurchases';
 import { formatPrice } from '@/utils/formatters';
+import { OCRInvoiceModal } from '../modals/OCRInvoiceModal/OCRInvoiceModal';
 import styles from './PurchasesDashboard.module.css';
 
 interface PurchaseItem {
@@ -48,6 +49,7 @@ export const PurchasesDashboard = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedId, setExpandedId] = useState<number | null>(null);
+  const [showOCR, setShowOCR] = useState(false);
 
   const handleExport = () => {
     const headers = [
@@ -146,6 +148,14 @@ export const PurchasesDashboard = () => {
           </p>
         </div>
         <div className={styles.headerActions}>
+          <Button
+            onClick={() => setShowOCR(true)}
+            className={styles.btnNewOrder}
+            style={{ background: 'var(--accent-primary)', color: 'white' }}
+            icon={Camera}
+          >
+            Escanear Factura (IA)
+          </Button>
           <Button
             onClick={() => openModal('orderForm')}
             className={styles.btnNewOrder}
@@ -349,6 +359,16 @@ export const PurchasesDashboard = () => {
           </div>
         </div>
       </div>
+
+      {showOCR && (
+        <OCRInvoiceModal 
+          onClose={() => setShowOCR(false)} 
+          onConfirm={(data) => {
+            console.log('Factura procesada:', data);
+            // Here it would hook to the real createPurchase API
+          }}
+        />
+      )}
     </div>
   );
 };

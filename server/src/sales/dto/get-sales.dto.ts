@@ -24,4 +24,8 @@ export class GetSalesDto {
   @IsOptional()
   @IsString()
   status?: string;
+
+  @IsOptional()
+  @Type(() => Boolean)
+  isShadow?: boolean;
 }

@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Camera, X, FileText, ArrowRight, Minus, Plus,
   ShoppingBag, Trash2, User, CreditCard, Search, CheckCircle2, Printer, Eye, Clock, Wallet, Filter,
-  Pause, Play
+  Pause, Play, Maximize, Minimize, MessageCircle
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPriceVES } from '@/utils/formatters';
@@ -25,6 +25,8 @@ import { ProductImage } from '@/features/inventory/components/ProductImage/Produ
 import { BarcodeScannerModal } from '@/features/inventory/components/modals/BarcodeScannerModal/BarcodeScannerModal';
 import { SaleTicketModal } from '../modals/SaleTicketModal/SaleTicketModal';
 import { MixedPaymentModal } from '../modals/MixedPaymentModal/MixedPaymentModal';
+import { AirDropModal } from '../modals/AirDropModal/AirDropModal';
+import { ProductRecommendations } from '../ProductRecommendations/ProductRecommendations';
 import styles from './SalesDashboard.module.css';
 import clsx from 'clsx';
 
@@ -70,6 +72,9 @@ interface CartContentProps {
   saleStatus: string;
   setMobileCartOpen: (open: boolean) => void;
   onHoldSale: () => void;
+  onAirDrop: () => void;
+  allProducts: Product[];
+  onAdd: (product: Product) => void;
 }
 
 const ProductCard = React.memo(({ product, cartItem, onAdd, onView, t, bcvRate }: {
@@ -180,7 +185,9 @@ const CartContent = ({
   bcvRate,
   saleStatus,
   setMobileCartOpen,
-  onHoldSale
+  onHoldSale,
+  allProducts,
+  onAdd
 }: CartContentProps) => (
   <div className={clsx(styles.newCartContainer, isMobileView && styles.mobileCartInner)}>
     <div className={styles.newHeader}>
@@ -289,6 +296,12 @@ const CartContent = ({
           </div>
         </div>
       )}
+      <ProductRecommendations 
+        cart={cart}
+        allProducts={allProducts}
+        onAdd={onAdd}
+        bcvRate={bcvRate}
+      />
     </div>
 
     <div className={styles.bottomBarNew}>
@@ -321,14 +334,25 @@ const CartContent = ({
           </div>
         </div>
 
-        <button
-          onClick={handleConfirmSale}
-          disabled={cart.length === 0 || !selectedClientId || saleStatus !== 'idle'}
-          className={styles.btnFinalizar}
-        >
-          {t('sales.checkout.finish_sale')}
-          <ArrowRight size={18} strokeWidth={2.5} />
-        </button>
+        <div className={clsx(styles.itemsCenter, styles.gap2)}>
+          <button
+            onClick={onAirDrop}
+            disabled={cart.length === 0}
+            className={clsx(styles.btnFinalizar, styles.btnAirDrop)}
+            style={{ background: 'var(--accent-secondary, #8B5CF6)' }}
+            title="Transferir Vía Aire (P2P)"
+          >
+            <Wifi size={18} strokeWidth={2.5} />
+          </button>
+          <button
+            onClick={handleConfirmSale}
+            disabled={cart.length === 0 || !selectedClientId || saleStatus !== 'idle'}
+            className={styles.btnFinalizar}
+          >
+            {t('sales.checkout.finish_sale')}
+            <ArrowRight size={18} strokeWidth={2.5} />
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -354,7 +378,8 @@ export const SalesDashboard = () => {
     activePendingSaleId,
     setCartFromPending,
     setCartClient,
-    setActivePendingSaleId
+    setActivePendingSaleId,
+    isShadowMode
   } = useStore();
 
   const bcvRate = systemSettings?.exchangeRateMode === 'auto'
@@ -369,6 +394,9 @@ export const SalesDashboard = () => {
     }
   }, [isMobile, isMobileCartOpen, setMobileCartOpen]);
 
+  const isFocusMode = useStore(state => state.isFocusMode);
+  const setFocusMode = useStore(state => state.setFocusMode);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedClientId, setSelectedClientId] = useState('');
@@ -380,6 +408,8 @@ export const SalesDashboard = () => {
   const [lastSale, setLastSale] = useState<any>(null);
   const [saleStatus, setSaleStatus] = useState('idle');
   const [isHeldSalesOpen, setIsHeldSalesOpen] = useState(false);
+  const [isWhatsappOrdersOpen, setIsWhatsappOrdersOpen] = useState(false);
+  const [isAirDropOpen, setIsAirDropOpen] = useState(false);
 
   const {
     data,
@@ -390,6 +420,7 @@ export const SalesDashboard = () => {
   } = useInfiniteProductsQuery({
     search: searchTerm,
     category: activeCategory !== 'all' ? activeCategory : undefined,
+    branchId: selectedBranchId || undefined,
     limit: 12
   });
 
@@ -401,6 +432,9 @@ export const SalesDashboard = () => {
 
   const { data: pendingSalesData } = usePendingSalesQuery();
   const pendingSales = Array.isArray(pendingSalesData?.data) ? pendingSalesData.data : (Array.isArray(pendingSalesData) ? pendingSalesData : []);
+  
+  const posPendingSales = pendingSales.filter((s: any) => s.origen !== 'WHATSAPP');
+  const whatsappPendingSales = pendingSales.filter((s: any) => s.origen === 'WHATSAPP');
 
   const products = useMemo(() => data?.pages.flatMap(page => page.items || page.data) || [], [data]);
 
@@ -460,7 +494,8 @@ export const SalesDashboard = () => {
       })),
       total,
       tasaCambio: bcvRate,
-      status: 'COMPLETADA'
+      status: 'COMPLETADA',
+      isShadow: isShadowMode
     };
 
     try {
@@ -496,7 +531,8 @@ export const SalesDashboard = () => {
         referencia: p.referencia,
         montoVES: p.montoVES,
         tasa: p.tasa
-      }))
+      })),
+      isShadow: isShadowMode
     };
 
     try {
@@ -537,6 +573,7 @@ export const SalesDashboard = () => {
       tasaCambio: bcvRate,
       status: 'PENDIENTE',
       saleId: activePendingSaleId || undefined,
+      isShadow: isShadowMode
     };
 
     try {
@@ -572,6 +609,24 @@ export const SalesDashboard = () => {
     setCartFromPending(mappedCart, client as any, sale.id);
     setIsHeldSalesOpen(false);
   };
+
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      // F2 to confirm sale in SalesDashboard
+      if (e.key === 'F2') {
+        const tag = (e.target as HTMLElement)?.tagName?.toLowerCase();
+        const isInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+        
+        if (!isInput && cart.length > 0 && selectedClientId && saleStatus === 'idle') {
+          e.preventDefault();
+          handleConfirmSale();
+        }
+      }
+    };
+    
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [cart.length, selectedClientId, saleStatus, handleConfirmSale]);
 
   const paymentMethods = [
     { id: 'cash', name: t('sales.checkout.payment_methods.cash') },
@@ -617,6 +672,13 @@ export const SalesDashboard = () => {
               <div className={styles.actionShortcuts}>
                 <button
                   className={styles.iconActionBtn}
+                  onClick={() => setFocusMode(!isFocusMode)}
+                  title={isFocusMode ? "Salir de Modo Enfoque" : "Modo Enfoque"}
+                >
+                  {isFocusMode ? <Minimize size={22} /> : <Maximize size={22} />}
+                </button>
+                <button
+                  className={styles.iconActionBtn}
                   onClick={() => setIsFilterBarVisible(!isFilterBarVisible)}
                   title="Filtros"
                 >
@@ -637,12 +699,21 @@ export const SalesDashboard = () => {
                   <Clock size={22} />
                 </button>
                 <button
-                  className={clsx(styles.iconActionBtn, pendingSales.length > 0 && styles.activeHeldBtn)}
+                  className={clsx(styles.iconActionBtn, whatsappPendingSales.length > 0 && styles.activeHeldBtn)}
+                  onClick={() => setIsWhatsappOrdersOpen(true)}
+                  title={`Pedidos WhatsApp (${whatsappPendingSales.length})`}
+                  style={whatsappPendingSales.length > 0 ? { backgroundColor: 'rgba(37, 211, 102, 0.1)', color: '#25D366' } : {}}
+                >
+                  <MessageCircle size={22} />
+                  {whatsappPendingSales.length > 0 && <span className={styles.heldBadge} style={{ backgroundColor: '#25D366' }}>{whatsappPendingSales.length}</span>}
+                </button>
+                <button
+                  className={clsx(styles.iconActionBtn, posPendingSales.length > 0 && styles.activeHeldBtn)}
                   onClick={() => setIsHeldSalesOpen(true)}
-                  title={`Ventas en Pausa (${pendingSales.length})`}
+                  title={`Ventas en Pausa (${posPendingSales.length})`}
                 >
                   <Pause size={22} />
-                  {pendingSales.length > 0 && <span className={styles.heldBadge}>{pendingSales.length}</span>}
+                  {posPendingSales.length > 0 && <span className={styles.heldBadge}>{posPendingSales.length}</span>}
                 </button>
                 <button
                   className={styles.iconActionBtn}
@@ -725,6 +796,9 @@ export const SalesDashboard = () => {
                 saleStatus={saleStatus}
                 setMobileCartOpen={setMobileCartOpen}
                 onHoldSale={handleHoldSale}
+                onAirDrop={() => setIsAirDropOpen(true)}
+                allProducts={products}
+                onAdd={handleAddToCart}
               />
             </aside>
           )}
@@ -770,6 +844,9 @@ export const SalesDashboard = () => {
               saleStatus={saleStatus}
               setMobileCartOpen={setMobileCartOpen}
               onHoldSale={handleHoldSale}
+              onAirDrop={() => setIsAirDropOpen(true)}
+              allProducts={products}
+              onAdd={handleAddToCart}
             />
           </div>
         </div>,
@@ -793,14 +870,14 @@ export const SalesDashboard = () => {
               </button>
             </div>
             <div className={styles.modalBody}>
-              {pendingSales.length === 0 ? (
+              {posPendingSales.length === 0 ? (
                 <div className={styles.emptyMsg}>
                   <Clock size={40} />
                   <p>No hay ventas pausadas</p>
                 </div>
               ) : (
                 <div className={styles.heldList}>
-                  {pendingSales.map((sale: any) => (
+                  {posPendingSales.map((sale: any) => (
                     <div key={sale.id} className={styles.heldItem}>
                       <div className={styles.heldInfo}>
                         <span className={styles.heldClient}>{sale.cliente?.nombre || 'Cliente General'}</span>
@@ -829,10 +906,73 @@ export const SalesDashboard = () => {
         document.body
       )}
 
+      {isWhatsappOrdersOpen && createPortal(
+        <div className="modal-overlay" onClick={() => setIsWhatsappOrdersOpen(false)}>
+          <div className={styles.heldSalesModal} onClick={e => e.stopPropagation()}>
+            <div className={styles.modalHeader}>
+              <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MessageCircle size={22} color="#25D366" />
+                Pedidos de WhatsApp
+              </h3>
+              <button onClick={() => setIsWhatsappOrdersOpen(false)} className={styles.closeBtn}>
+                <X size={20} />
+              </button>
+            </div>
+            <div className={styles.modalBody}>
+              {whatsappPendingSales.length === 0 ? (
+                <div className={styles.emptyMsg}>
+                  <MessageCircle size={40} style={{ opacity: 0.5 }} />
+                  <p>No hay pedidos pendientes por WhatsApp</p>
+                </div>
+              ) : (
+                <div className={styles.heldList}>
+                  {whatsappPendingSales.map((sale: any) => (
+                    <div key={sale.id} className={styles.heldItem} style={{ borderLeft: '4px solid #25D366' }}>
+                      <div className={styles.heldInfo}>
+                        <span className={styles.heldClient}>{sale.nota || 'Cliente de WhatsApp'}</span>
+                        <div className={styles.heldMeta}>
+                          <span>{sale.items?.length || 0} productos</span>
+                          <span>•</span>
+                          <span>{new Date(sale.fecha).toLocaleTimeString()}</span>
+                        </div>
+                      </div>
+                      <div className={styles.heldTotal}>{formatPriceVES(sale.total)}</div>
+                      <div className={styles.heldActions}>
+                        <button 
+                          className={styles.resumeBtn} 
+                          onClick={() => {
+                            handleResumeSale(sale);
+                            setIsWhatsappOrdersOpen(false);
+                          }}
+                          title="Preparar y Procesar Venta"
+                        >
+                          <ShoppingBag size={16} fill="currentColor" />
+                        </button>
+                        <button className={styles.deleteHeldBtn} onClick={() => deleteSaleMutation.mutate(sale.id)} title="Rechazar/Eliminar">
+                          <Trash2 size={16} />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
+
       <SaleTicketModal
         isOpen={isTicketOpen}
         onClose={() => setIsTicketOpen(false)}
         sale={lastSale}
+      />
+
+      <AirDropModal
+        isOpen={isAirDropOpen}
+        onClose={() => setIsAirDropOpen(false)}
+        cart={cart}
+        total={total}
       />
 
       <BarcodeScannerModal

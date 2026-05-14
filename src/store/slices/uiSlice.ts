@@ -14,6 +14,7 @@ interface ModalsState {
   ajuste: ModalConfig;
   etiqueta: ModalConfig;
   kardex: ModalConfig;
+  timeMachine: ModalConfig;
   form: ModalConfig;
   clientForm: ModalConfig;
   clientProfile: ModalConfig;
@@ -28,6 +29,7 @@ interface ModalsState {
   cashMovementForm: ModalConfig;
   zReport: ModalConfig;
   importProducts: ModalConfig;
+  invoiceScanner: ModalConfig;
 }
 
 interface UISliceState {
@@ -59,6 +61,10 @@ interface UISliceState {
   setSidebarOpen: (isOpen: boolean) => void;
   isSidebarCollapsed: boolean;
   setSidebarCollapsed: (isCollapsed: boolean) => void;
+  isFocusMode: boolean;
+  setFocusMode: (isFocus: boolean) => void;
+  isShadowMode: boolean;
+  setShadowMode: (isShadow: boolean) => void;
   isNotificationModalOpen: boolean;
   setNotificationModalOpen: (isOpen: boolean) => void;
   confirmModal: {
@@ -88,6 +94,7 @@ const defaultModals: ModalsState = {
   ajuste: { isOpen: false, product: null },
   etiqueta: { isOpen: false, product: null },
   kardex: { isOpen: false, product: null },
+  timeMachine: { isOpen: false, product: null },
   form: { isOpen: false, mode: 'create', product: null },
   clientForm: { isOpen: false, mode: 'create', client: null },
   clientProfile: { isOpen: false, client: null },
@@ -102,6 +109,7 @@ const defaultModals: ModalsState = {
   cashMovementForm: { isOpen: false },
   zReport: { isOpen: false, session: null },
   importProducts: { isOpen: false },
+  invoiceScanner: { isOpen: false },
 };
 
 export const createUISlice = (set: any, get: any): UISliceState => ({
@@ -138,6 +146,10 @@ export const createUISlice = (set: any, get: any): UISliceState => ({
   setSidebarOpen: (isOpen: boolean) => set({ isSidebarOpen: isOpen }),
   isSidebarCollapsed: false,
   setSidebarCollapsed: (isCollapsed: boolean) => set({ isSidebarCollapsed: isCollapsed }),
+  isFocusMode: false,
+  setFocusMode: (isFocus: boolean) => set({ isFocusMode: isFocus }),
+  isShadowMode: false,
+  setShadowMode: (isShadow: boolean) => set({ isShadowMode: isShadow }),
 
   isNotificationModalOpen: false,
   setNotificationModalOpen: (isOpen: boolean) => set({ isNotificationModalOpen: isOpen }),

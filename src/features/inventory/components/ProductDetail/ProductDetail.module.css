@@ -153,6 +153,18 @@
   color: #1e293b;
 }
 
+.timeMachineBtn {
+  color: #8b5cf6;
+  background: #f5f3ff;
+  border-color: #ede9fe;
+}
+
+.timeMachineBtn:hover {
+  background: #8b5cf6;
+  color: white;
+  border-color: #8b5cf6;
+}
+
 .primaryBtn {
   height: 44px;
   padding: 0 1.5rem;

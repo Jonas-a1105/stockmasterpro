@@ -4,8 +4,7 @@ import {
   Landmark, Plus, ArrowLeftRight, CreditCard, X, Trash2,
   TrendingUp, DollarSign, RefreshCw, CheckCircle, Building2, Download
 } from 'lucide-react';
-import { authFetch } from '@/services/authFetch';
-import { API_BASE } from '@/config/api';
+import { authFetch, API_BASE } from '@/store/api';
 import { useNotify } from '@/hooks/useNotify';
 import styles from './TreasuryDashboard.module.css';
 

@@ -110,6 +110,22 @@ export const SettingsDashboard: React.FC = () => {
   const [testResult, setTestResult] = useState<{ ok: boolean; botName?: string; error?: string } | null>(null);
   const [isSavingTg, setIsSavingTg] = useState(false);
 
+  // SMTP config local state
+  const [smtpHost, setSmtpHost] = useState('');
+  const [smtpPort, setSmtpPort] = useState('587');
+  const [smtpUser, setSmtpUser] = useState('');
+  const [smtpPass, setSmtpPass] = useState('');
+  const [smtpFrom, setSmtpFrom] = useState('');
+  const [showSmtpPass, setShowSmtpPass] = useState(false);
+  const [isSavingSmtp, setIsSavingSmtp] = useState(false);
+  const [smtpTestResult, setSmtpTestResult] = useState<{ ok: boolean; message?: string } | null>(null);
+  const [isTestingSmtp, setIsTestingSmtp] = useState(false);
+
+  // Loyalty config
+  const [loyaltyPerDollar, setLoyaltyPerDollar] = useState('1');
+  const [loyaltyPointValue, setLoyaltyPointValue] = useState('0.01');
+  const [isSavingLoyalty, setIsSavingLoyalty] = useState(false);
+
   const updateState = useStore(state => state.updateState);
   const checkForUpdates = useStore(state => state.checkForUpdates);
   const downloadAndInstallUpdate = useStore(state => state.downloadAndInstallUpdate);
@@ -972,6 +988,156 @@ export const SettingsDashboard: React.FC = () => {
                     <span className={styles.infoLabel}>Paso 5</span>
                     <span className={styles.infoValue}>Guarda y prueba la conexión</span>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ── SMTP + LOYALTY (pestaña Notificaciones) ── */}
+        {activeTab === 'notifications' && (
+          <div className={`${styles.bento} ${styles.tabContent}`} style={{ marginTop: 20 }}>
+            {/* SMTP Card */}
+            <div className={styles.bentoCol}>
+              <div className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}><Send size={20} /></div>
+                  <h3 className={styles.cardTitle}>Correo Electrónico (SMTP)</h3>
+                </div>
+                <div className={styles.interfaceBody}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 14 }}>
+                    Configura el servidor SMTP para enviar comprobantes de venta por email.
+                  </p>
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Servidor SMTP</label>
+                    <input className={styles.inputField} placeholder="smtp.gmail.com" value={smtpHost} onChange={e => setSmtpHost(e.target.value)} />
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <div className={styles.controlGroup}>
+                      <label className={styles.labelMatte}>Puerto</label>
+                      <input className={styles.inputField} placeholder="587" value={smtpPort} onChange={e => setSmtpPort(e.target.value)} type="number" />
+                    </div>
+                    <div className={styles.controlGroup}>
+                      <label className={styles.labelMatte}>Remitente (From)</label>
+                      <input className={styles.inputField} placeholder="noreply@miempresa.com" value={smtpFrom} onChange={e => setSmtpFrom(e.target.value)} />
+                    </div>
+                  </div>
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Usuario / Email</label>
+                    <input className={styles.inputField} placeholder="usuario@gmail.com" value={smtpUser} onChange={e => setSmtpUser(e.target.value)} />
+                  </div>
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Contraseña de Aplicación</label>
+                    <div style={{ position: 'relative' }}>
+                      <input
+                        className={styles.inputField}
+                        type={showSmtpPass ? 'text' : 'password'}
+                        placeholder="••••••••••••"
+                        value={smtpPass}
+                        onChange={e => setSmtpPass(e.target.value)}
+                        style={{ paddingRight: 40 }}
+                      />
+                      <button type="button" onClick={() => setShowSmtpPass(v => !v)}
+                        style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}>
+                        {showSmtpPass ? <EyeOff size={16} /> : <Eye size={16} />}
+                      </button>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
+                    <button className={styles.actionBtn} style={{ flex: 1 }}
+                      disabled={isTestingSmtp || !smtpHost || !smtpUser}
+                      onClick={async () => {
+                        setIsTestingSmtp(true); setSmtpTestResult(null);
+                        try {
+                          const res = await fetch('/api/notifications/test-email', { method: 'POST' });
+                          const data = await res.json();
+                          setSmtpTestResult(data);
+                        } catch { setSmtpTestResult({ ok: false, message: 'Error de conexión' }); }
+                        finally { setIsTestingSmtp(false); }
+                      }}>
+                      <Wifi size={16} className={isTestingSmtp ? styles.spin : ''} />
+                      {isTestingSmtp ? 'Probando...' : 'Probar SMTP'}
+                    </button>
+                    <button className={styles.saveBtn} style={{ flex: 1 }} disabled={isSavingSmtp}
+                      onClick={async () => {
+                        setIsSavingSmtp(true);
+                        try {
+                          await updateSettings({ ...localSettings, smtpHost, smtpPort: Number(smtpPort), smtpUser, smtpPass, smtpFrom } as any);
+                          addNotification('SMTP', 'Configuración de email guardada', 'success');
+                        } catch { addNotification('Error', 'No se pudo guardar la configuración SMTP', 'error'); }
+                        finally { setTimeout(() => setIsSavingSmtp(false), 800); }
+                      }}>
+                      {isSavingSmtp ? <RefreshCw size={16} className={styles.spin} /> : <Save size={16} />}
+                      {isSavingSmtp ? 'Guardando...' : 'Guardar SMTP'}
+                    </button>
+                  </div>
+                  {smtpTestResult && (
+                    <div style={{ marginTop: 10, padding: '10px 14px', borderRadius: 10,
+                      background: smtpTestResult.ok ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
+                      border: `1px solid ${smtpTestResult.ok ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}`,
+                      fontSize: '0.78rem', color: smtpTestResult.ok ? '#10b981' : '#ef4444',
+                      display: 'flex', alignItems: 'center', gap: 8 }}>
+                      {smtpTestResult.ok
+                        ? <><CheckCircle2 size={15} /> Conexión SMTP exitosa</>
+                        : <><AlertTriangle size={15} /> {smtpTestResult.message}</>}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Loyalty Card */}
+            <div className={styles.bentoCol}>
+              <div className={styles.card}>
+                <div className={styles.cardHeader}>
+                  <div className={styles.cardIcon}><TrendingUp size={20} /></div>
+                  <h3 className={styles.cardTitle}>Programa de Fidelización</h3>
+                </div>
+                <div className={styles.interfaceBody}>
+                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: 16 }}>
+                    Configura cuántos puntos gana el cliente por cada dólar y cuánto vale cada punto.
+                  </p>
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Puntos por $ gastado</label>
+                    <input className={styles.inputField} type="number" min="0.1" step="0.5"
+                      value={loyaltyPerDollar} onChange={e => setLoyaltyPerDollar(e.target.value)} />
+                    <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                      Ej: 1 → el cliente gana 1 punto por cada $1 de compra
+                    </p>
+                  </div>
+                  <div className={styles.controlGroup}>
+                    <label className={styles.labelMatte}>Valor de cada punto (USD)</label>
+                    <input className={styles.inputField} type="number" min="0.001" step="0.001"
+                      value={loyaltyPointValue} onChange={e => setLoyaltyPointValue(e.target.value)} />
+                    <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 4 }}>
+                      Ej: 0.01 → 100 puntos = $1.00 de descuento
+                    </p>
+                  </div>
+                  <div style={{ background: 'rgba(99,102,241,0.06)', border: '1px solid rgba(99,102,241,0.15)',
+                    borderRadius: 10, padding: '12px 14px', marginTop: 4,
+                    fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                    <strong style={{ color: '#818cf8' }}>Vista previa:</strong><br />
+                    Por compra de $100 → gana{' '}
+                    <strong>{Math.floor(100 * parseFloat(loyaltyPerDollar || '1'))} pts</strong><br />
+                    100 puntos equivalen a{' '}
+                    <strong>${(100 * parseFloat(loyaltyPointValue || '0.01')).toFixed(2)}</strong> de descuento
+                  </div>
+                  <button className={styles.saveBtn} style={{ marginTop: 16, width: '100%' }}
+                    disabled={isSavingLoyalty}
+                    onClick={async () => {
+                      setIsSavingLoyalty(true);
+                      try {
+                        await updateSettings({ ...localSettings,
+                          loyaltyPointsPerDollar: parseFloat(loyaltyPerDollar),
+                          loyaltyPointValue: parseFloat(loyaltyPointValue),
+                        } as any);
+                        addNotification('Fidelización', 'Configuración de puntos guardada', 'success');
+                      } catch { addNotification('Error', 'No se pudo guardar', 'error'); }
+                      finally { setTimeout(() => setIsSavingLoyalty(false), 800); }
+                    }}>
+                    {isSavingLoyalty ? <RefreshCw size={16} className={styles.spin} /> : <Save size={16} />}
+                    {isSavingLoyalty ? 'Guardando...' : 'Guardar Configuración'}
+                  </button>
                 </div>
               </div>
             </div>

@@ -15,6 +15,7 @@ import { useSalesQuery } from '@/features/sales/services/useSales';
 import { usePurchasesQuery } from '@/features/purchases/services/usePurchases';
 import styles from './MainDashboard.module.css';
 import { PredictionWidget } from '../PredictionWidget/PredictionWidget';
+import { LeaderboardWidget } from '@/features/reports/components/LeaderboardWidget/LeaderboardWidget';
 
 interface ChartDataPoint {
   name: string;
@@ -638,6 +639,11 @@ export const MainDashboard = () => {
             <p className={styles.kpiDesc}>Módulos funcionales operativos en el sistema</p>
           </div>
         </div>
+      </div>
+
+      {/* Leaderboard de Vendedores */}
+      <div style={{ padding: '0 0 8px' }}>
+        <LeaderboardWidget />
       </div>
 
       {/* AI Prediction Widget */}

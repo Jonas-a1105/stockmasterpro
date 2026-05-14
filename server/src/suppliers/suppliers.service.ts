@@ -14,7 +14,7 @@ export class SuppliersService {
   ) {}
 
   async findAll(search?: string) {
-    const where: any = {};
+    const where: any = { deletedAt: null };
     if (search) {
       where.OR = [
         { nombre: { contains: search } },
@@ -54,6 +54,7 @@ export class SuppliersService {
     return this.prisma.suppliers.findMany({
       where: {
         saldo: { gt: 0 },
+        deletedAt: null,
       },
       orderBy: { saldo: 'desc' },
       include: {
@@ -67,8 +68,8 @@ export class SuppliersService {
   }
 
   async findOne(id: number) {
-    const supplier = await this.prisma.suppliers.findUnique({
-      where: { id },
+    const supplier = await this.prisma.suppliers.findFirst({
+      where: { id, deletedAt: null },
       include: {
         supplier_transactions: {
           orderBy: { id: 'desc' },
@@ -105,7 +106,7 @@ export class SuppliersService {
 
   async update(id: number, dto: UpdateSupplierDto, tx?: any) {
     const prisma = tx || this.prisma;
-    const existing = await prisma.suppliers.findUnique({ where: { id } });
+    const existing = await prisma.suppliers.findFirst({ where: { id, deletedAt: null } });
     if (!existing) throw new NotFoundException('Proveedor no encontrado');
 
     const updated = await prisma.suppliers.update({
@@ -128,7 +129,7 @@ export class SuppliersService {
 
   async remove(id: number, tx?: any) {
     const prisma = tx || this.prisma;
-    await prisma.suppliers.delete({ where: { id } });
+    await prisma.suppliers.update({ where: { id }, data: { deletedAt: new Date() } });
     await this.common.logAudit(
       null,
       'ELIMINACIÓN_PROVEEDOR',
@@ -140,7 +141,7 @@ export class SuppliersService {
   }
 
   async getTransactions(id: number) {
-    const supplier = await this.prisma.suppliers.findUnique({ where: { id } });
+    const supplier = await this.prisma.suppliers.findFirst({ where: { id, deletedAt: null } });
     if (!supplier) throw new NotFoundException('Proveedor no encontrado');
 
     return this.prisma.supplier_transactions.findMany({
@@ -157,8 +158,8 @@ export class SuppliersService {
     tx?: any,
   ) {
     const executeAction = async (prismaTx: any) => {
-      const supplier = await prismaTx.suppliers.findUnique({
-        where: { id: supplierId },
+      const supplier = await prismaTx.suppliers.findFirst({
+        where: { id: supplierId, deletedAt: null },
       });
       if (!supplier) throw new NotFoundException('Proveedor no encontrado');
 

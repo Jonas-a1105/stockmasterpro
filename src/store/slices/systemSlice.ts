@@ -25,6 +25,8 @@ interface SystemSliceState {
   checkForUpdates: () => Promise<unknown>;
   downloadAndInstallUpdate: () => Promise<void>;
   resetUpdateState: () => void;
+  selectedBranchId: number | null;
+  setSelectedBranchId: (branchId: number | null) => void;
 }
 
 const defaultSystemSettings: SystemSettings = {
@@ -65,6 +67,9 @@ export const createSystemSlice = (set: any, get: any): SystemSliceState => ({
   appInitialized: false,
   systemSettings: defaultSystemSettings,
   updateState: defaultUpdateState,
+  selectedBranchId: null,
+
+  setSelectedBranchId: (branchId: number | null) => set({ selectedBranchId: branchId }),
 
   addNotification: (titleOrObj, message, type = 'info') => {
     const { notifications } = get();

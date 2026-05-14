@@ -2,7 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
-  Plus, Search, Download, Box, Zap, AlertTriangle, TrendingUp, X, Filter, FileUp
+  Plus, Search, Download, Box, Zap, AlertTriangle, TrendingUp, X, Filter, FileUp, Clock, Mic
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import clsx from 'clsx';
@@ -18,7 +18,9 @@ import {
 import { useMobile } from '@/hooks/useMobile';
 import { useScrollThreshold } from '@/hooks/useScrollThreshold';
 import { InventoryCard } from '../InventoryCard/InventoryCard';
-import BulkImportModal from '../modals/BulkImportModal/BulkImportModal';
+import { CsvImportModal } from '../modals/CsvImportModal/CsvImportModal';
+import { VoiceAuditModal } from '../VoiceAudit/VoiceAuditModal';
+import { TimeMachineModal } from '../modals/TimeMachineModal/TimeMachineModal';
 import styles from './InventoryDashboard.module.css';
 
 interface Product {
@@ -54,6 +56,10 @@ export const InventoryDashboard = () => {
   const [activeTab, setActiveTab] = useState('all');
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [showCsvImport, setShowCsvImport] = useState(false);
+  const [showTimeMachine, setShowTimeMachine] = useState(false);
+  const [showVoiceAudit, setShowVoiceAudit] = useState(false);
+  const selectedBranchId = useStore(state => state.selectedBranchId);
 
   const {
     data: infiniteData,
@@ -67,7 +73,8 @@ export const InventoryDashboard = () => {
     status: activeTab === 'all' ? '' :
       activeTab === 'in_stock' ? 'DISPONIBLE' :
         activeTab === 'low_stock' ? 'BAJO_STOCK' : 'AGOTADO',
-    limit: 20
+    limit: 20,
+    branchId: selectedBranchId
   });
 
   const products = (infiniteData as InfiniteData | undefined)?.pages?.flatMap(page => page.data) || [];
@@ -197,10 +204,25 @@ export const InventoryDashboard = () => {
               </button>
               <button
                 className={styles.iconActionBtn}
-                onClick={() => openModal('importProducts')}
-                title="Carga Masiva"
+                onClick={() => setShowCsvImport(true)}
+                title="Carga Masiva CSV"
               >
                 <FileUp size={20} />
+              </button>
+              <button
+                className={styles.iconActionBtn}
+                onClick={() => setShowTimeMachine(true)}
+                title="Time Machine (Auditoría Forense)"
+              >
+                <Clock size={20} />
+              </button>
+              <button
+                className={styles.iconActionBtn}
+                onClick={() => setShowVoiceAudit(true)}
+                title="Asistente de Voz"
+                style={{ color: 'var(--accent-primary)', background: 'rgba(99, 102, 241, 0.1)' }}
+              >
+                <Mic size={20} />
               </button>
               <button
                 className={clsx(styles.iconActionBtn, isFilterOpen && styles.activeAction)}
@@ -272,7 +294,18 @@ export const InventoryDashboard = () => {
         </button>,
         document.body
       )}
-      <BulkImportModal />
+      <CsvImportModal
+        isOpen={showCsvImport}
+        onClose={() => setShowCsvImport(false)}
+        onSuccess={() => { setShowCsvImport(false); }}
+      />
+      <TimeMachineModal 
+        isOpen={showTimeMachine} 
+        onClose={() => setShowTimeMachine(false)} 
+      />
+      {showVoiceAudit && (
+        <VoiceAuditModal onClose={() => setShowVoiceAudit(false)} />
+      )}
     </div>
   );
 };

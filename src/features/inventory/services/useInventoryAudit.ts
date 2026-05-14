@@ -92,3 +92,17 @@ export const useAuditHistoryQuery = () => {
     queryFn: fetchAuditHistory,
   });
 };
+
+const fetchTimeMachine = async (targetDate: string) => {
+  const res = await authFetch(`${API_BASE}/api/inventory-audit/time-machine?targetDate=${encodeURIComponent(targetDate)}`);
+  if (!res.ok) throw new Error('Error al reconstruir inventario en el tiempo');
+  return res.json();
+};
+
+export const useTimeMachineQuery = (targetDate: string, enabled = false) => {
+  return useQuery({
+    queryKey: ['inventory-audit', 'time-machine', targetDate],
+    queryFn: () => fetchTimeMachine(targetDate),
+    enabled: enabled && !!targetDate,
+  });
+};

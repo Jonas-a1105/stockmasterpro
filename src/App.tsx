@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useStore } from './store/useStore';
 import { useThemeSync } from './hooks/useTheme';
 import { Sidebar } from './components/layouts/Sidebar/Sidebar';
@@ -18,7 +18,9 @@ import { ClientDetail } from './features/clients/components/ClientDetail/ClientD
 import { AjusteModal } from './features/inventory/components/modals/AjusteModal/AjusteModal';
 import { EtiquetaModal } from './features/inventory/components/modals/EtiquetaModal/EtiquetaModal';
 import { KardexModal } from './features/inventory/components/modals/KardexModal/KardexModal';
+import { TimeMachineModal } from './features/inventory/components/modals/TimeMachineModal/TimeMachineModal';
 import { SalesDashboard } from './features/sales/components/SalesDashboard/SalesDashboard';
+import { KioskMode } from './features/sales/components/KioskMode/KioskMode';
 import { CashControl } from './features/sales/components/CashControl/CashControl';
 import { SalesHistoryPanel } from './features/sales/components/SalesHistoryPanel/SalesHistoryPanel';
 import { CashMovementModal } from './features/sales/components/modals/CashMovementModal/CashMovementModal';
@@ -44,13 +46,18 @@ import DebtsDashboard from './features/debts/components/DebtsDashboard/DebtsDash
 import { Register } from './features/auth/components/Register/Register';
 import { SplashScreen } from './components/shared/SplashScreen/SplashScreen';
 import ReturnsDashboard from './features/returns/components/ReturnsDashboard/ReturnsDashboard';
+import { TransfersDashboard } from './features/branches/components/TransfersDashboard/TransfersDashboard';
 import DeliveriesDashboard from './features/deliveries/components/DeliveriesDashboard/DeliveriesDashboard';
 import PromotionsDashboard from './features/promotions/components/PromotionsDashboard/PromotionsDashboard';
 import RecipesDashboard from './features/recipes/components/RecipesDashboard/RecipesDashboard';
 import TreasuryDashboard from './features/treasury/components/TreasuryDashboard/TreasuryDashboard';
 import { ConnectivityBanner } from './components/shared/ConnectivityBanner/ConnectivityBanner';
+import { CommandPalette } from './components/shared/CommandPalette/CommandPalette';
+import { KeyboardShortcutsPanel } from './components/shared/KeyboardShortcutsPanel/KeyboardShortcutsPanel';
+import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
+import { useBranchesQuery } from './features/branches/services/useBranches';
 
-import { Bell, User } from 'lucide-react';
+import { Bell, User, Search, Store } from 'lucide-react';
 import { Logo } from './components/shared/Logo/Logo';
 import { formatPriceVES } from './utils/formatters';
 import styles from './App.module.css';
@@ -107,14 +114,32 @@ function Layout({ children }: LayoutProps) {
   const setNotificationModalOpen = useStore(state => state.setNotificationModalOpen);
   const isNotificationModalOpen = useStore(state => state.isNotificationModalOpen);
   const isSidebarCollapsed = useStore(state => state.isSidebarCollapsed);
+  const isFocusMode = useStore(state => state.isFocusMode);
+  const selectedBranchId = useStore(state => state.selectedBranchId);
+  const setSelectedBranchId = useStore(state => state.setSelectedBranchId);
   const { systemSettings, activeSession } = useStore();
   const bcvRate = systemSettings.exchangeRateMode === 'auto'
     ? systemSettings.automaticExchangeRate
     : systemSettings.manualExchangeRate;
 
+  const { data: branchesData } = useBranchesQuery();
+  const branches = branchesData?.data || [];
+
   const location = useLocation();
+  const navigate = useNavigate();
   const isHistoryOpen = useStore(state => state.salesActiveTab === 'history');
   const setSalesActiveTab = useStore(state => state.setSalesActiveTab);
+
+  const [cmdOpen, setCmdOpen] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
+
+  useKeyboardShortcuts({
+    onOpenCommandPalette: () => setCmdOpen(true),
+    onOpenShortcutsPanel: () => setShortcutsOpen(true),
+    onCloseModal: () => { setCmdOpen(false); setShortcutsOpen(false); },
+    onNewSale: () => navigate('/sales'),
+    onRefresh: () => window.location.reload(),
+  });
 
   const handleGlobalClick = () => {
     setOpenMenuId(null);
@@ -128,11 +153,13 @@ function Layout({ children }: LayoutProps) {
       onClick={handleGlobalClick}
       style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` }}
     >
-      <Sidebar />
+      {(!isFocusMode) && <Sidebar />}
       <div
         className={`main-island ${styles.mainIsland}`}
+        style={isFocusMode ? { borderRadius: 0, padding: 0 } : {}}
       >
-        <header className={styles.header}>
+        {!isFocusMode && (
+          <header className={styles.header}>
           <div className={styles.headerLeft}>
             <div className={styles.headerLogo}>
               <Logo variant="inline" size="sm" />
@@ -140,6 +167,30 @@ function Layout({ children }: LayoutProps) {
           </div>
 
           <div className={styles.headerRight}>
+            <div className={styles.branchSelector}>
+              <Store size={15} className={styles.branchIcon} />
+              <select 
+                value={selectedBranchId || ''} 
+                onChange={(e) => setSelectedBranchId(e.target.value ? Number(e.target.value) : null)}
+                className={styles.branchSelect}
+              >
+                <option value="">Todas las sucursales</option>
+                {branches.map((b: any) => (
+                  <option key={b.id} value={b.id}>{b.name}</option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              className={styles.cmdBtn}
+              onClick={() => setCmdOpen(true)}
+              title="Buscador global (Ctrl+K)"
+            >
+              <Search size={15} />
+              <span className={styles.cmdBtnText}>Buscar...</span>
+              <kbd className={styles.cmdKbd}>Ctrl+K</kbd>
+            </button>
+
             <div className={styles.bcvBadge} title="Tasa BCV del día">
               <span className={styles.bcvLabel}>BCV</span>
               <span className={styles.bcvValue}>{formatPriceVES(bcvRate)}</span>
@@ -161,14 +212,16 @@ function Layout({ children }: LayoutProps) {
                 )}
               </div>
 
-            <div className={styles.userBtn}>
-              <User size={18} className={styles.userIcon} />
+              <div className={styles.userBtn}>
+                <User size={18} className={styles.userIcon} />
+              </div>
             </div>
-          </div>
-        </header>
+          </header>
+        )}
 
         <main
           className={`custom-scrollbar ${styles.mainContent}`}
+          style={isFocusMode ? { padding: 0 } : {}}
         >
           <div 
             key={location.pathname} 
@@ -190,12 +243,13 @@ function Layout({ children }: LayoutProps) {
       <AjusteModal />
       <EtiquetaModal />
       <KardexModal />
+      <TimeMachineModal />
       <SupplierFormModal />
       <OrderFormModal />
       <ExpenseFormModal />
 
-      <MobileNavbar />
-      <SidebarToolbar />
+      {!isFocusMode && <MobileNavbar />}
+      {!isFocusMode && <SidebarToolbar />}
 
       <ConfirmModal />
       <CashMovementModal />
@@ -206,6 +260,9 @@ function Layout({ children }: LayoutProps) {
       />
 
       <UpdateModal />
+
+      <CommandPalette isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
+      <KeyboardShortcutsPanel isOpen={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
   );
 }
@@ -344,6 +401,12 @@ function App() {
           </ProtectedRoute>
         } />
 
+        <Route path="/transfers" element={
+          <ProtectedRoute>
+            <Layout><TransfersDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
         <Route path="/deliveries" element={
           <ProtectedRoute>
             <Layout><DeliveriesDashboard /></Layout>
@@ -365,6 +428,12 @@ function App() {
         <Route path="/treasury" element={
           <ProtectedRoute>
             <Layout><TreasuryDashboard /></Layout>
+          </ProtectedRoute>
+        } />
+
+        <Route path="/kiosk" element={
+          <ProtectedRoute>
+            <KioskMode />
           </ProtectedRoute>
         } />
 
