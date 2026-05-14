@@ -143,7 +143,7 @@ export class InventoryAuditService {
   async timeMachine(targetDate: string) {
     // Reconstruir el inventario en una fecha/hora especfica (viajando al pasado)
     const products = await this.prisma.products.findMany({
-      where: { deleted: false },
+      where: { deletedAt: null },
       select: { id: true, nombre: true, sku: true, stock: true, costo: true },
     });
 

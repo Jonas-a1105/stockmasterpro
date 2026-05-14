@@ -379,7 +379,8 @@ export const SalesDashboard = () => {
     setCartFromPending,
     setCartClient,
     setActivePendingSaleId,
-    isShadowMode
+    isShadowMode,
+    selectedBranchId
   } = useStore();
 
   const bcvRate = systemSettings?.exchangeRateMode === 'auto'
