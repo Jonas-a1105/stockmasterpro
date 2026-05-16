@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Search, Package, Users, BarChart2, ShoppingCart, Settings, ArrowRight, Loader2, Hash } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { Portal } from '@/components/shared/Portal/Portal';
 import styles from './CommandPalette.module.css';
 
 interface Action {
@@ -120,62 +121,64 @@ export const CommandPalette: React.FC<Props> = ({ isOpen, onClose }) => {
   const typeColor: Record<string, string> = { nav: '#818cf8', product: '#34d399', client: '#fb923c' };
 
   return (
-    <div className={styles.overlay} onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className={styles.palette}>
-        {/* Search Input */}
-        <div className={styles.searchBar}>
-          {loading ? <Loader2 size={18} className={styles.spin} /> : <Search size={18} />}
-          <input
-            ref={inputRef}
-            className={styles.input}
-            type="text"
-            placeholder="Buscar módulos, productos, clientes..."
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            onKeyDown={handleKeyDown}
-          />
-          <kbd className={styles.kbd}>ESC</kbd>
-        </div>
+    <Portal>
+      <div className={styles.overlay} onClick={e => e.target === e.currentTarget && onClose()}>
+        <div className={styles.palette}>
+          {/* Search Input */}
+          <div className={styles.searchBar}>
+            {loading ? <Loader2 size={18} className={styles.spin} /> : <Search size={18} />}
+            <input
+              ref={inputRef}
+              className={styles.input}
+              type="text"
+              placeholder="Buscar módulos, productos, clientes..."
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+            <kbd className={styles.kbd}>ESC</kbd>
+          </div>
 
-        {/* Results */}
-        <div className={styles.list} ref={listRef}>
-          {actions.length === 0 && !loading && (
-            <div className={styles.empty}>
-              <Hash size={28} />
-              <span>Sin resultados para "{query}"</span>
-            </div>
-          )}
-          {actions.map((action, idx) => (
-            <div
-              key={idx}
-              className={`${styles.item} ${idx === selected ? styles.selected : ''}`}
-              onClick={action.action}
-              onMouseEnter={() => setSelected(idx)}
-            >
-              <div className={styles.itemIcon} style={{ color: typeColor[action.type] }}>
-                {action.icon}
+          {/* Results */}
+          <div className={styles.list} ref={listRef}>
+            {actions.length === 0 && !loading && (
+              <div className={styles.empty}>
+                <Hash size={28} />
+                <span>Sin resultados para "{query}"</span>
               </div>
-              <div className={styles.itemContent}>
-                <span className={styles.itemLabel}>{action.label}</span>
-                {action.sublabel && <span className={styles.itemSub}>{action.sublabel}</span>}
+            )}
+            {actions.map((action, idx) => (
+              <div
+                key={idx}
+                className={`${styles.item} ${idx === selected ? styles.selected : ''}`}
+                onClick={action.action}
+                onMouseEnter={() => setSelected(idx)}
+              >
+                <div className={styles.itemIcon} style={{ color: typeColor[action.type] }}>
+                  {action.icon}
+                </div>
+                <div className={styles.itemContent}>
+                  <span className={styles.itemLabel}>{action.label}</span>
+                  {action.sublabel && <span className={styles.itemSub}>{action.sublabel}</span>}
+                </div>
+                <div className={styles.itemMeta}>
+                  <span className={styles.itemType} style={{ color: typeColor[action.type] }}>
+                    {typeLabel[action.type]}
+                  </span>
+                  <ArrowRight size={14} />
+                </div>
               </div>
-              <div className={styles.itemMeta}>
-                <span className={styles.itemType} style={{ color: typeColor[action.type] }}>
-                  {typeLabel[action.type]}
-                </span>
-                <ArrowRight size={14} />
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {/* Footer hints */}
-        <div className={styles.footer}>
-          <span><kbd>↑↓</kbd> navegar</span>
-          <span><kbd>↵</kbd> seleccionar</span>
-          <span><kbd>Esc</kbd> cerrar</span>
+          {/* Footer hints */}
+          <div className={styles.footer}>
+            <span><kbd>↑↓</kbd> navegar</span>
+            <span><kbd>↵</kbd> seleccionar</span>
+            <span><kbd>Esc</kbd> cerrar</span>
+          </div>
         </div>
       </div>
-    </div>
+    </Portal>
   );
 };

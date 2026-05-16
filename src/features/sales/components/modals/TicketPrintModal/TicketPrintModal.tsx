@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react';
 import { X, Printer, MessageCircle, Mail, CheckCircle2, Loader2 } from 'lucide-react';
+import { Portal } from '@/components/shared/Portal/Portal';
 import styles from './TicketPrintModal.module.css';
+
 
 interface SaleItem {
   id: number;
@@ -179,143 +181,145 @@ export const TicketPrintModal: React.FC<Props> = ({ isOpen, onClose, sale, setti
   };
 
   return (
-    <div className={styles.overlay} onClick={e => e.target === e.currentTarget && onClose()}>
-      <div className={styles.modal}>
-        {/* Header */}
-        <div className={styles.header}>
-          <div className={styles.headerLeft}>
-            <Printer size={20} />
-            <h2>Comprobante de Venta</h2>
+    <Portal>
+      <div className={styles.overlay} onClick={e => e.target === e.currentTarget && onClose()}>
+        <div className={styles.modal}>
+          {/* Header */}
+          <div className={styles.header}>
+            <div className={styles.headerLeft}>
+              <Printer size={20} />
+              <h2>Comprobante de Venta</h2>
+            </div>
+            <button className={styles.closeBtn} onClick={onClose}><X size={18} /></button>
           </div>
-          <button className={styles.closeBtn} onClick={onClose}><X size={18} /></button>
-        </div>
 
-        {/* Ticket Preview */}
-        <div className={styles.body}>
-          <div className={styles.ticketContainer}>
-            <div className={styles.ticket} ref={ticketRef}>
-              {/* Business Header */}
-              <div className={styles.ticketHeader}>
-                <h3>{bName}</h3>
-                {bId && <p>{bId}</p>}
-                {bAddress && <p>{bAddress}</p>}
-                {bPhone && <p>Tel: {bPhone}</p>}
-              </div>
-
-              <div className={styles.ticketDivider} />
-
-              {/* Ticket Info */}
-              <div className={styles.ticketInfo}>
-                <div className={styles.ticketRow}><span>Ticket #</span><strong>#{sale.id}</strong></div>
-                <div className={styles.ticketRow}><span>Fecha</span><span>{formattedDate}</span></div>
-                {sale.vendedor && <div className={styles.ticketRow}><span>Vendedor</span><span>{sale.vendedor}</span></div>}
-                {sale.cliente && <div className={styles.ticketRow}><span>Cliente</span><span>{sale.cliente}</span></div>}
-              </div>
-
-              <div className={styles.ticketDivider} />
-
-              {/* Items */}
-              <div className={styles.itemsTable}>
-                <div className={styles.itemsHeader}>
-                  <span>Producto</span><span>Cant</span><span>P.U</span><span>Total</span>
+          {/* Ticket Preview */}
+          <div className={styles.body}>
+            <div className={styles.ticketContainer}>
+              <div className={styles.ticket} ref={ticketRef}>
+                {/* Business Header */}
+                <div className={styles.ticketHeader}>
+                  <h3>{bName}</h3>
+                  {bId && <p>{bId}</p>}
+                  {bAddress && <p>{bAddress}</p>}
+                  {bPhone && <p>Tel: {bPhone}</p>}
                 </div>
-                {sale.items.map((item, i) => (
-                  <div key={i} className={styles.itemRow}>
-                    <span>{item.nombre || item.product?.nombre || '—'}</span>
-                    <span>{item.cantidad}</span>
-                    <span>${Number(item.precioUnitario).toFixed(2)}</span>
-                    <span>${Number(item.subtotal).toFixed(2)}</span>
+
+                <div className={styles.ticketDivider} />
+
+                {/* Ticket Info */}
+                <div className={styles.ticketInfo}>
+                  <div className={styles.ticketRow}><span>Ticket #</span><strong>#{sale.id}</strong></div>
+                  <div className={styles.ticketRow}><span>Fecha</span><span>{formattedDate}</span></div>
+                  {sale.vendedor && <div className={styles.ticketRow}><span>Vendedor</span><span>{sale.vendedor}</span></div>}
+                  {sale.cliente && <div className={styles.ticketRow}><span>Cliente</span><span>{sale.cliente}</span></div>}
+                </div>
+
+                <div className={styles.ticketDivider} />
+
+                {/* Items */}
+                <div className={styles.itemsTable}>
+                  <div className={styles.itemsHeader}>
+                    <span>Producto</span><span>Cant</span><span>P.U</span><span>Total</span>
                   </div>
-                ))}
-              </div>
-
-              <div className={styles.ticketDivider} />
-
-              {/* Totals */}
-              <div className={styles.totals}>
-                {sale.descuento ? (
-                  <div className={styles.totalRow}><span>Descuento</span><span className={styles.discount}>-${Number(sale.descuento).toFixed(2)}</span></div>
-                ) : null}
-                <div className={`${styles.totalRow} ${styles.totalMain}`}>
-                  <span>TOTAL USD</span><strong>${Number(sale.total).toFixed(2)}</strong>
+                  {sale.items.map((item, i) => (
+                    <div key={i} className={styles.itemRow}>
+                      <span>{item.nombre || item.product?.nombre || '—'}</span>
+                      <span>{item.cantidad}</span>
+                      <span>${Number(item.precioUnitario).toFixed(2)}</span>
+                      <span>${Number(item.subtotal).toFixed(2)}</span>
+                    </div>
+                  ))}
                 </div>
-                {sale.totalVES && (
-                  <div className={styles.totalRow}><span>TOTAL Bs.</span><span>Bs. {Number(sale.totalVES).toFixed(2)}</span></div>
+
+                <div className={styles.ticketDivider} />
+
+                {/* Totals */}
+                <div className={styles.totals}>
+                  {sale.descuento ? (
+                    <div className={styles.totalRow}><span>Descuento</span><span className={styles.discount}>-${Number(sale.descuento).toFixed(2)}</span></div>
+                  ) : null}
+                  <div className={`${styles.totalRow} ${styles.totalMain}`}>
+                    <span>TOTAL USD</span><strong>${Number(sale.total).toFixed(2)}</strong>
+                  </div>
+                  {sale.totalVES && (
+                    <div className={styles.totalRow}><span>TOTAL Bs.</span><span>Bs. {Number(sale.totalVES).toFixed(2)}</span></div>
+                  )}
+                </div>
+
+                {/* Payments breakdown */}
+                {sale.payments && sale.payments.length > 0 && (
+                  <>
+                    <div className={styles.ticketDivider} />
+                    <div className={styles.paymentsSection}>
+                      <p className={styles.payTitle}>Métodos de Pago</p>
+                      {sale.payments.map((p, i) => (
+                        <div key={i} className={styles.payRow}>
+                          <span>{p.method}</span><span>${Number(p.amount).toFixed(2)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </>
                 )}
-              </div>
 
-              {/* Payments breakdown */}
-              {sale.payments && sale.payments.length > 0 && (
-                <>
-                  <div className={styles.ticketDivider} />
-                  <div className={styles.paymentsSection}>
-                    <p className={styles.payTitle}>Métodos de Pago</p>
-                    {sale.payments.map((p, i) => (
-                      <div key={i} className={styles.payRow}>
-                        <span>{p.method}</span><span>${Number(p.amount).toFixed(2)}</span>
-                      </div>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              <div className={styles.ticketDivider} />
-              <div className={styles.ticketFooter}>
-                <p>{ticketMsg}</p>
-                <p className={styles.footerUrl}>{ticketFooter}</p>
+                <div className={styles.ticketDivider} />
+                <div className={styles.ticketFooter}>
+                  <p>{ticketMsg}</p>
+                  <p className={styles.footerUrl}>{ticketFooter}</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Actions */}
-        <div className={styles.actions}>
-          {/* WhatsApp */}
-          <a
-            className={styles.btnWhatsapp}
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <MessageCircle size={16} /> WhatsApp
-          </a>
+          {/* Actions */}
+          <div className={styles.actions}>
+            {/* WhatsApp */}
+            <a
+              className={styles.btnWhatsapp}
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={16} /> WhatsApp
+            </a>
 
-          {/* Email */}
-          <div className={styles.emailSection}>
-            {!showEmailInput ? (
-              <button className={styles.btnEmail} onClick={() => { setShowEmailInput(true); setEmailInput(sale.clienteEmail || ''); }}>
-                <Mail size={16} /> Enviar por Email
-              </button>
-            ) : (
-              <div className={styles.emailForm}>
-                <input
-                  className={styles.emailInput}
-                  type="email"
-                  value={emailInput}
-                  onChange={e => { setEmailInput(e.target.value); setEmailStatus('idle'); }}
-                  placeholder="correo@ejemplo.com"
-                  autoFocus
-                />
-                <button className={styles.btnSend} onClick={handleSendEmail} disabled={emailStatus === 'sending'}>
-                  {emailStatus === 'sending' ? <Loader2 size={14} className={styles.spin} /> :
-                   emailStatus === 'sent' ? <CheckCircle2 size={14} /> : <Mail size={14} />}
-                  {emailStatus === 'sending' ? 'Enviando...' : emailStatus === 'sent' ? '¡Enviado!' : 'Enviar'}
+            {/* Email */}
+            <div className={styles.emailSection}>
+              {!showEmailInput ? (
+                <button className={styles.btnEmail} onClick={() => { setShowEmailInput(true); setEmailInput(sale.clienteEmail || ''); }}>
+                  <Mail size={16} /> Enviar por Email
                 </button>
-              </div>
-            )}
-            {emailMsg && (
-              <p className={`${styles.emailMsg} ${emailStatus === 'sent' ? styles.sent : styles.err}`}>
-                {emailMsg}
-              </p>
-            )}
-          </div>
+              ) : (
+                <div className={styles.emailForm}>
+                  <input
+                    className={styles.emailInput}
+                    type="email"
+                    value={emailInput}
+                    onChange={e => { setEmailInput(e.target.value); setEmailStatus('idle'); }}
+                    placeholder="correo@ejemplo.com"
+                    autoFocus
+                  />
+                  <button className={styles.btnSend} onClick={handleSendEmail} disabled={emailStatus === 'sending'}>
+                    {emailStatus === 'sending' ? <Loader2 size={14} className={styles.spin} /> :
+                     emailStatus === 'sent' ? <CheckCircle2 size={14} /> : <Mail size={14} />}
+                    {emailStatus === 'sending' ? 'Enviando...' : emailStatus === 'sent' ? '¡Enviado!' : 'Enviar'}
+                  </button>
+                </div>
+              )}
+              {emailMsg && (
+                <p className={`${styles.emailMsg} ${emailStatus === 'sent' ? styles.sent : styles.err}`}>
+                  {emailMsg}
+                </p>
+              )}
+            </div>
 
-          {/* Print */}
-          <button className={styles.btnPrint} onClick={handlePrint}>
-            <Printer size={16} /> Imprimir / PDF
-          </button>
+            {/* Print */}
+            <button className={styles.btnPrint} onClick={handlePrint}>
+              <Printer size={16} /> Imprimir / PDF
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </Portal>
   );
 };

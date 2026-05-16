@@ -220,6 +220,22 @@ h1,
         --db-text-muted: #000000;
         --db-text-label: #000000;
 
+        /* Alias for migrated/imported modules */
+        --bg-primary: #ffffff;
+        --bg-secondary: #f3f4f6;
+        --bg-tertiary: #e5e7eb;
+        --bg-island: #ffffff;
+        --border-color: #e2e8f0;
+        --text-primary: #0f172a;
+        --text-secondary: #334155;
+        --text-muted: #64748b;
+        --accent-primary: var(--color-brand);
+        --accent-hover: var(--color-brand-hover);
+        --accent-alpha: rgba(14, 165, 164, 0.15);
+        --primary-color: var(--color-brand);
+        --text-color: #0f172a;
+        --accent-color: var(--color-brand);
+
         /* Modal specific */
         --modal-backdrop: rgba(0, 0, 0, 0.089);
         --modal-backdrop-blur: 0px;
@@ -292,6 +308,22 @@ h1,
         --db-text-secondary: #ffffff;
         --db-text-muted: #ffffff;
         --db-text-label: #ffffff;
+
+        /* Alias for migrated/imported modules */
+        --bg-primary: #1a1a1a;
+        --bg-secondary: #262626;
+        --bg-tertiary: #333333;
+        --bg-island: #1a1a1a;
+        --border-color: #333333;
+        --text-primary: #f8fafc;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent-primary: #3b82f6;
+        --accent-hover: #2563eb;
+        --accent-alpha: rgba(59, 130, 246, 0.15);
+        --primary-color: #3b82f6;
+        --text-color: #f8fafc;
+        --accent-color: #3b82f6;
 
         --db-card-bg: rgba(25, 28, 33, 0.65);
         --db-card-border: none;

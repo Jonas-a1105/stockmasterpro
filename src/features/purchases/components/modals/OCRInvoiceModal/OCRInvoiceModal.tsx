@@ -1,7 +1,9 @@
 import React, { useState, useRef } from 'react';
 import { Camera, Upload, X, Check, FileText, Loader, AlertCircle } from 'lucide-react';
 import { useNotify } from '@/hooks/useNotify';
+import { Portal } from '@/components/shared/Portal/Portal';
 import styles from './OCRInvoiceModal.module.css';
+
 
 interface OCRInvoiceModalProps {
   onClose: () => void;
@@ -54,110 +56,112 @@ export const OCRInvoiceModal: React.FC<OCRInvoiceModalProps> = ({ onClose, onCon
   };
 
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div className={styles.modal} onClick={e => e.stopPropagation()}>
-        <div className={styles.header}>
-          <h2><Camera size={20} /> Escáner de Facturas Inteligente (IA)</h2>
-          <button className={styles.closeBtn} onClick={onClose}><X size={20} /></button>
-        </div>
+    <Portal>
+      <div className={styles.overlay} onClick={onClose}>
+        <div className={styles.modal} onClick={e => e.stopPropagation()}>
+          <div className={styles.header}>
+            <h2><Camera size={20} /> Escáner de Facturas Inteligente (IA)</h2>
+            <button className={styles.closeBtn} onClick={onClose}><X size={20} /></button>
+          </div>
 
-        <div className={styles.body}>
-          {step === 'UPLOAD' && (
-            <div className={styles.uploadArea} onClick={() => fileInputRef.current?.click()}>
-              <input 
-                type="file" 
-                ref={fileInputRef} 
-                onChange={handleFileSelect} 
-                accept="image/*,application/pdf" 
-                hidden 
-              />
-              <div className={styles.uploadContent}>
-                <Upload size={48} className={styles.uploadIcon} />
-                <h3>Sube o toma una foto a la factura</h3>
-                <p>El sistema usará IA para leer los productos y precios automáticamente.</p>
-                <span className={styles.uploadButton}>Seleccionar Archivo</span>
+          <div className={styles.body}>
+            {step === 'UPLOAD' && (
+              <div className={styles.uploadArea} onClick={() => fileInputRef.current?.click()}>
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  onChange={handleFileSelect} 
+                  accept="image/*,application/pdf" 
+                  hidden 
+                />
+                <div className={styles.uploadContent}>
+                  <Upload size={48} className={styles.uploadIcon} />
+                  <h3>Sube o toma una foto a la factura</h3>
+                  <p>El sistema usará IA para leer los productos y precios automáticamente.</p>
+                  <span className={styles.uploadButton}>Seleccionar Archivo</span>
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {step === 'PROCESSING' && (
-            <div className={styles.processingArea}>
-              <div className={styles.scannerWrapper}>
-                <img src={previewUrl!} alt="Preview" className={styles.previewImage} />
-                <div className={styles.scannerLine}></div>
+            {step === 'PROCESSING' && (
+              <div className={styles.processingArea}>
+                <div className={styles.scannerWrapper}>
+                  <img src={previewUrl!} alt="Preview" className={styles.previewImage} />
+                  <div className={styles.scannerLine}></div>
+                </div>
+                <div className={styles.processingText}>
+                  <Loader size={24} className={styles.spinner} />
+                  <p>Analizando documento, extrayendo texto y cruzando con el inventario...</p>
+                </div>
               </div>
-              <div className={styles.processingText}>
-                <Loader size={24} className={styles.spinner} />
-                <p>Analizando documento, extrayendo texto y cruzando con el inventario...</p>
-              </div>
-            </div>
-          )}
+            )}
 
-          {step === 'REVIEW' && extractedData && (
-            <div className={styles.reviewArea}>
-              <div className={styles.alertSuccess}>
-                <Check size={18} />
-                <span>Extracción completada con {Math.round(extractedData.confidence * 100)}% de precisión.</span>
-              </div>
-              
-              <div className={styles.dataGroup}>
-                <div className={styles.formRow}>
-                  <div>
-                    <label>Proveedor Detectado</label>
-                    <input className={styles.input} value={extractedData.supplierName} readOnly />
-                  </div>
-                  <div>
-                    <label>Ref. Factura</label>
-                    <input className={styles.input} value={extractedData.reference} readOnly />
-                  </div>
+            {step === 'REVIEW' && extractedData && (
+              <div className={styles.reviewArea}>
+                <div className={styles.alertSuccess}>
+                  <Check size={18} />
+                  <span>Extracción completada con {Math.round(extractedData.confidence * 100)}% de precisión.</span>
                 </div>
                 
-                <h4 className={styles.tableTitle}><FileText size={16} /> Productos Detectados</h4>
-                <div className={styles.tableWrapper}>
-                  <table className={styles.table}>
-                    <thead>
-                      <tr>
-                        <th>Producto</th>
-                        <th>Cant</th>
-                        <th>Costo Unit.</th>
-                        <th>Subtotal</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {extractedData.items.map((item: any, idx: number) => (
-                        <tr key={idx}>
-                          <td className={styles.boldCell}>{item.nombre}</td>
-                          <td>{item.cantidad}</td>
-                          <td>${item.costo_unitario.toFixed(2)}</td>
-                          <td>${item.subtotal.toFixed(2)}</td>
+                <div className={styles.dataGroup}>
+                  <div className={styles.formRow}>
+                    <div>
+                      <label>Proveedor Detectado</label>
+                      <input className={styles.input} value={extractedData.supplierName} readOnly />
+                    </div>
+                    <div>
+                      <label>Ref. Factura</label>
+                      <input className={styles.input} value={extractedData.reference} readOnly />
+                    </div>
+                  </div>
+                  
+                  <h4 className={styles.tableTitle}><FileText size={16} /> Productos Detectados</h4>
+                  <div className={styles.tableWrapper}>
+                    <table className={styles.table}>
+                      <thead>
+                        <tr>
+                          <th>Producto</th>
+                          <th>Cant</th>
+                          <th>Costo Unit.</th>
+                          <th>Subtotal</th>
                         </tr>
-                      ))}
-                    </tbody>
-                    <tfoot>
-                      <tr>
-                        <td colSpan={3} style={{textAlign: 'right', fontWeight: 'bold'}}>Total:</td>
-                        <td style={{fontWeight: 'bold'}}>${extractedData.total.toFixed(2)}</td>
-                      </tr>
-                    </tfoot>
-                  </table>
+                      </thead>
+                      <tbody>
+                        {extractedData.items.map((item: any, idx: number) => (
+                          <tr key={idx}>
+                            <td className={styles.boldCell}>{item.nombre}</td>
+                            <td>{item.cantidad}</td>
+                            <td>${item.costo_unitario.toFixed(2)}</td>
+                            <td>${item.subtotal.toFixed(2)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                      <tfoot>
+                        <tr>
+                          <td colSpan={3} style={{textAlign: 'right', fontWeight: 'bold'}}>Total:</td>
+                          <td style={{fontWeight: 'bold'}}>${extractedData.total.toFixed(2)}</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
+                  <p className={styles.helperText}>
+                    <AlertCircle size={14} /> Verifica que los datos coincidan antes de registrar la compra.
+                  </p>
                 </div>
-                <p className={styles.helperText}>
-                  <AlertCircle size={14} /> Verifica que los datos coincidan antes de registrar la compra.
-                </p>
-              </div>
 
-              <div className={styles.actions}>
-                <button className={styles.btnSecondary} onClick={() => setStep('UPLOAD')}>
-                  Volver a Escanear
-                </button>
-                <button className={styles.btnPrimary} onClick={handleConfirm}>
-                  Registrar Compra y Cargar Stock
-                </button>
+                <div className={styles.actions}>
+                  <button className={styles.btnSecondary} onClick={() => setStep('UPLOAD')}>
+                    Volver a Escanear
+                  </button>
+                  <button className={styles.btnPrimary} onClick={handleConfirm}>
+                    Registrar Compra y Cargar Stock
+                  </button>
+                </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </Portal>
   );
 };

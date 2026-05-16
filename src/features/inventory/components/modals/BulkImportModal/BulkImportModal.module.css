@@ -13,8 +13,8 @@
 .modal {
   width: 100%;
   max-width: 700px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--bg-primary, #ffffff);
+  border: 1px solid var(--border-color);
   border-radius: 28px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
   display: flex;
@@ -26,8 +26,8 @@
 }
 
 :global(.dark) .modal {
-  background: rgba(30, 30, 35, 0.8);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--bg-primary, #1a1a1a);
+  border-color: var(--border-color);
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
