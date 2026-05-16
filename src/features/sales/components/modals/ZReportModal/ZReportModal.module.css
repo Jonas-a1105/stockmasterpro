@@ -214,7 +214,6 @@
 }
 
 .printBtn:hover {
-  filter: brightness(1.1);
   transform: translateY(-1px);
 }
 
@@ -231,7 +230,6 @@
 
 .doneBtn:hover {
   background: var(--db-bg-muted);
-  filter: brightness(0.9);
 }
 
 /* === Print-specific === */

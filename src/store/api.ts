@@ -16,17 +16,31 @@ export const authFetch = async (
   // 1. Wait for hydration before proceeding
   if (!(useStore.getState() as any)._hasHydrated) {
     await new Promise((resolve) => {
-      const unsub = useStore.subscribe((state: any) => {
-        if (state._hasHydrated) {
+      let isResolved = false;
+      
+      const finish = () => {
+        if (!isResolved) {
+          isResolved = true;
           unsub();
           resolve(true);
         }
+      };
+
+      const unsub = useStore.subscribe((state: any) => {
+        if (state._hasHydrated) {
+          finish();
+        }
       });
+      
       // Safety check
       if ((useStore.getState() as any)._hasHydrated) {
-        unsub();
-        resolve(true);
+        finish();
       }
+
+      // Timeout after 1.5 seconds to avoid hanging forever
+      setTimeout(() => {
+        finish();
+      }, 1500);
     });
   }
 

@@ -7,8 +7,7 @@ import {
   DollarSign, 
   TrendingUp, 
   FileDown,
-  Clock,
-  ArrowRight
+  Clock
 } from 'lucide-react';
 import { useInventorySnapshot } from '@/features/reports/services/useAudit';
 import { formatPrice } from '@/utils/formatters';
@@ -54,7 +53,7 @@ export const InventorySnapshotView: React.FC = () => {
         <div className={styles.datePickerWrapper}>
           <span className={styles.dateLabel}>Punto de Restauración Temporal</span>
           <div className={styles.dateInputGroup}>
-            <Calendar size={20} className="text-primary" />
+            <Calendar size={20} />
             <input 
               type="date" 
               className={styles.dateInput}
@@ -64,12 +63,12 @@ export const InventorySnapshotView: React.FC = () => {
             />
           </div>
         </div>
-        <div className="flex-1 flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-primary font-bold">
+        <div className={styles.modeInfo}>
+          <div className={styles.modeTitle}>
             <Clock size={16} />
             <span>Modo Reconstrucción Histórica</span>
           </div>
-          <p className="text-xs text-slate-400">
+          <p className={styles.modeDesc}>
             Visualizando el estado exacto del inventario el día {new Date(date).toLocaleDateString()}.
             Todos los valores se calculan mediante ingeniería inversa de movimientos.
           </p>
@@ -79,7 +78,7 @@ export const InventorySnapshotView: React.FC = () => {
       {/* Stats Overview */}
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
-          <div className={`${styles.statIcon} bg-blue-500/10 text-blue-500`}>
+          <div className={`${styles.statIcon} ${styles.statIconBlue}`}>
             <Package size={24} />
           </div>
           <div className={styles.statInfo}>
@@ -88,7 +87,7 @@ export const InventorySnapshotView: React.FC = () => {
           </div>
         </div>
         <div className={styles.statCard}>
-          <div className={`${styles.statIcon} bg-emerald-500/10 text-emerald-500`}>
+          <div className={`${styles.statIcon} ${styles.statIconEmerald}`}>
             <TrendingUp size={24} />
           </div>
           <div className={styles.statInfo}>
@@ -97,7 +96,7 @@ export const InventorySnapshotView: React.FC = () => {
           </div>
         </div>
         <div className={styles.statCard}>
-          <div className={`${styles.statIcon} bg-amber-500/10 text-amber-500`}>
+          <div className={`${styles.statIcon} ${styles.statIconAmber}`}>
             <DollarSign size={24} />
           </div>
           <div className={styles.statInfo}>
@@ -111,12 +110,12 @@ export const InventorySnapshotView: React.FC = () => {
       <div className={styles.tableCard}>
         <div className={styles.tableHeader}>
           <h2 className={styles.tableTitle}>
-            <History size={20} className="text-primary" />
+            <History size={18} className={styles.tableTitleIcon} />
             Inventario a la Fecha
           </h2>
-          <div className="flex gap-3">
+          <div className={styles.tableActions}>
             <div className={styles.searchWrapper}>
-              <Search className={styles.searchIcon} size={18} />
+              <Search className={styles.searchIcon} size={16} />
               <input 
                 type="text" 
                 placeholder="Buscar producto..."
@@ -125,8 +124,8 @@ export const InventorySnapshotView: React.FC = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            <button className="matte-button-secondary">
-              <FileDown size={18} />
+            <button className={styles.exportBtn}>
+              <FileDown size={16} />
               Exportar
             </button>
           </div>
@@ -154,15 +153,17 @@ export const InventorySnapshotView: React.FC = () => {
                     </div>
                   </td>
                   <td>
-                    <span className="text-xs font-bold px-2 py-1 bg-slate-800 rounded-lg">
+                    <span className={styles.categoryBadge}>
                       {p.categoria}
                     </span>
                   </td>
-                  <td className="font-mono font-bold text-lg">
-                    {p.historicalStock}
+                  <td>
+                    <span className={styles.stockValue}>
+                      {p.historicalStock}
+                    </span>
                   </td>
                   <td>{formatPrice(p.precioVenta)}</td>
-                  <td className="font-bold text-primary">
+                  <td className={styles.valueBrand}>
                     {formatPrice(p.historicalStock * p.precioVenta)}
                   </td>
                   <td>
@@ -180,7 +181,7 @@ export const InventorySnapshotView: React.FC = () => {
                 <tr>
                   <td colSpan={6}>
                     <div className={styles.emptyState}>
-                      <Package size={48} className="opacity-10" />
+                      <Package size={48} style={{ opacity: 0.15 }} />
                       <p>No se encontraron productos para los criterios seleccionados</p>
                     </div>
                   </td>

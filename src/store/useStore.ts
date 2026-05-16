@@ -23,12 +23,21 @@ export const useStore = create(
       setHasHydrated: (state: boolean) => set({ _hasHydrated: state }),
 
       init: async () => {
-        // Wait for hydration to complete before proceeding
+        // Wait for hydration to complete before proceeding (with a timeout)
         if (!get()._hasHydrated) {
           await new Promise((resolve) => {
+            let attempts = 0;
             const checkHydration = () => {
-              if (get()._hasHydrated) resolve(true);
-              else setTimeout(checkHydration, 50);
+              if (get()._hasHydrated || attempts > 20) {
+                if (!get()._hasHydrated) {
+                  console.warn('Hydration timeout, forcing _hasHydrated to true');
+                  get().setHasHydrated(true);
+                }
+                resolve(true);
+              } else {
+                attempts++;
+                setTimeout(checkHydration, 50);
+              }
             };
             checkHydration();
           });
@@ -59,6 +68,7 @@ export const useStore = create(
           set({
             error: 'Error al cargar datos iniciales. Por favor, reinicie la aplicación.',
             isLoading: false,
+            appInitialized: true,
           });
         }
       },
@@ -72,8 +82,13 @@ export const useStore = create(
         appInitialized: state.appInitialized,
         theme: state.systemSettings?.theme || 'dark',
       }),
-      onRehydrateStorage: () => (state) => {
-        state?.setHasHydrated(true);
+      onRehydrateStorage: () => (state, error) => {
+        if (error) {
+          console.error('Zustand hydration error:', error);
+        }
+        setTimeout(() => {
+          useStore.getState().setHasHydrated(true);
+        }, 0);
       },
     }
   )

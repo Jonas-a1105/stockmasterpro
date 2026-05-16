@@ -26,18 +26,12 @@
 
 .container {
   width: 100%;
-  padding: 0 var(--app-px-mobile, 16px) 32px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: var(--db-grid-gap, 16px);
   max-width: var(--ftui-page-max-w, 1400px);
   margin: 0 auto;
-}
-
-@media (min-width: 1024px) {
-  .container {
-    padding: 0 var(--db-grid-gap, 24px) 40px;
-  }
 }
 
 /* --- BENTO GRID SYSTEM --- */

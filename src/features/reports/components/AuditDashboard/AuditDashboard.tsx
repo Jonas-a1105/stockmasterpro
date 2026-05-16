@@ -1,21 +1,21 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { 
   History, 
   Search, 
-  Filter, 
   User, 
-  Database, 
-  ArrowLeft, 
   Clock, 
   Shield, 
   Eye, 
   FileJson,
-  AlertCircle,
   CheckCircle2,
   XCircle,
   RefreshCw,
   Monitor,
-  Globe
+  Globe,
+  Database,
+  Activity,
+  AlertTriangle,
+  Edit3
 } from 'lucide-react';
 import { useAuditQuery } from '@/features/reports/services/useAudit';
 import { formatDateTime } from '@/utils/formatters';
@@ -61,16 +61,33 @@ export const AuditDashboard: React.FC = () => {
     return Array.from(set);
   }, [logs]);
 
-  const parseDetails = (details: string | null) => {
+  /* ─── Stats ─── */
+  const stats = useMemo(() => {
+    const creates = logs.filter(l => {
+      const a = l.accion.toUpperCase();
+      return a.includes('CREATE') || a.includes('INSERT') || a.includes('NUEVO');
+    }).length;
+    const updates = logs.filter(l => {
+      const a = l.accion.toUpperCase();
+      return a.includes('UPDATE') || a.includes('EDIT') || a.includes('ACTUALIZACIÓN');
+    }).length;
+    const deletes = logs.filter(l => {
+      const a = l.accion.toUpperCase();
+      return a.includes('DELETE') || a.includes('ELIMINAR');
+    }).length;
+    return { total: logs.length, creates, updates, deletes };
+  }, [logs]);
+
+  const parseDetails = useCallback((details: string | null) => {
     if (!details) return null;
     try {
       return JSON.parse(details);
-    } catch (e) {
+    } catch {
       return details;
     }
-  };
+  }, []);
 
-  const renderDiff = (log: AuditLog) => {
+  const renderDiff = useCallback((log: AuditLog) => {
     const data = parseDetails(log.detalles);
     if (!data || typeof data !== 'object') {
       return <div className={styles.rawJson}>{log.detalles || 'Sin detalles adicionales'}</div>;
@@ -95,7 +112,7 @@ export const AuditDashboard: React.FC = () => {
               const valNew = data.after?.[key];
               const isChanged = JSON.stringify(valOld) !== JSON.stringify(valNew);
 
-              if (!isChanged && key !== 'id') return null; // Only show changes
+              if (!isChanged && key !== 'id') return null;
 
               return (
                 <div key={key} className={styles.diffRow}>
@@ -130,62 +147,113 @@ export const AuditDashboard: React.FC = () => {
         </div>
       </div>
     );
+  }, [parseDetails]);
+
+  const getActionStyle = (action: string) => {
+    const a = action.toUpperCase();
+    if (a.includes('CREATE') || a.includes('INSERT') || a.includes('NUEVO')) return styles.iconCreate;
+    if (a.includes('UPDATE') || a.includes('EDIT') || a.includes('ACTUALIZACIÓN')) return styles.iconUpdate;
+    if (a.includes('DELETE') || a.includes('ELIMINAR')) return styles.iconDelete;
+    return styles.iconOther;
   };
 
   const getActionIcon = (action: string) => {
     const a = action.toUpperCase();
-    if (a.includes('CREATE') || a.includes('INSERT') || a.includes('NUEVO')) return <CheckCircle2 className="text-green-500" size={18} />;
-    if (a.includes('UPDATE') || a.includes('EDIT')) return <RefreshCw className="text-blue-500" size={18} />;
-    if (a.includes('DELETE') || a.includes('ELIMINAR')) return <XCircle className="text-red-500" size={18} />;
-    return <AlertCircle className="text-amber-500" size={18} />;
+    if (a.includes('CREATE') || a.includes('INSERT') || a.includes('NUEVO')) return <CheckCircle2 size={18} />;
+    if (a.includes('UPDATE') || a.includes('EDIT') || a.includes('ACTUALIZACIÓN')) return <Edit3 size={18} />;
+    if (a.includes('DELETE') || a.includes('ELIMINAR')) return <XCircle size={18} />;
+    return <Activity size={18} />;
   };
 
   return (
-    <div className={styles.auditContainer}>
-      <div className={styles.auditHeader}>
-        <div className="flex justify-between items-center">
-          <div>
-            <h1 className={styles.title}>Máquina del Tiempo</h1>
-            <p className={styles.subtitle}>Auditoría Forense y Trazabilidad de Datos</p>
-          </div>
-          <div className="flex gap-4">
-             <div className="bg-slate-900/50 p-1 rounded-xl border border-border flex gap-1">
-                <button 
-                  onClick={() => setActiveTab('logs')}
-                  className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'logs' ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'text-slate-400 hover:text-slate-200'}`}
-                >
-                  <History size={16} className="inline mr-2" />
-                  Logs de Actividad
-                </button>
-                <button 
-                  onClick={() => setActiveTab('snapshot')}
-                  className={`px-4 py-2 rounded-lg text-sm font-bold transition-all ${activeTab === 'snapshot' ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'text-slate-400 hover:text-slate-200'}`}
-                >
-                  <Clock size={16} className="inline mr-2" />
-                  Time Machine
-                </button>
-             </div>
-             <button className={styles.btnSecondary} onClick={() => refetch()}>
-                <RefreshCw size={18} className={isLoading ? 'animate-spin' : ''} />
-                Sincronizar
-             </button>
-          </div>
+    <div className={`${styles.container} ${styles.animateIn}`}>
+      {/* ─── Header ─── */}
+      <header className={styles.header}>
+        <div className={styles.headerInfo}>
+          <h1 className="ftui-heading">Auditoría</h1>
+          <p className={styles.subtitle}>Trazabilidad forense y registro de actividades del sistema</p>
         </div>
+        
+        <div className={styles.headerActions}>
+          <div className={styles.tabSwitcher}>
+            <button 
+              onClick={() => setActiveTab('logs')}
+              className={`${styles.tabBtn} ${activeTab === 'logs' ? styles.tabBtnActive : ''}`}
+            >
+              <History size={15} />
+              Logs de Actividad
+            </button>
+            <button 
+              onClick={() => setActiveTab('snapshot')}
+              className={`${styles.tabBtn} ${activeTab === 'snapshot' ? styles.tabBtnActive : ''}`}
+            >
+              <Clock size={15} />
+              Time Machine
+            </button>
+          </div>
+          <button className={styles.syncBtn} onClick={() => refetch()}>
+            <RefreshCw size={16} className={isLoading ? styles.syncSpin : ''} />
+            Sincronizar
+          </button>
+        </div>
+      </header>
 
-        {activeTab === 'logs' && (
-          <div className="flex gap-4 mt-4 animate-in fade-in slide-in-from-top-2">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+      {activeTab === 'logs' && (
+        <>
+          {/* ─── Stats ─── */}
+          <div className={styles.statsGrid}>
+            <div className={styles.statCard}>
+              <div className={`${styles.statIcon} ${styles.statIconBlue}`}>
+                <Database size={22} />
+              </div>
+              <div className={styles.statContent}>
+                <span className={styles.statLabel}>Total Registros</span>
+                <div className={styles.statValue}>{stats.total}</div>
+              </div>
+            </div>
+            <div className={styles.statCard}>
+              <div className={`${styles.statIcon} ${styles.statIconEmerald}`}>
+                <CheckCircle2 size={22} />
+              </div>
+              <div className={styles.statContent}>
+                <span className={styles.statLabel}>Creaciones</span>
+                <div className={styles.statValue}>{stats.creates}</div>
+              </div>
+            </div>
+            <div className={styles.statCard}>
+              <div className={`${styles.statIcon} ${styles.statIconAmber}`}>
+                <Edit3 size={22} />
+              </div>
+              <div className={styles.statContent}>
+                <span className={styles.statLabel}>Modificaciones</span>
+                <div className={styles.statValue}>{stats.updates}</div>
+              </div>
+            </div>
+            <div className={styles.statCard}>
+              <div className={`${styles.statIcon} ${styles.statIconRed}`}>
+                <AlertTriangle size={22} />
+              </div>
+              <div className={styles.statContent}>
+                <span className={styles.statLabel}>Eliminaciones</span>
+                <div className={styles.statValue}>{stats.deletes}</div>
+              </div>
+            </div>
+          </div>
+
+          {/* ─── Filter Bar ─── */}
+          <div className={styles.filterBar}>
+            <div className={styles.searchBox}>
+              <Search size={18} className={styles.searchIcon} />
               <input 
                 type="text" 
                 placeholder="Buscar por acción, entidad o detalle..."
-                className="w-full pl-10 pr-4 py-2 rounded-xl bg-card border border-border focus:ring-2 focus:ring-primary/20 transition-all"
+                className={styles.searchInput}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             <select 
-              className="px-4 py-2 rounded-xl bg-card border border-border focus:ring-2 focus:ring-primary/20 outline-none"
+              className={styles.filterSelect}
               value={filterEntity}
               onChange={(e) => setFilterEntity(e.target.value)}
             >
@@ -195,144 +263,140 @@ export const AuditDashboard: React.FC = () => {
               ))}
             </select>
           </div>
-        )}
-      </div>
+        </>
+      )}
 
+      {/* ─── Main Content ─── */}
       {activeTab === 'logs' ? (
         <div className={styles.auditGrid}>
-        {/* Timeline List */}
-        <div className={styles.card}>
-          <div className={styles.cardTitle}>
-            <Clock size={20} className="text-primary" />
-            Línea de Tiempo de Operaciones
-          </div>
-          
-          <div className={styles.timeline}>
-            {filteredLogs.map((log) => (
-              <div 
-                key={log.id} 
-                className={`${styles.logItem} ${selectedLog?.id === log.id ? styles.logItemActive : ''}`}
-                onClick={() => setSelectedLog(log)}
-              >
-                <div className={styles.logTime}>
-                  <span className={styles.hour}>
-                    {new Date(log.fecha).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  </span>
-                  <span className={styles.date}>
-                    {new Date(log.fecha).toLocaleDateString([], { day: '2-digit', month: 'short' })}
-                  </span>
-                  <div className={styles.timelineConnector} />
-                </div>
-
-                <div className={styles.logIcon}>
-                  {getActionIcon(log.accion)}
-                </div>
-
-                <div className={styles.logContent}>
-                  <div className={styles.logHeader}>
-                    <span className={styles.action}>{log.accion}</span>
-                    <span className={styles.entity}>{log.entidad}</span>
+          {/* Timeline Card */}
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <Clock size={18} className={styles.cardIcon} />
+              <span className={styles.cardTitle}>Línea de Tiempo de Operaciones</span>
+            </div>
+            
+            <div className={styles.timeline}>
+              {filteredLogs.map((log) => (
+                <div 
+                  key={log.id} 
+                  className={`${styles.logItem} ${selectedLog?.id === log.id ? styles.logItemActive : ''}`}
+                  onClick={() => setSelectedLog(log)}
+                >
+                  <div className={styles.logTime}>
+                    <span className={styles.hour}>
+                      {new Date(log.fecha).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                    <span className={styles.date}>
+                      {new Date(log.fecha).toLocaleDateString([], { day: '2-digit', month: 'short' })}
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 mt-1">
-                    <User size={12} className="text-gray-400" />
-                    <span className={styles.user}>{log.user?.nombre || 'Usuario Desconocido'}</span>
+
+                  <div className={`${styles.logIcon} ${getActionStyle(log.accion)}`}>
+                    {getActionIcon(log.accion)}
                   </div>
-                  {(log.ipAddress || log.userAgent) && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
-                      {log.ipAddress && (
-                        <span style={{
-                          display: 'inline-flex', alignItems: 'center', gap: 3,
-                          fontSize: '0.62rem', padding: '1px 6px', borderRadius: 4,
-                          background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)',
-                          color: '#818cf8', fontFamily: 'monospace',
-                        }}>
-                          <Globe size={9} />{log.ipAddress}
-                        </span>
-                      )}
-                      {log.userAgent && (
-                        <span style={{
-                          display: 'inline-flex', alignItems: 'center', gap: 3,
-                          fontSize: '0.62rem', padding: '1px 6px', borderRadius: 4,
-                          background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.2)',
-                          color: '#6ee7b7', maxWidth: 160, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
-                        }}
-                          title={log.userAgent}
-                        >
-                          <Monitor size={9} />{log.userAgent.split(' ')[0].slice(0, 20)}
-                        </span>
-                      )}
+
+                  <div className={styles.logContent}>
+                    <div className={styles.logHeader}>
+                      <span className={styles.action}>{log.accion}</span>
+                      <span className={styles.entity}>{log.entidad}</span>
                     </div>
-                  )}
+                    <div className={styles.logMeta}>
+                      <span className={styles.user}>
+                        <User size={12} />
+                        {log.user?.nombre || 'Usuario Desconocido'}
+                      </span>
+                    </div>
+                    {(log.ipAddress || log.userAgent) && (
+                      <div className={styles.metaBadges}>
+                        {log.ipAddress && (
+                          <span className={`${styles.metaBadge} ${styles.metaBadgeIp}`}>
+                            <Globe size={9} />{log.ipAddress}
+                          </span>
+                        )}
+                        {log.userAgent && (
+                          <span 
+                            className={`${styles.metaBadge} ${styles.metaBadgeAgent}`}
+                            title={log.userAgent}
+                          >
+                            <Monitor size={9} />{log.userAgent.split(' ')[0].slice(0, 20)}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+              
+              {filteredLogs.length === 0 && !isLoading && (
+                <div className={styles.noSelection}>
+                  <div className={styles.emptyIcon}>
+                    <Search size={28} />
+                  </div>
+                  <p className={styles.emptyTitle}>No se encontraron registros</p>
+                  <p className={styles.emptyDesc}>Intenta cambiar los filtros de búsqueda o selecciona otra entidad.</p>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Forensic Detail Card */}
+          <div className={styles.card}>
+            <div className={styles.cardHeader}>
+              <Shield size={18} className={styles.cardIcon} />
+              <span className={styles.cardTitle}>Detalle Forense</span>
+            </div>
+
+            {selectedLog ? (
+              <div className={styles.detailView}>
+                <div className={styles.detailHeader}>
+                  <div className={`${styles.logIcon} ${getActionStyle(selectedLog.accion)}`}>
+                    {getActionIcon(selectedLog.accion)}
+                  </div>
+                  <div className={styles.detailInfo}>
+                    <span className={styles.detailTitle}>{selectedLog.accion}</span>
+                    <div className={styles.detailMeta}>
+                      <span className={styles.detailMetaItem}>
+                        <Clock size={13} /> {formatDateTime(selectedLog.fecha)}
+                      </span>
+                      <span className={styles.detailMetaItem}>
+                        <Database size={13} /> ID #{selectedLog.id}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <span className={styles.changesLabel}>Análisis de Cambios</span>
+                  {renderDiff(selectedLog)}
+                </div>
+
+                <div className={styles.securityNote}>
+                  <Shield size={18} className={styles.securityIcon} />
+                  <div className={styles.securityContent}>
+                    <span className={styles.securityTitle}>Registro de Seguridad</span>
+                    <span className={styles.securityDesc}>
+                      Este registro es inmutable y está vinculado al usuario {selectedLog.user?.nombre || 'N/A'}. 
+                      Cualquier discrepancia debe ser reportada al administrador.
+                    </span>
+                  </div>
                 </div>
               </div>
-            ))}
-            
-            {filteredLogs.length === 0 && !isLoading && (
+            ) : (
               <div className={styles.noSelection}>
-                <Search size={48} className="opacity-20" />
-                <p>No se encontraron registros de auditoría</p>
+                <div className={styles.emptyIcon}>
+                  <Eye size={28} />
+                </div>
+                <p className={styles.emptyTitle}>Selecciona un evento</p>
+                <p className={styles.emptyDesc}>
+                  Explora los detalles forenses y el historial de cambios del registro seleccionado.
+                </p>
               </div>
             )}
           </div>
         </div>
-
-        {/* Forensic Detail */}
-        <div className={styles.card}>
-          <div className={styles.cardTitle}>
-            <Shield size={20} className="text-primary" />
-            Detalle Forense
-          </div>
-
-          {selectedLog ? (
-            <div className={styles.detailView}>
-              <div className={styles.detailHeader}>
-                <div className={styles.logIcon}>
-                  {getActionIcon(selectedLog.accion)}
-                </div>
-                <div className={styles.detailInfo}>
-                  <span className={styles.detailTitle}>{selectedLog.accion}</span>
-                  <div className={styles.detailMeta}>
-                    <span className="flex items-center gap-1">
-                      <Clock size={14} /> {formatDateTime(selectedLog.fecha)}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Database size={14} /> ID Log: #{selectedLog.id}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-2">
-                <span className="text-sm font-bold text-gray-500 uppercase tracking-wider">Análisis de Cambios</span>
-                {renderDiff(selectedLog)}
-              </div>
-
-              <div className="mt-auto p-4 bg-primary/5 rounded-2xl border border-primary/10">
-                <div className="flex items-start gap-3">
-                  <Shield size={20} className="text-primary mt-1" />
-                  <div>
-                    <p className="font-bold text-primary text-sm">Registro de Seguridad</p>
-                    <p className="text-xs text-primary/70">
-                      Este registro es inmutable y está vinculado al usuario {selectedLog.user?.nombre || 'N/A'}. 
-                      Cualquier discrepancia debe ser reportada al administrador.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className={styles.noSelection}>
-              <div className={styles.emptyIcon}>
-                <Eye size={32} />
-              </div>
-              <p className="font-bold">Selecciona un evento</p>
-              <p className="text-sm">Explora los detalles forenses y el historial de cambios del registro seleccionado.</p>
-            </div>
-          )}
-        </div>
-      </div>
       ) : (
-        <div className="animate-in fade-in slide-in-from-bottom-4">
+        <div className={styles.animateIn}>
           <InventorySnapshotView />
         </div>
       )}

@@ -38,7 +38,14 @@
   padding: 0;
   gap: 0;
   font-family: var(--font-primary);
-  overflow: hidden !important;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+  .page {
+    overflow: visible;
+    height: auto;
+  }
 }
 
 .mainContent {
@@ -233,7 +240,7 @@
   background: transparent !important;
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .loadingOverlay {
@@ -287,7 +294,7 @@
   flex: 1;
   min-height: 0;
   height: 100%;
-  overflow: hidden;
+  overflow: visible;
 }
 .searchBoxExpanded {
   flex: 2;

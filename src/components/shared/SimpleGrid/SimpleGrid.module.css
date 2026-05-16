@@ -1,3 +1,7 @@
+/* ===================================================================
+   SimpleGrid – responsive CSS grid with optional virtualisation
+   =================================================================== */
+
 .viewport {
   width: 100%;
   box-sizing: border-box;
@@ -9,19 +13,54 @@
   min-width: 0;
 }
 
+/* Virtualized viewport MUST keep overflow-y:auto so the virtualizer
+   can track scroll position — even on mobile.                        */
+.virtualViewport {
+  overflow-y: auto !important;
+  height: 100% !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Mobile: non-virtualized grids can use native page scroll */
+@media (max-width: 1024px) {
+  .viewport:not(.virtualViewport) {
+    overflow: visible;
+    height: auto;
+  }
+}
+
+/* ---- standard CSS Grid (small lists) ---- */
 .grid {
   display: grid;
-  grid-template-columns: repeat(var(--grid-cols, 2), minmax(0, 1fr));
+  grid-template-columns: repeat(var(--grid-cols, 1), minmax(0, 1fr));
   gap: var(--grid-gap, 16px);
   width: 100%;
-  padding-bottom: 20px;
+  padding: 8px 16px 24px;
   min-width: 0;
 }
 
+/* ---- virtualisation container ---- */
+.virtualContainer {
+  position: relative;
+  width: 100%;
+}
+
+.virtualRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols, 1), minmax(0, 1fr));
+  gap: var(--grid-gap, 16px);
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+/* ---- shared ---- */
 .itemWrapper {
   display: flex;
   min-width: 0;
-  /* Removed overflow: hidden to allow card shadows to be visible */
 }
 
 .statusContainer {
@@ -36,6 +75,14 @@
   padding: 20px;
 }
 
+/* Invisible sentinel element for IntersectionObserver */
+.sentinel {
+  height: 1px;
+  width: 100%;
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .fetchLoaderContainer {
   display: flex;
   justify-content: center;
@@ -44,4 +91,19 @@
 
 .fetchLoaderIcon {
   color: #3b82f6;
+}
+
+/* Mobile: tighter gaps */
+@media (max-width: 640px) {
+  .grid,
+  .virtualRow {
+    gap: var(--grid-gap, 12px);
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .grid {
+    padding-top: 4px;
+    padding-bottom: 20px;
+  }
 }

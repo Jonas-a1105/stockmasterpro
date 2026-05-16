@@ -141,7 +141,6 @@
 
 .add-payment-btn:hover {
   transform: translateY(-2px);
-  filter: brightness(1.1);
 }
 
 .payments-table-island {

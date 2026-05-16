@@ -6,7 +6,7 @@
 
 /* Island floating effect */
 .main-island {
-    background: #f5f5f5 !important;
+    background: #ffffff !important;
     box-shadow: var(--island-shadow) !important;
     border-radius: 48px !important;
     padding: 0 !important;
@@ -90,8 +90,8 @@ h1,
 
 :root {
     /* --- TYPOGRAPHY TOKENS --- */
-    --font-primary: "Outfit", system-ui, -apple-system, sans-serif;
-    --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+    --font-primary: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-display: "Segoe UI", system-ui, -apple-system, sans-serif;
 
     /* --- RADIUS TOKENS --- */
     --radius-system-card: 25px;
@@ -966,7 +966,7 @@ h1,
         height: auto !important;
         min-height: 100vh !important;
         display: block !important;
-        background: transparent !important;
+        background: #ffffff !important;
     }
 
     /* Fixed Navigation Elements */

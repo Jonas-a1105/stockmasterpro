@@ -1,28 +1,44 @@
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Home,
   ShoppingCart,
-  Search,
-  User,
-  ChevronUp,
-  Settings,
-  Truck,
-  Users,
   Package,
-  ShoppingBag,
-  Banknote,
-  BarChart3,
-  History,
+  Users,
+  Plus,
+  X,
+  Search,
+  Bell,
   LogOut,
-  HelpCircle,
-  ArrowLeftRight,
+  Briefcase,
+  Receipt,
+  RotateCcw,
+  Truck,
   Wallet,
-  Landmark
+  DollarSign,
+  Landmark,
+  Tag,
+  ChefHat,
+  BarChart3,
+  Shield,
+  Settings,
+  ArrowLeftRight,
+  TrendingUp,
+  TrendingDown,
+  ShoppingBag,
 } from 'lucide-react';
 import { useStore } from '../../../store/useStore';
 import styles from './MobileNavbar.module.css';
+
+/* ─── Section colors for category dots ─── */
+const SECTION_COLORS = {
+  operations: '#3b82f6',
+  finance: '#10b981',
+  tools: '#8b5cf6',
+  contacts: '#f59e0b',
+  system: '#64748b',
+} as const;
 
 const MobileNavbar = () => {
   const { t } = useTranslation();
@@ -31,236 +47,326 @@ const MobileNavbar = () => {
   const activeModule = useStore(state => state.activeModule);
   const setActiveModule = useStore(state => state.setActiveModule);
   const logout = useStore(state => state.logout);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [width, setWidth] = useState(400);
-  const [isTablet, setIsTablet] = useState(window.innerWidth >= 640);
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const user = useStore(state => state.user);
+  const notifications = useStore(state => state.notifications);
+  const setNotificationModalOpen = useStore(state => state.setNotificationModalOpen);
+  const systemSettings = useStore(state => state.systemSettings);
 
+  const [isPanelOpen, setIsPanelOpen] = useState(false);
+
+  const unreadCount = notifications.filter(n => !n.read).length;
+
+  const exchangeRate = systemSettings?.exchangeRateMode === 'auto'
+    ? systemSettings?.automaticExchangeRate
+    : systemSettings?.manualExchangeRate;
+  const currentBcv = exchangeRate ? exchangeRate.toFixed(2) : '0.00';
+
+  const bcvHistory = systemSettings?.exchangeRateHistory;
+  const isUp = useMemo(() => {
+    if (Array.isArray(bcvHistory) && bcvHistory.length >= 2) {
+      return bcvHistory[bcvHistory.length - 1] >= bcvHistory[bcvHistory.length - 2];
+    }
+    return true;
+  }, [bcvHistory]);
+
+  /* Close panel on route change */
   useEffect(() => {
-    if (!wrapperRef.current) return;
-
-    let timeoutId: ReturnType<typeof setTimeout> | null = null;
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0];
-      if (entry) {
-        if (timeoutId) clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => {
-          setWidth(entry.contentRect.width || wrapperRef.current?.offsetWidth || 400);
-          setIsTablet(window.innerWidth >= 640);
-        }, 100);
-      }
-    });
-
-    observer.observe(wrapperRef.current);
-    return () => {
-      observer.disconnect();
-      if (timeoutId) clearTimeout(timeoutId);
-    };
-  }, []);
-
-  useEffect(() => {
-    setIsMenuOpen(false);
+    setIsPanelOpen(false);
   }, [location.pathname]);
 
-  const tabs = useMemo(() => [
-    { id: 'dashboard', label: 'Dashboard', icon: Home, path: '/dashboard' },
-    { id: 'inventory', label: 'Inventario', icon: Search, path: '/inventory' },
+  /* Lock body scroll when panel open */
+  useEffect(() => {
+    if (isPanelOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [isPanelOpen]);
+
+  /* ─── Primary Tabs (bottom bar) ─── */
+  const primaryTabs = useMemo(() => [
+    { id: 'dashboard', label: 'Inicio', icon: Home, path: '/dashboard' },
+    { id: 'inventory', label: 'Inventario', icon: Package, path: '/inventory' },
     { id: 'sales', label: 'Ventas', icon: ShoppingCart, path: '/sales' },
-    { id: 'clients', label: 'Clientes', icon: User, path: '/clients' },
+    { id: 'clients', label: 'Clientes', icon: Users, path: '/clients' },
   ], []);
 
-  const menuItems = useMemo(() => [
-    { id: 'purchases', icon: History, label: t('sidebar.purchases'), path: '/purchases' },
-    { id: 'suppliers', icon: Truck, label: t('sidebar.suppliers'), path: '/suppliers' },
-    { id: 'reports', icon: BarChart3, label: t('sidebar.reports'), path: '/reports' },
-    { id: 'salary', icon: Wallet, label: t('sidebar.salary'), path: '/salary' },
-    { id: 'treasury', icon: Landmark, label: t('sidebar.treasury', 'Tesorería'), path: '/treasury' },
-    { id: 'movements', icon: ArrowLeftRight, label: t('sidebar.movements'), path: '/movements' },
-    { id: 'settings', icon: Settings, label: t('sidebar.settings'), path: '/settings' },
-    { id: 'help', icon: HelpCircle, label: t('sidebar.help'), path: '/help' },
+  /* ─── Navigation Sections (panel) ─── */
+  const navSections = useMemo(() => [
+    {
+      key: 'operations',
+      title: 'Operaciones',
+      color: SECTION_COLORS.operations,
+      items: [
+        { id: 'purchases', icon: Briefcase, label: t('sidebar.purchases'), path: '/purchases' },
+        { id: 'expenses', icon: Receipt, label: t('sidebar.expenses'), path: '/expenses' },
+        { id: 'returns', icon: RotateCcw, label: t('sidebar.returns', 'Devoluciones'), path: '/returns' },
+        { id: 'deliveries', icon: Truck, label: t('sidebar.deliveries', 'Despachos'), path: '/deliveries' },
+      ],
+    },
+    {
+      key: 'finance',
+      title: 'Finanzas',
+      color: SECTION_COLORS.finance,
+      items: [
+        { id: 'cash', icon: DollarSign, label: t('sidebar.cash'), path: '/cash' },
+        { id: 'salary', icon: Wallet, label: t('sidebar.salary'), path: '/salary' },
+        { id: 'debts', icon: ShoppingBag, label: t('sidebar.debts', 'Deudas'), path: '/debts' },
+        { id: 'treasury', icon: Landmark, label: t('sidebar.treasury', 'Tesorería'), path: '/treasury' },
+      ],
+    },
+    {
+      key: 'tools',
+      title: 'Herramientas',
+      color: SECTION_COLORS.tools,
+      items: [
+        { id: 'promotions', icon: Tag, label: t('sidebar.promotions', 'Promociones'), path: '/promotions' },
+        { id: 'recipes', icon: ChefHat, label: t('sidebar.recipes', 'Producción'), path: '/recipes' },
+        { id: 'reports', icon: BarChart3, label: t('sidebar.reports'), path: '/reports' },
+        { id: 'audit', icon: Shield, label: t('sidebar.audit', 'Auditoría'), path: '/audit' },
+      ],
+    },
+    {
+      key: 'contacts',
+      title: 'Contactos',
+      color: SECTION_COLORS.contacts,
+      items: [
+        { id: 'suppliers', icon: Truck, label: t('sidebar.suppliers'), path: '/suppliers' },
+        { id: 'transfers', icon: ArrowLeftRight, label: 'Traslados', path: '/transfers' },
+      ],
+    },
+    {
+      key: 'system',
+      title: 'Sistema',
+      color: SECTION_COLORS.system,
+      items: [
+        { id: 'settings', icon: Settings, label: t('sidebar.settings'), path: '/settings' },
+      ],
+    },
   ], [t]);
 
-  const handleTabClick = (tabId: string, path: string) => {
-    setActiveModule(tabId);
+  /* ─── Handlers ─── */
+  const handleNavigate = useCallback((id: string, path: string) => {
+    setActiveModule(id);
     navigate(path);
-    setIsMenuOpen(false);
-  };
+    setIsPanelOpen(false);
+  }, [navigate, setActiveModule]);
 
-  const handleLogout = () => {
+  const handleLogout = useCallback(() => {
     logout();
     navigate('/login');
-    setIsMenuOpen(false);
+    setIsPanelOpen(false);
+  }, [logout, navigate]);
+
+  const handleQuickSearch = useCallback(() => {
+    setIsPanelOpen(false);
+    /* Trigger command palette via keyboard event */
+    const event = new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true });
+    document.dispatchEvent(event);
+  }, []);
+
+  const handleQuickNotification = useCallback(() => {
+    setIsPanelOpen(false);
+    setNotificationModalOpen(true);
+  }, [setNotificationModalOpen]);
+
+  const userInitials = user?.nombre?.substring(0, 2).toUpperCase() || 'AD';
+
+  /* ─── Stagger class helper ─── */
+  const getStagger = (idx: number) => {
+    const classes: Record<number, string> = {
+      0: styles.stagger1,
+      1: styles.stagger2,
+      2: styles.stagger3,
+      3: styles.stagger4,
+      4: styles.stagger5,
+      5: styles.stagger6,
+      6: styles.stagger7,
+      7: styles.stagger8,
+    };
+    return classes[idx] || '';
   };
 
-  const activeIndex = tabs.findIndex(tab => tab.id === activeModule);
-  const getCenter = (i: number) => (0.15 + i * 0.175) * width;
-  const cx = useMemo(() => activeIndex !== -1 ? getCenter(activeIndex) : getCenter(4), [activeIndex, width]);
-
-  const pathExpanded = useMemo(() => (currentCx: number, w: number, isTab: boolean) => {
-    const bottomY = 380;
-    const barY = 308;
-    const humpW = 90;
-    const startX = currentCx - humpW / 2;
-    const yPeak = 285;
-    const baseR = isTab ? 24 : 0.01;
-
-    return `
-      M ${baseR} ${bottomY}
-      A ${baseR} ${baseR} 0 0 1 0 ${bottomY - baseR}
-      L 0 ${barY + baseR}
-      A ${baseR} ${baseR} 0 0 1 ${baseR} ${barY}
-      L ${startX} ${barY}
-      L ${startX} ${barY}
-      C ${startX + humpW * 0.15} ${barY}, ${startX + humpW * 0.2} ${yPeak}, ${startX + humpW * 0.5} ${yPeak}
-      L ${startX + humpW * 0.5} ${yPeak}
-      C ${startX + humpW * 0.8} ${yPeak}, ${startX + humpW * 0.85} ${barY}, ${startX + humpW} ${barY}
-      L ${startX + humpW} ${barY}
-      L ${w - baseR} ${barY}
-      A ${baseR} ${baseR} 0 0 1 ${w} ${barY + baseR}
-      L ${w} ${bottomY - baseR}
-      A ${baseR} ${baseR} 0 0 1 ${w - baseR} ${bottomY}
-      L ${baseR} ${bottomY}
-      Z
-    `.replace(/\s+/g, ' ').trim();
-  }, []);
-
-  const pathOpen = useMemo(() => (currentCx: number, w: number, isTab: boolean) => {
-    const bottomY = 380;
-    const menuBottomY = bottomY - 20;
-
-    const menuMaxWidth = 360;
-    const menuW = isTab ? w : Math.min(menuMaxWidth, w - 16);
-    const menuLeft = (w - menuW) / 2;
-    const menuRight = menuLeft + menuW;
-    const menuTop = 20;
-    const menuR = 24;
-
-    return `
-      M ${menuLeft + menuR} ${menuBottomY}
-      A ${menuR} ${menuR} 0 0 1 ${menuLeft} ${menuBottomY - menuR}
-      L ${menuLeft} ${menuTop + menuR}
-      A ${menuR} ${menuR} 0 0 1 ${menuLeft + menuR} ${menuTop}
-      
-      L ${menuLeft + menuW * 0.4} ${menuTop}
-      L ${menuLeft + menuW * 0.45} ${menuTop}
-      C ${menuLeft + menuW * 0.48} ${menuTop}, ${menuLeft + menuW * 0.5} ${menuTop}, ${menuLeft + menuW * 0.5} ${menuTop}
-      L ${menuLeft + menuW * 0.5} ${menuTop}
-      C ${menuLeft + menuW * 0.5} ${menuTop}, ${menuLeft + menuW * 0.52} ${menuTop}, ${menuLeft + menuW * 0.55} ${menuTop}
-      L ${menuLeft + menuW * 0.6} ${menuTop}
-
-      L ${menuRight - menuR} ${menuTop}
-      A ${menuR} ${menuR} 0 0 1 ${menuRight} ${menuTop + menuR}
-      L ${menuRight} ${menuBottomY - menuR}
-      A ${menuR} ${menuR} 0 0 1 ${menuRight - menuR} ${menuBottomY}
-      L ${menuLeft + menuR} ${menuBottomY}
-      Z
-    `.replace(/\s+/g, ' ').trim();
-  }, []);
-
-  const currentPath = useMemo(() =>
-    isMenuOpen ? pathOpen(cx, width, isTablet) : pathExpanded(cx, width, isTablet),
-    [isMenuOpen, cx, width, isTablet, pathOpen, pathExpanded]
-  );
-
   return (
-    <nav
-      className={`lg:hidden ${styles.navbarContainer}`}
-      style={{ '--navbar-width': `${width}px` }}
-    >
-      <div className={styles.navbarWrapper} ref={wrapperRef}>
+    <>
+      {/* ─── Backdrop ─── */}
+      <div
+        className={`${styles.backdrop} ${isPanelOpen ? styles.backdropVisible : ''}`}
+        onClick={() => setIsPanelOpen(false)}
+      />
 
-        <div
-          className={`${styles.glassBackground} ${isMenuOpen ? styles.glassBackgroundOpen : ''}`}
-          style={{ clipPath: 'url(#navbar-clip)' }}
-        />
-
-        <svg
-          viewBox={`0 0 ${width} 380`}
-          className={styles.morphingSvg}
-          style={{
-            width: 'var(--navbar-width)',
-            left: '0',
-            position: 'absolute'
-          }}
-        >
-          <defs>
-            <clipPath id="navbar-clip" clipPathUnits="userSpaceOnUse">
-              <path d={currentPath} />
-            </clipPath>
-          </defs>
-          <path
-            d={currentPath}
-            fill="transparent"
-            className={styles.morphingPath}
-          />
-        </svg>
-
-        <div className={`${styles.menuContainer} ${isMenuOpen ? styles.menuVisible : ''}`}>
-          <div className={styles.menuGrid}>
-            {menuItems.map((item) => {
-              const IconComponent = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleTabClick(item.id, item.path)}
-                  className={styles.menuItem}
-                >
-                  <div className={styles.menuIconWrapper}>
-                    <IconComponent size={20} />
-                  </div>
-                  <span className={styles.menuLabel}>
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          <button
-            className={styles.logoutButton}
-            onClick={handleLogout}
-          >
-            <LogOut size={20} />
-            <span>{t('sidebar.logout')}</span>
-          </button>
+      {/* ─── Slide-Up Panel ─── */}
+      <div className={`${styles.panel} ${isPanelOpen ? styles.panelOpen : ''}`}>
+        {/* Drag Handle */}
+        <div className={styles.dragHandle}>
+          <div className={styles.dragBar} />
         </div>
 
-        <div
-          className={`${styles.tabBar} ${isMenuOpen ? styles.tabBarHidden : styles.tabBarVisible}`}
-        >
+        <div className={styles.panelScroll}>
+          {/* ── Profile Header ── */}
+          <div className={`${styles.profileSection} ${isPanelOpen ? styles.profileVisible : ''}`}>
+            <div className={styles.profileAvatar}>{userInitials}</div>
+            <div className={styles.profileInfo}>
+              <span className={styles.profileName}>{user?.nombre || 'Administrador'}</span>
+              <span className={styles.profileRole}>{t('sidebar.admin_role')}</span>
+            </div>
+            <button
+              className={styles.profileCloseBtn}
+              onClick={() => setIsPanelOpen(false)}
+            >
+              <X size={18} />
+            </button>
+          </div>
 
-          {tabs.map((tab, index) => {
-            const isActive = activeModule === tab.id;
-            const tabPos = (0.15 + index * 0.175) * 100;
-            const IconComponent = tab.icon;
+          {/* ── Quick Actions ── */}
+          <div className={`${styles.quickActions} ${isPanelOpen ? styles.quickActionsVisible : ''}`}>
+            <button
+              className={styles.quickActionBtn}
+              onClick={() => handleNavigate('sales', '/sales')}
+            >
+              <div className={`${styles.quickActionIcon} ${styles.quickActionSale}`}>
+                <ShoppingCart size={18} />
+              </div>
+              <span className={styles.quickActionLabel}>Nueva Venta</span>
+            </button>
 
-            return (
-              <button
-                key={tab.id}
-                onClick={() => handleTabClick(tab.id, tab.path)}
-                className={styles.tabButton}
-                style={{ left: `${tabPos}%` }}
-              >
-                <IconComponent
-                  size={24}
-                  className={`${styles.tabIcon} ${isActive ? styles.tabIconActive : styles.tabIconInactive}`}
+            <button
+              className={styles.quickActionBtn}
+              onClick={() => handleNavigate('inventory', '/inventory')}
+            >
+              <div className={`${styles.quickActionIcon} ${styles.quickActionProduct}`}>
+                <Plus size={18} />
+              </div>
+              <span className={styles.quickActionLabel}>Producto</span>
+            </button>
+
+            <button
+              className={styles.quickActionBtn}
+              onClick={handleQuickSearch}
+            >
+              <div className={`${styles.quickActionIcon} ${styles.quickActionSearch}`}>
+                <Search size={18} />
+              </div>
+              <span className={styles.quickActionLabel}>Buscar</span>
+            </button>
+
+            <button
+              className={styles.quickActionBtn}
+              onClick={handleQuickNotification}
+            >
+              <div className={`${styles.quickActionIcon} ${styles.quickActionNotif}`}>
+                <Bell size={18} />
+                {unreadCount > 0 && (
+                  <span className={styles.quickActionBadge}>
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </div>
+              <span className={styles.quickActionLabel}>Alertas</span>
+            </button>
+          </div>
+
+          {/* ── BCV Widget ── */}
+          <div className={`${styles.bcvWidget} ${isPanelOpen ? styles.bcvWidgetVisible : ''}`}>
+            <div className={styles.bcvWidgetIcon}>
+              <DollarSign size={18} />
+            </div>
+            <div className={styles.bcvWidgetInfo}>
+              <span className={styles.bcvWidgetLabel}>Tasa BCV</span>
+              <div>
+                <span className={styles.bcvWidgetValue}>{currentBcv}</span>
+                <span className={styles.bcvWidgetUnit}>Bs./USD</span>
+              </div>
+            </div>
+            <div className={`${styles.bcvWidgetTrend} ${isUp ? styles.bcvTrendUp : styles.bcvTrendDown}`}>
+              {isUp ? <TrendingUp size={13} /> : <TrendingDown size={13} />}
+              <span>{isUp ? 'Alza' : 'Baja'}</span>
+            </div>
+          </div>
+
+          {/* ── Navigation Sections ── */}
+          {navSections.map((section, sIdx) => (
+            <div
+              key={section.key}
+              className={`${styles.navSection} ${isPanelOpen ? styles.navSectionVisible : ''} ${getStagger(sIdx + 2)}`}
+            >
+              <div className={styles.navSectionHeader}>
+                <div
+                  className={styles.navSectionDot}
+                  style={{ background: section.color }}
                 />
-                <span className={`${styles.tabLabel} ${isActive ? styles.tabLabelActive : styles.tabLabelInactive}`}>
-                  {tab.label}
-                </span>
-              </button>
-            );
-          })}
+                <span className={styles.navSectionTitle}>{section.title}</span>
+              </div>
+
+              <div className={styles.navGrid}>
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeModule === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      className={`${styles.navItem} ${isActive ? styles.navItemActive : ''}`}
+                      onClick={() => handleNavigate(item.id, item.path)}
+                    >
+                      <div className={styles.navItemIcon}>
+                        <Icon size={18} />
+                      </div>
+                      <span className={styles.navItemLabel}>{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+
+          {/* ── Logout ── */}
+          <div className={`${styles.logoutSection} ${isPanelOpen ? styles.logoutVisible : ''} ${styles.stagger8}`}>
+            <button className={styles.logoutBtn} onClick={handleLogout}>
+              <LogOut size={18} />
+              <span>{t('sidebar.logout')}</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      <button
-        onClick={() => setIsMenuOpen(!isMenuOpen)}
-        className={`${styles.toggleButton} ${isMenuOpen ? styles.toggleOpen : styles.toggleClosed}`}
-      >
-        <ChevronUp size={24} strokeWidth={2.5} className={`${styles.chevron} ${isMenuOpen ? styles.chevronRotated : ''}`} />
-      </button>
+      {/* ─── Fixed Bottom Tab Bar ─── */}
+      <nav className={styles.bottomBar}>
+        {primaryTabs.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeModule === tab.id;
+          return (
+            <button
+              key={tab.id}
+              className={styles.tabBtn}
+              onClick={() => handleNavigate(tab.id, tab.path)}
+            >
+              <div className={`${styles.activeIndicator} ${isActive ? styles.activeIndicatorVisible : ''}`} />
+              <Icon
+                size={22}
+                className={`${styles.tabIcon} ${isActive ? styles.tabIconActive : ''}`}
+              />
+              <span className={`${styles.tabLabel} ${isActive ? styles.tabLabelActive : ''}`}>
+                {tab.label}
+              </span>
+            </button>
+          );
+        })}
 
-    </nav>
+        {/* Menu toggle (5th tab) */}
+        <button
+          className={styles.menuToggleBtn}
+          onClick={() => setIsPanelOpen(prev => !prev)}
+        >
+          <div className={`${styles.menuToggleIcon} ${isPanelOpen ? styles.menuToggleIconOpen : ''}`}>
+            <Plus size={18} strokeWidth={2.5} />
+          </div>
+          <span className={`${styles.menuToggleLabel} ${isPanelOpen ? styles.menuToggleLabelOpen : ''}`}>
+            {isPanelOpen ? 'Cerrar' : 'Más'}
+          </span>
+        </button>
+      </nav>
+    </>
   );
 };
 
