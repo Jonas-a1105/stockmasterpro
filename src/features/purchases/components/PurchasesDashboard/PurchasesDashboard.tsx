@@ -237,7 +237,7 @@ export const PurchasesDashboard = () => {
           <div className={styles.listContainer}>
             <SyncIndicator isFetching={purchasesFetching} hasData={purchases.length > 0} />
 
-            <LoadingOverlay isLoading={purchasesLoading} hasData={purchases.length > 0} className="absolute inset-0 bg-white/80 backdrop-blur-md z-10 flex items-center justify-center rounded-system-card h-[400px]" />
+            <LoadingOverlay isLoading={purchasesLoading} hasData={purchases.length > 0} className="absolute inset-0 bg-white/80 z-10 flex items-center justify-center rounded-system-card h-[400px]" />
 
             {filteredPurchases.length === 0 ? (
               <div className={styles.emptyState}>

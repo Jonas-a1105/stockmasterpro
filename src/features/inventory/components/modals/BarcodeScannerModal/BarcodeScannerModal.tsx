@@ -175,7 +175,7 @@ export const BarcodeScannerModal = ({ isOpen, onClose, onScan }: BarcodeScannerM
           >
             <div
               id={containerId}
-              className={`${styles.scannerViewport} ${cameraOn && status !== 'error' ? 'opacity-100 scale-100' : 'opacity-10 blur-sm grayscale scale-110'}`}
+              className={`${styles.scannerViewport} ${cameraOn && status !== 'error' ? 'opacity-100 scale-100' : 'opacity-10 scale-110'}`}
             />
 
             {isExpanded && (
