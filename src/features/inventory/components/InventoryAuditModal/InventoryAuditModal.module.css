@@ -141,7 +141,6 @@
 }
 
 .btnApply:hover:not(:disabled) {
-  filter: brightness(1.1);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px var(--db-color-success-glow, rgba(0,0,0,0.1));
 }
@@ -162,7 +161,6 @@
 }
 
 .btnSuccess:hover:not(:disabled) {
-  filter: brightness(1.1);
   transform: translateY(-1px);
   box-shadow: 0 4px 12px var(--db-color-success-glow);
 }
@@ -172,8 +170,6 @@
   cursor: not-allowed;
 }
 
-/* Class to remove blur and ensure screen centering if Modal component class allows it */
+/* Class to ensure screen centering if Modal component class allows it */
 .modalStandard {
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
 }

@@ -1920,7 +1920,6 @@
 .primaryAction:hover {
     transform: translateY(-2px);
     box-shadow: 0 20px 25px -5px rgba(34, 197, 94, 0.4);
-    filter: brightness(1.05);
 }
 
 .secondaryAction {
@@ -2109,7 +2108,6 @@
 .btnFinalizar:hover:not(:disabled) {
     transform: translateY(-3px);
     box-shadow: 0 20px 25px -5px rgba(14, 165, 164, 0.4);
-    filter: brightness(1.05);
 }
 
 .btnFinalizar:active:not(:disabled) {
