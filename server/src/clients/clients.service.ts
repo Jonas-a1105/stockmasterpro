@@ -24,18 +24,31 @@ export class ClientsService {
 
     const clients = await this.prisma.clients.findMany({
       where,
-      include: {
-        client_transactions: {
-          where: { tipo: 'VENTA_CREDITO' },
-          orderBy: { id: 'desc' },
-          take: 1,
-        },
-      },
       orderBy: { id: 'desc' },
     });
 
+    const clientIds = clients.map((c) => c.id);
+    const transactionsMap = new Map();
+    const chunkSize = 400;
+
+    for (let i = 0; i < clientIds.length; i += chunkSize) {
+      const chunk = clientIds.slice(i, i + chunkSize);
+      const txs = await this.prisma.client_transactions.findMany({
+        where: {
+          clientId: { in: chunk },
+          tipo: 'VENTA_CREDITO',
+        },
+        orderBy: { id: 'desc' },
+      });
+      for (const tx of txs) {
+        if (!transactionsMap.has(tx.clientId)) {
+          transactionsMap.set(tx.clientId, tx);
+        }
+      }
+    }
+
     return clients.map((client) => {
-      const lastTx = client.client_transactions[0];
+      const lastTx = transactionsMap.get(client.id);
       const isOverdue =
         lastTx?.fechaVencimiento &&
         new Date(lastTx.fechaVencimiento) < new Date();
@@ -43,6 +56,7 @@ export class ClientsService {
         ...client,
         isOverdue: !!isOverdue,
         lastDueDate: lastTx?.fechaVencimiento,
+        client_transactions: lastTx ? [lastTx] : [],
       };
     });
   }
@@ -214,21 +228,40 @@ export class ClientsService {
   }
 
   async getDebtorsReport() {
-    return this.prisma.clients.findMany({
+    const clients = await this.prisma.clients.findMany({
       where: {
         saldo: { gt: 0 },
         deletedAt: null,
       },
-      include: {
-        client_transactions: {
-          where: {
-            tipo: 'VENTA_CREDITO',
-          },
-          orderBy: { id: 'desc' },
-          take: 1,
-        },
-      },
       orderBy: { saldo: 'desc' },
+    });
+
+    const clientIds = clients.map((c) => c.id);
+    const transactionsMap = new Map();
+    const chunkSize = 400;
+
+    for (let i = 0; i < clientIds.length; i += chunkSize) {
+      const chunk = clientIds.slice(i, i + chunkSize);
+      const txs = await this.prisma.client_transactions.findMany({
+        where: {
+          clientId: { in: chunk },
+          tipo: 'VENTA_CREDITO',
+        },
+        orderBy: { id: 'desc' },
+      });
+      for (const tx of txs) {
+        if (!transactionsMap.has(tx.clientId)) {
+          transactionsMap.set(tx.clientId, tx);
+        }
+      }
+    }
+
+    return clients.map((client) => {
+      const lastTx = transactionsMap.get(client.id);
+      return {
+        ...client,
+        client_transactions: lastTx ? [lastTx] : [],
+      };
     });
   }
 }

@@ -25,20 +25,34 @@ export class SuppliersService {
     const suppliers = await this.prisma.suppliers.findMany({
       where,
       orderBy: { id: 'desc' },
-      include: {
-        supplier_transactions: {
-          where: { tipo: 'COMPRA', fechaVencimiento: { not: null } },
-          orderBy: { id: 'desc' },
-          take: 1,
-        },
-      },
     });
+
+    const supplierIds = suppliers.map((s) => s.id);
+    const transactionsMap = new Map();
+    const chunkSize = 400;
+
+    for (let i = 0; i < supplierIds.length; i += chunkSize) {
+      const chunk = supplierIds.slice(i, i + chunkSize);
+      const txs = await this.prisma.supplier_transactions.findMany({
+        where: {
+          supplierId: { in: chunk },
+          tipo: 'COMPRA',
+          fechaVencimiento: { not: null },
+        },
+        orderBy: { id: 'desc' },
+      });
+      for (const tx of txs) {
+        if (!transactionsMap.has(tx.supplierId)) {
+          transactionsMap.set(tx.supplierId, tx);
+        }
+      }
+    }
 
     const today = new Date();
     return suppliers.map((s) => {
       let isOverdue = false;
-      if ((s.saldo || 0) > 0 && s.supplier_transactions.length > 0) {
-        const lastTx = s.supplier_transactions[0];
+      const lastTx = transactionsMap.get(s.id);
+      if ((s.saldo || 0) > 0 && lastTx) {
         if (
           lastTx.fechaVencimiento &&
           new Date(lastTx.fechaVencimiento) < today
@@ -46,24 +60,50 @@ export class SuppliersService {
           isOverdue = true;
         }
       }
-      return { ...s, isOverdue };
+      return {
+        ...s,
+        isOverdue,
+        supplier_transactions: lastTx ? [lastTx] : [],
+      };
     });
   }
 
   async getDebtReport() {
-    return this.prisma.suppliers.findMany({
+    const suppliers = await this.prisma.suppliers.findMany({
       where: {
         saldo: { gt: 0 },
         deletedAt: null,
       },
       orderBy: { saldo: 'desc' },
-      include: {
-        supplier_transactions: {
-          where: { tipo: 'COMPRA', fechaVencimiento: { not: null } },
-          orderBy: { id: 'desc' },
-          take: 1,
+    });
+
+    const supplierIds = suppliers.map((s) => s.id);
+    const transactionsMap = new Map();
+    const chunkSize = 400;
+
+    for (let i = 0; i < supplierIds.length; i += chunkSize) {
+      const chunk = supplierIds.slice(i, i + chunkSize);
+      const txs = await this.prisma.supplier_transactions.findMany({
+        where: {
+          supplierId: { in: chunk },
+          tipo: 'COMPRA',
+          fechaVencimiento: { not: null },
         },
-      },
+        orderBy: { id: 'desc' },
+      });
+      for (const tx of txs) {
+        if (!transactionsMap.has(tx.supplierId)) {
+          transactionsMap.set(tx.supplierId, tx);
+        }
+      }
+    }
+
+    return suppliers.map((s) => {
+      const lastTx = transactionsMap.get(s.id);
+      return {
+        ...s,
+        supplier_transactions: lastTx ? [lastTx] : [],
+      };
     });
   }
 
