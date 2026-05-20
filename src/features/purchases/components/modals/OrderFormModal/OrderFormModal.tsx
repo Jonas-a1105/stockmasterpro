@@ -121,7 +121,7 @@ export const OrderFormModal = () => {
             </div>
 
             <div className={styles.spaceY3}>
-              <div className="flex items-center justify-between">
+              <div className={styles.itemsHeader}>
                 <label className={`${styles.label} ${styles.labelMuted} ${styles.sectionLabel}`}>{t('modals.order_form.label_items')}</label>
                 <Button
                   type="button"
@@ -129,7 +129,7 @@ export const OrderFormModal = () => {
                   size="sm"
                   onClick={() => setIsScannerOpen(true)}
                   icon={ScanLine}
-                  className="!py-1"
+                  className={styles.scannerBtn}
                 >
                   Escanear Factura
                 </Button>
@@ -223,7 +223,7 @@ export const OrderFormModal = () => {
                     type="text"
                     {...register('referencia')}
                     placeholder={t('modals.order_form.placeholder_ref')}
-                    className="!bg-slate-50 py-3 font-bold"
+                    className={styles.refInput}
                   />
                 </div>
 
@@ -274,7 +274,7 @@ export const OrderFormModal = () => {
           <Button
             disabled={isSubmitting}
             type="submit"
-            className={`flex-[2] py-4 shadow-xl ${fields.length > 0 ? 'shadow-emerald-500/20' : ''}`}
+            className={`${styles.submitBtn} ${fields.length > 0 ? styles.submitBtnActive : ''}`}
             icon={isSubmitting ? undefined : ArrowRight}
           >
             {isSubmitting ? (

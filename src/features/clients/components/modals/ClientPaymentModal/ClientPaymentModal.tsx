@@ -116,7 +116,7 @@ export const ClientPaymentModal = () => {
               </div>
               <div className={styles.amountSummary}>
                 <div className={styles.amountSummaryLeft}>
-                   <span className="matte-label text-slate-400">{t('modals.payment_modal.saldo_client')}</span>
+                   <span className={styles.summaryLabel}>{t('modals.payment_modal.saldo_client')}</span>
                    <span className={styles.summaryValue}>{formatPrice(saldoNum)}</span>
                 </div>
                 {formData.monto && (

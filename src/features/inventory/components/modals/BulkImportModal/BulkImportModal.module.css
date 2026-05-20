@@ -263,3 +263,55 @@
   from { opacity: 0; transform: translateY(40px) scale(0.95); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+.statValueSuccess {
+  font-size: 20px;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.statValueError {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ef4444;
+}
+
+.successIcon {
+  color: #22c55e;
+}
+
+.loadMoreBtn {
+  margin-top: 1rem;
+  color: #3b82f6;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.loadMoreBtn:hover {
+  text-decoration: underline;
+}
+
+.cancelBtn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.cancelBtn:hover {
+  background-color: #f1f5f9;
+}
+
+:global(.dark) .cancelBtn:hover {
+  background-color: #1e293b;
+}

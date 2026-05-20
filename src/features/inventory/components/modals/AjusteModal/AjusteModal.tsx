@@ -21,11 +21,11 @@ export const AjusteModal = () => {
   if (!isOpen || !product) return null;
 
   return (
-    <Modal isOpen={true} onClose={() => closeModal('ajuste')} className="max-w-md">
+    <Modal isOpen={true} onClose={() => closeModal('ajuste')} className={styles.modal}>
       <Modal.Header 
         title={t('modals.adjustment_modal.title')}
         icon={MinusCircle}
-        iconStyle="bg-amber-500 text-white shadow-amber-500/20"
+        iconStyle={styles.headerIcon}
         onClose={() => closeModal('ajuste')}
       />
       
@@ -61,7 +61,7 @@ export const AjusteModal = () => {
           />
 
           <div>
-            <label className={`${styles.label} ${styles.labelMuted} ml-1 mb-1.5 block`}>{t('modals.adjustment_modal.motivo_label')}</label>
+            <label className={`${styles.label} ${styles.labelMuted} ${styles.textareaLabel}`}>{t('modals.adjustment_modal.motivo_label')}</label>
             <textarea
               rows={2}
               placeholder={t('modals.adjustment_modal.motivo_placeholder')}
@@ -96,7 +96,7 @@ export const AjusteModal = () => {
               addNotification(t('modals.adjustment_modal.notif_error_title'), err instanceof Error ? err.message : 'Error', 'error');
             }
           }}
-          className="px-6"
+          className={styles.btnSave}
         >
           {t('modals.adjustment_modal.btn_save')}
         </Button>

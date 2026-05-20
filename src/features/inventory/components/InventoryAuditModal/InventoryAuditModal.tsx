@@ -173,16 +173,16 @@ export const InventoryAuditModal = ({ isOpen, onClose }: InventoryAuditModalProp
 
         <Modal.Body className={styles.content}>
           {!activeAudit && !isLoadingActive ? (
-            <div className="p-8 flex flex-col items-center gap-6 bg-slate-50 dark:bg-slate-900/50 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
-              <Package size={48} className="text-slate-400" />
-              <div className="text-center">
-                <h3 className="text-lg font-semibold">Nueva Auditoría</h3>
-                <p className="text-sm text-slate-500">Configura el modo de auditoría para comenzar</p>
+            <div className={styles.startConfigCard}>
+              <Package size={48} className={styles.configIcon} />
+              <div className={styles.textCenter}>
+                <h3 className={styles.configTitle}>Nueva Auditoría</h3>
+                <p className={styles.configSubtitle}>Configura el modo de auditoría para comenzar</p>
               </div>
-              <div className="flex items-center gap-4 p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700">
-                <div className="flex flex-col">
-                  <span className="font-medium text-sm">Auditoría Ciega</span>
-                  <span className="text-xs text-slate-500">Oculta el stock esperado al auditor</span>
+              <div className={styles.blindOptionRow}>
+                <div className={styles.flexCol}>
+                  <span className={styles.optionLabel}>Auditoría Ciega</span>
+                  <span className={styles.optionDesc}>Oculta el stock esperado al auditor</span>
                 </div>
                 <button 
                   className={`w-12 h-6 rounded-full transition-colors relative ${isBlind ? 'bg-blue-500' : 'bg-slate-300'}`}
@@ -192,7 +192,7 @@ export const InventoryAuditModal = ({ isOpen, onClose }: InventoryAuditModalProp
                 </button>
               </div>
               <button 
-                className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold shadow-lg shadow-blue-500/20 transition-all flex items-center justify-center gap-2"
+                className={styles.startBtn}
                 onClick={handleStart}
                 disabled={startAuditMutation.isPending}
               >
@@ -215,7 +215,7 @@ export const InventoryAuditModal = ({ isOpen, onClose }: InventoryAuditModalProp
                     autoFocus
                   />
                 </div>
-                <div className="flex gap-2">
+                <div className={styles.searchActionBtns}>
                   <button 
                     type="submit" 
                     className={styles.btnApply} 

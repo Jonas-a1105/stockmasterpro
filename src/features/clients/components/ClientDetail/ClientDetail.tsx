@@ -54,9 +54,9 @@ export const ClientDetail = () => {
   if (clientError || !client) return (
     <div className={styles.loadingContainer}>
       <div className={styles.loadingContent}>
-        <User className="mx-auto h-12 w-12 text-slate-300 mb-4" />
-        <p className="matte-label text-slate-500">{t('clients.detail.not_found')}</p>
-        <button onClick={() => navigate('/clients')} className="mt-4 text-brand">
+        <User className={styles.notFoundIcon} />
+        <p className={styles.notFoundText}>{t('clients.detail.not_found')}</p>
+        <button onClick={() => navigate('/clients')} className={styles.notFoundBackLink}>
           {t('common.actions.back')}
         </button>
       </div>
@@ -74,13 +74,13 @@ export const ClientDetail = () => {
             onClick={() => navigate('/clients')}
             className={styles.backButton}
           >
-            <ArrowLeft size={22} className="matte-btn-back-icon" />
+            <ArrowLeft size={22} className={styles.backButtonIcon} />
           </button>
           <div>
             <div className={styles.headerMeta}>
-              <span className={`${styles.headerLabelBrand} text-brand`}>{t('clients.detail.title_label')}</span>
+              <span className={styles.headerLabelBrand}>{t('clients.detail.title_label')}</span>
               <span className={styles.headerSeparator}>|</span>
-              <span className={`${styles.headerLabelMuted} text-slate-400`}>{t(`common.labels.identification_types.${client.tipoIdentificacion || 'RIF'}`)}: {client.rif}</span>
+              <span className={styles.headerLabelMuted}>{t(`common.labels.identification_types.${client.tipoIdentificacion || 'RIF'}`)}: {client.rif}</span>
             </div>
             <h1 className={`${styles.headerTitle} ${styles.headerTitleSize}`}>
               {client.nombre}
@@ -95,14 +95,14 @@ export const ClientDetail = () => {
             className={`${styles.actionBtn} ${styles.actionBtnSecondary}`}
           >
             <Download size={18} className={styles.actionIcon} />
-            <span className="text-sm">{t('clients.detail.btn_export')}</span>
+            <span>{t('clients.detail.btn_export')}</span>
           </button>
 
           <button
             className={`${styles.actionBtn} ${styles.actionBtnSecondary}`}
           >
             <Printer size={18} className={styles.actionIcon} />
-            <span className="text-sm">{t('clients.detail.btn_print')}</span>
+            <span>{t('clients.detail.btn_print')}</span>
           </button>
 
           <div className={styles.actionDivider}></div>
@@ -112,7 +112,7 @@ export const ClientDetail = () => {
             className={`${styles.actionBtn} ${styles.actionBtnSecondary}`}
           >
             <Edit3 size={18} className={styles.actionIcon} />
-            <span className="text-sm">{t('clients.detail.btn_edit')}</span>
+            <span>{t('clients.detail.btn_edit')}</span>
           </button>
 
           <button
@@ -120,7 +120,7 @@ export const ClientDetail = () => {
             className={`${styles.actionBtn} ${styles.actionBtnPrimary}`}
           >
             <CreditCard size={18} />
-            <span className="text-sm">{t('clients.detail.btn_payment')}</span>
+            <span>{t('clients.detail.btn_payment')}</span>
           </button>
         </div>
       </header>
@@ -156,7 +156,7 @@ export const ClientDetail = () => {
                 <tbody>
                   {transactionsLoading ? (
                     <tr>
-                      <td colSpan={4} className="py-8 text-center text-slate-400">
+                      <td colSpan={4} className={styles.tableLoadingCell}>
                         {t('clients.detail.loading_movements', { defaultValue: 'Cargando movimientos...' })}
                       </td>
                     </tr>
@@ -193,8 +193,8 @@ export const ClientDetail = () => {
                     <tr>
                       <td colSpan={4} className={styles.tableEmpty}>
                         <div className={styles.tableEmptyContent}>
-                          <History size={48} className="text-slate-400 mb-4" />
-                          <p className="matte-label text-slate-500">{t('clients.detail.empty_movements')}</p>
+                          <History size={48} className={styles.tableEmptyIcon} />
+                          <p className={styles.tableEmptyText}>{t('clients.detail.empty_movements')}</p>
                         </div>
                       </td>
                     </tr>
@@ -208,11 +208,11 @@ export const ClientDetail = () => {
             <div className={styles.metricCard}>
               <div className={styles.metricHeader}>
                 <div className={`${styles.metricIcon} ${styles.metricIconBlue}`}><TrendingUp size={20} /></div>
-                <h3 className="matte-card-title">{t('clients.detail.behavior_title')}</h3>
+                <h3 className={styles.metricTitle}>{t('clients.detail.behavior_title')}</h3>
               </div>
               <div className={styles.metricContent}>
                 <div className={styles.metricRow}>
-                  <span className={`${styles.metricLabel} text-slate-400`}>{t('clients.detail.payment_freq')}</span>
+                  <span className={styles.metricLabel}>{t('clients.detail.payment_freq')}</span>
                   <span className={styles.metricValue}>{client.eficiencia || 100}% {t('clients.detail.efficiency')}</span>
                 </div>
                 <div className={styles.progressBar}>
@@ -229,13 +229,13 @@ export const ClientDetail = () => {
               <div>
                 <div className={styles.metricHeader}>
                    <div className={`${styles.metricIcon} ${styles.metricIconAmber}`}><Calendar size={20} /></div>
-                   <h3 className="matte-card-title">{t('clients.detail.last_op_title')}</h3>
+                   <h3 className={styles.metricTitle}>{t('clients.detail.last_op_title')}</h3>
                 </div>
-                <div className="flex items-center gap-4 py-2">
+                <div className={styles.lastPurchaseRow}>
                   <div className={styles.lastPurchaseValue}>{(client.ultimaCompra || '---').split(' ')[1] || '---'}</div>
                   <div className={styles.lastPurchaseMeta}>
-                    <span className={`matte-label text-slate-400 block`}>{(client.ultimaCompra || '').split(' ')[0] || ''}</span>
-                    <span className="matte-label text-slate-600 block">{t('clients.detail.days_passed')}</span>
+                    <span className={styles.lastPurchaseDate}>{(client.ultimaCompra || '').split(' ')[0] || ''}</span>
+                    <span className={styles.lastPurchaseLabel}>{t('clients.detail.days_passed')}</span>
                   </div>
                 </div>
               </div>
@@ -254,7 +254,7 @@ export const ClientDetail = () => {
             <div className={styles.financeContent}>
               <div className={styles.financeHeader}>
                 <div className={styles.financeIconBox}><Wallet size={24} /></div>
-                <span className={`${styles.financeLabel} underline decoration-brand underline-offset-4`}>{t('clients.detail.finance_title')}</span>
+                <span className={styles.financeLabel}>{t('clients.detail.finance_title')}</span>
               </div>
 
               <div className={styles.financeMain}>
@@ -282,7 +282,7 @@ export const ClientDetail = () => {
           </div>
 
           <div className={styles.contactCard}>
-            <h3 className={`matte-card-title ${styles.contactTitle} !text-sm`}>
+            <h3 className={styles.contactTitle}>
               <div className={styles.contactDot}></div>
               {t('clients.detail.contact_title')}
             </h3>

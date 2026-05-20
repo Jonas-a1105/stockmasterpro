@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, Plus, Trash2, DollarSign, CreditCard, Banknote, Smartphone, Receipt } from 'lucide-react';
 import { Portal } from '@/components/shared/Portal/Portal';
 import { useStore } from '@/store/useStore';
-import './MixedPaymentModal.css';
+import styles from './MixedPaymentModal.module.css';
 
 interface PaymentPart {
   metodoPago: string;
@@ -87,44 +87,44 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
 
   return (
     <Portal>
-      <div className="modal-overlay">
-        <div className="mixed-payment-modal bento-grid">
-          <div className="modal-header">
+      <div className={styles.overlay}>
+        <div className={`${styles.modal} bento-grid`}>
+          <div className={styles.header}>
             <h2>
               <DollarSign className="icon-gold" />
               Pagos Mixtos
             </h2>
-            <button onClick={onClose} className="close-btn">
+            <button onClick={onClose} className={styles.closeBtn}>
               <X size={20} />
             </button>
           </div>
 
-          <div className="modal-body">
-            <div className="payment-summary-island">
-              <div className="summary-item">
+          <div className={styles.body}>
+            <div className={styles.summaryIsland}>
+              <div className={styles.summaryItem}>
                 <span>Total a Pagar</span>
-                <span className="amount-total">${total.toFixed(2)}</span>
+                <span className={styles.amountTotal}>${total.toFixed(2)}</span>
               </div>
-              <div className="summary-item">
+              <div className={styles.summaryItem}>
                 <span>Total Pagado</span>
-                <span className="amount-paid">${totalPaid.toFixed(2)}</span>
+                <span className={styles.amountPaid}>${totalPaid.toFixed(2)}</span>
               </div>
-              <div className="summary-item">
+              <div className={styles.summaryItem}>
                 <span>Restante</span>
-                <span className={`amount-remaining ${remaining > 0 ? 'active' : ''}`}>
+                <span className={`${styles.amountRemaining} ${remaining > 0 ? styles.active : ''}`}>
                   ${remaining.toFixed(2)}
                 </span>
               </div>
             </div>
 
-            <div className="payment-entry-grid">
-              <div className="method-selector">
+            <div className={styles.entryGrid}>
+              <div className={styles.methodSelector}>
                 <label>Método de Pago</label>
-                <div className="methods-list">
+                <div className={styles.methodsList}>
                   {PAYMENT_METHODS.map((method) => (
                     <button
                       key={method.id}
-                      className={`method-btn ${currentMethod === method.id ? 'active' : ''}`}
+                      className={`${styles.methodBtn} ${currentMethod === method.id ? styles.active : ''}`}
                       onClick={() => setCurrentMethod(method.id)}
                     >
                       <method.icon size={18} />
@@ -134,8 +134,8 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
                 </div>
               </div>
 
-              <div className="amount-entry">
-                <div className="input-group">
+              <div className={styles.amountEntry}>
+                <div className={styles.inputGroup}>
                   <label>Monto (USD)</label>
                   <input
                     type="number"
@@ -147,7 +147,7 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
                 </div>
 
                 {currentMethod !== 'Efectivo USD' && currentMethod !== 'Efectivo BS' && (
-                  <div className="input-group">
+                  <div className={styles.inputGroup}>
                     <label>Referencia / Nota</label>
                     <input
                       type="text"
@@ -158,16 +158,16 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
                   </div>
                 )}
 
-                <button className="add-payment-btn" onClick={handleAddPayment}>
+                <button className={styles.addPaymentBtn} onClick={handleAddPayment}>
                   <Plus size={20} />
                   Agregar Pago
                 </button>
               </div>
             </div>
 
-            <div className="payments-table-island">
+            <div className={styles.tableIsland}>
               <h3>Pagos Registrados</h3>
-              <div className="payments-list">
+              <div className={styles.paymentsList}>
                 {payments.length === 0 ? (
                   <p className="empty-msg">No hay pagos agregados</p>
                 ) : (
@@ -184,10 +184,10 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
                       {payments.map((p, i) => (
                         <tr key={i}>
                           <td>{p.metodoPago}</td>
-                          <td className="font-mono">${p.monto.toFixed(2)}</td>
+                          <td className={styles.fontMono}>${p.monto.toFixed(2)}</td>
                           <td>{p.referencia || '-'}</td>
                           <td>
-                            <button onClick={() => removePayment(i)} className="delete-payment">
+                            <button onClick={() => removePayment(i)} className={styles.deletePayment}>
                               <Trash2 size={16} />
                             </button>
                           </td>
@@ -200,12 +200,12 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
             </div>
           </div>
 
-          <div className="modal-footer">
-            <button className="cancel-btn" onClick={onClose}>
+          <div className={styles.footer}>
+            <button className={styles.cancelBtn} onClick={onClose}>
               Cancelar
             </button>
             <button
-              className="confirm-btn"
+              className={styles.confirmBtn}
               disabled={Math.abs(totalPaid - total) > 0.01}
               onClick={handleConfirm}
             >
@@ -217,3 +217,5 @@ export const MixedPaymentModal: React.FC<MixedPaymentModalProps> = ({
     </Portal>
   );
 };
+
+export default MixedPaymentModal;

@@ -64,9 +64,9 @@ export const UpdateModal = () => {
 
         <div className={styles.headerContent}>
           <div className={styles.iconContainer}>
-            {isAvailable && <Rocket className="animate-bounce" size={28} />}
-            {isDownloading && <Download className="animate-pulse" size={28} />}
-            {isRelaunching && <Download size={28} className="opacity-70" />}
+            {isAvailable && <Rocket className={styles.animBounce} size={28} />}
+            {isDownloading && <Download className={styles.animPulse} size={28} />}
+            {isRelaunching && <Download size={28} className={styles.opacity70} />}
             {isError && <AlertCircle size={28} />}
           </div>
           <div>
@@ -90,7 +90,7 @@ export const UpdateModal = () => {
         <div className={styles.contentWrapper}>
 
           {isAvailable && (
-            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+            <div className={styles.animFadeIn}>
               <div className={styles.releaseNotesHeader}>
                 <FileText size={16} className={styles.releaseNotesIcon} />
                 {t('modals.update.release_notes')}
@@ -108,7 +108,7 @@ export const UpdateModal = () => {
           )}
 
           {(isDownloading || isRelaunching) && (
-            <div className={`${styles.progressSection} animate-in fade-in duration-300`}>
+            <div className={`${styles.progressSection} ${styles.animFadeIn}`}>
               <div className={styles.progressHeader}>
                 <div>
                   <span className={styles.progressPercent}>
@@ -118,7 +118,7 @@ export const UpdateModal = () => {
                     {t('modals.update.completed')}
                   </span>
                 </div>
-                <div className="text-right">
+                <div className={styles.textRight}>
                   <div className={styles.progressSpeedContainer}>
                     <Zap size={14} fill="currentColor" />
                     {formatSpeed(speed)}

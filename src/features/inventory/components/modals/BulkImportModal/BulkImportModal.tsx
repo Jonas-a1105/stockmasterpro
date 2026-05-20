@@ -137,20 +137,20 @@ const BulkImportModal: React.FC = () => {
                       <span className={styles.statLabel}>Total</span>
                     </div>
                     <div className={styles.statItem}>
-                      <span className={`${styles.statValue} text-green-500`}>
+                      <span className={styles.statValueSuccess}>
                         {importResults.success}
                       </span>
                       <span className={styles.statLabel}>Éxito</span>
                     </div>
                     <div className={styles.statItem}>
-                      <span className={`${styles.statValue} text-red-500`}>
+                      <span className={styles.statValueError}>
                         {importResults.errors.length}
                       </span>
                       <span className={styles.statLabel}>Errores</span>
                     </div>
                   </div>
                   {importResults.errors.length === 0 && (
-                    <CheckCircle2 className="text-green-500" size={32} />
+                    <CheckCircle2 className={styles.successIcon} size={32} />
                   )}
                 </div>
 
@@ -166,7 +166,7 @@ const BulkImportModal: React.FC = () => {
                 )}
                 
                 <button 
-                  className="mt-4 text-blue-500 font-medium flex items-center gap-2"
+                  className={styles.loadMoreBtn}
                   onClick={() => {
                     setFile(null);
                     setImportResults(null);
@@ -182,7 +182,7 @@ const BulkImportModal: React.FC = () => {
             {!importResults && (
               <>
                 <button 
-                  className="px-6 py-3 rounded-xl font-medium text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className={styles.cancelBtn}
                   onClick={() => closeModal('importProducts')}
                 >
                   Cancelar

@@ -172,7 +172,7 @@ export const ProductDetail = () => {
                         <div className={styles.historyIsland}>
                             <div className={styles.cardHeader}>
                                 <h3 className={styles.cardTitle}>Historial Reciente</h3>
-                                <History size={16} className="text-slate-400" />
+                                <History size={16} className={styles.historyIcon} />
                             </div>
                             <div className={styles.movementCardsList}>
                                 {productMovements.length > 0 ? (

@@ -27,7 +27,7 @@ export const EtiquetaModal = () => {
         onClose={() => closeModal('etiqueta')}
       />
 
-      <Modal.Body className="flex flex-col items-center">
+      <Modal.Body className={styles.body}>
         <div className={styles.labelCard}>
           <span className={styles.labelCategory}>{prod.categoria}</span>
           <h4 className={styles.labelTitle}>{prod.nombre}</h4>

@@ -64,7 +64,7 @@ export const SupplierDetail = () => {
       <div className={styles.loadingContent}>
         <Truck className={styles.loadingIcon} />
         <p className={styles.loadingText}>{t('suppliers.detail.not_found', { defaultValue: 'Proveedor no encontrado' })}</p>
-        <button onClick={() => navigate('/suppliers')} className="mt-4 text-brand">
+        <button onClick={() => navigate('/suppliers')} className={styles.backLink}>
           {t('common.actions.back', { defaultValue: 'Volver' })}
         </button>
       </div>

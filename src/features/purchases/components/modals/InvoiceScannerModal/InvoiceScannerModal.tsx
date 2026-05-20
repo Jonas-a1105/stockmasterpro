@@ -156,10 +156,10 @@ export const InvoiceScannerModal = ({ isOpen, onClose, onItemsScanned }: Invoice
           {isProcessing ? (
             <div className={styles.processingContainer}>
               <Loader2 size={48} className={styles.spin} />
-              <h3 className="text-lg font-medium text-slate-800">Analizando Factura con IA...</h3>
-              <p className="text-slate-500">Extrayendo productos y cantidades ({progress}%)</p>
-              <div className="w-full max-w-xs bg-slate-200 rounded-full h-2.5 mt-4">
-                <div className="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style={{ width: `${progress}%` }}></div>
+              <h3 className={styles.processingTitle}>Analizando Factura con IA...</h3>
+              <p className={styles.processingText}>Extrayendo productos y cantidades ({progress}%)</p>
+              <div className={styles.progressBarContainer}>
+                <div className={styles.progressBar} style={{ width: `${progress}%` }}></div>
               </div>
             </div>
           ) : !imagePreview ? (
@@ -189,8 +189,8 @@ export const InvoiceScannerModal = ({ isOpen, onClose, onItemsScanned }: Invoice
               <img src={imagePreview} alt="Factura" className={styles.imagePreview} />
               
               {scannedItems.length === 0 ? (
-                <div className="flex justify-center py-2">
-                  <Button onClick={processImage} icon={ScanLine} className="w-full sm:w-auto">
+                <div className={styles.processAction}>
+                  <Button onClick={processImage} icon={ScanLine} className={styles.processBtn}>
                     Procesar con IA
                   </Button>
                 </div>
@@ -209,7 +209,7 @@ export const InvoiceScannerModal = ({ isOpen, onClose, onItemsScanned }: Invoice
                           <span className={styles.resultItemSku}>{item.sku} • Costo: ${item.costo}</span>
                         </div>
                         <div className={styles.resultItemQty}>
-                          <span className="text-xs text-slate-500 font-medium">Cant:</span>
+                          <span className={styles.qtyLabel}>Cant:</span>
                           <input 
                             type="number" 
                             min="1" 
@@ -231,15 +231,15 @@ export const InvoiceScannerModal = ({ isOpen, onClose, onItemsScanned }: Invoice
       <Modal.Footer className={styles.footer}>
         {scannedItems.length > 0 ? (
           <>
-            <Button variant="secondary" onClick={reset} className="flex-1">
+            <Button variant="secondary" onClick={reset} className={styles.btnFlex1}>
               Escanear Otra
             </Button>
-            <Button onClick={handleConfirm} icon={CheckCircle2} className="flex-1 bg-emerald-600 hover:bg-emerald-700">
+            <Button onClick={handleConfirm} icon={CheckCircle2} className={styles.confirmBtn}>
               Añadir a la Orden
             </Button>
           </>
         ) : (
-          <Button variant="secondary" onClick={onClose} className="w-full">
+          <Button variant="secondary" onClick={onClose} className={styles.btnWFull}>
             Cancelar
           </Button>
         )}

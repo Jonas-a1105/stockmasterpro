@@ -50,23 +50,23 @@ export const ClientStatementModal = () => {
 
       <Modal.Body className={styles.body}>
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-20 gap-4">
-            <Loader2 className="animate-spin text-brand" size={40} />
-            <p className="matte-label text-slate-400">{t('common.loading')}</p>
+          <div className={styles.loadingContainer}>
+            <Loader2 className={styles.loadingSpinner} size={40} />
+            <p className={styles.loadingText}>{t('common.loading')}</p>
           </div>
         ) : (
           <>
             <div className={styles.summaryGrid}>
               <div className={`${styles.summaryCard} ${styles.summaryCardBilled}`}>
-                <span className="matte-label text-slate-400 block mb-1">{t('modals.client_statement.summary.total_billed')}</span>
+                <span className={`${styles.summaryLabel}`}>{t('modals.client_statement.summary.total_billed')}</span>
                 <div className={styles.summaryValue}>{formatPrice(stats.totalBilled)}</div>
               </div>
               <div className={`${styles.summaryCard} ${styles.summaryCardPayments}`}>
-                <span className="matte-label text-emerald-600 block mb-1">{t('modals.client_statement.summary.payments_received')}</span>
+                <span className={`${styles.summaryLabel} ${styles.summaryLabelEmerald}`}>{t('modals.client_statement.summary.payments_received')}</span>
                 <div className={`${styles.summaryValue} ${styles.summaryValueEmerald}`}>{formatPrice(stats.totalPaid)}</div>
               </div>
               <div className={`${styles.summaryCard} ${styles.summaryCardBalance}`}>
-                <span className="matte-label text-brand block mb-1">{t('modals.client_statement.summary.final_balance')}</span>
+                <span className={`${styles.summaryLabel} ${styles.summaryLabelBrand}`}>{t('modals.client_statement.summary.final_balance')}</span>
                 <div className={`${styles.summaryValue} ${styles.summaryValueBrand}`}>{formatPrice(stats.finalBalance)}</div>
               </div>
             </div>
@@ -117,7 +117,7 @@ export const ClientStatementModal = () => {
               {transactions.length === 0 && (
                 <div className={styles.tableEmpty}>
                   <FileText size={48} className={styles.tableEmptyIcon} />
-                  <p className="matte-label text-slate-400">{t('modals.client_statement.transactions.empty')}</p>
+                  <p className={styles.tableEmptyText}>{t('modals.client_statement.transactions.empty')}</p>
                 </div>
               )}
             </div>
@@ -129,14 +129,14 @@ export const ClientStatementModal = () => {
         <p className={styles.footerText}>
           {t('modals.client_statement.footer.generated_by')} <span className={styles.footerBrand}>StockMaster Pro v2026</span>
         </p>
-        <div className="flex items-center gap-4">
+        <div className={styles.legendGroup}>
           <div className={styles.legend}>
             <ArrowUpRight size={14} className={styles.legendIconInvoice} />
-            <span className="matte-label text-slate-600">{t('modals.client_statement.footer.legend_invoices')}</span>
+            <span className={styles.legendText}>{t('modals.client_statement.footer.legend_invoices')}</span>
           </div>
           <div className={styles.legend}>
             <ArrowDownRight size={14} className={styles.legendIconPayment} />
-            <span className="matte-label text-slate-600">{t('modals.client_statement.footer.legend_payments')}</span>
+            <span className={styles.legendText}>{t('modals.client_statement.footer.legend_payments')}</span>
           </div>
         </div>
       </Modal.Footer>

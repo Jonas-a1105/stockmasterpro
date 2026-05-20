@@ -6,7 +6,15 @@ export const useThemeSync = (): void => {
 
   useEffect(() => {
     if (systemSettings?.theme) {
+      const isDark = systemSettings.theme === 'dark';
       document.documentElement.setAttribute('data-theme', systemSettings.theme);
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+      }
       console.log('[Theme] Applied theme:', systemSettings.theme);
     }
   }, [systemSettings?.theme]);

@@ -98,7 +98,7 @@ export const KardexModal = () => {
       isOpen={isOpen}
       onClose={() => closeModal('kardex')}
       maxWidth="max-w-5xl"
-      className="h-[85vh] flex flex-col"
+      className={styles.modalBody}
     >
       <Modal.Header
         icon={History}
@@ -124,7 +124,7 @@ export const KardexModal = () => {
       </Modal.Header>
 
       <div className={styles.filterBar}>
-        <div className="flex items-center gap-3 w-full md:w-auto">
+        <div className={styles.filterControls}>
           <div className={`${styles.searchContainer} group`}>
             <Search className={styles.searchIcon} size={18} />
             <input
@@ -144,7 +144,7 @@ export const KardexModal = () => {
             <input type="date" className={styles.dateInput} />
           </div>
         </div>
-        <div className="flex items-center gap-2 w-full md:w-auto">
+        <div className={styles.filterActions}>
           <button className={styles.exportBtn}>
             <DownloadIcon size={16} /> {t('modals.kardex_modal.btn_export')}
           </button>
@@ -234,7 +234,7 @@ export const KardexModal = () => {
               <ChevronLeft size={20} />
             </button>
 
-            <div className="flex items-center gap-1">
+            <div className={styles.paginationPages}>
               <span className={styles.activePage}>
                 {currentPage}
               </span>

@@ -37,10 +37,16 @@
 
 /* Text */
 .textWrap {
- display: flex;
- align-items: baseline;
- gap: 4px;
- line-height: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  line-height: 1;
+}
+
+@media (max-width: 640px) {
+  .textWrap {
+    display: none;
+  }
 }
 
 .text_stacked {

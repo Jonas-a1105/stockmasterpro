@@ -4,7 +4,6 @@ import { useStore } from './store/useStore';
 import { useThemeSync } from './hooks/useTheme';
 import { Sidebar } from './components/layouts/Sidebar/Sidebar';
 import MobileNavbar from './components/layouts/MobileNavbar/MobileNavbar';
-import { SidebarToolbar } from './components/layouts/SidebarToolbar/SidebarToolbar';
 import { InventoryDashboard } from './features/inventory/components/InventoryDashboard/InventoryDashboard';
 import { ClientsDashboard } from './features/clients/components/ClientsDashboard/ClientsDashboard';
 import { ProductDetail } from './features/inventory/components/ProductDetail/ProductDetail';
@@ -56,10 +55,11 @@ import { CommandPalette } from './components/shared/CommandPalette/CommandPalett
 import { KeyboardShortcutsPanel } from './components/shared/KeyboardShortcutsPanel/KeyboardShortcutsPanel';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useBranchesQuery } from './features/branches/services/useBranches';
+import { useProductsQuery } from './features/inventory/services/useProducts';
 
-import { Bell, User, Search, Store } from 'lucide-react';
+import { Bell, User, Search, Store, Sun, Moon, ChevronDown, Menu, Volume2 } from 'lucide-react';
 import { Logo } from './components/shared/Logo/Logo';
-import { formatPriceVES } from './utils/formatters';
+import { formatPriceVES, parsePrice } from './utils/formatters';
 import styles from './App.module.css';
 
 function RouteSync() {
@@ -117,13 +117,20 @@ function Layout({ children }: LayoutProps) {
   const isFocusMode = useStore(state => state.isFocusMode);
   const selectedBranchId = useStore(state => state.selectedBranchId);
   const setSelectedBranchId = useStore(state => state.setSelectedBranchId);
-  const { systemSettings, activeSession } = useStore();
+  const setSidebarOpen = useStore(state => state.setSidebarOpen);
+  const { systemSettings, activeSession } = useStore() as any;
+  const user = useStore(state => state.user);
   const bcvRate = systemSettings.exchangeRateMode === 'auto'
     ? systemSettings.automaticExchangeRate
     : systemSettings.manualExchangeRate;
 
   const { data: branchesData } = useBranchesQuery();
   const branches = branchesData?.data || [];
+
+  const { data: productsData } = useProductsQuery({ limit: 1000 });
+  const products = productsData?.data || [];
+  const totalValue = products.reduce((acc: number, p: any) => acc + (parsePrice(p.precio) * (p.stock || 0)), 0);
+  const lowStockCount = products.filter((p: any) => p.stock <= (p.stockMin || 5)).length;
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -147,80 +154,254 @@ function Layout({ children }: LayoutProps) {
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
+  // Track dynamic mouse movement Spotlight
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const orb = document.getElementById('glow-orb');
+      if (orb) {
+        orb.style.transform = `translate(${e.clientX - 200}px, ${e.clientY - 200}px)`;
+      }
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  // Web Audio API Sound Feedback
+  useEffect(() => {
+    let audioCtx: AudioContext | null = null;
+    const playFeedback = (type: 'click' | 'success' | 'warning' = 'click') => {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1000, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(700, audioCtx.currentTime + 0.04);
+          gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.04);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+          osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.3);
+        } else if (type === 'warning') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+          osc.frequency.linearRampToValueAtTime(120, audioCtx.currentTime + 0.15);
+          gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.15);
+        }
+      } catch (e) {
+        // Browser blocks audio without initial interaction
+      }
+    };
+
+    (window as any).playFeedback = playFeedback;
+  }, []);
+
+  // Celebration DOM Particles
+  useEffect(() => {
+    const lanzarParticulas = (elementoGatillo: HTMLElement) => {
+      try {
+        const rect = elementoGatillo.getBoundingClientRect();
+        const centroX = rect.left + rect.width / 2;
+        const centroY = rect.top + rect.height / 2;
+        
+        const numParticulas = 35;
+        const colores = ['#FFD700', '#FFA500', '#F59E0B', '#D97706', '#FFF7ED'];
+
+        for (let i = 0; i < numParticulas; i++) {
+          const particula = document.createElement('div');
+          particula.className = 'particle';
+          
+          const angulo = Math.random() * Math.PI * 2;
+          const distancia = 50 + Math.random() * 120;
+          const tx = Math.cos(angulo) * distancia;
+          const ty = Math.sin(angulo) * distancia;
+          
+          particula.style.setProperty('--tx', `${tx}px`);
+          particula.style.setProperty('--ty', `${ty}px`);
+          
+          particula.style.backgroundColor = colores[Math.floor(Math.random() * colores.length)];
+          const tam = 5 + Math.random() * 8;
+          particula.style.width = `${tam}px`;
+          particula.style.height = `${tam}px`;
+          particula.style.left = `${centroX}px`;
+          particula.style.top = `${centroY}px`;
+          
+          document.body.appendChild(particula);
+          
+          setTimeout(() => { particula.remove(); }, 1200);
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+    };
+
+    (window as any).lanzarParticulas = lanzarParticulas;
+    
+    (window as any).mostrarMensaje = (msg: string) => {
+      const notifyState = useStore.getState().addNotification as any;
+      if (notifyState) notifyState('StockMaster Pro', msg, 'info');
+    };
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = systemSettings.theme === 'dark' ? 'light' : 'dark';
+    (window as any).playFeedback?.('click');
+    const updateSettingsFn = useStore.getState().updateSettings as any;
+    if (updateSettingsFn) updateSettingsFn({ theme: nextTheme });
+  };
+
   return (
     <div
-      className={`${styles.appContainer} bg-studio-master`}
+      className={styles.appContainer}
       onClick={handleGlobalClick}
-      style={{ '--sb-current-width': `${isSidebarCollapsed ? 90 : 280}px` } as React.CSSProperties}
+      style={{ '--sb-current-width': '280px' } as React.CSSProperties}
     >
+      {/* Spotlight cursor orb */}
+      <div 
+        id="glow-orb" 
+        className={styles.glowOrb}
+      />
+
       {(!isFocusMode) && <Sidebar />}
+      
       <div
-        className={`main-island ${styles.mainIsland}`}
+        className={`main-island ${styles.mainIsland} relative z-10`}
         style={isFocusMode ? { borderRadius: 0, padding: 0 } : {}}
       >
         {!isFocusMode && (
           <header className={styles.header}>
-          <div className={styles.headerLeft}>
-            <div className={styles.headerLogo}>
-              <Logo variant="inline" size="sm" />
-            </div>
-          </div>
-
-          <div className={styles.headerRight}>
-            <div className={styles.branchSelector}>
-              <Store size={15} className={styles.branchIcon} />
-              <select 
-                value={selectedBranchId || ''} 
-                onChange={(e) => setSelectedBranchId(e.target.value ? Number(e.target.value) : null)}
-                className={styles.branchSelect}
+            {/* Left: mobile menu + greeting */}
+            <div className={styles.headerLeft}>
+              <button 
+                className={styles.mobileMenuBtn}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  (window as any).playFeedback?.('click');
+                  setSidebarOpen(true);
+                }}
               >
-                <option value="">Todas las sucursales</option>
-                {branches.map((b: any) => (
-                  <option key={b.id} value={b.id}>{b.name}</option>
-                ))}
-              </select>
+                <Menu size={20} />
+              </button>
+              <div>
+                <h2 className={styles.headerGreeting}>
+                  ¡Hola!, {activeSession?.username || user?.nombre || 'Jonas'}
+                  <span className={styles.headerEmoji}>👋</span>
+                </h2>
+                <p className={styles.headerSubtitle}>Control inteligente de almacén en tiempo real</p>
+              </div>
             </div>
 
-            <button
-              className={styles.cmdBtn}
-              onClick={() => setCmdOpen(true)}
-              title="Buscador global (Ctrl+K)"
-            >
-              <Search size={15} />
-              <span className={styles.cmdBtnText}>Buscar...</span>
-              <kbd className={styles.cmdKbd}>Ctrl+K</kbd>
-            </button>
+            {/* Right: Branch select, Search input, BCV, theme, notifications, profile */}
+            <div className={styles.headerRight}>
+              
+              {/* Branch selector */}
+              <div className={styles.branchSelector}>
+                <Store size={14} className={styles.branchIcon} />
+                <select 
+                  value={selectedBranchId || ''} 
+                  onChange={(e) => {
+                    (window as any).playFeedback?.('click');
+                    setSelectedBranchId(e.target.value ? Number(e.target.value) : null);
+                  }}
+                  className={styles.branchSelect}
+                >
+                  <option value="">Todas las sucursales</option>
+                  {branches.map((b: any) => (
+                    <option key={b.id} value={b.id}>{b.name}</option>
+                  ))}
+                </select>
+                <ChevronDown size={12} className={styles.branchChevron} />
+              </div>
 
-            <div className={styles.bcvBadge} title="Tasa BCV del día">
-              <span className={styles.bcvLabel}>BCV</span>
-              <span className={styles.bcvValue}>{formatPriceVES(bcvRate)}</span>
-            </div>
+              {/* Buscador Premium Integrado */}
+              <div className={styles.searchWrapper}>
+                <input 
+                  type="text" 
+                  onChange={(e) => {
+                    const event = new CustomEvent('global-search', { detail: e.target.value });
+                    window.dispatchEvent(event);
+                  }}
+                  placeholder="Buscar producto..." 
+                  className={styles.searchInput}
+                />
+                <Search size={14} className={styles.searchIcon} />
+                <span className={styles.searchBadge}>REAL-TIME</span>
+              </div>
 
-            <div
-              onClick={() => setNotificationModalOpen(true)}
-                className={`${styles.notificationBtn} ${isNotificationModalOpen ? styles.notificationBtnHidden : styles.notificationBtnVisible}`}
+              {/* Tasa del Día BCV (Interactiva y Volumétrica) */}
+              <div className={styles.bcvCard}>
+                <span className={styles.bcvLabel}>BCV</span>
+                <span className={styles.bcvValue}>{formatPriceVES(bcvRate)}</span>
+                <span className={styles.bcvDot} title="Sincronizado con Banco Central"></span>
+              </div>
+
+              {/* Alternador de Modo Oscuro */}
+              <button 
+                onClick={toggleTheme} 
+                className={styles.premiumControlBtn}
+                title="Alternar modo oscuro/claro"
               >
-                <Bell size={18} className={`${styles.notificationIcon} ${unreadCount > 0 ? styles.animateWiggle : ''}`} />
-
-                {unreadCount > 0 && (
-                  <span className={styles.notificationBadge}>
-                    <span className={styles.notificationBadgeDot}></span>
-                    <span className={styles.notificationBadgeCount}>
-                      {unreadCount > 9 ? '9+' : unreadCount}
-                    </span>
-                  </span>
+                {systemSettings?.theme === 'dark' ? (
+                  <Sun size={16} className={styles.sunIcon} />
+                ) : (
+                  <Moon size={16} className={styles.moonIcon} />
                 )}
-              </div>
+              </button>
+              
+              {/* Alertas / Notificaciones Campana */}
+              <button 
+                onClick={() => {
+                  (window as any).playFeedback?.('click');
+                  setNotificationModalOpen(true);
+                }} 
+                className={styles.premiumAlertsBtn}
+                title="Notificaciones"
+              >
+                <Bell size={16} className={unreadCount > 0 ? styles.animateWiggle : ''} />
+                {unreadCount > 0 && (
+                  <span className={styles.notificationPing}></span>
+                )}
+              </button>
 
-              <div className={styles.userBtn}>
-                <User size={18} className={styles.userIcon} />
-              </div>
+              {/* Botón rápido perfil naranja */}
+              <button 
+                onClick={() => {
+                  (window as any).playFeedback?.('click');
+                  navigate('/settings');
+                }} 
+                className={styles.premiumProfileBtn}
+                title="Configuración de Cuenta"
+              >
+                <User size={16} />
+              </button>
+
             </div>
           </header>
         )}
 
         <main
-          className={`custom-scrollbar ${styles.mainContent}`}
+          className={`custom-scrollbar ${styles.mainContent} relative z-10`}
           style={isFocusMode ? { padding: 0 } : {}}
         >
           <div 
@@ -231,6 +412,7 @@ function Layout({ children }: LayoutProps) {
           </div>
         </main>
       </div>
+
 
       <NotificationSystem />
 
@@ -249,7 +431,6 @@ function Layout({ children }: LayoutProps) {
       <ExpenseFormModal />
 
       {!isFocusMode && <MobileNavbar />}
-      {!isFocusMode && <SidebarToolbar />}
 
       <ConfirmModal />
       <CashMovementModal />

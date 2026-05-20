@@ -1330,7 +1330,7 @@
     "title": "Configuración del Sistema"
   },
   "sidebar": {
-    "admin_role": "Administrador del Sistema",
+    "admin_role": "Administrador",
     "clients": "Clientes",
     "dashboard": "Panel Control",
     "default_initials": "AD",

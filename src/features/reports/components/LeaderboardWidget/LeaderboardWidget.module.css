@@ -1,10 +1,17 @@
 .widget {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.07);
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
   border-radius: 20px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 10px 30px -10px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 20px 40px -15px rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
 .header {
@@ -21,20 +28,20 @@
 .iconBadge {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(245,158,11,0.1));
+  background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(245,158,11,0.08));
   border: 1px solid rgba(251,191,36,0.2);
   border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fbbf24;
+  color: #d97706;
   flex-shrink: 0;
 }
 
-.header h3 { margin: 0; font-size: 15px; font-weight: 700; color: #f1f5f9; }
-.header p { margin: 2px 0 0; font-size: 12px; color: #475569; }
+.header h3 { margin: 0; font-size: 15px; font-weight: 700; color: #0f172a; }
+.header p { margin: 2px 0 0; font-size: 12px; color: #64748b; }
 
-.periodSelector { display: flex; gap: 4px; background: rgba(255,255,255,0.04); border-radius: 10px; padding: 3px; }
+.periodSelector { display: flex; gap: 4px; background: rgba(15, 23, 42, 0.04); border-radius: 10px; padding: 3px; }
 .periodBtn {
   padding: 5px 12px;
   border: none;
@@ -46,14 +53,14 @@
   cursor: pointer;
   transition: all 0.2s;
 }
-.periodBtn.active { background: rgba(99,102,241,0.2); color: #818cf8; }
-.periodBtn:hover:not(.active) { color: #94a3b8; }
+.periodBtn.active { background: rgba(99,102,241,0.08); color: #4f46e5; }
+.periodBtn:hover:not(.active) { color: #1e293b; }
 
 .loader {
   display: flex;
   justify-content: center;
   padding: 48px;
-  color: #475569;
+  color: #64748b;
 }
 
 .empty {
@@ -62,10 +69,10 @@
   align-items: center;
   gap: 8px;
   padding: 48px 24px;
-  color: #475569;
+  color: #64748b;
   text-align: center;
 }
-.empty p { margin: 0; font-weight: 600; color: #64748b; }
+.empty p { margin: 0; font-weight: 600; color: #334155; }
 .empty span { font-size: 13px; }
 
 /* PODIUM */
@@ -84,21 +91,21 @@
   gap: 6px;
   flex: 1;
   max-width: 140px;
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
+  background: #f8fafc;
+  border: 1px solid rgba(15, 23, 42, 0.04);
   border-radius: 14px;
   padding: 14px 10px 12px;
   position: relative;
-  transition: transform 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.podiumCard:hover { transform: translateY(-2px); }
+.podiumCard:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); }
 
 .podiumCard.first {
-  background: rgba(251,191,36,0.07);
-  border-color: rgba(251,191,36,0.2);
+  background: #fffdf5;
+  border-color: rgba(251,191,36,0.3);
   transform: scale(1.04);
 }
-.podiumCard.first:hover { transform: scale(1.04) translateY(-2px); }
+.podiumCard.first:hover { transform: scale(1.04) translateY(-2px); box-shadow: 0 4px 12px rgba(251,191,36,0.1); }
 
 .mvpBadge {
   position: absolute;
@@ -137,7 +144,7 @@
 .podiumName {
   font-size: 13px;
   font-weight: 700;
-  color: #e2e8f0;
+  color: #1e293b;
   text-align: center;
   max-width: 100%;
   overflow: hidden;
@@ -148,7 +155,7 @@
 .podiumTotal {
   font-size: 14px;
   font-weight: 800;
-  color: #f1f5f9;
+  color: #0f172a;
 }
 
 .podiumSales { font-size: 11px; color: #64748b; }
@@ -158,7 +165,7 @@
   height: var(--h, 30px);
   background: linear-gradient(to top, var(--accent, #6366f1), transparent);
   border-radius: 6px 6px 0 0;
-  opacity: 0.3;
+  opacity: 0.2;
   margin-top: 4px;
 }
 
@@ -175,13 +182,13 @@
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  background: rgba(255,255,255,0.02);
+  background: #f8fafc;
   border-radius: 10px;
   transition: background 0.2s;
 }
-.rankItem:hover { background: rgba(255,255,255,0.05); }
+.rankItem:hover { background: #f1f5f9; }
 
-.rankNum { width: 28px; font-size: 13px; font-weight: 700; color: #475569; text-align: center; flex-shrink: 0; }
+.rankNum { width: 28px; font-size: 13px; font-weight: 700; color: #64748b; text-align: center; flex-shrink: 0; }
 
 .rankAvatar {
   width: 32px;
@@ -197,14 +204,14 @@
 }
 
 .rankInfo { flex: 1; min-width: 0; }
-.rankName { font-size: 13px; font-weight: 600; color: #cbd5e1; display: block; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rankName { font-size: 13px; font-weight: 600; color: #1e293b; display: block; margin-bottom: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.rankBar { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.rankBar { height: 4px; background: rgba(15, 23, 42, 0.05); border-radius: 2px; overflow: hidden; }
 .rankBarFill { height: 100%; background: linear-gradient(90deg, #6366f1, #a78bfa); border-radius: 2px; transition: width 0.6s ease; }
 
 .rankStats { display: flex; flex-direction: column; align-items: flex-end; flex-shrink: 0; }
-.rankTotal { font-size: 13px; font-weight: 700; color: #f1f5f9; }
-.rankCount { font-size: 11px; color: #475569; }
+.rankTotal { font-size: 13px; font-weight: 700; color: #0f172a; }
+.rankCount { font-size: 11px; color: #64748b; }
 
 /* SUMMARY */
 .summary {
@@ -212,7 +219,7 @@
   justify-content: center;
   gap: 24px;
   padding: 12px 24px 16px;
-  border-top: 1px solid rgba(255,255,255,0.05);
+  border-top: 1px solid rgba(15, 23, 42, 0.04);
   margin-top: 4px;
 }
 
@@ -221,8 +228,119 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #475569;
+  color: #64748b;
 }
 
 .spin { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==========================================
+   DARK THEME OVERRIDES
+   ========================================== */
+:global([data-theme="dark"]) .widget {
+  background: var(--db-card-bg, rgba(25, 28, 33, 0.65));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .widget:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+:global([data-theme="dark"]) .iconBadge {
+  background: linear-gradient(135deg, rgba(251,191,36,0.2), rgba(245,158,11,0.1));
+  border-color: rgba(251,191,36,0.2);
+  color: #fbbf24;
+}
+
+:global([data-theme="dark"]) .header h3 {
+  color: #f1f5f9;
+}
+
+:global([data-theme="dark"]) .header p {
+  color: #94a3b8;
+}
+
+:global([data-theme="dark"]) .periodSelector {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+:global([data-theme="dark"]) .periodBtn {
+  color: #94a3b8;
+}
+
+:global([data-theme="dark"]) .periodBtn.active {
+  background: rgba(99, 102, 241, 0.2);
+  color: #818cf8;
+}
+
+:global([data-theme="dark"]) .periodBtn:hover:not(.active) {
+  color: #e2e8f0;
+}
+
+:global([data-theme="dark"]) .empty p {
+  color: #e2e8f0;
+}
+
+:global([data-theme="dark"]) .podiumCard {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+:global([data-theme="dark"]) .podiumCard:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+:global([data-theme="dark"]) .podiumCard.first {
+  background: rgba(251, 191, 36, 0.07);
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
+:global([data-theme="dark"]) .podiumCard.first:hover {
+  box-shadow: 0 4px 16px rgba(251,191,36,0.15);
+}
+
+:global([data-theme="dark"]) .podiumName {
+  color: #e2e8f0;
+}
+
+:global([data-theme="dark"]) .podiumTotal {
+  color: #f1f5f9;
+}
+
+:global([data-theme="dark"]) .podiumSales {
+  color: #94a3b8;
+}
+
+:global([data-theme="dark"]) .rankItem {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+:global([data-theme="dark"]) .rankItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme="dark"]) .rankName {
+  color: #cbd5e1;
+}
+
+:global([data-theme="dark"]) .rankBar {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:global([data-theme="dark"]) .rankTotal {
+  color: #f1f5f9;
+}
+
+:global([data-theme="dark"]) .rankCount {
+  color: #94a3b8;
+}
+
+:global([data-theme="dark"]) .summary {
+  border-top-color: rgba(255, 255, 255, 0.05);
+}
+
+:global([data-theme="dark"]) .sumItem {
+  color: #94a3b8;
+}

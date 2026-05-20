@@ -17,13 +17,13 @@ export const ConfirmModal = () => {
   const getIcon = () => {
     switch (type) {
       case 'danger':
-        return <Trash2 className="text-red-600" size={28} />;
+        return <Trash2 className={styles.iconDanger} size={28} />;
       case 'warning':
-        return <AlertTriangle className="text-amber-600" size={28} />;
+        return <AlertTriangle className={styles.iconWarning} size={28} />;
       case 'info':
-        return <Info className="text-blue-600" size={28} />;
+        return <Info className={styles.iconInfo} size={28} />;
       default:
-        return <AlertTriangle className="text-slate-600" size={28} />;
+        return <AlertTriangle className={styles.iconDefault} size={28} />;
     }
   };
 

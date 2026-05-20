@@ -847,5 +847,69 @@
  }
 }
 
+.notFoundIcon {
+  margin: 0 auto;
+  height: 3rem;
+  width: 3rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.notFoundText {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.notFoundBackLink {
+  margin-top: 1rem;
+  color: #0ea5e9;
+  background: transparent;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.notFoundBackLink:hover {
+  text-decoration: underline;
+}
+
+.backButtonIcon {
+  color: #64748b;
+}
+
+.tableLoadingCell {
+  padding: 32px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+.tableEmptyText {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.lastPurchaseRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+.lastPurchaseDate {
+  font-size: 13px;
+  font-weight: 600;
+  color: #94a3b8;
+  display: block;
+}
+
+.lastPurchaseLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  display: block;
+}
+
+
 
 

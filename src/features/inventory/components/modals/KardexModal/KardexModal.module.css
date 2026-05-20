@@ -359,14 +359,40 @@
 }
 
 .activePage {
- font-size: 14px;
- font-weight: 700;
- padding: 4px 12px;
- background-color: white;
- border: 1px solid transparent;
- border-radius: 6px;
- color: #334155;
- box-shadow: none;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 12px;
+  background-color: white;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #334155;
+  box-shadow: none;
 }
+
+.modalBody {
+  height: 85vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.filterActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .filterActions {
+    width: auto;
+  }
+}
+
+.paginationPages {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
 
 

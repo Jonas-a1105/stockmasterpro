@@ -1162,7 +1162,7 @@
     "title": "System Settings"
   },
   "sidebar": {
-    "admin_role": "System Administrator",
+    "admin_role": "Administrator",
     "clients": "Clients",
     "dashboard": "Dashboard",
     "default_initials": "AD",

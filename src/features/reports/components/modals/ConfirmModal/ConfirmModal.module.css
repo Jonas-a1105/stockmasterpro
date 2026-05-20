@@ -110,4 +110,7 @@
  left: 0;
 }
 
-
+.iconDanger { color: #dc2626; }
+.iconWarning { color: #d97706; }
+.iconInfo { color: #2563eb; }
+.iconDefault { color: #475569; }

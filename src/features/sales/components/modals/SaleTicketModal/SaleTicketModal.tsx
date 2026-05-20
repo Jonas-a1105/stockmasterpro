@@ -205,15 +205,15 @@ export const SaleTicketModal = ({ isOpen, onClose, sale }: SaleTicketModalProps)
             </div>
             
             {showQR && (
-              <div className="flex flex-col items-center justify-center p-4 bg-white mt-4 rounded-xl shadow-sm border border-slate-200">
-                <p className="text-sm text-slate-500 mb-2 font-medium">Escanear para ver recibo digital</p>
+              <div className={styles.qrContainer}>
+                <p className={styles.qrText}>Escanear para ver recibo digital</p>
                 <QRCodeSVG value={shareUrl} size={150} level="M" />
               </div>
             )}
           </div>
 
           <div className={styles.actions}>
-            <button onClick={handleShare} className="flex-1 flex items-center justify-center gap-2 py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition-colors">
+            <button onClick={handleShare} className={styles.shareBtn}>
               <Share2 size={18} />
               {t('common.share', 'Compartir')}
             </button>

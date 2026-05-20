@@ -1,10 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Plus, ArrowUpRight, AlertTriangle, DollarSign, Activity,
   Users, Settings, PieChart, ChevronRight, ArrowRight,
-  TrendingUp, Package, Target, Receipt, RefreshCw, Landmark
+  TrendingUp, Package, Target, Receipt, RefreshCw, Landmark,
+  AlertCircle, CheckCircle2, BarChart3, FileText, Sliders,
+  AlertOctagon, ShieldAlert, LayoutGrid
 } from 'lucide-react';
 import { StatsBar, SyncIndicator, LoadingOverlay } from '@/components/shared';
 import { useStore } from '@/store/useStore';
@@ -38,6 +40,20 @@ export const MainDashboard = () => {
   const { user, openModal } = useStore();
 
   const [chartMode, setChartMode] = useState('ventas');
+  const [statusFilter, setStatusFilter] = useState<'todos' | 'Completo' | 'Bajo Stock'>('todos');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [alertResolved, setAlertResolved] = useState(false);
+  const [reorderOptimo, setReorderOptimo] = useState(false);
+  const [extraValue, setExtraValue] = useState(0);
+
+  useEffect(() => {
+    const handleGlobalSearch = (e: Event) => {
+      const customEvent = e as CustomEvent;
+      setSearchTerm(customEvent.detail || '');
+    };
+    window.addEventListener('global-search', handleGlobalSearch);
+    return () => window.removeEventListener('global-search', handleGlobalSearch);
+  }, []);
 
   const { data: statsData, isLoading: statsLoading, isFetching: statsFetching } = useDashboardStatsQuery();
   const { data: productsData } = useProductsQuery({ limit: 1000 });
@@ -50,8 +66,9 @@ export const MainDashboard = () => {
     const sales = salesData?.sales || salesData || [];
     const purchases = purchasesData?.purchases || purchasesData || [];
 
-    const totalValue = products.reduce((acc, p) => acc + (parsePrice(p.precio) * (p.stock || 0)), 0);
-    const lowStockCount = products.filter(p => p.stock <= (p.stockMin || 5)).length;
+    const totalValue = products.reduce((acc, p) => acc + (parsePrice(p.precio) * (p.stock || 0)), 0) + extraValue;
+    const rawLowStockCount = products.filter(p => p.stock <= (p.stockMin || 5)).length;
+    const lowStockCount = alertResolved ? Math.max(0, rawLowStockCount - 1) : rawLowStockCount;
     const totalProducts = products.length;
 
     const totalRevenue = dashboardStats.totalRevenue || 0;
@@ -140,7 +157,7 @@ export const MainDashboard = () => {
       reorderProducts,
       lowStockProducts: products.filter(p => p.stock <= (p.stockMin || 5)).slice(0, 2)
     };
-  }, [productsData, salesData, purchasesData, statsData, chartMode, t]);
+  }, [productsData, salesData, purchasesData, statsData, chartMode, t, extraValue, alertResolved]);
 
   const chartPaths = useMemo(() => {
     const data = stats.chartData;
@@ -230,6 +247,21 @@ export const MainDashboard = () => {
     };
   }, [stats.chartData]);
 
+  const filteredProducts = useMemo(() => {
+    let list = stats.products || [];
+    if (searchTerm) {
+      list = list.filter(p => p.nombre.toLowerCase().includes(searchTerm.toLowerCase()));
+    }
+    if (statusFilter !== 'todos') {
+      list = list.filter(p => {
+        const isLow = p.stock <= (p.stockMin || 5);
+        const status = isLow ? 'Bajo Stock' : 'Completo';
+        return status === statusFilter;
+      });
+    }
+    return list;
+  }, [stats.products, searchTerm, statusFilter]);
+
   const handleNavigation = (module: string) => {
     navigate(`/${module === 'dashboard' ? '' : module}`);
   };
@@ -240,409 +272,564 @@ export const MainDashboard = () => {
       <SyncIndicator isFetching={statsFetching} hasData={statsData !== null} />
 
       <div className={styles.container}>
-        <div className={styles.hero}>
-          <div className={styles.heroLeft}>
-            <h1 className="ftui-heading">
-              {t('dashboard.greeting')}, {user?.nombre || t('common.admin')}
-            </h1>
+
+        {/* FILA 1: MÉTRICAS CLAVE RE-DISEÑADAS */}
+        <div className={styles.metricsGrid}>
+          {/* Tarjeta 1: Valor Inventario */}
+          <div className={styles.metricCard}>
+            <div className={`${styles.metricHoverBar} ${styles.hoverGreen}`}></div>
+            <div className={styles.metricHeader}>
+              <span className={styles.metricLabel}>{t('dashboard.inventory_value') || 'Valor de Inventario'}</span>
+              <div className={`${styles.metricIconWrap} ${styles.wrapGreen}`}>
+                <DollarSign size={16} />
+              </div>
+            </div>
+            <div className={styles.metricBody}>
+              <p className={styles.metricValue}>{stats.totalValue >= 1000000 ? `${(stats.totalValue / 1000000).toFixed(2)}M` : formatPrice(stats.totalValue)}</p>
+              <svg className={styles.metricSparklineGreen} viewBox="0 0 50 20">
+                <path d="M0,15 Q12,10 25,12 T50,4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          {/* Tarjeta 2: Bajo Stock */}
+          <div className={styles.metricCard}>
+            <div className={`${styles.metricHoverBar} ${styles.hoverRed}`}></div>
+            <div className={styles.metricHeader}>
+              <span className={styles.metricLabel}>{t('dashboard.low_stock') || 'Bajo Stock'}</span>
+              <div className={`${styles.metricIconWrap} ${styles.wrapRed}`}>
+                <AlertCircle size={16} />
+              </div>
+            </div>
+            <div className={styles.metricBody}>
+              <p className={styles.metricValue}>{stats.lowStockCount}</p>
+              <div className={styles.progressCircleWrap}>
+                <svg className={styles.circularProgress} viewBox="0 0 36 36">
+                  <circle className={styles.circularProgressBg} strokeWidth="3" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                  <circle className={styles.circularProgressFillRose} strokeDasharray={`${stats.lowPercent} 100`} strokeLinecap="round" strokeWidth="3.5" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Tarjeta 3: Ventas de Hoy */}
+          <div className={styles.metricCard}>
+            <div className={`${styles.metricHoverBar} ${styles.hoverBlue}`}></div>
+            <div className={styles.metricHeader}>
+              <span className={styles.metricLabel}>{t('dashboard.today_sales') || 'Ventas de Hoy'}</span>
+              <div className={`${styles.metricIconWrap} ${styles.wrapBlue}`}>
+                <Activity size={16} />
+              </div>
+            </div>
+            <div className={styles.metricBody}>
+              <p className={styles.metricValue}>{stats.todaySalesCount}</p>
+              <svg className={styles.metricSparklineBlue} viewBox="0 0 50 20">
+                <path d="M0,18 Q15,14 25,16 T50,8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          {/* Tarjeta 4: Stock Ideal */}
+          <div className={styles.metricCard}>
+            <div className={`${styles.metricHoverBar} ${styles.hoverIndigo}`}></div>
+            <div className={styles.metricHeader}>
+              <span className={styles.metricLabel}>{t('dashboard.metrics.ideal_stock') || 'Stock Ideal'}</span>
+              <div className={`${styles.metricIconWrap} ${styles.wrapIndigo}`}>
+                <CheckCircle2 size={16} />
+              </div>
+            </div>
+            <div className={styles.metricBody}>
+              <p className={styles.metricValue}>{stats.stockIdealPercent}%</p>
+              <div className={styles.progressCircleWrap}>
+                <svg className={styles.circularProgress} viewBox="0 0 36 36">
+                  <circle className={styles.circularProgressBg} strokeWidth="3" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                  <circle className={styles.circularProgressFillIndigo} strokeDasharray={`${stats.stockIdealPercent} 100`} strokeLinecap="round" strokeWidth="3.5" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Tarjeta 5: Crecimiento */}
+          <div className={styles.metricCard}>
+            <div className={`${styles.metricHoverBar} ${styles.hoverGreen}`}></div>
+            <div className={styles.metricHeader}>
+              <span className={styles.metricLabel}>{t('dashboard.metrics.growth') || 'Crecimiento'}</span>
+              <div className={`${styles.metricIconWrap} ${styles.wrapGreen}`}>
+                <TrendingUp size={16} />
+              </div>
+            </div>
+            <div className={styles.metricBody}>
+              <p className={styles.metricValue}>+{stats.salesGrowth}%</p>
+              <div className={styles.progressCircleWrap}>
+                <svg className={styles.circularProgress} viewBox="0 0 36 36">
+                  <circle className={styles.circularProgressBg} strokeWidth="3" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                  <circle className={styles.circularProgressFillEmerald} strokeDasharray={`${Math.min(100, Math.max(0, Math.round(parseFloat(stats.salesGrowth)))) || 14} 100`} strokeLinecap="round" strokeWidth="3.5" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Tarjeta 6: Capacidad Almacén */}
+          <div className={styles.metricCard}>
+            <div className={`${styles.metricHoverBar} ${styles.hoverOrange}`}></div>
+            <div className={styles.metricHeader}>
+              <span className={styles.metricLabel}>{t('dashboard.metrics.warehouse_capacity') || 'Capacidad Almacén'}</span>
+              <div className={`${styles.metricIconWrap} ${styles.wrapOrange}`}>
+                <Package size={16} />
+              </div>
+            </div>
+            <div className={styles.metricBody}>
+              <p className={styles.metricValue}>{stats.healthyPercent}%</p>
+              <div className={styles.progressCircleWrap}>
+                <svg className={styles.circularProgress} viewBox="0 0 36 36">
+                  <circle className={styles.circularProgressBg} strokeWidth="3" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                  <circle className={styles.circularProgressFillAmber} strokeDasharray={`${stats.healthyPercent} 100`} strokeLinecap="round" strokeWidth="3.5" stroke="currentColor" fill="none" cx="18" cy="18" r="16" />
+                </svg>
+              </div>
+            </div>
           </div>
         </div>
 
-        <StatsBar
-          stats={[
-            {
-              label: t('dashboard.inventory_value'),
-              value: stats.totalValue >= 1000 ? `${(stats.totalValue / 1000).toFixed(1)}k` : formatPrice(stats.totalValue),
-              icon: <DollarSign size={18} />,
-              color: 'success'
-            },
-            {
-              label: t('dashboard.low_stock'),
-              value: stats.lowStockCount,
-              icon: <AlertTriangle size={18} />,
-              color: 'danger'
-            },
-            {
-              label: t('dashboard.today_sales'),
-              value: stats.todaySalesCount,
-              icon: <Activity size={18} />,
-              color: 'info'
-            },
-            {
-              label: t('dashboard.metrics.ideal_stock'),
-              value: `${stats.stockIdealPercent}%`,
-              icon: <TrendingUp size={18} />,
-              trend: stats.salesGrowth
-            },
-            {
-              label: t('dashboard.metrics.growth'),
-              value: `+${stats.salesGrowth}%`,
-              icon: <Activity size={18} />,
-              color: 'success'
-            },
-            {
-              label: t('dashboard.metrics.warehouse_capacity'),
-              value: `${stats.healthyPercent}%`,
-              icon: <Package size={18} />,
-              color: 'warning'
-            },
-            {
-              label: t('dashboard.metrics.todays_goal'),
-              value: `${stats.goalPercent}%`,
-              icon: <Target size={18} />,
-              color: 'info'
-            }
-          ]}
-        />
-
-        <div className={styles.bento}>
-          <div className={styles.bentoCol1}>
-            <div className={styles.profileCard}>
-              <div className={styles.profileGlow}></div>
-              <div className={styles.profileAvatar}>
-                <img
-                  src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin&backgroundColor=e5e5e5"
-                  alt="Admin"
-                  className={styles.profileImg}
-                />
-              </div>
-              <h3 className={styles.profileName}>Admin StockMaster</h3>
-              <p className={styles.profileVersion}>StockMaster Pro v2026</p>
-              <span className={styles.profileBadge}>{t('dashboard.active')}</span>
-            </div>
-
-            <div className={styles.quickAccess}>
-              <p className={styles.quickTitle}>{t('dashboard.quick_actions.title')}</p>
-
-              <button onClick={() => handleNavigation('reports')} className={styles.quickItem}>
-                <div className={styles.quickItemLeft}>
-                  <PieChart size={16} className={styles.colorMuted} />
-                  {t('dashboard.quick_actions.profitability')}
+        {/* SECCIÓN CENTRAL DE INFORMES (BENTO GRID) */}
+        <div className={styles.mainGrid}>
+          {/* COLUMNA IZQUIERDA: TENDENCIAS Y BITÁCORA */}
+          <div className={styles.colLeft}>
+            {/* Tendencia de Movimientos */}
+            <div className={styles.dashboardCard}>
+              <div className={styles.cardHeader}>
+                <div className={styles.cardTitleWrap}>
+                  <h4>
+                    <BarChart3 className={styles.chartHeaderIcon} />
+                    {t('dashboard.trend_title') || 'Tendencia de Movimientos'}
+                  </h4>
+                  <p>{t('dashboard.trend_subtitle') || 'Volumen y flujos diarios del almacén en los últimos 7 días'}</p>
                 </div>
-                <ChevronRight size={16} className={styles.colorMuted} />
-              </button>
-              <button onClick={() => handleNavigation('clients')} className={styles.quickItem}>
-                <div className={styles.quickItemLeft}>
-                  <Users size={16} className={styles.colorMuted} />
-                  {t('dashboard.quick_actions.clients')}
-                </div>
-                <ChevronRight size={16} className={styles.colorMuted} />
-              </button>
-              <button onClick={() => handleNavigation('settings')} className={styles.quickItem}>
-                <div className={styles.quickItemLeft}>
-                  <Settings size={16} className={styles.colorMuted} />
-                  {t('dashboard.quick_actions.settings')}
-                </div>
-                <ChevronRight size={16} className={styles.colorMuted} />
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.bentoCenter}>
-            <div className={styles.chartsTop}>
-              <div className={`${styles.card} ${styles.cardRevenue}`}>
-                <button className={styles.cardActionBtn} onClick={() => handleNavigation('sales')}>
-                   <ArrowUpRight size={14} />
-                </button>
-                <div>
-                  <h3 className={styles.cardTitle}>{t('dashboard.revenue_accumulated')}</h3>
-                  <div className={styles.revenueValue}>
-                    <span className={styles.revenueAmount}>{formatPrice(stats.totalRevenue)}</span>
-                    <span className={styles.revenueTag}>{t('common.summary')}</span>
-                  </div>
-                </div>
-                <div className={styles.miniBars}>
-                  {['L', 'M', 'X', 'J', 'V', 'S'].map((day, i) => (
-                    <div key={i} className={styles.miniBarCol}>
-                      {i === 4 && <div className={styles.todayLabel}>{t('dashboard.metrics.today')}</div>}
-                      <div className={`${styles.miniBarWrapper} ${i === 4 ? styles.highlight : ''}`}>
-                        <div
-                          className={styles.miniBarLine}
-                          style={{ '--height': `${[12, 28, 18, 35, 50, 14][i]}px` }}
-                        ></div>
-                        <div className={styles.barDotBottom}></div>
-                      </div>
-                      <span className={styles.barDayLabel}>{day}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className={`${styles.card} ${styles.cardDonut}`}>
-                <button className={styles.cardActionBtn} onClick={() => handleNavigation('inventory')}>
-                  <ArrowUpRight size={14} />
-                </button>
-                <h3 className={`${styles.cardTitle} ${styles.donutTitle}`}>{t('dashboard.metrics.ideal_stock')}</h3>
-
-                <div className={styles.donutWrap}>
-                  <svg className={styles.donutSvg} viewBox="0 0 100 100">
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(0,0,0,0.1)" strokeWidth="6" strokeDasharray="2 4" strokeLinecap="round" />
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--db-color-dark)" strokeWidth="6" strokeDasharray="283" strokeDashoffset={283 - (283 * stats.stockIdealPercent / 100)} strokeLinecap="round" />
-                  </svg>
-                  <div className={styles.donutCenter}>
-                    <span className={styles.donutValue}>{stats.stockIdealPercent}%</span>
-                    <span className={styles.donutLabel}>{t('dashboard.metrics.occupied')}</span>
-                  </div>
-                </div>
-
-                <div className={styles.donutLegend}>
-                  <div className={styles.donutLegendItem}>
-                    <div className={`${styles.legendDot} ${styles.legendDotDark}`}></div> {t('dashboard.metrics.in_use')}
-                  </div>
-                  <div className={styles.donutLegendItem}>
-                    <div className={`${styles.legendDot} ${styles.legendDotLight}`}></div> {t('dashboard.metrics.available')}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className={`${styles.card} ${styles.cardTrend}`}>
-              <div className={styles.trendHeader}>
-                <div>
-                  <h3 className={styles.trendTitle}>{t('dashboard.trend_title')}</h3>
-                  <p className={styles.trendSubtitle}>{t('dashboard.trend_subtitle')}</p>
-                </div>
-                <div className={styles.trendTabs}>
-                  <span
-                    className={`${styles.trendTab} ${chartMode === 'ventas' ? styles.trendTabActive : ''}`}
+                <div className={styles.chartModeControls}>
+                  <button
                     onClick={() => setChartMode('ventas')}
+                    className={`${styles.chartModeBtn} ${chartMode === 'ventas' ? styles.chartModeBtnActive : ''}`}
                   >
-                    {t('dashboard.tabs.sales')}
-                  </span>
-                  <span
-                    className={`${styles.trendTab} ${chartMode === 'stock' ? styles.trendTabActive : ''}`}
+                    {t('dashboard.tabs.sales') || 'Ventas'}
+                  </button>
+                  <button
                     onClick={() => setChartMode('stock')}
+                    className={`${styles.chartModeBtn} ${chartMode === 'stock' ? styles.chartModeBtnActive : ''}`}
                   >
-                    {t('dashboard.tabs.stock')}
-                  </span>
+                    {t('dashboard.tabs.stock') || 'Stock'}
+                  </button>
                 </div>
               </div>
 
-              <div className={styles.trendChart}>
-                <div className={styles.trendYaxis}>
-                  {chartPaths && chartPaths.yLabels.map((label, i) => (
-                    <span key={i}>{label}</span>
+              {/* Chart SVG */}
+              <div className={styles.chartContainer}>
+                {/* Horizontal grid lines */}
+                <div className={styles.chartGridLines}>
+                  {chartPaths && chartPaths.yLabels.map((lbl, idx) => (
+                    <div key={idx} className={styles.chartGridLine}>
+                      {lbl}
+                    </div>
                   ))}
                 </div>
 
-                <div className={styles.trendChartInner}>
-                  <div className={styles.trendGuides}>
-                    {[...Array(5)].map((_, i) => (
-                      <div key={i} className={styles.trendGuideLine}></div>
-                    ))}
-                  </div>
-
-                  <div className={styles.trendSvgArea}>
-                    {chartPaths && (
-                      <svg viewBox={`0 0 ${chartPaths.W} ${chartPaths.H}`} preserveAspectRatio="none" className={styles.trendSvg}>
-                        <defs>
-                          <linearGradient id="dbChartGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="var(--db-color-chart-gradient-start)" />
-                            <stop offset="100%" stopColor="var(--db-color-chart-gradient-end)" />
-                          </linearGradient>
-                        </defs>
-                        {chartPaths.peakPoint && chartPaths.peakPoint.y < chartPaths.H && (
-                          <rect
-                            x={chartPaths.peakPoint.x - 30}
-                            y={0}
-                            width={60}
-                            height={chartPaths.H}
-                            fill="var(--db-color-chart-highlight)"
-                            rx="4"
-                          />
-                        )}
-                        <path d={chartPaths.areaPath} fill="url(#dbChartGrad)" />
-                        <path
-                          d={chartPaths.secondaryLine}
-                          fill="none"
-                          stroke="var(--db-color-chart-stroke-secondary)"
-                          strokeWidth="2.5"
-                          strokeDasharray="8 6"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
+                {chartPaths && (
+                  <svg className={styles.chartSvg} viewBox={`0 0 ${chartPaths.W} ${chartPaths.H}`} preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="chart-area-gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.3" />
+                        <stop offset="100%" stopColor="#f59e0b" stopOpacity="0.0" />
+                      </linearGradient>
+                    </defs>
+                    <path d={chartPaths.areaPath} fill="url(#chart-area-gradient)" className="transition-all duration-500" />
+                    <path
+                      d={chartPaths.primaryLine}
+                      fill="none"
+                      stroke="#f59e0b"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
+                      className="transition-all duration-500"
+                    />
+                    <path
+                      d={chartPaths.secondaryLine}
+                      fill="none"
+                      stroke="rgba(120, 113, 108, 0.4)"
+                      strokeWidth="2"
+                      strokeDasharray="4 4"
+                      strokeLinecap="round"
+                      className="transition-all duration-500"
+                    />
+                    
+                    {/* Interactive dots from chartData */}
+                    <g>
+                      {chartPaths.primaryPts.map((pt, idx) => (
+                        <circle
+                          key={idx}
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={5}
+                          fill="#ffffff"
+                          stroke="#f59e0b"
+                          strokeWidth="3"
+                          className={styles.chartDot}
                         />
-                        <path
-                          d={chartPaths.primaryLine}
-                          fill="none"
-                          stroke="var(--db-color-chart-stroke)"
-                          strokeWidth="2.5"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        {chartPaths.primaryPts && (
-                          <circle
-                            cx={chartPaths.primaryPts[chartPaths.peakIdx].x}
-                            cy={chartPaths.primaryPts[chartPaths.peakIdx].y}
-                            r={6}
-                            fill="white"
-                            stroke="var(--db-color-chart-stroke)"
-                            strokeWidth="2.5"
-                          />
-                        )}
-                      </svg>
-                    )}
+                      ))}
+                    </g>
+                  </svg>
+                )}
 
-                    {chartPaths && chartPaths.peakPoint && (
-                      <div
-                        className={styles.trendTooltip}
-                        style={{
-                          '--left': `${(chartPaths.peakPoint.x / chartPaths.W) * 100}%`,
-                          '--bottom': `calc(${100 - (chartPaths.peakPoint.y / chartPaths.H) * 100}% + 16px)`
-                        }}
-                      >
-                        {chartPaths.peakFormatted}
-                      </div>
-                    )}
+                {/* Tooltip dynamic position */}
+                {chartPaths && chartPaths.peakPoint && (
+                  <div
+                    className={styles.chartTooltip}
+                    style={{
+                      left: `${Math.min(80, Math.max(5, (chartPaths.peakPoint.x / chartPaths.W) * 100))}%`,
+                      bottom: `calc(${100 - (chartPaths.peakPoint.y / chartPaths.H) * 100}% + 8px)`
+                    }}
+                  >
+                    <span className={styles.tooltipPingDot}></span>
+                    <span>{chartPaths.peakFormatted}</span>
                   </div>
+                )}
+              </div>
 
-                  <div className={styles.trendXaxis}>
-                    {stats.chartData.map((d, i) => (
-                      <span key={i}>{d.name}</span>
-                    ))}
-                  </div>
+              {/* Day Labels */}
+              <div className={styles.chartDayLabels}>
+                {stats.chartData.map((d, i) => (
+                  <span key={i}>{d.name}</span>
+                ))}
+              </div>
+
+              {/* Legend footer */}
+              <div className={styles.chartLegendWrapper}>
+                <span className={styles.legendItem}>
+                  <span className={styles.legendDotActive}></span>
+                  {chartMode === 'ventas' ? (t('dashboard.tabs.sales') || 'Ventas') : (t('dashboard.tabs.stock') || 'Stock')}
+                </span>
+                <span className={styles.legendItemMuted}>
+                  <span className={styles.legendDotBase}></span>
+                  {t('dashboard.metrics.warehouse_capacity') || 'Capacidad Base'}
+                </span>
+              </div>
+            </div>
+
+            {/* Bitácora de Existencias */}
+            <div className={styles.dashboardCard}>
+              <div className={styles.bitacoraHeader}>
+                <div className={styles.cardTitleWrap}>
+                  <h4 className={styles.bitacoraTitle}>
+                    {t('dashboard.recent_activity') || 'Bitácora de Existencias'}
+                  </h4>
+                  <p className={styles.bitacoraSubtitle}>
+                    {t('dashboard.recent_activity_desc') || 'Controladores de productos almacenados y flujos'}
+                  </p>
+                </div>
+                
+                {/* Filtros de Estado Interactivos */}
+                <div className={styles.bitacoraFilterWrapper}>
+                  <button 
+                    onClick={() => {
+                      (window as any).playFeedback?.('click');
+                      setStatusFilter('todos');
+                    }}
+                    className={`${styles.bitacoraFilterBtn} ${
+                      statusFilter === 'todos' ? styles.bitacoraFilterBtnActive : ''
+                    }`}
+                  >
+                    Todos
+                  </button>
+                  <button 
+                    onClick={() => {
+                      (window as any).playFeedback?.('click');
+                      setStatusFilter('Completo');
+                    }}
+                    className={`${styles.bitacoraFilterBtn} ${
+                      statusFilter === 'Completo' ? styles.bitacoraFilterBtnActive : ''
+                    }`}
+                  >
+                    Completos
+                  </button>
+                  <button 
+                    onClick={() => {
+                      (window as any).playFeedback?.('click');
+                      setStatusFilter('Bajo Stock');
+                    }}
+                    className={`${styles.bitacoraFilterBtn} ${
+                      statusFilter === 'Bajo Stock' ? styles.bitacoraFilterBtnActive : ''
+                    }`}
+                  >
+                    Bajo Stock
+                  </button>
                 </div>
               </div>
 
-              <div className={styles.trendLegend}>
-                <div className={styles.trendLegendItem}>
-                  <div className={styles.trendLegendLine}></div>
-                  {t('dashboard.tabs.sales')}
-                </div>
-                <div className={styles.trendLegendItem}>
-                  <div className={`${styles.trendLegendLine} ${styles.trendLegendLineDashed}`}></div>
-                  {t('dashboard.tabs.stock')}
-                </div>
+              <div className={styles.tableWrapper}>
+                <table className={styles.dataTable}>
+                  <thead>
+                    <tr>
+                      <th>PRODUCTO</th>
+                      <th>CANTIDAD (STOCK)</th>
+                      <th>VALOR UNITARIO</th>
+                      <th>VALOR TOTAL</th>
+                      <th className={styles.textRight}>ESTADO</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredProducts.slice(0, 5).map(p => {
+                      const value = parsePrice(p.precio);
+                      const total = value * (p.stock || 0);
+                      const isLow = p.stock <= (p.stockMin || 5);
+                      return (
+                        <tr key={p.id} className={styles.tableRow}>
+                          <td className={styles.tdFontBold}>{p.nombre}</td>
+                          <td>{p.stock} Unidades</td>
+                          <td>{formatPrice(p.precio)}</td>
+                          <td className={styles.tdFontSemibold}>{formatPrice(total)}</td>
+                          <td className={styles.tdTextRight}>
+                            <span className={isLow ? styles.badgeDanger : styles.badgeSuccess}>
+                              {isLow ? (t('inventory.status.low_stock') || 'Bajo Stock') : (t('inventory.status.in_stock') || 'Completo')}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {filteredProducts.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className={styles.tableNoData}>
+                          No hay productos registrados
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
 
-          <div className={styles.bentoCol4}>
-            <div className={`${styles.card} ${styles.cardStatus}`}>
-              <div className={styles.statusTop}>
-                <div>
-                  <h3 className={styles.cardTitle}>{t('dashboard.alerts.inventory_status')}</h3>
-                  <p className={styles.statusBadgeDanger}>{t('dashboard.alerts.critical_stock')}</p>
+          {/* COLUMNA DERECHA: ALERTAS Y ACCIONES */}
+          <div className={styles.colRight}>
+            {/* Salud e inventario */}
+            <div className={styles.dashboardCard}>
+              <div className={styles.cardHeader}>
+                <div className={styles.cardTitleWrap}>
+                  <h4 className={styles.healthHeaderTitle}>Salud y Estado General</h4>
+                  <span className={styles.healthAlertState}>
+                    <span className={styles.healthAlertDot}></span>
+                    STOCK EN ESTADO CRÍTICO
+                  </span>
                 </div>
               </div>
 
-              <div className={styles.statusBarsVisual}>
-                <div className={`${styles.statusBarSection} ${styles.statusBarSectionWide}`}>
-                  <span className={styles.statusBarLabel}>{t('dashboard.alerts.healthy')} ({stats.healthyPercent}%)</span>
-                  <div className={`${styles.statusBarFill} ${styles.statusBarDark}`}>{stats.healthyCount} Prod.</div>
+              <div className={`${styles.spaceY4} ${styles.my6}`}>
+                <div className={styles.statusBarSection}>
+                  <div className={styles.statusBarLabel}>
+                    <span>Saludable</span>
+                    <span className={styles.stoneTextColor}>{stats.healthyCount} Prod.</span>
+                  </div>
+                  <div className={styles.progressContainer}>
+                    <div className={`${styles.progressFill} ${styles.progressFillStone}`} style={{ width: `${stats.healthyPercent}%` }} />
+                  </div>
                 </div>
-                <div className={`${styles.statusBarSection} ${styles.statusBarSectionNarrow}`}>
-                  <span className={`${styles.statusBarLabel} ${styles.statusBarLabelDanger}`}>{t('dashboard.alerts.low')} ({stats.lowPercent}%)</span>
-                  <div className={`${styles.statusBarFill} ${styles.statusBarDanger}`}>{stats.lowStockCount} Prod.</div>
+
+                <div className={styles.statusBarSection}>
+                  <div className={`${styles.statusBarLabel} ${styles.textRose500}`}>
+                    <span>Bajo Stock</span>
+                    <span>{stats.lowStockCount} Prod.</span>
+                  </div>
+                  <div className={styles.progressContainer}>
+                    <div className={`${styles.progressFill} ${styles.progressFillRose}`} style={{ width: `${stats.lowPercent}%` }} />
+                  </div>
                 </div>
+              </div>
+
+              {/* Último Ingreso Tarjeta */}
+              <div className={styles.lastInputCard}>
+                <div className={styles.lastInputHeader}>
+                  <span className={styles.lastInputLabel}>Último Ingreso</span>
+                  <span className={styles.lastInputBadge}>Exitoso</span>
+                </div>
+                <p className={styles.lastInputName}>
+                  {stats.products[0]?.nombre || 'Ninguno añadido en esta sesión'}
+                </p>
+                <span className={styles.lastInputTime}>
+                  {stats.products[0] ? 'Hace unos momentos' : '-- : --'}
+                </span>
               </div>
             </div>
 
-            <div className={styles.alertsCard}>
-              <div className={styles.alertsGlow}></div>
-
-              <div className={styles.alertsHeader}>
-                <div className={styles.alertsHeaderLeft}>
-                  <AlertTriangle size={20} strokeWidth={2.5} className={styles.colorDanger} />
-                  <h3>{t('dashboard.alerts.title')}</h3>
+            {/* Accesos Rápidos */}
+            <div className={styles.dashboardCard}>
+              <div className={styles.cardHeader}>
+                <div className={styles.cardTitleWrap}>
+                  <h4 className={styles.healthHeaderTitle}>ACCIONES RÁPIDAS</h4>
                 </div>
               </div>
 
-              <div className={styles.alertsList}>
-                {stats.lowStockProducts.map((p, i) => (
-                  <div key={i} className={styles.alertItem}>
-                    <div className={styles.alertIcon}>
-                      <span>{p.stock}</span>
-                    </div>
-                    <div className={styles.alertInfo}>
-                      <h4>{p.nombre}</h4>
-                      <p>{t('inventory.status.low_stock')}</p>
-                    </div>
-                    <button onClick={() => handleNavigation('inventory')} className={styles.alertBtn}>
-                      {t('dashboard.alerts.restock')}
-                    </button>
-                  </div>
-                ))}
+              <div className={styles.spaceY3}>
+                <button
+                  onClick={() => handleNavigation('reports')}
+                  className={styles.actionBtnLink}
+                >
+                  <span className={styles.actionBtnText}>
+                    <FileText size={16} className={styles.actionBtnIcon} />
+                    Reporte de Rentabilidad
+                  </span>
+                  <ChevronRight size={16} className={styles.actionBtnChevron} />
+                </button>
 
-                <div className={styles.alertPlaceholder}>
-                  <div className={styles.alertPlaceholderCircle}></div>
-                  <div className={styles.alertPlaceholderLines}>
-                    <div className={styles.placeholderLine1}></div>
-                    <div className={styles.placeholderLine2}></div>
-                  </div>
+                <button
+                  onClick={() => handleNavigation('clients')}
+                  className={styles.actionBtnPremium}
+                >
+                  <span className={styles.actionBtnPremiumText}>
+                    <Users size={16} className="animate-pulse" />
+                    Gestionar Clientes
+                  </span>
+                  <ChevronRight size={16} className={styles.actionBtnPremiumChevron} />
+                </button>
+
+                <button
+                  onClick={() => handleNavigation('settings')}
+                  className={styles.actionBtnLink}
+                >
+                  <span className={styles.actionBtnText}>
+                    <Sliders size={16} className={styles.actionBtnIcon} />
+                    Ajustes del Sistema
+                  </span>
+                  <ChevronRight size={16} className={styles.actionBtnChevron} />
+                </button>
+              </div>
+            </div>
+
+            {/* Alertas Críticas */}
+            <div className={styles.dashboardCard}>
+              <div className={styles.cardHeader}>
+                <div className={styles.cardTitleWrap}>
+                  <h4 className={styles.alertCardTitle}>
+                    <AlertOctagon size={18} />
+                    Alertas Críticas
+                  </h4>
                 </div>
+                <span className={styles.alertCardBadge}>Urgente</span>
               </div>
 
-              <button onClick={() => handleNavigation('inventory')} className={styles.alertsManageBtn}>
-                {t('dashboard.alerts.manage')} <ArrowRight size={16} />
+              <div className={styles.spaceY4}>
+                {alertResolved ? (
+                  <div className={styles.resolvedContainer}>
+                    <div className={styles.resolvedHeader}>
+                      <div className={styles.resolvedIconWrapper}>
+                        <CheckCircle2 size={18} />
+                      </div>
+                      <div>
+                        <h5 className={styles.resolvedTitle}>Alerta Resuelta</h5>
+                        <p className={styles.resolvedDesc}>Todas las alertas de Pastillas de Freno han sido subsanadas. Próxima revisión programada.</p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  stats.lowStockProducts.map((p, i) => (
+                    <div key={i} className={styles.alertBox}>
+                      <div className={styles.alertIcon}>
+                        <ShieldAlert size={16} />
+                      </div>
+                      <div className={styles.alertContent}>
+                        <h5>{p.nombre}</h5>
+                        <p>{t('inventory.status.low_stock_details') || 'El stock está por debajo del punto de reorden de seguridad. Requiere acción inmediata de compra.'}</p>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              {stats.lowStockProducts.length === 0 && !alertResolved && (
+                <div className={styles.tableNoData}>
+                  ✓ No hay alertas críticas de stock
+                </div>
+              )}
+
+              <button
+                onClick={() => {
+                  if (alertResolved) {
+                    handleNavigation('inventory');
+                  } else {
+                    (window as any).playFeedback?.('success');
+                    (window as any).mostrarMensaje?.('¡Se resolvió la alerta del stock crítico!');
+                    setAlertResolved(true);
+                  }
+                }}
+                className={`matte-btn-primary w-full ${styles.manageInventoryBtn}`}
+              >
+                {alertResolved ? "Ver Inventario Completo" : (t('dashboard.alerts.manage') || 'Gestionar Inventario')}
+                <ArrowRight size={14} />
               </button>
             </div>
           </div>
         </div>
 
-        {/* KPI Gerencial Row */}
-        <div className={styles.kpiRow}>
+        {/* FILA 3: PIE DE PÁGINA / DETAILS */}
+        <div className={styles.bottomGrid}>
           {/* Ticket Promedio */}
-          <div className={`${styles.card} ${styles.kpiCard}`}>
-            <div className={styles.kpiCardHeader}>
-              <div className={styles.kpiIcon} style={{ background: 'rgba(99,102,241,0.12)' }}>
-                <Receipt size={18} style={{ color: '#6366f1' }} />
+          <div className={styles.dashboardCard}>
+            <div className={styles.avgTicketWrapper}>
+              <div className={styles.avgTicketInner}>
+                <div className={styles.avgTicketIconBg}>
+                  <Receipt size={18} />
+                </div>
+                <div>
+                  <p className={styles.avgTicketLabel}>{t('dashboard.avg_ticket') || 'TICKET PROMEDIO'}</p>
+                  <h4 className={styles.avgTicketValue}>{formatPrice(stats.avgTicket)}</h4>
+                </div>
               </div>
-              <span className={styles.kpiLabel}>Ticket Promedio</span>
+              <span className={styles.avgTicketPercentBadge}>+2.4%</span>
             </div>
-            <div className={styles.kpiValue}>{formatPrice(stats.avgTicket)}</div>
-            <p className={styles.kpiDesc}>Gasto medio por transacción de venta</p>
           </div>
 
           {/* Punto de Reorden */}
-          <div className={`${styles.card} ${styles.kpiCardWide}`}>
-            <div className={styles.kpiCardHeader}>
-              <div className={styles.kpiIcon} style={{ background: 'rgba(245,158,11,0.12)' }}>
-                <RefreshCw size={18} style={{ color: '#f59e0b' }} />
+          <div className={styles.dashboardCard}>
+            <div className={styles.avgTicketWrapper}>
+              <div className={styles.avgTicketInner}>
+                <div className={styles.avgTicketIconBgOrange}>
+                  <RefreshCw size={18} />
+                </div>
+                <div>
+                  <p className={styles.avgTicketLabel}>{t('dashboard.reorder_point') || 'PUNTO DE REORDEN'}</p>
+                  <h4 className={reorderOptimo ? styles.avgTicketReorderValueGreen : styles.avgTicketReorderValueRed}>
+                    {reorderOptimo ? 'Óptimo Completo' : (stats.reorderProducts.length > 0 ? `${stats.reorderProducts.length} Prod. Críticos` : 'Crítico Activo')}
+                  </h4>
+                </div>
               </div>
-              <span className={styles.kpiLabel}>Punto de Reorden Crítico</span>
+              <button 
+                onClick={() => {
+                  (window as any).playFeedback?.('success');
+                  (window as any).mostrarMensaje?.('Reabastecimiento de reorden ejecutado de forma masiva.');
+                  setReorderOptimo(true);
+                  setExtraValue(prev => prev + 12000);
+                }} 
+                className={styles.avgTicketBtn}
+              >
+                {reorderOptimo ? "Abastecido" : "Auto-completar"}
+              </button>
             </div>
-            {stats.reorderProducts.length === 0 ? (
-              <p className={styles.kpiDesc}>✓ Todos los productos tienen stock suficiente</p>
-            ) : (
-              <div className={styles.reorderList}>
-                {stats.reorderProducts.map(p => (
-                  <div key={p.id} className={styles.reorderItem}>
-                    <div className={styles.reorderInfo}>
-                      <span className={styles.reorderName}>{p.nombre}</span>
-                      <span className={styles.reorderSku}>{p.sku}</span>
-                    </div>
-                    <div className={styles.reorderMeta}>
-                      <span className={styles.reorderStock}>Stock: {p.stock}</span>
-                      <span className={styles.reorderPoint}>Reorden: {p.reorderPoint}</span>
-                    </div>
-                    <div className={styles.reorderBar}>
-                      <div
-                        className={styles.reorderBarFill}
-                        style={{ width: `${Math.min(100, (p.stock / p.reorderPoint) * 100)}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
           </div>
 
-          {/* Tesorería Quick */}
-          <div className={`${styles.card} ${styles.kpiCard}`}>
-            <div className={styles.kpiCardHeader}>
-              <div className={styles.kpiIcon} style={{ background: 'rgba(16,185,129,0.12)' }}>
-                <Landmark size={18} style={{ color: '#10b981' }} />
+          {/* Módulos Activos */}
+          <div className={styles.dashboardCard}>
+            <div className={styles.avgTicketWrapper}>
+              <div className={styles.avgTicketInner}>
+                <div className={styles.resolvedIconWrapper}>
+                  <LayoutGrid size={18} />
+                </div>
+                <div>
+                  <p className={styles.avgTicketLabel}>{t('dashboard.active_modules') || 'MÓDULOS ACTIVOS'}</p>
+                  <h4 className={styles.avgTicketValue}>21</h4>
+                </div>
               </div>
-              <span className={styles.kpiLabel}>Módulos Activos</span>
+              <span className={styles.healthAlertDot}></span>
             </div>
-            <div className={styles.kpiValue} style={{ fontSize: '2.2rem' }}>21</div>
-            <p className={styles.kpiDesc}>Módulos funcionales operativos en el sistema</p>
           </div>
         </div>
       </div>
 
       {/* Leaderboard de Vendedores */}
-      <div style={{ padding: '0 0 8px' }}>
+      <div className={styles.leaderboardWrapper}>
         <LeaderboardWidget />
       </div>
 

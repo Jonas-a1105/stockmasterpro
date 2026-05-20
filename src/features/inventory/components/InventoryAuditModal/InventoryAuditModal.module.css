@@ -173,3 +173,96 @@
 /* Class to ensure screen centering if Modal component class allows it */
 .modalStandard {
 }
+
+.startConfigCard {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: var(--db-bg-muted, #f8fafc);
+  border-radius: 1rem;
+  border: 1px dashed var(--db-border-color, #e2e8f0);
+}
+
+.configIcon {
+  color: #94a3b8;
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.configTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--db-text-primary);
+  margin-top: 0;
+  margin-bottom: 0.25rem;
+}
+
+.configSubtitle {
+  font-size: 0.875rem;
+  color: var(--db-text-muted, #64748b);
+  margin: 0;
+}
+
+.blindOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--modal-content-bg, #ffffff);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--db-border-color, #e2e8f0);
+}
+
+.flexCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.optionLabel {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--db-text-primary);
+}
+
+.optionDesc {
+  font-size: 0.75rem;
+  color: var(--db-text-muted, #64748b);
+}
+
+.startBtn {
+  width: 100%;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s;
+  box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.2);
+}
+
+.startBtn:hover:not(:disabled) {
+  background-color: #1d4ed8;
+}
+
+.startBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.searchActionBtns {
+  display: flex;
+  gap: 0.5rem;
+}
+

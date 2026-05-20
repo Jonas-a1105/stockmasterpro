@@ -138,9 +138,9 @@ export const ExpensesDashboard = () => {
                 <th>{t('expenses.table.description')}</th>
                 <th>{t('expenses.table.category')}</th>
                 <th>{t('expenses.table.method')}</th>
-                <th className="text-right">{t('expenses.table.amount')}</th>
-                <th className="text-right">{t('expenses.table.date')}</th>
-                <th className="text-center">{t('common.action')}</th>
+                <th className={styles.thRight}>{t('expenses.table.amount')}</th>
+                <th className={styles.thRight}>{t('expenses.table.date')}</th>
+                <th className={styles.thCenter}>{t('common.action')}</th>
               </tr>
             </thead>
             <tbody>

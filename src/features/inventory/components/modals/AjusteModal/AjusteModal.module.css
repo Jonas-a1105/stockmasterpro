@@ -84,3 +84,18 @@
 .labelMuted {
  color: #64748b;
 }
+
+.modal {
+ max-width: 28rem;
+}
+
+.headerIcon {
+ background-color: #f59e0b;
+ color: white;
+ box-shadow: 0 4px 14px rgba(245, 158, 11, 0.2);
+}
+
+.btnSave {
+ padding-left: 1.5rem;
+ padding-right: 1.5rem;
+}

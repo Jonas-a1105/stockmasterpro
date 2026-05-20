@@ -85,7 +85,7 @@ export const NotificationSystem = () => {
               </span>
             )}
           </h3>
-          <div className="flex items-center gap-2">
+          <div className={styles.headerActions}>
             {unreadNotifs.length > 0 && (
               <button
                 onClick={markAllAsRead}

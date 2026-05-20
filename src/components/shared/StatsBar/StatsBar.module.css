@@ -1,5 +1,6 @@
 .root {
   width: 100%;
+  min-width: 0;
   margin-bottom: 0;
   position: relative;
   z-index: 10;
@@ -10,15 +11,19 @@
   flex-wrap: nowrap;
   gap: 12px;
   overflow-x: auto;
-  padding: 0 4px 4px 4px;
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE/Edge */
+  /* Aumentamos el padding para dar espacio a que la sombra proyecte sin cortarse por el overflow */
+  padding: 12px 12px 24px 12px;
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
 }
 
 .scrollContainer::-webkit-scrollbar {
-  display: none; /* Chrome/Safari */
+  display: none;
+  /* Chrome/Safari */
 }
 
 .pill {
@@ -29,15 +34,27 @@
   background: #ffffff;
   padding: 12px 20px;
   border-radius: 20px;
-  box-shadow: var(--h-shadow-ui);
-  border: 1px solid rgba(0, 0, 0, 0.03);
-  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 10px 30px -10px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   min-width: 140px;
 }
 
 .pill:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.02), 0 20px 40px -15px rgba(15, 23, 42, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:global([data-theme="dark"]) .pill {
+  background: var(--db-card-bg, rgba(25, 28, 33, 0.65));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+:global([data-theme="dark"]) .pill:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
 }
 
 .iconWrapper {
@@ -60,7 +77,7 @@
 .label {
   font-size: 11px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--db-text-muted, #64748b);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   white-space: nowrap;
@@ -75,25 +92,30 @@
 .value {
   font-size: 18px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--db-text-primary, #0f172a);
   letter-spacing: -0.02em;
 }
 
 .trend {
   font-size: 10px;
-  font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 6px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
 }
 
 .trendUp {
   color: #10b981;
-  background: rgba(16, 185, 129, 0.1);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 .trendDown {
   color: #ef4444;
-  background: rgba(239, 68, 68, 0.1);
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
 /* Color Variants */
@@ -117,16 +139,40 @@
   color: #0ea5e9;
 }
 
+.microVizRing {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-left: 8px;
+}
+
+.microVizSpark {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding-left: 8px;
+  padding-bottom: 2px;
+  transition: transform 0.2s ease;
+}
+
+.pill:hover .microVizSpark {
+  transform: translateY(-1px) scale(1.02);
+}
+
 @media (max-width: 768px) {
   .root {
     margin-left: calc(-1 * var(--app-px-mobile, 8px));
     margin-right: calc(-1 * var(--app-px-mobile, 8px));
     width: calc(100% + (2 * var(--app-px-mobile, 8px)));
   }
-  
+
   .scrollContainer {
-    padding-left: var(--app-px-mobile, 8px);
-    padding-right: var(--app-px-mobile, 8px);
+    padding: 12px var(--app-px-mobile, 8px) 24px var(--app-px-mobile, 8px);
   }
 
   .pill {
@@ -136,5 +182,17 @@
 
   .value {
     font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .scrollContainer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding-bottom: 12px;
+  }
+  .pill {
+    flex: 1 1 calc(14.28% - 12px);
+    min-width: 160px;
   }
 }

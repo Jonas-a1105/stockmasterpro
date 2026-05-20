@@ -88,11 +88,11 @@
 
 .badge {
  padding: 6px 20px;
- border: 1px solid rgba(0, 0, 0, 0.2);
+ border: 1px solid var(--border-color);
  border-radius: var(--db-btn-radius);
  font-weight: 500;
  font-size: 13px;
- background: #ffffff;
+ background: var(--input-bg);
  display: flex;
  align-items: center;
  gap: 8px;
@@ -134,13 +134,13 @@
 }
 
 .warmupBtn {
-  background: rgba(255, 255, 255, 0.8);
-  color: #475569;
+  background: var(--input-bg);
+  color: var(--db-text-primary);
   font-size: 13px;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--input-border);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -149,9 +149,9 @@
 }
 
 .warmupBtn:hover:not(:disabled) {
-  background: #ffffff;
-  color: #1e293b;
-  border-color: rgba(0, 0, 0, 0.1);
+  background: var(--db-card-bg);
+  color: var(--db-text-primary);
+  border-color: var(--color-brand);
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
@@ -289,34 +289,34 @@
 }
 
 .segmentedControl {
- display: flex;
- background: rgba(0, 0, 0, 0.05);
- padding: 4px;
- border-radius: 14px;
- gap: 4px;
+  display: flex;
+  background: var(--bg-secondary);
+  padding: 4px;
+  border-radius: 14px;
+  gap: 4px;
 }
 
 .segmentBtn {
- flex: 1;
- border: none;
- padding: 10px 16px;
- border-radius: 10px;
- font-size: 13px;
- font-weight: 600;
- cursor: pointer;
- transition: all 0.2s;
- color: var(--db-text-secondary);
- background: transparent;
- display: flex;
- align-items: center;
- justify-content: center;
- gap: 8px;
+  flex: 1;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--db-text-secondary);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .segmentBtnActive {
- background: #fff;
- color: var(--db-text-primary);
- box-shadow: none;
+  background: var(--db-card-bg);
+  color: var(--db-text-primary);
+  box-shadow: var(--premium-shadow);
 }
 
 /* --- WIDGET: HEALTH --- */
@@ -429,24 +429,25 @@
 }
 
 .chartTooltip {
- position: absolute;
- top: 8px;
- left: var(--tooltip-left, 0%);
- transform: var(--tooltip-transform, none);
- padding: 4px 10px;
- background: white;
- border-radius: 10px;
- pointer-events: none;
- z-index: 30;
- box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
- transition: left 100ms ease-out;
+  position: absolute;
+  top: 8px;
+  left: var(--tooltip-left, 0%);
+  transform: var(--tooltip-transform, none);
+  padding: 4px 10px;
+  background: var(--db-card-bg);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 30;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-color);
+  transition: left 100ms ease-out;
 }
 
 .tooltipValue {
- color: #111827;
- font-size: 12px;
- font-weight: 800;
- font-family: 'Inter', sans-serif;
+  color: var(--db-text-primary);
+  font-size: 12px;
+  font-weight: 800;
+  font-family: 'Inter', sans-serif;
 }
 
 /* --- WIDGET: IMPACT --- */
@@ -472,17 +473,17 @@
 }
 
 .impactBadge {
- display: inline-flex;
- align-items: center;
- gap: 6px;
- padding: 6px 12px;
- background: rgba(0, 0, 0, 0.04);
- border-radius: 8px;
- font-size: 12px;
- font-weight: 600;
- color: var(--db-text-secondary);
- margin-top: 8px;
- width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--db-text-secondary);
+  margin-top: 8px;
+  width: fit-content;
 }
 
 /* --- WIDGET: CALCULATOR --- */
@@ -498,16 +499,16 @@
 }
 
 .matteInput {
- width: 100%;
- background: #ffffff;
- border: none !important;
- box-shadow: var(--premium-shadow) !important;
- border-radius: 16px;
- padding: 14px 20px 14px 60px;
- font-size: 16px;
- font-weight: 600;
- color: var(--db-text-primary);
- outline: none;
+  width: 100%;
+  background: var(--db-card-bg);
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--premium-shadow) !important;
+  border-radius: 16px;
+  padding: 14px 20px 14px 60px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--db-text-primary);
+  outline: none;
   transition: all 0.2s ease;
 }
 
@@ -738,9 +739,9 @@
 }
 
 .matteInput:focus {
- background: #fff;
- border-color: var(--db-color-success);
- box-shadow: none;
+  background: var(--db-card-bg);
+  border-color: var(--color-brand) !important;
+  box-shadow: 0 0 0 3px var(--accent-alpha);
 }
 
 .inputPrefix {
@@ -760,16 +761,17 @@
 }
 
 .syncIcon {
- background: #fff;
- width: 32px;
- height: 32px;
- border-radius: 50%;
- display: flex;
- align-items: center;
- justify-content: center;
- box-shadow: none;
- color: var(--db-text-muted);
- z-index: 2;
+  background: var(--db-card-bg);
+  border: 1px solid var(--border-color);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--premium-shadow);
+  color: var(--db-text-muted);
+  z-index: 2;
 }
 
 /* --- SWITCH --- */
@@ -795,24 +797,24 @@
 }
 
 .toggleTrack {
- width: 44px;
- height: 24px;
- background: #e2e8f0;
- border-radius: 9999px;
- position: relative;
- transition: 0.3s;
+  width: 44px;
+  height: 24px;
+  background: var(--bg-tertiary);
+  border-radius: 9999px;
+  position: relative;
+  transition: 0.3s;
 }
 
 .toggleThumb {
- position: absolute;
- top: 3px;
- left: 3px;
- width: 18px;
- height: 18px;
- background: #fff;
- border-radius: 50%;
- transition: 0.3s;
- box-shadow: none;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: 0.3s;
+  box-shadow: var(--premium-shadow);
 }
 
 .toggleInput:checked+.toggleTrack {
@@ -983,8 +985,9 @@
 
 .numberInputWrapper input {
   width: 100%;
-  background: #ffffff;
-  border: none;
+  background: var(--input-bg);
+  color: var(--input-color);
+  border: 1px solid var(--input-border);
   box-shadow: var(--premium-shadow);
   border-radius: 12px;
   padding: 12px 16px;
@@ -992,6 +995,7 @@
   font-size: 15px;
   font-weight: 600;
   outline: none;
+  transition: all 0.2s ease;
 }
 
 .inputAdornment {
@@ -1021,9 +1025,9 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  background: rgba(255, 255, 255, 0.4);
+  background: var(--bg-secondary);
   border-radius: 16px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
 }
 
 .toggleInfo {
@@ -1053,8 +1057,9 @@
 /* Custom inputs for settings */
 .controlsGrid input[type="text"] {
   width: 100%;
-  background: #ffffff;
-  border: none;
+  background: var(--input-bg);
+  color: var(--input-color);
+  border: 1px solid var(--input-border);
   box-shadow: var(--premium-shadow);
   border-radius: 12px;
   padding: 12px 16px;
@@ -1065,5 +1070,6 @@
 }
 
 .controlsGrid input[type="text"]:focus {
-  box-shadow: 0 0 0 2px var(--db-color-success);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--accent-alpha);
 }

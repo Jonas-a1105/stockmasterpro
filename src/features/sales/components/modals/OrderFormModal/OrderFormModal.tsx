@@ -213,7 +213,7 @@ export const OrderFormModal = () => {
                     type="text"
                     {...register('referencia')}
                     placeholder={t('modals.order_form.placeholder_ref')}
-                    className="!bg-slate-50 py-3 font-bold"
+                    className={styles.refInput}
                   />
                 </div>
 
@@ -264,7 +264,7 @@ export const OrderFormModal = () => {
           <Button
             disabled={isSubmitting}
             type="submit"
-            className={`flex-[2] py-4 shadow-xl ${fields.length > 0 ? 'shadow-emerald-500/20' : ''}`}
+            className={`${styles.submitBtn} ${fields.length > 0 ? styles.submitBtnActive : ''}`}
             icon={isSubmitting ? undefined : ArrowRight}
           >
             {isSubmitting ? (
