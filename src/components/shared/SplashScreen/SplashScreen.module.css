@@ -1,125 +1,142 @@
+/* SplashScreen.module.css - Premium Cinematic Dark Obsidian Studio Design */
+
 .root {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: #ffffff;
+  background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.04) 0%, transparent 80%),
+              #070504;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-primary), "Outfit", sans-serif;
 }
 
 .content {
- position: relative;
- z-index: 10;
- display: flex;
- flex-direction: column;
- align-items: center;
- gap: 3rem;
- width: 100%;
- max-width: 400px;
- padding: 2rem;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  width: 100%;
+  max-width: 400px;
+  padding: 2.5rem;
 }
 
 .logoContainer {
- animation: logoEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: logoEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+             logoGlowPulse 4s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 25px rgba(245, 158, 11, 0.15));
 }
 
 @keyframes logoEntrance {
- from {
- opacity: 0;
- transform: scale(0.8) translateY(20px);
- }
- to {
- opacity: 1;
- transform: scale(1) translateY(0);
- }
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes logoGlowPulse {
+  0% {
+    filter: drop-shadow(0 0 15px rgba(245, 158, 11, 0.12));
+  }
+  100% {
+    filter: drop-shadow(0 0 35px rgba(245, 158, 11, 0.28));
+  }
 }
 
 .loaderContainer {
- width: 100%;
- display: flex;
- flex-direction: column;
- align-items: center;
- gap: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .progressBar {
   width: 100%;
-  height: 4px;
-  background: rgba(0, 0, 0, 0.05);
+  height: 5px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.02);
   border-radius: 99px;
   overflow: hidden;
   position: relative;
 }
 
 .progressFill {
- height: 100%;
- background: linear-gradient(90deg, #ea580c, #facc15);
- box-shadow: 0 0 15px rgba(234, 88, 12, 0.5);
- transition: width 0.3s ease-out;
- width: var(--progress, 0%);
+  height: 100%;
+  background: linear-gradient(90deg, #ea580c, #f59e0b, #facc15);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.6), 0 0 5px rgba(234, 88, 12, 0.4);
+  transition: width 0.4s cubic-bezier(0.1, 0.8, 0.3, 1);
+  width: var(--progress, 0%);
 }
 
 .loadingText {
-  color: #64748b;
+  color: #a8a29e;
   font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  animation: pulse 2s ease-in-out infinite;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  animation: pulse 1.8s ease-in-out infinite;
 }
 
 .footer {
- position: absolute;
- bottom: 2.5rem;
- color: #475569;
- font-size: 0.7rem;
- font-weight: 500;
- letter-spacing: 0.05em;
+  position: absolute;
+  bottom: 3rem;
+  color: #57534e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .glowTop {
- position: absolute;
- top: -20%;
- left: 50%;
- transform: translateX(-50%);
- width: 80%;
- height: 60%;
- background: radial-gradient(circle, rgba(234, 88, 12, 0.08) 0%, transparent 70%);
- pointer-events: none;
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.07) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(30px);
 }
 
 .glowBottom {
- position: absolute;
- bottom: -10%;
- left: 50%;
- transform: translateX(-50%);
- width: 60%;
- height: 40%;
- background: radial-gradient(circle, rgba(14, 165, 233, 0.05) 0%, transparent 70%);
- pointer-events: none;
+  position: absolute;
+  bottom: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70%;
+  height: 45%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(30px);
 }
 
 @keyframes pulse {
- 0%, 100% { opacity: 0.5; }
- 50% { opacity: 1; }
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
 }
 
 .exit {
- animation: slideUpExit 0.6s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+  animation: slideUpExit 0.6s cubic-bezier(0.86, 0, 0.07, 1) forwards;
 }
 
 @keyframes slideUpExit {
- 0% {
- transform: translateY(0);
- opacity: 1;
- }
- 100% {
- transform: translateY(-100%);
- opacity: 0;
- }
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
 }
-
-

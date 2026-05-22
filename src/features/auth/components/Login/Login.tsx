@@ -75,7 +75,7 @@ export const Login = () => {
 
             <div className={styles.imageCard}>
               <img
-                src="/src/assets/inventory_login_visual_1775274933989.png"
+                src="/src/assets/login_visual_premium.png"
                 alt="StockMaster Pro Ecosystem"
                 className={styles.imageCardImg}
               />
