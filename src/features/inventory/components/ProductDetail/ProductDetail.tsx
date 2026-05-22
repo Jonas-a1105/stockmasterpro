@@ -61,8 +61,7 @@ export const ProductDetail = () => {
     const totalValue = prod.stock * price;
 
     return (
-        <div className={styles.shell}>
-            <div className={styles.container}>
+        <div className={styles.container}>
                 {/* --- Hero Header --- */}
                 <header className={styles.heroHeader}>
                     <div className={styles.heroMain}>
@@ -123,7 +122,7 @@ export const ProductDetail = () => {
                             className={styles.primaryBtn}
                         >
                             <Edit3 size={18} />
-                            <span>{t('common.actions.edit')}</span>
+                            <span>{t('common.actions.edit', 'Editar')}</span>
                         </button>
                     </div>
                 </header>
@@ -288,7 +287,6 @@ export const ProductDetail = () => {
                     </main>
                 </div>
             </div>
-        </div>
     );
 };
 

@@ -2,12 +2,13 @@
  position: fixed;
  inset: 0;
  background-color: var(--modal-backdrop);
+ backdrop-filter: blur(var(--modal-backdrop-blur, 8px));
+ -webkit-backdrop-filter: blur(var(--modal-backdrop-blur, 8px));
  display: flex;
  align-items: center;
  justify-content: center;
  padding: 1rem;
  z-index: var(--z-index, 20000);
-
 }
 
 @media (min-width: 1024px) {
@@ -65,6 +66,14 @@
 
 .maxW3xl {
  max-width: 48rem;
+}
+
+.maxW4xl {
+ max-width: 56rem !important;
+}
+
+.maxW5xl {
+ max-width: 64rem !important;
 }
 
 .maxW6xl {
@@ -209,7 +218,7 @@
 .content :global([class*="trigger"]) {
  background-color: var(--input-bg) !important;
  border: 1px solid transparent !important;
- color: var(--slate-800) !important;
+ color: var(--text-primary) !important;
  box-shadow: none;
  border-radius: 10px !important;
  transition: all 0.2s ease !important;
@@ -238,7 +247,7 @@
 }
 
 .content :global(label) {
- color: var(--slate-600) !important;
+ color: var(--text-secondary) !important;
  font-size: 14px !important;
  font-weight: 500 !important;
  text-transform: none !important;
@@ -249,12 +258,12 @@
 
 /* Estilos para el texto seleccionado y placeholder en el Select personalizado */
 .content :global([class*="selectedText"]) {
- color: var(--slate-800) !important;
+ color: var(--text-primary) !important;
  font-weight: 500 !important;
 }
 
 .content :global([class*="placeholderText"]) {
- color: var(--slate-400) !important;
+ color: var(--text-muted) !important;
 }
 
 /* Estilos para el dropdown del Select dentro del modal */
@@ -265,7 +274,7 @@
 }
 
 .content :global([class*="option"]) {
- color: var(--slate-800) !important;
+ color: var(--text-primary) !important;
  font-weight: 400 !important;
 }
 

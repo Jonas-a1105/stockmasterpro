@@ -4,35 +4,33 @@
   gap: 0.75rem;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 20px;
-  border: 1px solid #ffffff;
-  background: white;
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
-
-  border: none !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--bg-primary);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
 }
 
 .cardPile {
   padding: 0.85rem;
   width: 100%;
-  background: white;
+  background: var(--bg-primary);
 }
 
 .cardModal {
   padding: 0.75rem;
   margin-bottom: 0.5rem;
-  background: white;
+  background: var(--bg-primary);
 }
 
 .read {
- background-color: #f8fafc;
+ background-color: var(--bg-secondary);
  opacity: 1;
- border-left: 1px solid var(--slate-200);
+ border-left: 1px solid var(--border-color);
 }
 
 .unread {
- background-color: white;
+ background-color: var(--bg-primary);
  opacity: 1;
- border-left: 4px solid #f97316;
+ border-left: 4px solid var(--color-brand, #f97316);
 }
 
 .unreadHover:hover {
@@ -46,7 +44,7 @@
 }
 
 .clickable:hover {
- background-color: #ffffff;
+ background-color: var(--bg-secondary);
 }
 
 .notClickable {
@@ -62,15 +60,15 @@
 }
 
 .iconRead {
- background-color: var(--slate-100);
+ background-color: var(--bg-tertiary);
 }
 
 .iconPile {
- background-color: #fff7ed;
+ background-color: var(--accent-alpha);
 }
 
 .iconDefault {
- background-color: #fff7ed;
+ background-color: var(--accent-alpha);
 }
 
 .iconSuccess {
@@ -110,19 +108,19 @@
 .title {
   font-size: 0.875rem;
   font-weight: 700;
-  color: var(--slate-800);
+  color: var(--text-primary);
 }
 
 .titleRead {
  font-weight: 500;
- color: var(--slate-500);
+ color: var(--text-muted);
 }
 
 .message {
   font-size: 0.8125rem;
   margin-top: 0.15rem;
   line-height: 1.3;
-  color: var(--slate-600);
+  color: var(--text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -130,16 +128,16 @@
 }
 
 .messageRead {
-  color: var(--slate-400);
+  color: var(--text-muted);
 }
 
 .messageUnread {
-  color: var(--slate-600);
+  color: var(--text-secondary);
 }
 
 .time {
  font-size: 0.75rem;
- color: var(--slate-400);
+ color: var(--text-muted);
  margin-top: 0.5rem;
  font-weight: 500;
 }
@@ -161,7 +159,7 @@
 .actionButton {
  padding: 0.5rem;
  border-radius: 12px;
- color: var(--slate-400);
+ color: var(--text-muted);
  transition: all 0.2s ease;
  border: none;
  /* Remove border */
@@ -172,8 +170,8 @@
 
 .actionButton:hover {
  opacity: 1;
- color: #046848;
- background-color: #ecfdf5;
+ color: var(--btn-success-bg, #10b981);
+ background-color: rgba(16, 185, 129, 0.15);
 }
 
 .actionButtonHidden {
@@ -185,7 +183,7 @@
 }
 
 .dismissButton {
- color: var(--slate-300);
+ color: var(--text-muted);
  padding: 0.25rem;
  margin-left: 0.25rem;
  transition: color 0.2s ease;
@@ -195,7 +193,7 @@
 }
 
 .dismissButton:hover {
- color: var(--slate-500);
+ color: var(--text-primary);
 }
 
 /* Accent colors for border-left */

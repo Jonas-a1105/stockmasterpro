@@ -4,7 +4,8 @@ import {
   LogOut, ChevronRight, ChevronLeft, ChevronDown,
   X, Plus, ShoppingCart, Truck, Briefcase,
   DollarSign, Receipt, RotateCcw, Tag, ChefHat, Landmark,
-  Settings2, Shield, Sparkles, Compass, Coins, Boxes
+  Settings2, Shield, Sparkles, Compass, Coins, Boxes,
+  Building2
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -46,10 +47,6 @@ export const Sidebar = React.memo(() => {
   const isCollapsed = false;
   const setIsCollapsed = (val: boolean) => {};
   const [openMenus, setOpenMenus] = useState<Record<string, boolean>>({});
-
-  // Simulation state
-  const [isSimulating, setIsSimulating] = useState(false);
-  const simIntervalRef = React.useRef<NodeJS.Timeout | null>(null);
 
   // Fetch products to show dynamic count
   const { data: productsData } = useProductsQuery({ limit: 1000 });
@@ -113,6 +110,18 @@ export const Sidebar = React.memo(() => {
           label: t('sidebar.expenses', 'Gastos'),
           icon: Receipt,
           hasChildren: false
+        },
+        {
+          id: 'clients',
+          label: t('sidebar.clients', 'Clientes'),
+          icon: Users,
+          hasChildren: false
+        },
+        {
+          id: 'suppliers',
+          label: t('sidebar.suppliers', 'Proveedores'),
+          icon: Building2,
+          hasChildren: false
         }
       ]
     }
@@ -170,67 +179,6 @@ export const Sidebar = React.memo(() => {
       queryClient.prefetchQuery({ queryKey: [key, params], staleTime: 5000 });
     }
   };
-
-  // Live simulation toggle handler
-  const handleSimulationToggle = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const checked = e.target.checked;
-    setIsSimulating(checked);
-    
-    if (checked) {
-      (window as any).playFeedback?.('success');
-      (window as any).mostrarMensaje?.('¡Simulador en Vivo Activado! Escuchando flujos...');
-      
-      const addNotification = useStore.getState().addNotification as any;
-      
-      simIntervalRef.current = setInterval(() => {
-        const esVenta = Math.random() > 0.4;
-        if (esVenta) {
-          const montoVenta = Math.floor(Math.random() * 450) + 50;
-          (window as any).playFeedback?.('click');
-          (window as any).mostrarMensaje?.(`Pedido en vivo procesado por $${montoVenta}.00`);
-          if (addNotification) {
-            addNotification(
-              'Venta Simulada',
-              `Despacho completado por valor de $${montoVenta}.00.`,
-              'success'
-            );
-          }
-        } else {
-          const productosSimulados = [
-            "Bujía de Iridio NGK", "Filtro de Aire Deportivo", 
-            "Kit Limpiador de Cadenas", "Empacadura de Cárter", "Líquido de Freno Brembo"
-          ];
-          const item = productosSimulados[Math.floor(Math.random() * productosSimulados.length)];
-          const cant = Math.floor(Math.random() * 60) + 10;
-          const precio = Math.floor(Math.random() * 35) + 15;
-          (window as any).playFeedback?.('success');
-          (window as any).mostrarMensaje?.(`Abastecimiento automatizado: ${item}`);
-          if (addNotification) {
-            addNotification(
-              'Abastecimiento Simulado',
-              `El simulador automatizado ingresó ${cant} unidades de "${item}" a $${precio}.`,
-              'info'
-            );
-          }
-        }
-      }, 8000);
-    } else {
-      if (simIntervalRef.current) {
-        clearInterval(simIntervalRef.current);
-        simIntervalRef.current = null;
-      }
-      (window as any).playFeedback?.('warning');
-      (window as any).mostrarMensaje?.('Simulador desactivado.');
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (simIntervalRef.current) {
-        clearInterval(simIntervalRef.current);
-      }
-    };
-  }, []);
 
   const showFull = !isCollapsed || isSidebarOpen;
   const userInitials = user?.nombre?.substring(0, 2).toUpperCase() || 'AD';
@@ -409,72 +357,64 @@ export const Sidebar = React.memo(() => {
           ))}
         </div>
 
-        {/* Live Simulation Card + Creative CTA Bottom Panel */}
+        {/* Footer: CTA + Logout */}
         <div className={styles.footer}>
-          
-          {/* Live Simulator Toggle Card */}
+          {/* New product CTA Card - only on desktop */}
           {showFull && (
-            <div className={styles.simulatorCard}>
-              <div className={styles.simulatorHeader}>
-                <h5 className={styles.simulatorTitle}>
-                  <span className={styles.simulatorPing}></span>
-                  MOTOR DE SIMULACIÓN
-                </h5>
-                <label className={styles.switchLabel}>
-                  <input 
-                    type="checkbox" 
-                    id="simulador-toggle" 
-                    checked={isSimulating}
-                    onChange={handleSimulationToggle}
-                    className={styles.switchInput} 
-                  />
-                  <div className={styles.switchRail}></div>
-                </label>
-              </div>
-              <p className={styles.simulatorDesc}>Simula ingresos de ventas y actualizaciones críticas de manera automática cada 8s.</p>
+            <div className={styles.ctaCard}>
+              <div className={styles.ctaGlow}></div>
+              <h4 className={styles.ctaTitle}>
+                <Sparkles size={14} className={styles.ctaSparkle} />
+                Libertad Creativa
+              </h4>
+              <p className={styles.ctaDesc}>
+                Sube existencias de manera inmediata e interactiva.
+              </p>
+              <button
+                onClick={() => {
+                  (window as any).playFeedback?.('success');
+                  const triggerElement = document.getElementById('new-product-btn-footer');
+                  if (triggerElement) {
+                    (window as any).lanzarParticulas?.(triggerElement);
+                  }
+                  if (openModal) {
+                    openModal('form', null, 'create');
+                  } else {
+                    navigate('/inventory');
+                  }
+                }}
+                id="new-product-btn-footer"
+                className={styles.ctaBtn}
+              >
+                <Plus size={16} strokeWidth={2.5} />
+                <span>Nuevo Producto</span>
+              </button>
             </div>
           )}
 
-          {/* New product CTA Card */}
-          <div className={styles.ctaCard}>
-            <div className={styles.ctaGlow}></div>
-            {showFull && (
-              <>
-                <h4 className={styles.ctaTitle}>
-                  <Sparkles size={14} className={styles.ctaSparkle} />
-                  Libertad Creativa
-                </h4>
-                <p className={styles.ctaDesc}>
-                  Sube existencias de manera inmediata e interactiva.
-                </p>
-              </>
-            )}
+          {/* Mini CTA for collapsed sidebar */}
+          {!showFull && (
             <button
               onClick={() => {
                 (window as any).playFeedback?.('success');
-                const triggerElement = document.getElementById('new-product-btn-footer');
-                if (triggerElement) {
-                  (window as any).lanzarParticulas?.(triggerElement);
-                }
                 if (openModal) {
                   openModal('form', null, 'create');
                 } else {
                   navigate('/inventory');
                 }
               }}
-              id="new-product-btn-footer"
-              className={styles.ctaBtn}
+              className={styles.ctaBtnMini}
+              title="Nuevo Producto"
             >
-              <Plus size={showFull ? 16 : 20} strokeWidth={2.5} />
-              {showFull && <span>Nuevo Producto</span>}
+              <Plus size={20} strokeWidth={2.5} />
             </button>
-          </div>
+          )}
 
           {/* Logout Button */}
           {showFull && (
-            <button 
+            <button
               id="logout-btn-el"
-              onClick={handleLogout} 
+              onClick={handleLogout}
               className={styles.logoutBtn}
             >
               <LogOut size={16} className={styles.logoutIcon} />
@@ -482,10 +422,10 @@ export const Sidebar = React.memo(() => {
             </button>
           )}
           {!showFull && (
-            <button 
+            <button
               id="logout-btn-el-mini"
-              onClick={handleLogout} 
-              className={styles.logoutBtnMini} 
+              onClick={handleLogout}
+              className={styles.logoutBtnMini}
               title={t('sidebar.logout')}
             >
               <LogOut size={18} />

@@ -129,7 +129,9 @@
   },
   "common": {
     "actions": {
-      "add": "Add"
+      "add": "Add",
+      "edit": "Edit",
+      "back": "Back"
     },
     "switch_camera": "Switch Camera",
     "action": "Action",
@@ -506,6 +508,8 @@
       "l": "L",
       "ml": "ml",
       "cja": "Box",
+      "paq": "Pack",
+      "PAQ": "Pack",
       "blt": "Bulto",
       "pza": "Piece",
       "service": "Service",
@@ -1164,6 +1168,7 @@
   "sidebar": {
     "admin_role": "Administrator",
     "clients": "Clients",
+    "contacts": "Contacts",
     "dashboard": "Dashboard",
     "default_initials": "AD",
     "help": "Help",

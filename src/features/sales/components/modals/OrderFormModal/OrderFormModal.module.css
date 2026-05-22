@@ -1,4 +1,4 @@
-/* OrderFormModal styles - migrated from main.css */
+/* OrderFormModal styles - Premium responsive tokens */
 
 .formContainer {
  display: flex;
@@ -15,28 +15,28 @@
 }
 
 .label {
- font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ font-family: var(--font-primary), inherit;
  font-size: 13px;
  font-weight: 600;
  text-transform: none;
- color: #0f172a;
+ color: var(--text-primary);
  padding: 0 4px;
 }
 
 .labelMuted {
- color: #64748b;
+ color: var(--text-muted);
 }
 
 .labelWhite {
- color: #ffffff;
+ color: var(--text-primary);
 }
 
 .labelBrand {
- color: #0ea5e9;
+ color: var(--color-brand);
 }
 
 .selectSupplier {
- color: #0ea5e9;
+ color: var(--color-brand);
  background: transparent;
  border: none;
  padding: 0;
@@ -56,81 +56,88 @@
 
 .inputBase {
  width: 100%;
- background: white;
- border: 1px solid #e2e8f0;
+ background: var(--input-bg);
+ border: 1px solid var(--input-border);
  border-radius: 12px;
  padding: 16px 16px 16px 48px;
  font-size: 14px;
  font-weight: 500;
  transition: all 0.15s ease;
+ color: var(--text-primary);
  box-shadow: none;
 }
 
 .inputBase:focus {
  outline: none;
- border-color: #0ea5e9;
+ border-color: var(--input-focus-border);
+ background: var(--input-focus-bg);
  box-shadow: none;
 }
 
 .inputBase::placeholder {
- color: #cbd5e1;
+ color: var(--text-muted);
 }
 
 .inputSmall {
- background: #f8fafc;
- border: 1px solid #e2e8f0;
+ background: var(--input-bg);
+ border: 1px solid var(--input-border);
  border-radius: 10px;
  padding: 6px 8px;
  text-align: center;
  font-size: 14px;
  font-weight: 700;
  transition: all 0.15s ease;
+ color: var(--text-primary);
 }
 
 .inputSmall:focus {
  outline: none;
- border-color: #0ea5e9;
+ border-color: var(--input-focus-border);
+ background: var(--input-focus-bg);
  box-shadow: none;
 }
 
 .inputSelect {
  width: 100%;
- background: #f8fafc;
- border: 1px solid #e2e8f0;
+ background: var(--input-bg);
+ border: 1px solid var(--input-border);
  border-radius: 12px;
  padding: 12px 16px;
  font-size: 14px;
  font-weight: 700;
  transition: all 0.15s ease;
  appearance: none;
+ color: var(--text-primary);
 }
 
 .inputSelect:focus {
  outline: none;
- border-color: #0ea5e9;
+ border-color: var(--input-focus-border);
+ background: var(--input-focus-bg);
  box-shadow: none;
 }
 
 .inputTextarea {
  width: 100%;
- background: rgba(255, 255, 255, 0.05);
- border: 1px solid rgba(255, 255, 255, 0.1);
+ background: var(--input-bg);
+ border: 1px solid var(--input-border);
  border-radius: 10px;
  padding: 12px;
  font-size: 12px;
- color: white;
+ color: var(--text-primary);
  resize: none;
  height: 96px;
- transition: border-color 0.15s ease;
+ transition: all 0.15s ease;
 }
 
 .inputTextarea:focus {
  outline: none;
- border-color: rgba(16, 185, 129, 0.5);
+ border-color: var(--input-focus-border);
+ background: var(--input-focus-bg);
 }
 
 .inputTextarea::placeholder {
- color: #ffffff;
+ color: var(--text-muted);
 }
 
 .searchWrapper {
@@ -142,13 +149,13 @@
  left: 16px;
  top: 50%;
  transform: translateY(-50%);
- color: #94a3b8;
+ color: var(--text-muted);
  pointer-events: none;
  transition: color 0.15s ease;
 }
 
 .searchWrapper:focus-within .searchIcon {
- color: #0ea5e9;
+ color: var(--color-brand);
 }
 
 .searchResults {
@@ -157,10 +164,10 @@
  left: 0;
  right: 0;
  margin-top: 8px;
- background: white;
- border: 1px solid #e2e8f0;
+ background: var(--modal-content-bg);
+ border: 1px solid var(--border-color);
  border-radius: 12px;
- box-shadow: none;
+ box-shadow: var(--premium-shadow);
  z-index: 20;
  overflow: hidden;
  animation: slideIn 0.2s ease;
@@ -199,19 +206,19 @@
 }
 
 .searchResultItem:hover {
- background: rgba(14, 165, 233, 0.05);
+ background: var(--bg-secondary);
 }
 
 .searchResultItem:hover .addIcon {
- background: #0ea5e9;
+ background: var(--color-brand);
  color: white;
 }
 
 .addIcon {
- background: #f1f5f9;
+ background: var(--bg-secondary);
  padding: 8px;
  border-radius: 10px;
- color: #cbd5e1;
+ color: var(--text-muted);
  transition: all 0.15s ease;
 }
 
@@ -225,30 +232,30 @@
 .productImagePlaceholder {
  width: 40px;
  height: 40px;
- background: #f1f5f9;
+ background: var(--bg-secondary);
  border-radius: 10px;
  display: flex;
  align-items: center;
  justify-content: center;
- color: #94a3b8;
+ color: var(--text-muted);
 }
 
 .productName {
  font-size: 14px;
  font-weight: 700;
- color: #334155;
+ color: var(--text-primary);
 }
 
 .emptyState {
- border: 2px dashed #e2e8f0;
+ border: 2px dashed var(--border-color);
  border-radius: 12px;
  padding: 48px;
  text-align: center;
- background: #ffffff;
+ background: var(--bg-secondary);
 }
 
 .emptyStateIcon {
- background: #f1f5f9;
+ background: var(--bg-primary);
  width: 64px;
  height: 64px;
  border-radius: 50%;
@@ -256,11 +263,11 @@
  align-items: center;
  justify-content: center;
  margin: 0 auto 16px;
- color: #cbd5e1;
+ color: var(--text-muted);
 }
 
 .emptyStateText {
- color: #94a3b8;
+ color: var(--text-muted);
  font-size: 14px;
  font-weight: 500;
 }
@@ -272,8 +279,8 @@
 }
 
 .orderItem {
- background: white;
- border: 1px solid #e2e8f0;
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
  border-radius: 12px;
  padding: 20px;
  display: flex;
@@ -285,7 +292,7 @@
 }
 
 .orderItem:hover {
- border-color: rgba(14, 165, 233, 0.4);
+ border-color: var(--input-focus-border);
 }
 
 @media (min-width: 640px) {
@@ -303,17 +310,17 @@
 }
 
 .itemIcon {
- background: #f8fafc;
+ background: var(--bg-primary);
  padding: 12px;
  border-radius: 10px;
- color: #94a3b8;
+ color: var(--text-muted);
  transition: all 0.15s ease;
  flex-shrink: 0;
 }
 
 .orderItem:hover .itemIcon {
- background: rgba(14, 165, 233, 0.05);
- color: #0ea5e9;
+ background: var(--bg-secondary);
+ color: var(--color-brand);
 }
 
 .itemDetails {
@@ -324,7 +331,7 @@
 .itemName {
  font-size: 14px;
  font-weight: 700;
- color: #334155;
+ color: var(--text-primary);
  white-space: nowrap;
  overflow: hidden;
  text-overflow: ellipsis;
@@ -372,12 +379,12 @@
  padding: 0 8px;
  font-size: 16px;
  font-weight: 700;
- color: #1e293b;
+ color: var(--text-primary);
 }
 
 .removeBtn {
  padding: 12px;
- color: #cbd5e1;
+ color: var(--text-muted);
  background: transparent;
  border: none;
  border-radius: 10px;
@@ -387,13 +394,13 @@
 }
 
 .removeBtn:hover {
- color: #dc2626;
- background: #fef2f2;
+ color: var(--db-color-danger);
+ background: var(--btn-danger-secondary-bg);
 }
 
 .summaryCard {
- background: white;
- border: 1px solid #e2e8f0;
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
  border-radius: 12px;
  padding: 24px;
  box-shadow: none;
@@ -403,7 +410,7 @@
 }
 
 .summaryTitle {
- color: #64748b;
+ color: var(--text-muted);
  font-size: 13px;
  font-weight: 600;
  display: flex;
@@ -412,13 +419,13 @@
 }
 
 .summaryTitleIcon {
- color: #0ea5e9;
+ color: var(--color-brand);
 }
 
 .summaryRow {
  display: flex;
  justify-content: space-between;
- color: #64748b;
+ color: var(--text-secondary);
  font-size: 13px;
  font-weight: 500;
 }
@@ -431,7 +438,7 @@
 }
 
 .summaryTotalLabel {
- color: #1e293b;
+ color: var(--text-primary);
  font-size: 13px;
  font-weight: 700;
 }
@@ -439,14 +446,15 @@
 .summaryTotalValue {
  font-size: 24px;
  font-weight: 800;
- color: #059669;
+ color: var(--db-color-success);
 }
 
 .notesCard {
- background: #0f172a;
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
  border-radius: 12px;
  padding: 24px;
- color: white;
+ color: var(--text-primary);
  display: flex;
  flex-direction: column;
  gap: 16px;
@@ -457,15 +465,15 @@
  align-items: center;
  gap: 12px;
  font-size: 12px;
- color: #ffffff;
- background: rgba(255, 255, 255, 0.05);
+ color: var(--text-primary);
+ background: var(--bg-primary);
  padding: 12px;
  border-radius: 10px;
- border: 1px solid rgba(255, 255, 255, 0.1);
+ border: 1px solid var(--border-color);
 }
 
 .warningIcon {
- color: #0ea5e9;
+ color: var(--color-brand);
  flex-shrink: 0;
 }
 
@@ -484,13 +492,13 @@
 }
 
 .errorText {
- color: #dc2626;
+ color: var(--db-color-danger);
  font-size: 10px;
  margin-top: 4px;
 }
 
 .errorTextSmall {
- color: #dc2626;
+ color: var(--db-color-danger);
  font-size: 12px;
  font-style: italic;
  font-weight: 500;
@@ -544,7 +552,7 @@
 
 .dividerTop {
  padding-top: 16px;
- border-top: 1px solid #f1f5f9;
+ border-top: 1px solid var(--border-color);
 }
 
 .flexCenter {
@@ -603,12 +611,12 @@
  display: flex;
  align-items: center;
  pointer-events: none;
- color: #94a3b8;
+ color: var(--text-muted);
  transition: color 0.15s ease;
 }
 
 .searchWrapper:focus-within .searchIconWrap {
- color: #0ea5e9;
+ color: var(--color-brand);
 }
 
 .spaceY1 {
@@ -623,8 +631,20 @@
   gap: 12px;
 }
 
+.itemsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.scannerBtn {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+}
+
 .refInput {
-  background-color: #f8fafc !important;
+  background-color: var(--input-bg) !important;
+  color: var(--text-primary) !important;
   padding-top: 12px;
   padding-bottom: 12px;
   font-weight: 700;
@@ -634,11 +654,11 @@
   flex: 2;
   padding-top: 16px;
   padding-bottom: 16px;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  box-shadow: none;
 }
 
 .submitBtnActive {
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.2);
+  box-shadow: none;
 }
 
 .cancelBtn {
@@ -646,7 +666,3 @@
   padding-top: 16px;
   padding-bottom: 16px;
 }
-
-
-
-

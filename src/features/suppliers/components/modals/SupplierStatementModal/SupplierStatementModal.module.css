@@ -29,9 +29,9 @@
   flex: 1;
   padding: 8px 12px;
   border-radius: 12px;
-  background: white;
-  border: 1px solid transparent;
-  color: #475569;
+  background: var(--btn-secondary-bg);
+  border: 1px solid var(--btn-secondary-border);
+  color: var(--btn-secondary-color);
   cursor: pointer;
   transition: all 0.15s ease;
   display: flex;
@@ -48,8 +48,9 @@
 }
 
 .headerBtnPrint:hover {
-  color: #0ea5e9;
-  border-color: rgba(14, 165, 233, 0.3);
+  background: var(--btn-secondary-hover-bg);
+  border-color: var(--btn-secondary-hover-border);
+  color: var(--btn-secondary-color);
 }
 
 .headerBtnPdf {
@@ -110,48 +111,48 @@
 }
 
 .summaryCardBilled {
-  background: #f8fafc;
-  border: 1px solid transparent;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
 }
 
 .summaryCardPayments {
   background: rgba(16, 185, 129, 0.1);
-  border: 1px solid transparent;
+  border: 1px solid rgba(16, 185, 129, 0.15);
 }
 
 .summaryCardBalance {
   background: rgba(14, 165, 233, 0.1);
-  border: 1px solid transparent;
+  border: 1px solid rgba(14, 165, 233, 0.15);
 }
 
 .summaryLabel {
   font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-secondary);
   display: block;
   margin-bottom: 4px;
 }
 
 .summaryLabelEmerald {
-  color: #059669;
+  color: #10b981;
 }
 
 .summaryLabelBrand {
-  color: #0ea5e9;
+  color: var(--color-brand, #0ea5e9);
 }
 
 .summaryValue {
   font-size: 20px;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-primary);
 }
 
 .summaryValueEmerald {
-  color: #047857;
+  color: #10b981;
 }
 
 .summaryValueBrand {
-  color: #0ea5e9;
+  color: var(--color-brand, #0ea5e9);
   font-size: 24px;
 }
 
@@ -163,7 +164,7 @@
 .tableTitle {
   font-size: 13px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   margin-bottom: 24px;
   padding-left: 8px;
 }
@@ -171,9 +172,9 @@
 .tableWrapper {
   overflow-x: auto;
   border-radius: 12px;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-color);
   box-shadow: none;
-  background: white;
+  background: var(--bg-primary);
 }
 
 .table {
@@ -182,14 +183,14 @@
 }
 
 .tableHeader {
-  background: rgb(248, 250, 252);
+  background: var(--bg-secondary);
 }
 
 .tableHeaderCell {
   padding: 16px 24px;
   font-size: 13px;
   font-weight: 600;
-  color: #64748b;
+  color: var(--text-secondary);
 }
 
 .tableHeaderCellRight {
@@ -197,7 +198,7 @@
 }
 
 .tableBody {
-  border-top: 1px solid #f1f5f9;
+  border-top: 1px solid var(--border-color);
 }
 
 .tableRow {
@@ -205,11 +206,12 @@
 }
 
 .tableRow:hover {
-  background: rgb(248, 250, 252);
+  background: var(--bg-secondary);
 }
 
 .tableCell {
   padding: 20px 24px;
+  color: var(--text-primary);
 }
 
 .tableCellDate {
@@ -235,13 +237,13 @@
 .tableDateText {
   font-size: 14px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 .tableDesc {
   font-size: 14px;
   font-weight: 700;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .tableBadge {
@@ -252,15 +254,15 @@
 }
 
 .tableBadgePayment {
-  background: #d1fae5;
-  color: #047857;
-  border: 1px solid transparent;
+  background: rgba(16, 185, 129, 0.12);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .tableBadgeInvoice {
-  background: #dbeafe;
-  color: #1d4ed8;
-  border: 1px solid transparent;
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--color-brand, #0ea5e9);
+  border: 1px solid rgba(14, 165, 233, 0.2);
 }
 
 .tableAmount {
@@ -270,18 +272,18 @@
 }
 
 .tableAmountNegative {
-  color: #059669;
+  color: #10b981;
 }
 
 .tableAmountPositive {
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .tableBalance {
   text-align: right;
   font-weight: 700;
-  color: #0f172a;
-  background: rgba(248, 250, 252, 0.2);
+  color: var(--text-primary);
+  background: var(--bg-secondary);
 }
 
 .tableEmpty {
@@ -290,19 +292,19 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgb(248, 250, 252);
+  background: var(--bg-secondary);
   border-radius: 12px;
-  border: 2px dashed transparent;
+  border: 2px dashed var(--border-color);
   margin-top: 16px;
 }
 
 .tableEmptyIcon {
-  color: #e2e8f0;
+  color: var(--text-muted);
   margin-bottom: 16px;
 }
 
 .tableEmptyText {
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 600;
 }
@@ -310,17 +312,17 @@
 .footer {
   justify-content: space-between;
   align-items: center;
-  border-color: #f1f5f9;
+  border-color: var(--border-color);
 }
 
 .footerText {
   font-size: 13px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .footerBrand {
-  color: #0ea5e9;
+  color: var(--color-brand, #0ea5e9);
 }
 
 .legend {
@@ -330,7 +332,7 @@
 }
 
 .legendIconInvoice {
-  color: #3b82f6;
+  color: var(--color-brand, #0ea5e9);
 }
 
 .legendIconPayment {
@@ -340,7 +342,7 @@
 .legendText {
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-secondary);
 }
 
 @media print {
@@ -423,7 +425,7 @@
 .loadingText {
   font-size: 13px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .legendGroup {

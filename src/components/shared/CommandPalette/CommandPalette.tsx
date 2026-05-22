@@ -1,14 +1,22 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Search, Package, Users, BarChart2, ShoppingCart, Settings, ArrowRight, Loader2, Hash } from 'lucide-react';
+import {
+  Compass, BarChart3, ClipboardList, PackagePlus, SunMoon,
+  Search, ArrowRight, Loader2, X, Terminal,
+  Boxes, Users, ShoppingCart, Settings, FileText,
+  DollarSign, Truck, Receipt
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Portal } from '@/components/shared/Portal/Portal';
+import { useStore } from '@/store/useStore';
 import styles from './CommandPalette.module.css';
 
-interface Action {
-  type: 'nav' | 'product' | 'client';
+interface Command {
+  id: string;
   label: string;
-  sublabel?: string;
   icon: React.ReactNode;
+  iconColor: string;
+  shortcut?: string;
+  section: 'quick' | 'nav' | 'module';
   action: () => void;
 }
 
@@ -17,165 +25,242 @@ interface Props {
   onClose: () => void;
 }
 
-const NAV_ACTIONS = [
-  { label: 'Nueva Venta', icon: <ShoppingCart size={16} />, path: '/sales' },
-  { label: 'Inventario', icon: <Package size={16} />, path: '/inventory' },
-  { label: 'Clientes', icon: <Users size={16} />, path: '/clients' },
-  { label: 'Reportes', icon: <BarChart2 size={16} />, path: '/reports' },
-  { label: 'Configuración', icon: <Settings size={16} />, path: '/settings' },
-];
-
 export const CommandPalette: React.FC<Props> = ({ isOpen, onClose }) => {
   const [query, setQuery] = useState('');
-  const [actions, setActions] = useState<Action[]>([]);
-  const [selected, setSelected] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const openModal = useStore(state => (state as any).openModal);
 
-  // Build nav actions always
-  const buildActions = useCallback(async (q: string) => {
-    const nav: Action[] = NAV_ACTIONS
-      .filter(a => !q || a.label.toLowerCase().includes(q.toLowerCase()))
-      .map(a => ({
-        type: 'nav' as const,
-        label: a.label,
-        icon: a.icon,
-        action: () => { navigate(a.path); onClose(); },
-      }));
+  // Build commands list
+  const buildCommands = useCallback((): Command[] => {
+    const nav = (path: string) => { navigate(path); onClose(); };
 
-    if (!q || q.length < 2) return [...nav];
+    const quickCommands: Command[] = [
+      {
+        id: 'vista-general',
+        label: 'Ir a Vista General',
+        icon: <Compass size={16} />,
+        iconColor: '#F59E0B',
+        shortcut: 'G',
+        section: 'quick',
+        action: () => nav('/'),
+      },
+      {
+        id: 'vista-reportes',
+        label: 'Ir a Analíticas y Reportes',
+        icon: <BarChart3 size={16} />,
+        iconColor: '#6366F1',
+        shortcut: 'R',
+        section: 'quick',
+        action: () => nav('/reports'),
+      },
+      {
+        id: 'vista-auditoria',
+        label: 'Ir a Auditoría',
+        icon: <ClipboardList size={16} />,
+        iconColor: '#10B981',
+        shortcut: 'A',
+        section: 'quick',
+        action: () => nav('/audit'),
+      },
+      {
+        id: 'nuevo-producto',
+        label: 'Abastecer Nuevo Producto',
+        icon: <PackagePlus size={16} />,
+        iconColor: '#F59E0B',
+        shortcut: 'P',
+        section: 'quick',
+        action: () => {
+          onClose();
+          if (openModal) {
+            openModal('form', null, 'create');
+          } else {
+            navigate('/inventory');
+          }
+        },
+      },
+      {
+        id: 'toggle-dark',
+        label: 'Alternar Modo Oscuro',
+        icon: <SunMoon size={16} />,
+        iconColor: '#F59E0B',
+        shortcut: 'D',
+        section: 'quick',
+        action: () => {
+          onClose();
+          const currentTheme = useStore.getState().systemSettings?.theme || 'light';
+          const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+          const updateSettingsFn = useStore.getState().updateSettings as any;
+          if (updateSettingsFn) updateSettingsFn({ theme: nextTheme });
+        },
+      },
+    ];
 
-    setLoading(true);
-    try {
-      const [prodRes, clientRes] = await Promise.all([
-        fetch(`/api/products?search=${encodeURIComponent(q)}&limit=5`),
-        fetch(`/api/clients?search=${encodeURIComponent(q)}&limit=5`),
-      ]);
-      const prodData = await prodRes.json();
-      const clientData = await clientRes.json();
+    const navCommands: Command[] = [
+      { id: 'nav-inventory', label: 'Inventario General', icon: <Boxes size={16} />, iconColor: '#F59E0B', section: 'nav', action: () => nav('/inventory') },
+      { id: 'nav-clients', label: 'Gestionar Clientes', icon: <Users size={16} />, iconColor: '#6366F1', section: 'nav', action: () => nav('/clients') },
+      { id: 'nav-sales', label: 'Ventas y POS', icon: <ShoppingCart size={16} />, iconColor: '#10B981', section: 'nav', action: () => nav('/sales') },
+      { id: 'nav-purchases', label: 'Compras', icon: <Truck size={16} />, iconColor: '#8B5CF6', section: 'nav', action: () => nav('/purchases') },
+      { id: 'nav-expenses', label: 'Gastos', icon: <Receipt size={16} />, iconColor: '#EF4444', section: 'nav', action: () => nav('/expenses') },
+      { id: 'nav-salary', label: 'Salarios y Nómina', icon: <DollarSign size={16} />, iconColor: '#10B981', section: 'nav', action: () => nav('/salary') },
+      { id: 'nav-settings', label: 'Ajustes del Sistema', icon: <Settings size={16} />, iconColor: '#6B7280', section: 'nav', action: () => nav('/settings') },
+      { id: 'nav-reports', label: 'Reporte de Rentabilidad', icon: <FileText size={16} />, iconColor: '#F59E0B', section: 'nav', action: () => nav('/reports') },
+    ];
 
-      const products: Action[] = (prodData.data || []).map((p: any) => ({
-        type: 'product' as const,
-        label: p.nombre,
-        sublabel: `SKU: ${p.sku} | $${Number(p.precio).toFixed(2)} | Stock: ${p.stock}`,
-        icon: <Package size={16} />,
-        action: () => { navigate('/inventory'); onClose(); },
-      }));
+    return [...quickCommands, ...navCommands];
+  }, [navigate, onClose, openModal]);
 
-      const clients: Action[] = (clientData.data || clientData || []).map((c: any) => ({
-        type: 'client' as const,
-        label: c.nombre,
-        sublabel: `RIF: ${c.rif} | ${c.email || c.telefono || ''}`,
-        icon: <Users size={16} />,
-        action: () => { navigate('/clients'); onClose(); },
-      }));
+  const allCommands = buildCommands();
 
-      return [...nav, ...products, ...clients];
-    } catch {
-      return [...nav];
-    } finally {
-      setLoading(false);
-    }
-  }, [navigate, onClose]);
+  const filteredCommands = query.length === 0
+    ? allCommands
+    : allCommands.filter(cmd =>
+        cmd.label.toLowerCase().includes(query.toLowerCase())
+      );
 
+  const quickCommands = filteredCommands.filter(c => c.section === 'quick');
+  const otherCommands = filteredCommands.filter(c => c.section !== 'quick');
+
+  // Reset on open/close
   useEffect(() => {
-    if (!isOpen) { setQuery(''); setSelected(0); return; }
-    setTimeout(() => inputRef.current?.focus(), 50);
+    if (!isOpen) {
+      setQuery('');
+      setSelectedIndex(0);
+      return;
+    }
+    setTimeout(() => inputRef.current?.focus(), 80);
   }, [isOpen]);
 
-  useEffect(() => {
-    const timer = setTimeout(async () => {
-      const result = await buildActions(query);
-      setActions(result);
-      setSelected(0);
-    }, 150);
-    return () => clearTimeout(timer);
-  }, [query, buildActions]);
-
+  // Keyboard navigation
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
-      setSelected(s => Math.min(s + 1, actions.length - 1));
+      setSelectedIndex(s => Math.min(s + 1, filteredCommands.length - 1));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      setSelected(s => Math.max(s - 1, 0));
+      setSelectedIndex(s => Math.max(s - 1, 0));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      actions[selected]?.action();
+      filteredCommands[selectedIndex]?.action();
     } else if (e.key === 'Escape') {
       onClose();
+    } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && document.activeElement === inputRef.current) {
+      // Let the input handle normal typing
     }
   };
 
-  // Scroll selected item into view
+  // Single-letter shortcuts when palette is open but input is NOT focused
   useEffect(() => {
-    const item = listRef.current?.children[selected] as HTMLElement;
-    item?.scrollIntoView({ block: 'nearest' });
-  }, [selected]);
+    if (!isOpen) return;
+
+    const handleSingleKey = (e: KeyboardEvent) => {
+      if (document.activeElement === inputRef.current) return;
+
+      const key = e.key.toLowerCase();
+      const shortcutMap: Record<string, string> = {
+        'g': 'vista-general',
+        'r': 'vista-reportes',
+        'a': 'vista-auditoria',
+        'p': 'nuevo-producto',
+        'd': 'toggle-dark',
+      };
+
+      const targetId = shortcutMap[key];
+      if (targetId) {
+        e.preventDefault();
+        const cmd = allCommands.find(c => c.id === targetId);
+        if (cmd) {
+          cmd.action();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleSingleKey);
+    return () => window.removeEventListener('keydown', handleSingleKey);
+  }, [isOpen, allCommands]);
+
+  // Scroll selected into view
+  useEffect(() => {
+    const item = listRef.current?.children[selectedIndex] as HTMLElement;
+    item?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [selectedIndex]);
+
+  // Find global index for the filtered list
+  const getGlobalIndex = (cmd: Command): number => {
+    return filteredCommands.findIndex(c => c.id === cmd.id);
+  };
 
   if (!isOpen) return null;
 
-  const typeLabel: Record<string, string> = { nav: 'Navegar', product: 'Producto', client: 'Cliente' };
-  const typeColor: Record<string, string> = { nav: '#818cf8', product: '#34d399', client: '#fb923c' };
+  const renderCommandItem = (cmd: Command) => {
+    const idx = getGlobalIndex(cmd);
+    const isSelected = idx === selectedIndex;
+
+    return (
+      <button
+        key={cmd.id}
+        className={`${styles.commandItem} ${isSelected ? styles.commandItemSelected : ''}`}
+        onClick={cmd.action}
+        onMouseEnter={() => setSelectedIndex(idx)}
+      >
+        <div className={styles.commandIcon} style={{ color: cmd.iconColor }}>
+          {cmd.icon}
+        </div>
+        <span className={styles.commandLabel}>{cmd.label}</span>
+        <div className={styles.commandMeta}>
+          {cmd.shortcut && (
+            <kbd className={styles.shortcut}>{cmd.shortcut}</kbd>
+          )}
+          <ArrowRight size={14} className={styles.chevron} />
+        </div>
+      </button>
+    );
+  };
 
   return (
     <Portal>
       <div className={styles.overlay} onClick={e => e.target === e.currentTarget && onClose()}>
         <div className={styles.palette}>
-          {/* Search Input */}
-          <div className={styles.searchBar}>
-            {loading ? <Loader2 size={18} className={styles.spin} /> : <Search size={18} />}
+          {/* Header con buscador */}
+          <div className={styles.searchHeader}>
+            <Terminal size={16} className={styles.terminalIcon} />
             <input
               ref={inputRef}
-              className={styles.input}
+              className={styles.searchInput}
               type="text"
-              placeholder="Buscar módulos, productos, clientes..."
+              placeholder="Escribe un comando o busca un módulo..."
               value={query}
-              onChange={e => setQuery(e.target.value)}
+              onChange={e => { setQuery(e.target.value); setSelectedIndex(0); }}
               onKeyDown={handleKeyDown}
             />
-            <kbd className={styles.kbd}>ESC</kbd>
           </div>
 
-          {/* Results */}
-          <div className={styles.list} ref={listRef}>
-            {actions.length === 0 && !loading && (
-              <div className={styles.empty}>
-                <Hash size={28} />
-                <span>Sin resultados para "{query}"</span>
+          {/* Lista de comandos */}
+          <div className={styles.commandList} ref={listRef}>
+            {filteredCommands.length === 0 && (
+              <div className={styles.emptyState}>
+                <Search size={24} />
+                <span>No se encontraron resultados para "{query}"</span>
               </div>
             )}
-            {actions.map((action, idx) => (
-              <div
-                key={idx}
-                className={`${styles.item} ${idx === selected ? styles.selected : ''}`}
-                onClick={action.action}
-                onMouseEnter={() => setSelected(idx)}
-              >
-                <div className={styles.itemIcon} style={{ color: typeColor[action.type] }}>
-                  {action.icon}
-                </div>
-                <div className={styles.itemContent}>
-                  <span className={styles.itemLabel}>{action.label}</span>
-                  {action.sublabel && <span className={styles.itemSub}>{action.sublabel}</span>}
-                </div>
-                <div className={styles.itemMeta}>
-                  <span className={styles.itemType} style={{ color: typeColor[action.type] }}>
-                    {typeLabel[action.type]}
-                  </span>
-                  <ArrowRight size={14} />
-                </div>
-              </div>
-            ))}
-          </div>
 
-          {/* Footer hints */}
-          <div className={styles.footer}>
-            <span><kbd>↑↓</kbd> navegar</span>
-            <span><kbd>↵</kbd> seleccionar</span>
-            <span><kbd>Esc</kbd> cerrar</span>
+            {/* Sección Comandos Rápidos */}
+            {quickCommands.length > 0 && (
+              <div className={styles.section}>
+                <p className={styles.sectionLabel}>Comandos Rápidos</p>
+                {quickCommands.map(renderCommandItem)}
+              </div>
+            )}
+
+            {/* Sección Navegación */}
+            {otherCommands.length > 0 && (
+              <div className={styles.section}>
+                <p className={styles.sectionLabel}>Navegación y Módulos</p>
+                {otherCommands.map(renderCommandItem)}
+              </div>
+            )}
           </div>
         </div>
       </div>

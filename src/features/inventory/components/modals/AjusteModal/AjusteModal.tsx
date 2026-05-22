@@ -21,7 +21,7 @@ export const AjusteModal = () => {
   if (!isOpen || !product) return null;
 
   return (
-    <Modal isOpen={true} onClose={() => closeModal('ajuste')} className={styles.modal}>
+    <Modal isOpen={true} onClose={() => closeModal('ajuste')} maxWidth="max-w-sm">
       <Modal.Header 
         title={t('modals.adjustment_modal.title')}
         icon={MinusCircle}

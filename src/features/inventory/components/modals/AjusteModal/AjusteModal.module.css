@@ -10,9 +10,9 @@
  gap: 12px;
  margin-bottom: 24px;
  padding: 12px;
- background: #f8fafc;
+ background: var(--bg-secondary);
  border-radius: 12px;
- border: 1px solid #f1f5f9;
+ border: 1px solid var(--border-color);
 }
 
 .productImage {
@@ -25,13 +25,13 @@
 .productName {
  font-size: 14px;
  font-weight: 600;
- color: #1e293b;
+ color: var(--text-primary);
 }
 
 .productStock {
  font-size: 13px;
  font-weight: 600;
- color: #64748b;
+ color: var(--text-muted);
 }
 
 .form {
@@ -42,19 +42,20 @@
 
 .textarea {
  width: 100%;
- background: #f8fafc;
- border: 1px solid #e2e8f0;
+ background: var(--input-bg);
+ border: 1px solid var(--input-border);
  border-radius: 12px;
  padding: 12px;
  font-size: 14px;
  outline: none;
+ color: var(--text-primary);
  transition: all 0.15s ease;
  resize: none;
 }
 
 .textarea:focus {
- background: white;
- border-color: #0ea5e9;
+ background: var(--input-focus-bg);
+ border-color: var(--color-brand);
  box-shadow: none;
 }
 
@@ -64,25 +65,25 @@
  margin-bottom: 6px;
  font-size: 13px;
  font-weight: 600;
- color: #64748b;
+ color: var(--text-secondary);
 }
 
 .footer {
  justify-content: flex-end;
- background: #f8fafc;
+ background: var(--modal-footer-bg);
  border-bottom-left-radius: 24px;
  border-bottom-right-radius: 24px;
 }
 
 .label {
- font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ font-family: var(--font-primary), 'Segoe UI', system-ui, -apple-system, sans-serif;
  font-size: 13px;
  font-weight: 600;
- color: #0f172a;
+ color: var(--text-primary);
 }
 
 .labelMuted {
- color: #64748b;
+ color: var(--text-muted);
 }
 
 .modal {

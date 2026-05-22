@@ -54,7 +54,8 @@ export const EtiquetaModal = () => {
           {t('modals.label_modal.btn_close')}
         </Button>
         <Button 
-          variant="dark" 
+          variant="primary" 
+          icon={Printer}
           onClick={() => {
             addNotification(t('modals.label_modal.notif_print_title'), t('modals.label_modal.notif_print_desc'), 'success');
             closeModal('etiqueta');

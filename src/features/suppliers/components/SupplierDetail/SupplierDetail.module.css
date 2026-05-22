@@ -21,7 +21,7 @@
 
 .loadingContainer {
  min-height: 50vh;
- background-color: #f8fafc;
+ background-color: var(--bg-secondary);
  display: flex;
  align-items: center;
  justify-content: center;
@@ -33,7 +33,7 @@
 }
 
 .loadingText {
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
 }
 
@@ -41,7 +41,7 @@
   margin: 0 auto;
   height: 3rem;
   width: 3rem;
-  color: #cbd5e1;
+  color: var(--text-muted);
   margin-bottom: 1rem;
 }
 
@@ -74,9 +74,9 @@
  justify-content: center;
  width: 2.75rem;
  height: 2.75rem;
- background: white;
- border: 1px solid #e2e8f0;
- color: #94a3b8;
+ background: var(--bg-primary);
+ border: 1px solid var(--border-color);
+ color: var(--text-muted);
  border-radius: 9999px;
  transition: all 0.2s;
  box-shadow: none;
@@ -84,8 +84,9 @@
 }
 
 .btnBack:hover {
- background: #f8fafc;
- color: var(--brand, #3b82f6);
+ background: var(--bg-secondary);
+ border-color: var(--text-primary);
+ color: var(--text-primary);
 }
 
 .btnBack:active {
@@ -121,18 +122,18 @@
 }
 
 .labelMuted {
- color: #94a3b8;
+ color: var(--text-muted);
 }
 
 .divider {
- color: #e2e8f0;
+ color: var(--border-color);
 }
 
 .cardTitle {
  font-family: var(--font-display);
  font-size: 1.5rem;
  font-weight: 600;
- color: #0f172a;
+ color: var(--text-primary);
  line-height: 1.25;
  padding: 0;
 }
@@ -186,14 +187,15 @@
 }
 
 .btnPillSecondary {
- background: white;
- border: 1px solid #e2e8f0;
- color: #475569;
+ background: var(--bg-primary);
+ border: 1px solid var(--border-color);
+ color: var(--text-secondary);
 }
 
 .btnPillSecondary:hover {
- background: #f8fafc;
- border-color: #cbd5e1;
+ background: var(--bg-secondary);
+ border-color: var(--text-primary);
+ color: var(--text-primary);
 }
 
 .btnPillPrimary {
@@ -231,7 +233,7 @@
  display: none;
  width: 1px;
  height: 2rem;
- background-color: #e2e8f0;
+ background-color: var(--border-color);
  margin: 0 0.25rem;
 }
 
@@ -278,10 +280,10 @@
 
 /* History Card */
 .historyCard {
- background: white;
+ background: var(--bg-primary);
  border-radius: var(--radius-system-card);
  padding: 2rem;
- border: 1px solid #e2e8f0;
+ border: 1px solid var(--border-color);
  box-shadow: none;
  position: relative;
  overflow: hidden;
@@ -312,19 +314,27 @@
 }
 
 .cardIconBoxBlue {
- background-color: #eff6ff;
+ background-color: rgba(37, 99, 235, 0.1);
  color: #2563eb;
+}
+:global(.dark) .cardIconBoxBlue {
+ background-color: rgba(37, 99, 235, 0.25);
+ color: #60a5fa;
 }
 
 .cardIconBoxAmber {
- background-color: #fffbeb;
+ background-color: rgba(217, 119, 6, 0.1);
  color: #d97706;
+}
+:global(.dark) .cardIconBoxAmber {
+ background-color: rgba(217, 119, 6, 0.25);
+ color: #fbbf24;
 }
 
 .cardTitle {
  font-family: var(--font-display);
  font-weight: 600;
- color: #0f172a;
+ color: var(--text-primary);
  font-size: 1.125rem;
  line-height: 1.25;
  padding: 0;
@@ -340,7 +350,7 @@
 }
 
 .labelSecondary {
- color: #64748b;
+ color: var(--text-muted);
 }
 
 .scrollContainer {
@@ -354,7 +364,7 @@
 }
 
 .tableHead {
- border-bottom: 1px solid #f1f5f9;
+ border-bottom: 1px solid var(--border-color);
 }
 
 .tableHeadCell {
@@ -364,7 +374,7 @@
  font-size: 13px;
  font-weight: 600;
  text-transform: none;
- color: #94a3b8;
+ color: var(--text-muted);
 }
 
 .tableHeadCellRight {
@@ -376,15 +386,15 @@
 }
 
 .tableBody {
- border-top: 1px solid #f8fafc;
+ border-top: 1px solid var(--border-color);
 }
 
 .tableRow {
- border-bottom: 1px solid #f1f5f9;
+ border-bottom: 1px solid var(--border-color);
 }
 
 .tableRowHover:hover {
- background-color: #f8fafc80;
+ background-color: var(--bg-secondary);
  transition: background-color 0.2s;
 }
 
@@ -403,7 +413,7 @@
 .orderId {
  font-size: 0.75rem;
  font-weight: 600;
- color: #334155;
+ color: var(--text-primary);
 }
 
 .orderDate {
@@ -411,7 +421,7 @@
   font-size: 13px;
   font-weight: 600;
   text-transform: none;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .orderInfo {
@@ -428,36 +438,36 @@
  width: 1.75rem;
  height: 1.75rem;
  border-radius: var(--radius-system-card);
- background: white;
- border: 1px solid #e2e8f0;
+ background: var(--bg-primary);
+ border: 1px solid var(--border-color);
  display: flex;
  align-items: center;
  justify-content: center;
- color: #94a3b8;
+ color: var(--text-muted);
  box-shadow: none;
 }
 
 .itemAvatarMore {
- background: #f1f5f9;
- border: 1px solid #e2e8f0;
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
  font-family: var(--font-primary);
  font-size: 13px;
  font-weight: 600;
  text-transform: none;
- color: #64748b;
+ color: var(--text-muted);
  box-shadow: none;
 }
 
 .priceMain {
  font-size: 0.875rem;
  font-weight: 600;
- color: #1e293b;
+ color: var(--text-primary);
 }
 
 .priceSecondary {
   font-size: 0.625rem;
   font-weight: 700;
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .priceInfo {
@@ -477,20 +487,23 @@
 }
 
 .statusReceived {
- background-color: #ecfdf5;
- color: #059669;
- border: 1px solid #d1fae5;
+ background-color: rgba(16, 185, 129, 0.1);
+ color: #10b981;
+ border: 1px solid rgba(16, 185, 129, 0.2);
 }
 
 .statusPending {
- background-color: #fffbeb;
+ background-color: rgba(217, 119, 6, 0.1);
  color: #d97706;
- border: 1px solid #fef3c7;
+ border: 1px solid rgba(217, 119, 6, 0.2);
+}
+:global(.dark) .statusPending {
+ color: #fbbf24;
 }
 
 .actionButton {
  padding: 0.5rem;
- color: #cbd5e1;
+ color: var(--text-muted);
  transition: all 0.2s;
  border-radius: var(--radius-system-card);
 }
@@ -519,13 +532,14 @@
 }
 
 .emptyHistoryText {
-  color: #64748b;
+  color: var(--text-muted);
   font-family: var(--font-primary);
   font-size: 13px;
   font-weight: 600;
 }
 
 .emptyContent {
+ display: flex;
  display: flex;
  flex-direction: column;
  align-items: center;
@@ -534,7 +548,7 @@
 }
 
 .emptyIcon {
- color: #94a3b8;
+ color: var(--text-muted);
  margin-bottom: 1rem;
 }
 
@@ -552,10 +566,10 @@
 }
 
 .gridCard {
- background: white;
+ background: var(--bg-primary);
  border-radius: var(--radius-system-card);
  padding: 2rem;
- border: 1px solid #e2e8f0;
+ border: 1px solid var(--border-color);
  box-shadow: none;
 }
 
@@ -566,10 +580,10 @@
 }
 
 .categoryCard {
- background: #f8fafc50;
+ background: var(--bg-secondary);
  padding: 1.25rem;
  border-radius: var(--radius-system-card);
- border: 1px solid #f1f5f9;
+ border: 1px solid var(--border-color);
  display: flex;
  align-items: center;
  justify-content: space-between;
@@ -578,7 +592,7 @@
 .categoryValue {
  font-size: 0.875rem;
  font-weight: 700;
- color: #334155;
+ color: var(--text-primary);
 }
 
 .badge {
@@ -610,7 +624,7 @@
 .notesText {
  font-size: 0.75rem;
  font-weight: 500;
- color: #64748b;
+ color: var(--text-muted);
  line-height: 1.625;
  font-style: italic;
 }
@@ -625,7 +639,7 @@
 .monthYear {
  font-size: 2.25rem;
  font-weight: 700;
- color: #0f172a;
+ color: var(--text-primary);
 }
 
 .yearLabel {
@@ -633,7 +647,7 @@
  font-size: 13px;
  font-weight: 600;
  text-transform: none;
- color: #94a3b8;
+ color: var(--text-muted);
  display: block;
 }
 
@@ -642,7 +656,7 @@
  font-size: 13px;
  font-weight: 600;
  text-transform: none;
- color: #475569;
+ color: var(--text-secondary);
  display: block;
 }
 
@@ -651,8 +665,8 @@
  margin-top: 1.5rem;
  padding: 0.875rem;
  border-radius: var(--radius-system-card);
- border: 2px solid #f1f5f9;
- color: #94a3b8;
+ border: 2px solid var(--border-color);
+ color: var(--text-muted);
  font-family: var(--font-primary);
  font-size: 13px;
  font-weight: 600;
@@ -666,6 +680,11 @@
  border-color: rgba(59, 130, 246, 0.2);
  color: var(--brand, #3b82f6);
  background-color: rgba(59, 130, 246, 0.05);
+}
+:global(.dark) .techSheetBtn:hover {
+ border-color: rgba(59, 130, 246, 0.4);
+ color: #60a5fa;
+ background-color: rgba(59, 130, 246, 0.15);
 }
 
 /* Sidebar Column */
@@ -692,10 +711,10 @@
 }
 
 .contactCard {
- background: white;
+ background: var(--bg-primary);
  border-radius: var(--radius-system-card);
  padding: 2rem;
- border: 1px solid #e2e8f0;
+ border: 1px solid var(--border-color);
  box-shadow: none;
  position: relative;
  overflow: hidden;
@@ -704,7 +723,7 @@
 .contactTitle {
  font-family: var(--font-display);
  font-weight: 600;
- color: #0f172a;
+ color: var(--text-primary);
  font-size: 0.875rem;
  line-height: 1.25;
  padding: 0;
@@ -736,30 +755,42 @@
 .contactIconBox {
  padding: 0.75rem;
  border-radius: var(--radius-system-card);
- color: #94a3b8;
- background: #f8fafc;
- border: 1px solid #f1f5f9;
+ color: var(--text-muted);
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
  transition: all 0.2s;
 }
 
 .contactItem:hover .contactIconBox {
- color: #3b82f6;
- background: #eff6ff;
+ color: var(--brand, #3b82f6);
+ background: var(--bg-primary);
 }
 
 .contactItem:hover .contactIconBoxBlue {
  color: #3b82f6;
- background: #eff6ff;
+ background: rgba(59, 130, 246, 0.15);
 }
 
 .contactItem:hover .contactIconBoxGreen {
  color: #10b981;
- background: #ecfdf5;
+ background: rgba(16, 185, 129, 0.15);
 }
 
 .contactItem:hover .contactIconBoxAmber {
- color: #f59e0b;
- background: #fffbeb;
+ color: #d97706;
+ background: rgba(217, 119, 6, 0.15);
+}
+:global(.dark) .contactItem:hover .contactIconBoxBlue {
+ color: #60a5fa;
+ background: rgba(59, 130, 246, 0.25);
+}
+:global(.dark) .contactItem:hover .contactIconBoxGreen {
+ color: #34d399;
+ background: rgba(16, 185, 129, 0.25);
+}
+:global(.dark) .contactItem:hover .contactIconBoxAmber {
+ color: #fbbf24;
+ background: rgba(217, 119, 6, 0.25);
 }
 
 .contactContent {
@@ -772,7 +803,7 @@
  font-size: 13px;
  font-weight: 600;
  text-transform: none;
- color: #94a3b8;
+ color: var(--text-muted);
  opacity: 0.8;
  display: block;
  margin-bottom: 0.375rem;
@@ -781,7 +812,7 @@
 .contactValue {
  font-size: 0.875rem;
  font-weight: 600;
- color: #334155;
+ color: var(--text-primary);
  display: block;
  white-space: nowrap;
  overflow: hidden;
@@ -791,7 +822,7 @@
 .contactValueSmall {
  font-size: 0.75rem;
  font-weight: 500;
- color: #475569;
+ color: var(--text-secondary);
  line-height: 1.625;
  display: block;
  margin-top: 0.125rem;

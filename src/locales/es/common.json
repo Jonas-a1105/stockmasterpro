@@ -132,7 +132,9 @@
       "add": "Agregar",
       "export": "Exportar",
       "select": "Seleccionar",
-      "filter": "Filtrar"
+      "filter": "Filtrar",
+      "edit": "Editar",
+      "back": "Volver"
     },
     "switch_camera": "Girar Cámara",
     "action": "Acción",
@@ -581,6 +583,8 @@
       "UND": "Unid.",
       "KG": "kg",
       "cja": "Caja",
+      "paq": "Paq.",
+      "PAQ": "Paq.",
       "blt": "Bulto",
       "pza": "Pza.",
       "service": "Servicio",
@@ -1332,6 +1336,7 @@
   "sidebar": {
     "admin_role": "Administrador",
     "clients": "Clientes",
+    "contacts": "Contactos",
     "dashboard": "Panel Control",
     "default_initials": "AD",
     "help": "Ayuda",

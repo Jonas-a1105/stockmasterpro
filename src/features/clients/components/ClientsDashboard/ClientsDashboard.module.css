@@ -59,7 +59,7 @@
 
 .subtitle {
   font-size: 14px;
-  color: #64748b;
+  color: var(--text-secondary);
   margin-top: 4px;
 }
 
@@ -82,27 +82,28 @@
 .searchBox input {
   width: 100%;
   padding: 12px 16px 12px 44px;
-  border: 1.5px solid #e2e8f0;
+  border: 1.5px solid var(--input-border);
   border-radius: 16px;
   font-size: 14px;
-  background: #ffffff;
-  color: #1e293b;
+  background: var(--input-bg);
+  color: var(--text-primary);
   transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: none;
 }
 
 .searchBox input:hover {
-  border-color: #cbd5e1;
+  border-color: var(--input-focus-border);
 }
 
 .searchBox input::placeholder {
-  color: #94a3b8;
+  color: var(--text-muted);
 }
 
 .searchBox input:focus {
   outline: none;
-  border-color: #0ea5e9;
-  box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1), var(--db-shadow-warm);
+  background: var(--input-focus-bg);
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 4px var(--accent-alpha), var(--premium-shadow);
 }
 
 .searchIcon {
@@ -110,7 +111,7 @@
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
-  color: #94a3b8;
+  color: var(--text-muted);
   pointer-events: none;
 }
 
@@ -126,26 +127,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #ffffff;
-  border: 1px solid #ffffff;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 14px;
-  color: #475569;
+  color: var(--text-primary);
   cursor: pointer;
   transition: all 0.2s ease;
   box-shadow: var(--db-shadow-warm);
 }
 
 .iconActionBtn:hover {
-  color: #0ea5e9;
+  color: var(--color-brand);
+  border-color: var(--color-brand);
+  background: var(--bg-tertiary);
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
 .activeAction {
-  background: #0ea5e9 !important;
+  background: var(--color-brand) !important;
   color: white !important;
-  border-color: #0ea5e9 !important;
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.3) !important;
+  border-color: var(--color-brand) !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3) !important;
 }
 
 .clearSearchBtn {
@@ -153,7 +156,7 @@
   right: 12px;
   top: 50%;
   transform: translateY(-50%);
-  background: #f1f5f9;
+  background: var(--bg-tertiary);
   border: none;
   border-radius: 50%;
   width: 24px;
@@ -161,7 +164,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
 }
 
@@ -185,10 +188,10 @@
   align-items: center;
   gap: 6px;
   padding: 8px 16px;
-  background: #ffffff;
-  border: 1px solid #ffffff;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
-  color: #475569;
+  color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -198,15 +201,16 @@
 }
 
 .filterChip:hover {
-  border-color: #0ea5e966;
-  color: #0ea5e9;
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+  background: var(--bg-tertiary);
 }
 
 .activeChip {
-  background: #0ea5e9 !important;
+  background: var(--color-brand) !important;
   color: white !important;
-  border-color: #0ea5e9 !important;
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.2);
+  border-color: var(--color-brand) !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2) !important;
 }
 
 .chipIcon {
@@ -226,12 +230,12 @@
 .loadingOverlay {
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--modal-backdrop);
+  backdrop-filter: blur(4px);
   z-index: 30;
   display: flex;
   align-items: center;
   justify-content: center;
-
 }
 
 .gridWrapper {

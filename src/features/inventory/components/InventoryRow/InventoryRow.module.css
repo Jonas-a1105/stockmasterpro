@@ -65,8 +65,8 @@
  font-size: 13px;
  font-family: var(--font-primary);
  transition: background 0.15s;
- background: #f1f5f9;
- border: 1px solid rgba(0, 0, 0, 0.05);
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-color);
 }
 
 .avatarActive {
@@ -105,7 +105,7 @@
 .cellName {
  font-size: var(--ftui-cell-name-fs);
  font-weight: var(--ftui-cell-name-fw);
- color: var(--db-text-primary, #1A1A1A);
+ color: var(--text-primary);
  font-family: var(--font-primary);
  white-space: nowrap;
  overflow: hidden;
@@ -126,7 +126,7 @@
 .cellData {
  font-size: var(--ftui-cell-data-fs);
  font-weight: var(--ftui-cell-data-fw);
- color: var(--db-text-label, #1a1a1a);
+ color: var(--text-secondary);
  font-family: var(--font-primary);
  white-space: nowrap;
  overflow: hidden;
@@ -153,7 +153,7 @@
 .priceMain {
  font-size: var(--ftui-cell-data-fs);
  font-weight: 700;
- color: var(--db-text-primary, #1A1A1A);
+ color: var(--text-primary);
 }
 
 .priceVES {
@@ -214,9 +214,9 @@
 }
 
 .statusActiveRow {
- background: #ffffff;
- color: var(--db-text-primary, #1A1A1A);
- border: 1px solid rgba(0, 0, 0, 0.1);
+ background: var(--bg-secondary);
+ color: var(--text-primary);
+ border: 1px solid var(--border-color);
 }
 
 .statusDotActive {

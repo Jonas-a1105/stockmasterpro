@@ -19,7 +19,7 @@
 
 .loadingContainer {
  min-height: 50vh;
- background: #f8fafc;
+ background: var(--bg-secondary);
  display: flex;
  align-items: center;
  justify-content: center;
@@ -61,8 +61,9 @@
  width: 44px;
  height: 44px;
  border-radius: 50%;
- background: white;
- border: 1px solid #e2e8f0;
+ background: var(--bg-primary);
+ border: 1px solid var(--border-color);
+ color: var(--text-primary);
  display: flex;
  align-items: center;
  justify-content: center;
@@ -72,8 +73,8 @@
 }
 
 .backButton:hover {
- background: #f8fafc;
- border-color: #cbd5e1;
+ background: var(--bg-secondary);
+ border-color: var(--text-muted);
 }
 
 .headerMeta {
@@ -103,7 +104,7 @@
 .headerTitle {
   font-size: 24px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 16px;
@@ -151,14 +152,15 @@
 }
 
 .actionBtnSecondary {
- background: white;
- border: 1px solid #e2e8f0;
- color: #475569;
+ background: var(--bg-primary);
+ border: 1px solid var(--border-color);
+ color: var(--text-secondary);
 }
 
 .actionBtnSecondary:hover {
- background: #f8fafc;
- border-color: #cbd5e1;
+ background: var(--bg-secondary);
+ border-color: var(--text-primary);
+ color: var(--text-primary);
 }
 
 .actionBtnPrimary {
@@ -240,10 +242,10 @@
 
 /* ═══ Movements Card (Glass Card) ═══ */
 .card {
- background: #ffffff;
+ background: var(--bg-primary);
  border-radius: 24px;
- border: 1px solid #ffffff;
- box-shadow: 0 15px 50px rgba(0, 0, 0, 0.08), 0 0 15px rgba(0, 0, 0, 0.03);
+ border: 1px solid var(--border-color);
+ box-shadow: 0 15px 50px rgba(0, 0, 0, 0.04), 0 0 15px rgba(0, 0, 0, 0.02);
  padding: 24px;
  position: relative;
  overflow: hidden;
@@ -251,7 +253,7 @@
 }
 
 .card:hover {
- border-color: #ffffff;
+ border-color: var(--text-muted);
 }
 
 .cardHeader {
@@ -274,16 +276,16 @@
  display: flex;
  align-items: center;
  justify-content: center;
- background: rgba(0, 0, 0, 0.04);
- color: #1a1a1a;
- border: 1px solid rgba(0, 0, 0, 0.08);
+ background: var(--bg-secondary);
+ color: var(--text-primary);
+ border: 1px solid var(--border-color);
  transition: all 0.3s ease;
 }
 
 .cardTitle {
   font-size: 18px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--text-primary);
 }
 
 .cardTitleSize {
@@ -294,7 +296,7 @@
 .cardSubtitle {
  font-size: 13px;
  font-weight: 600;
- color: #1a1a1a;
+ color: var(--text-secondary);
  margin-top: 2px;
 }
 
@@ -334,14 +336,14 @@
 }
 
 .tableHeader {
- border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+ border-bottom: 1px solid var(--border-color);
 }
 
 .tableHeaderCell {
  padding: 12px 0 12px 16px;
  font-size: 10px;
  font-weight: 700;
- color: #1a1a1a;
+ color: var(--text-muted);
  text-transform: uppercase;
  letter-spacing: 0.05em;
 }
@@ -352,7 +354,7 @@
 }
 
 .tableBodyRow {
- border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+ border-bottom: 1px solid var(--border-color);
  transition: background 0.2s ease;
 }
 
@@ -361,14 +363,14 @@
 }
 
 .tableBodyRow:hover {
- background: #ffffff;
+ background: var(--bg-secondary);
 }
 
 .tableCell {
  padding: 16px 0 16px 16px;
  font-size: 12px;
  font-weight: 700;
- color: #1a1a1a;
+ color: var(--text-primary);
  white-space: nowrap;
 }
 
@@ -380,7 +382,7 @@
 .tableCellName {
  font-size: 14px;
  font-weight: 700;
- color: #1a1a1a;
+ color: var(--text-primary);
  margin-bottom: 0;
  transition: color 0.2s ease;
 }
@@ -391,7 +393,7 @@
 
 .tableCellType {
  font-size: 10px;
- color: #1a1a1a;
+ color: var(--text-secondary);
  font-weight: 700;
  text-transform: uppercase;
  letter-spacing: 0.025em;
@@ -410,9 +412,9 @@
 }
 
 .badgeVenta {
- background: rgba(0, 0, 0, 0.04);
- color: #1a1a1a;
- border: 1px solid rgba(0, 0, 0, 0.08);
+ background: var(--bg-secondary);
+ color: var(--text-primary);
+ border: 1px solid var(--border-color);
 }
 
 .badgePago {
@@ -422,9 +424,9 @@
 }
 
 .badgeDefault {
- background: rgba(0, 0, 0, 0.04);
- color: #1a1a1a;
- border: 1px solid rgba(0, 0, 0, 0.06);
+ background: var(--bg-secondary);
+ color: var(--text-primary);
+ border: 1px solid var(--border-color);
 }
 
 .tableCellAmount {
@@ -436,7 +438,7 @@
 }
 
 .amountVenta {
- color: #1a1a1a;
+ color: var(--text-primary);
 }
 
 .amountPago {
@@ -501,21 +503,25 @@
 }
 
 .metricIconAmber {
- background: #fffbeb;
+ background: rgba(217, 119, 6, 0.1);
  color: #d97706;
+}
+:global(.dark) .metricIconAmber {
+ background: rgba(217, 119, 6, 0.2);
+ color: #fbbf24;
 }
 
 .metricTitle {
  font-size: 14px;
  font-weight: 600;
- color: #0f172a;
+ color: var(--text-primary);
 }
 
 .metricContent {
- background: rgb(248, 250, 252);
+ background: var(--bg-secondary);
  padding: 20px;
  border-radius: 10px;
- border: 1px solid #f1f5f9;
+ border: 1px solid var(--border-color);
 }
 
 .metricRow {
@@ -528,19 +534,19 @@
 .metricLabel {
  font-size: 13px;
  font-weight: 600;
- color: #94a3b8;
+ color: var(--text-muted);
 }
 
 .metricValue {
  font-size: 14px;
  font-weight: 700;
- color: #047857;
+ color: #10b981;
 }
 
 .progressBar {
  width: 100%;
  height: 8px;
- background: #e2e8f0;
+ background: var(--border-color);
  border-radius: 9999px;
  overflow: hidden;
 }
@@ -565,22 +571,22 @@
 .metricFooterLabel {
  font-size: 12px;
  font-weight: 500;
- color: #64748b;
+ color: var(--text-muted);
 }
 
 .metricFooterValue {
  font-size: 12px;
  font-weight: 700;
- background: #f1f5f9;
+ background: var(--bg-secondary);
  padding: 4px 12px;
  border-radius: 8px;
- color: #0f172a;
+ color: var(--text-primary);
 }
 
 .lastPurchaseValue {
  font-size: 36px;
  font-weight: 700;
- color: #0f172a;
+ color: var(--text-primary);
 }
 
 .lastPurchaseMeta {
@@ -593,9 +599,9 @@
  margin-top: 24px;
  padding: 14px;
  border-radius: 10px;
- border: 2px solid #f1f5f9;
+ border: 2px solid var(--border-color);
  background: transparent;
- color: #94a3b8;
+ color: var(--text-muted);
  font-size: 13px;
  font-weight: 600;
  cursor: pointer;
@@ -606,6 +612,11 @@
  border-color: rgba(14, 165, 233, 0.2);
  color: #0ea5e9;
  background: rgba(14, 165, 233, 0.05);
+}
+:global(.dark) .lastPurchaseBtn:hover {
+ border-color: rgba(14, 165, 233, 0.4);
+ color: #38bdf8;
+ background: rgba(14, 165, 233, 0.15);
 }
 
 /* Financial Summary Card */
@@ -751,10 +762,10 @@
 
 /* Contact Card */
 .contactCard {
- background: white;
+ background: var(--bg-primary);
  border-radius: 12px;
  padding: 32px;
- border: 1px solid #e2e8f0;
+ border: 1px solid var(--border-color);
  box-shadow: none;
  position: relative;
  overflow: hidden;
@@ -763,7 +774,7 @@
 .contactTitle {
  font-size: 14px;
  font-weight: 600;
- color: #0f172a;
+ color: var(--text-primary);
  display: flex;
  align-items: center;
  gap: 12px;
@@ -791,18 +802,23 @@
 }
 
 .contactItemIcon {
- background: #f8fafc;
+ background: var(--bg-secondary);
  padding: 12px;
  border-radius: 10px;
- color: #94a3b8;
- border: 1px solid #f1f5f9;
+ color: var(--text-muted);
+ border: 1px solid var(--border-color);
  transition: all 0.15s ease;
 }
 
 .contactItem:hover .contactItemIcon {
  color: #3b82f6;
- background: #eff6ff;
- border-color: #dbeafe;
+ background: var(--bg-secondary);
+ border-color: var(--border-color);
+}
+:global(.dark) .contactItem:hover .contactItemIcon {
+ color: #60a5fa;
+ background: var(--bg-primary);
+ border-color: var(--border-color);
 }
 
 .contactItemContent {
@@ -813,7 +829,7 @@
 .contactItemLabel {
  font-size: 12px;
  font-weight: 600;
- color: rgba(100, 116, 139, 0.8);
+ color: var(--text-muted);
  display: block;
  margin-bottom: 6px;
 }
@@ -821,7 +837,7 @@
 .contactItemValue {
  font-size: 14px;
  font-weight: 600;
- color: #334155;
+ color: var(--text-primary);
  display: block;
  overflow: hidden;
  text-overflow: ellipsis;
@@ -831,7 +847,7 @@
 .contactItemAddress {
  font-size: 12px;
  font-weight: 500;
- color: #475569;
+ color: var(--text-secondary);
  line-height: 1.6;
  display: block;
  margin-top: 2px;
@@ -856,7 +872,7 @@
 }
 
 .notFoundText {
-  color: #64748b;
+  color: var(--text-muted);
   font-weight: 500;
   font-size: 14px;
 }
@@ -874,18 +890,18 @@
 }
 
 .backButtonIcon {
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .tableLoadingCell {
   padding: 32px;
   text-align: center;
-  color: #94a3b8;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .tableEmptyText {
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -899,17 +915,13 @@
 .lastPurchaseDate {
   font-size: 13px;
   font-weight: 600;
-  color: #94a3b8;
+  color: var(--text-muted);
   display: block;
 }
 
 .lastPurchaseLabel {
   font-size: 13px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-secondary);
   display: block;
 }
-
-
-
-

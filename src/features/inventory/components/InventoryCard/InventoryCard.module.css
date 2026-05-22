@@ -45,7 +45,7 @@
 .name {
  font-size: var(--ftui-row-fs, 13px);
  font-weight: var(--ftui-row-fw, 600);
- color: var(--db-text-primary, #1A1A1A);
+ color: var(--text-primary);
  white-space: nowrap;
  overflow: hidden;
  text-overflow: ellipsis;
@@ -73,8 +73,8 @@
  border-radius: var(--ftui-radius-pill);
  font-size: var(--ftui-pill-fs);
  font-weight: var(--ftui-pill-fw);
- background: rgba(0, 0, 0, 0.05);
- color: var(--db-text-label, #1a1a1a);
+ background: var(--bg-secondary);
+ color: var(--text-secondary);
 }
 
 .locationText {
@@ -144,7 +144,7 @@
 .priceMain {
  font-size: 13px;
  font-weight: 700;
- color: #1e293b;
+ color: var(--text-primary);
 }
 
 .priceSub {
@@ -174,8 +174,8 @@
 
 .actionBtn:hover,
 .actionBtnActive {
- background: #f1f5f9;
- color: #1e293b;
+ background: var(--bg-secondary);
+ color: var(--text-primary);
 }
 
 

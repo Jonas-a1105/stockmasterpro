@@ -43,6 +43,8 @@ const maxWidthClasses: Record<string, string> = {
   'max-w-xl': styles.maxWXl,
   'max-w-2xl': styles.maxW2xl,
   'max-w-3xl': styles.maxW3xl,
+  'max-w-4xl': styles.maxW4xl,
+  'max-w-5xl': styles.maxW5xl,
   'max-w-6xl': styles.maxW6xl,
   'maxW350': styles.maxW350,
   'maxW600': styles.maxW600,
@@ -95,7 +97,7 @@ export const Modal: React.FC<ModalProps> & {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: ANIMATION_DURATION, ease: "easeOut" }}
-          className={`${styles.backdrop} ${className}`}
+          className={styles.backdrop}
           style={{ '--z-index': typeof zIndex === 'number' ? zIndex : zIndex.startsWith('z-') ? undefined : zIndex } as any}
           onClick={onClose}
         >

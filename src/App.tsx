@@ -306,7 +306,6 @@ function Layout({ children }: LayoutProps) {
               <div>
                 <h2 className={styles.headerGreeting}>
                   ¡Hola!, {activeSession?.username || user?.nombre || 'Jonas'}
-                  <span className={styles.headerEmoji}>👋</span>
                 </h2>
                 <p className={styles.headerSubtitle}>Control inteligente de almacén en tiempo real</p>
               </div>
@@ -334,19 +333,22 @@ function Layout({ children }: LayoutProps) {
                 <ChevronDown size={12} className={styles.branchChevron} />
               </div>
 
-              {/* Buscador Premium Integrado */}
-              <div className={styles.searchWrapper}>
+              {/* Buscador Premium - Abre CommandPalette */}
+              <div 
+                className={styles.searchWrapper}
+                onClick={() => setCmdOpen(true)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter') setCmdOpen(true); }}
+              >
                 <input 
                   type="text" 
-                  onChange={(e) => {
-                    const event = new CustomEvent('global-search', { detail: e.target.value });
-                    window.dispatchEvent(event);
-                  }}
-                  placeholder="Buscar producto..." 
+                  readOnly
+                  placeholder="Buscar comando... Ctrl+K" 
                   className={styles.searchInput}
                 />
                 <Search size={14} className={styles.searchIcon} />
-                <span className={styles.searchBadge}>REAL-TIME</span>
+                <span className={styles.searchBadge}>Ctrl+K</span>
               </div>
 
               {/* Tasa del Día BCV (Interactiva y Volumétrica) */}
@@ -404,11 +406,12 @@ function Layout({ children }: LayoutProps) {
           className={`custom-scrollbar ${styles.mainContent} relative z-10`}
           style={isFocusMode ? { padding: 0 } : {}}
         >
-          <div 
-            key={location.pathname} 
+          <div
+            key={location.pathname}
             className={`${styles.contentWrapper} ${styles.contentAnimated}`}
           >
             {children}
+            <div className={styles.bottomSpacer} />
           </div>
         </main>
       </div>

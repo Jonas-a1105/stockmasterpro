@@ -2,22 +2,24 @@
   display: flex;
   height: 60vh;
   min-height: 400px;
-  background: #f8fafc;
+  background: var(--bg-primary);
+  transition: all var(--transition-normal);
 }
 
 .timelineSidebar {
   width: 240px;
-  background: white;
-  border-right: 1px solid #e2e8f0;
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border-color);
   padding: 1.5rem;
   display: flex;
   flex-direction: column;
+  transition: all var(--transition-normal);
 }
 
 .sidebarTitle {
   font-size: 0.875rem;
   font-weight: 700;
-  color: #64748b;
+  color: var(--text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-top: 0;
@@ -37,7 +39,7 @@
   top: 10px;
   bottom: 20px;
   width: 2px;
-  background: #e2e8f0;
+  background: var(--border-color);
   z-index: 0;
 }
 
@@ -53,33 +55,33 @@
   z-index: 1;
   text-align: left;
   font-size: 0.95rem;
-  color: #64748b;
+  color: var(--text-secondary);
   font-weight: 500;
-  transition: all 0.2s;
+  transition: all var(--transition-fast);
 }
 
 .timelinePoint:hover {
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .pointNode {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: white;
-  border: 2px solid #cbd5e1;
-  transition: all 0.2s;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  transition: all var(--transition-fast);
 }
 
 .activePoint {
-  color: #8b5cf6;
+  color: var(--color-brand) !important;
   font-weight: 700;
 }
 
 .activePoint .pointNode {
-  border-color: #8b5cf6;
-  background: #8b5cf6;
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.2);
+  border-color: var(--color-brand);
+  background: var(--color-brand);
+  box-shadow: 0 0 0 4px var(--accent-alpha);
 }
 
 .mainContent {
@@ -88,17 +90,18 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  overflow-y: auto;
 }
 
 .dateHeader {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .dateIcon {
-  color: #8b5cf6;
+  color: var(--color-brand);
 }
 
 .dateHeader h2 {
@@ -114,18 +117,19 @@
 }
 
 .statCard {
-  background: white;
+  background: var(--bg-secondary);
   padding: 1.5rem;
   border-radius: 16px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--premium-shadow);
+  transition: all var(--transition-normal);
 }
 
 .statHeader {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  color: #64748b;
+  color: var(--text-secondary);
   font-size: 0.875rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
@@ -134,7 +138,7 @@
 .statValue {
   font-size: 2rem;
   font-weight: 800;
-  color: #1e293b;
+  color: var(--text-primary);
 }
 
 .statDiff {
@@ -147,40 +151,41 @@
 }
 
 .diffPositive {
-  background: #ecfdf5;
-  color: #059669;
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
 }
 
 .diffNegative {
-  background: #fef2f2;
+  background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
 }
 
 .insightBox {
-  background: #fffbeb;
-  border: 1px solid #fde68a;
+  background: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.2);
   border-radius: 16px;
   padding: 1.5rem;
   display: flex;
   gap: 1rem;
   align-items: flex-start;
+  transition: all var(--transition-normal);
 }
 
 .insightIcon {
-  color: #d97706;
+  color: var(--color-brand);
   flex-shrink: 0;
 }
 
 .insightContent h4 {
   margin: 0 0 0.5rem 0;
-  color: #92400e;
+  color: var(--text-primary);
   font-size: 1rem;
   font-weight: 700;
 }
 
 .insightContent p {
   margin: 0;
-  color: #b45309;
+  color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1.5;
 }
