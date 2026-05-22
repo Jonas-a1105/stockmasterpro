@@ -30,7 +30,8 @@
       "title": "Bienvenido de nuevo",
       "title_lg_1": "Gestione su",
       "title_lg_2": "inventario",
-      "title_lg_3": "con precisión."
+      "title_lg_3": "con precisión.",
+      "or_continue_with": "O continuar con"
     },
     "messages": {
       "welcome": "¡Bienvenido de nuevo!"
@@ -52,7 +53,8 @@
       "title": "Crear Cuenta",
       "title_lg_1": "Únase al",
       "title_lg_2": "futuro del control total",
-      "title_lg_3": "empresarial."
+      "title_lg_3": "empresarial.",
+      "or_register_with": "O registrarse con"
     }
   },
   "clients": {

@@ -433,7 +433,8 @@
   padding: 1.125rem;
   font-size: 0.9375rem;
   font-weight: 750;
-  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-hover) 100%);
+  background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-hover) 100%) !important;
+  background-color: var(--color-brand) !important;
   color: #070504 !important;
   border: none;
   margin-top: 1rem;
@@ -443,7 +444,8 @@
 }
 
 .submitBtn:hover {
-  background: linear-gradient(135deg, var(--color-brand-hover) 0%, #d97706 100%);
+  background: linear-gradient(135deg, var(--color-brand-hover) 0%, #d97706 100%) !important;
+  background-color: var(--color-brand-hover) !important;
   color: #070504 !important;
   box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.45);
   transform: translateY(-2px);

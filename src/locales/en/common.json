@@ -30,7 +30,8 @@
       "title": "Welcome back",
       "title_lg_1": "Manage your",
       "title_lg_2": "inventory",
-      "title_lg_3": "with precision."
+      "title_lg_3": "with precision.",
+      "or_continue_with": "Or continue with"
     },
     "messages": {
       "welcome": "Welcome back!"
@@ -52,7 +53,8 @@
       "title": "Create Account",
       "title_lg_1": "Join the",
       "title_lg_2": "future of total control",
-      "title_lg_3": "business."
+      "title_lg_3": "business.",
+      "or_register_with": "Or register with"
     }
   },
   "clients": {
