@@ -25,12 +25,13 @@
 /* Variants */
 .primary {
  background-color: var(--color-brand);
- color: white;
+ color: #070504;
  box-shadow: none;
 }
 
 .primary:hover:not(:disabled) {
  background-color: var(--color-brand-hover);
+ color: #070504;
  transform: translateY(-1px);
  box-shadow: none;
 }

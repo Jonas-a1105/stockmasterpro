@@ -90,6 +90,10 @@
 .footer {
   position: absolute;
   bottom: 3rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 0 1.5rem;
   color: #57534e;
   font-size: 0.75rem;
   font-weight: 700;
@@ -138,5 +142,22 @@
   100% {
     transform: translateY(-100%);
     opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .content {
+    gap: 2.25rem !important;
+    padding: 1.5rem !important;
+  }
+  .loadingText {
+    font-size: 0.6875rem !important;
+    letter-spacing: 0.18em !important;
+  }
+  .footer {
+    bottom: 2rem !important;
+    font-size: 0.6rem !important;
+    letter-spacing: 0.05em !important;
+    line-height: 1.4;
   }
 }

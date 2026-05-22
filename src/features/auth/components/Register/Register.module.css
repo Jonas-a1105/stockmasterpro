@@ -438,6 +438,7 @@
 
 .submitBtn:hover {
   background: linear-gradient(135deg, var(--color-brand-hover) 0%, #d97706 100%);
+  color: #070504 !important;
   box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.45);
   transform: translateY(-2px);
 }
@@ -615,18 +616,49 @@
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 var(--app-px-mobile) !important;
+    padding: 0 !important;
+    overflow-y: auto !important;
+    display: flex;
+    flex-direction: column;
+    height: auto !important;
+    min-height: 100vh;
+  }
+  .nav {
+    position: relative !important;
+    padding: 1.25rem 1.5rem !important;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .main {
+    flex: 1 0 auto !important;
   }
   .rightCol {
-    padding: 4rem 1.5rem !important;
+    padding: 1.5rem 1.5rem 3rem !important;
     background-color: #070504;
+    overflow-y: visible !important;
+    justify-content: flex-start !important;
+    flex: none !important;
+  }
+  .formTitle {
+    font-size: 2rem !important;
+  }
+  .formContainer {
+    max-width: 100% !important;
+    padding: 1rem 0 !important;
   }
   .bottomLinks {
-    position: relative;
-    bottom: auto;
-    left: auto;
-    transform: none;
-    padding: 2rem 0;
-    margin-top: auto;
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    padding: 2rem 1.5rem !important;
+    margin-top: auto !important;
+    background-color: #070504;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem !important;
+    flex-wrap: wrap;
+    pointer-events: auto;
   }
 }
