@@ -203,6 +203,10 @@ export const SettingsDashboard: React.FC = () => {
     }
   };
 
+  const handleSettingChange = (key: string, value: any) => {
+    setLocalSettings(prev => ({ ...prev, [key]: value }));
+  };
+
   const isUp = bcvChartData.length > 1 && bcvChartData[bcvChartData.length - 1] >= bcvChartData[bcvChartData.length - 2];
   const strokeColor = isUp ? '#10b981' : '#ef4444';
   const fillColor = isUp ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)';
@@ -791,7 +795,7 @@ export const SettingsDashboard: React.FC = () => {
                   </div>
                   <div className={styles.infoRow}>
                     <span className={styles.infoLabel}>Entorno</span>
-                    <span className={styles.infoValue}>{import.meta.env.MODE.toUpperCase()}</span>
+                    <span className={styles.infoValue}>{(import.meta as any).env.MODE.toUpperCase()}</span>
                   </div>
                   <div className={styles.infoRow}>
                     <span className={styles.infoLabel}>Plataforma</span>

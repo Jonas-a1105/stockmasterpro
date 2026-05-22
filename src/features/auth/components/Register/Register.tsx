@@ -262,13 +262,12 @@ export const Register = () => {
             </footer>
           </div>
 
+          <div className={styles.bottomLinks}>
+            <a href="#" className={styles.bottomLink}>{t('auth.footer_links.privacy')}</a>
+            <a href="#" className={styles.bottomLink}>{t('auth.footer_links.terms')}</a>
+            <a href="#" className={styles.bottomLink}>{t('auth.footer_links.help')}</a>
+          </div>
         </div>
-      </div>
-
-      <div className={styles.bottomLinks}>
-        <a href="#" className={styles.bottomLink}>{t('auth.footer_links.privacy')}</a>
-        <a href="#" className={styles.bottomLink}>{t('auth.footer_links.terms')}</a>
-        <a href="#" className={styles.bottomLink}>{t('auth.footer_links.help')}</a>
       </div>
     </div>
   );
