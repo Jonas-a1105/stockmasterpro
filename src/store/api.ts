@@ -1,12 +1,13 @@
 import { useStore } from './useStore';
 
 export const API_BASE =
-  import.meta.env.PROD || window.__TAURI_INTERNALS__
+  (import.meta as any).env?.PROD || (window as any).__TAURI_INTERNALS__
     ? 'http://127.0.0.1:3001'
     : '';
 
-interface FetchOptions extends RequestInit {
+interface FetchOptions extends Omit<RequestInit, 'body'> {
   skipAuthCheck?: boolean;
+  body?: any;
 }
 
 export const authFetch = async (

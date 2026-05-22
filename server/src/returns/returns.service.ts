@@ -23,6 +23,17 @@ export class ReturnsService {
         throw new BadRequestException('Solo se pueden devolver ventas completadas');
       }
 
+      // Fetch active cash session for user
+      let activeCashSession = null;
+      if (userId) {
+        activeCashSession = await tx.cashSession.findFirst({
+          where: {
+            userId,
+            status: 'OPEN',
+          },
+        });
+      }
+
       // Fetch existing credit notes for this sale to track previously returned quantities
       const existingCreditNotes = await tx.credit_notes.findMany({
         where: { saleId: sale.id },
@@ -75,6 +86,8 @@ export class ReturnsService {
           clientId: sale.clientId,
           total: totalRefund.toNumber(),
           motivo: dto.reason || 'Devolución de productos',
+          cashSessionId: activeCashSession?.id || null,
+          branchId: sale.branchId || null,
           items: {
             create: itemsToRefund.map((i) => ({
               productId: i.productId,
@@ -108,14 +121,34 @@ export class ReturnsService {
         });
       }
 
-      // 5. Update client balance (Saldo a favor)
+      // 5. Update client balance (Saldo a favor) and record transaction
       if (sale.clientId) {
-        await tx.clients.update({
+        const client = await tx.clients.findUnique({
           where: { id: sale.clientId },
-          data: {
-            saldo: { decrement: totalRefund.toNumber() }, // Decreasing balance means more favor for the client in this context, or we could have a specific "credit" field.
-          },
         });
+        if (client) {
+          const currentBalance = new Decimal(client.saldo || 0);
+          const newBalance = currentBalance.minus(totalRefund);
+
+          await tx.client_transactions.create({
+            data: {
+              clientId: sale.clientId,
+              fecha: new Date().toISOString(),
+              descripcion: `Nota de Crédito #${creditNote.id}`,
+              monto: totalRefund.toNumber(),
+              tipo: 'NOTA_CREDITO',
+              saldoResultante: newBalance.toNumber(),
+              cashSessionId: activeCashSession?.id || null,
+            },
+          });
+
+          await tx.clients.update({
+            where: { id: sale.clientId },
+            data: {
+              saldo: newBalance.toNumber(),
+            },
+          });
+        }
       }
 
       return creditNote;

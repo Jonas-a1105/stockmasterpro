@@ -246,7 +246,7 @@ export const createSystemSlice = (set: any, get: any): SystemSliceState => ({
   },
 
   checkForUpdates: async () => {
-    if (!window.__TAURI_INTERNALS__) return null;
+    if (!(window as any).__TAURI_INTERNALS__) return null;
 
     set((state: any) => ({
       updateState: { ...state.updateState, status: 'checking', error: null },

@@ -6,6 +6,7 @@ export interface CartItem {
   sku?: string;
   img?: string;
   iva?: string;
+  categoria?: string;
   precioMayoreo?: number;
   cantidadMayoreo?: number;
 }

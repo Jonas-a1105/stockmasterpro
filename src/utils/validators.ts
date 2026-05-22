@@ -112,7 +112,7 @@ export const validateSchema = <T>(
   } catch (err) {
     if (err instanceof z.ZodError) {
       const fieldErrors: Record<string, string> = {};
-      err.errors.forEach((e) => {
+      (err as any).errors.forEach((e: any) => {
         const path = e.path[0] as string;
         if (!fieldErrors[path]) {
           fieldErrors[path] = e.message;
