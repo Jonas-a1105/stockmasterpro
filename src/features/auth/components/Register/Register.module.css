@@ -629,34 +629,47 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .container {
     padding: 0 !important;
     overflow-y: auto !important;
     display: flex;
     flex-direction: column;
-    height: auto !important;
-    min-height: 100vh;
+    height: 100vh !important;
+    min-height: 100vh !important;
   }
   .nav {
     display: none !important;
   }
   .main {
     flex: 1 0 auto !important;
+    display: flex;
+    flex-direction: column;
   }
   .rightCol {
-    padding: 1.5rem 1.5rem 3rem !important;
+    padding: 2.5rem 1.5rem !important;
     background-color: #070504;
     overflow-y: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
     justify-content: flex-start !important;
-    flex: none !important;
+    align-items: center !important;
+    flex: 1 0 auto !important;
+    width: 100% !important;
+  }
+  .formHeader {
+    text-align: center !important;
   }
   .formTitle {
     font-size: 2rem !important;
   }
   .formContainer {
     max-width: 100% !important;
+    width: 100% !important;
     padding: 1rem 0 !important;
+    display: flex;
+    flex-direction: column;
+    margin: auto 0 !important;
   }
   .formLogoMobile {
     display: flex;

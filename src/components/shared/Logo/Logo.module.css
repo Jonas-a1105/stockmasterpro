@@ -44,7 +44,7 @@
 }
 
 @media (max-width: 640px) {
-  .textWrap {
+  .inline .textWrap {
     display: none;
   }
 }
