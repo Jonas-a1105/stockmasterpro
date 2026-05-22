@@ -23,6 +23,19 @@ export class ReturnsService {
         throw new BadRequestException('Solo se pueden devolver ventas completadas');
       }
 
+      // Fetch existing credit notes for this sale to track previously returned quantities
+      const existingCreditNotes = await tx.credit_notes.findMany({
+        where: { saleId: sale.id },
+        include: { items: true },
+      });
+
+      const returnedQuantities: Record<number, number> = {};
+      for (const cn of existingCreditNotes) {
+        for (const item of cn.items) {
+          returnedQuantities[item.productId] = (returnedQuantities[item.productId] || 0) + item.cantidad;
+        }
+      }
+
       // 2. Validate items and calculate total refund
       let totalRefund = new Decimal(0);
       const itemsToRefund = [];
@@ -33,10 +46,14 @@ export class ReturnsService {
           throw new BadRequestException(`El producto ID ${reqItem.productId} no pertenece a esta venta`);
         }
 
-        // We don't track previously returned qty right now. In a full system, we should.
-        // Assuming quantity is valid for the scope of this implementation.
-        if (reqItem.quantity > saleItem.cantidad) {
-          throw new BadRequestException(`No se pueden devolver más unidades de las vendidas para el producto ID ${reqItem.productId}`);
+        const previouslyReturned = returnedQuantities[reqItem.productId] || 0;
+        const totalWithCurrent = previouslyReturned + reqItem.quantity;
+
+        if (totalWithCurrent > saleItem.cantidad) {
+          throw new BadRequestException(
+            `No se pueden devolver más unidades de las vendidas para el producto ID ${reqItem.productId}. ` +
+            `Vendidas: ${saleItem.cantidad}, Ya devueltas: ${previouslyReturned}, Solicitadas: ${reqItem.quantity}`
+          );
         }
 
         const unitPrice = new Decimal(saleItem.precioUnitario);
