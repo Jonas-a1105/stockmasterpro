@@ -270,6 +270,10 @@
   text-align: left;
 }
 
+.formLogoMobile {
+  display: none;
+}
+
 .formTitle {
   font-size: 2.5rem;
   font-weight: 850;
@@ -471,15 +475,23 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
-.orLine {
-  width: 100%;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+.orDivider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+  z-index: 1;
 }
 
 .orText {
   position: relative;
+  z-index: 2;
   background-color: #0d0a09;
   padding: 0 1.25rem;
   color: #78716c;
@@ -487,6 +499,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  white-space: nowrap;
 }
 
 .socialGrid {
@@ -632,11 +645,7 @@
     min-height: 100vh;
   }
   .nav {
-    position: relative !important;
-    padding: 1.25rem 1.5rem !important;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    display: none !important;
   }
   .main {
     flex: 1 0 auto !important;
@@ -655,18 +664,34 @@
     max-width: 100% !important;
     padding: 1rem 0 !important;
   }
+  .formLogoMobile {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  .formLogoMobile [class*="textWrap"] {
+    display: flex !important;
+  }
+  .orText {
+    background-color: #070504 !important;
+  }
   .bottomLinks {
     position: relative !important;
     bottom: auto !important;
     left: auto !important;
     transform: none !important;
-    padding: 2rem 1.5rem !important;
-    margin-top: auto !important;
-    background-color: #070504;
+    padding: 1.5rem 1.5rem !important;
+    margin-top: 2rem !important;
+    background-color: transparent !important;
     display: flex;
     justify-content: center;
-    gap: 1.5rem !important;
+    gap: 2rem !important;
     flex-wrap: wrap;
     pointer-events: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    width: 100%;
+    max-width: 26rem;
+    margin-left: auto;
+    margin-right: auto;
   }
 }

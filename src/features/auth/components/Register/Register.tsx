@@ -122,6 +122,9 @@ export const Register = () => {
           <div className={styles.formContainer}>
             
             <header className={styles.formHeader}>
+              <div className={styles.formLogoMobile}>
+                <Logo variant="stacked" size="md" />
+              </div>
               <h2 className={styles.formTitle}>{t('auth.register.title')}</h2>
               <p className={styles.formSubtitle}>{t('auth.register.subtitle')}</p>
             </header>
@@ -236,7 +239,6 @@ export const Register = () => {
             </form>
 
             <div className={styles.orDivider}>
-              <div className={styles.orLine} />
               <span className={styles.orText}>{t('auth.register.or_register_with') || t('auth.or_continue_with')}</span>
             </div>
 

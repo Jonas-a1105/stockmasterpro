@@ -98,6 +98,9 @@ export const Login = () => {
           <div className={styles.formContainer}>
 
             <header className={styles.formHeader}>
+              <div className={styles.formLogoMobile}>
+                <Logo variant="stacked" size="md" />
+              </div>
               <h2 className={styles.formTitle}>{t('auth.login.title')}</h2>
               <p className={styles.formSubtitle}>{t('auth.login.subtitle')}</p>
             </header>
@@ -169,7 +172,6 @@ export const Login = () => {
             </form>
 
             <div className={styles.orDivider}>
-              <div className={styles.orLine} />
               <span className={styles.orText}>{t('auth.login.or_continue_with')}</span>
             </div>
 
