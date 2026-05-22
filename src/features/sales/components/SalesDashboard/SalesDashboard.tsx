@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Camera, X, FileText, ArrowRight, Minus, Plus,
   ShoppingBag, Trash2, User, CreditCard, Search, CheckCircle2, Printer, Eye, Clock, Wallet, Filter,
-  Pause, Play, Maximize, Minimize, MessageCircle
+  Pause, Play, Maximize, Minimize, MessageCircle, Wifi
 } from 'lucide-react';
 import { useStore } from '@/store/useStore';
 import { formatPriceVES } from '@/utils/formatters';
