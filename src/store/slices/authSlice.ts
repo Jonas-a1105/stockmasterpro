@@ -38,7 +38,7 @@ export const createAuthSlice = (set: any, get: any): AuthState => ({
       });
       const data = await response.json();
 
-      if (response.ok && data.success) {
+      if (response.ok && data.token) {
         set({
           user: data.user,
           token: data.token,
@@ -54,7 +54,13 @@ export const createAuthSlice = (set: any, get: any): AuthState => ({
         return { success: true };
       }
       set({ isLoading: false });
-      return { success: false, error: data.error || 'Credenciales inválidas' };
+      // Handle various NestJS error response formats
+      const errorMsg = typeof data.message === 'string'
+        ? data.message
+        : Array.isArray(data.message)
+          ? data.message[0]
+          : data.error || 'Credenciales inválidas';
+      return { success: false, error: errorMsg };
     } catch (err) {
       set({ isLoading: false, error: (err as Error).message });
       return {

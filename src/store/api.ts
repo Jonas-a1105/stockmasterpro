@@ -62,6 +62,12 @@ export const authFetch = async (
   ) {
     headers['Content-Type'] = 'application/json';
     fetchOptions.body = JSON.stringify(fetchOptions.body);
+  } else if (
+    typeof fetchOptions.body === 'string' &&
+    !headers['Content-Type']
+  ) {
+    // If body is already a string, assume it's JSON unless Content-Type is set
+    headers['Content-Type'] = 'application/json';
   }
 
   const finalOptions: RequestInit = {

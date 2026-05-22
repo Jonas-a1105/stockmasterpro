@@ -48,7 +48,7 @@ export class PurchasesService {
           metodoPago: dto.metodoPago,
           referencia: dto.referencia || '',
           notas: dto.notas || '',
-          status: 'COMPLETADO',
+          status: 'COMPLETADA',
           cashSessionId: activeCashSession?.id,
         },
       });

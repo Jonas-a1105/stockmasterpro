@@ -75,6 +75,27 @@ export class ProductsController {
     return this.productsService.findAll(query);
   }
 
+  @Get('search-images')
+  @ApiOperation({ summary: 'Proxy para búsqueda de imágenes externas' })
+  async searchImages(@Query('q') q: string) {
+    return this.productsService.searchExternalImages(q);
+  }
+
+  @Get('proxy-image')
+  @ApiOperation({ summary: 'Proxy para servir imágenes externas sin CORS' })
+  async proxyImage(@Query('url') url: string, @Res() res: Response) {
+    const { data, contentType } = await this.productsService.proxyImage(url);
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 1 day
+    return res.end(Buffer.from(data), 'binary');
+  }
+
+  @Get('categories')
+  @ApiOperation({ summary: 'Obtener categorías de productos' })
+  async getCategories() {
+    return this.productsService.getCategories();
+  }
+
   @Get(':id')
   @ApiOperation({ summary: 'Obtener un producto por ID' })
   async findOne(@Param('id', ParseIntPipe) id: number) {
@@ -96,27 +117,6 @@ export class ProductsController {
   ) {
     const product = await this.productsService.update(id, updateProductDto);
     return { success: true, id, data: product };
-  }
-
-  @Get('search-images')
-  @ApiOperation({ summary: 'Proxy para búsqueda de imágenes externas' })
-  async searchImages(@Query('q') q: string) {
-    return this.productsService.searchExternalImages(q);
-  }
-
-  @Get('proxy-image')
-  @ApiOperation({ summary: 'Proxy para servir imágenes externas sin CORS' })
-  async proxyImage(@Query('url') url: string, @Res() res: Response) {
-    const { data, contentType } = await this.productsService.proxyImage(url);
-    res.setHeader('Content-Type', contentType);
-    res.setHeader('Cache-Control', 'public, max-age=86400'); // Cache for 1 day
-    return res.end(Buffer.from(data), 'binary');
-  }
-
-  @Get('categories')
-  @ApiOperation({ summary: 'Obtener categorías de productos' })
-  async getCategories() {
-    return this.productsService.getCategories();
   }
 
   @Post('adjust')

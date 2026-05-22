@@ -39,14 +39,14 @@ export class CronService {
     this.logger.log('Iniciando revisión de inventario predictivo y alertas...');
     
     try {
-      const lowStockProducts = await this.prisma.products.findMany({
-        where: {
-          stock: {
-            lte: 5, // Asumiendo que 5 es el punto de reorden por defecto, idealmente es dinámico
-          },
-          deletedAt: null,
-        },
-      });
+      // Use raw query to compare stock against each product's own puntoReorden
+      const lowStockProducts = await this.prisma.$queryRaw<any[]>`
+        SELECT id, nombre, stock, "puntoReorden"
+        FROM products
+        WHERE "deleted_at" IS NULL
+          AND stock <= COALESCE("puntoReorden", 5)
+          AND stock >= 0
+      `;
 
       if (lowStockProducts.length > 0) {
         this.logger.warn(`Atención: Hay ${lowStockProducts.length} productos con stock bajo.`);

@@ -52,8 +52,8 @@ export const createCashSlice = (set: any, get: any): CashState => ({
       set({ isCashLoading: false });
       return false;
     } catch (error) {
-      const errorMessage =
-        error.message === 'Failed to fetch' ? 'Error de conexión' : (error as Error).message;
+      const msg = (error as Error)?.message || '';
+      const errorMessage = msg === 'Failed to fetch' ? 'Error de conexión' : msg;
       get().addNotification('Error', errorMessage || 'Error al abrir caja', 'error');
       set({ isCashLoading: false });
       return false;
@@ -82,8 +82,8 @@ export const createCashSlice = (set: any, get: any): CashState => ({
       set({ isCashLoading: false });
       return false;
     } catch (error) {
-      const errorMessage =
-        error.message === 'Failed to fetch' ? 'Error de conexión' : (error as Error).message;
+      const msg = (error as Error)?.message || '';
+      const errorMessage = msg === 'Failed to fetch' ? 'Error de conexión' : msg;
       get().addNotification(
         'Error',
         errorMessage || 'Error al registrar movimiento',
@@ -115,8 +115,8 @@ export const createCashSlice = (set: any, get: any): CashState => ({
       set({ isCashLoading: false });
       return false;
     } catch (error) {
-      const errorMessage =
-        error.message === 'Failed to fetch' ? 'Error de conexión' : (error as Error).message;
+      const msg = (error as Error)?.message || '';
+      const errorMessage = msg === 'Failed to fetch' ? 'Error de conexión' : msg;
       get().addNotification('Error', errorMessage || 'Error al cerrar caja', 'error');
       set({ isCashLoading: false });
       return false;

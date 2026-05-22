@@ -34,7 +34,7 @@ async function bootstrap() {
   );
 
   app.enableCors({
-    origin: '*', // For development, but could be restricted further
+    origin: true, // Reflects the request origin - compatible with credentials
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
   });

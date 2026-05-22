@@ -21,12 +21,18 @@ export class AuthService {
   async login(loginDto: LoginDto) {
     const { email, username, password } = loginDto;
 
+    // Build OR conditions, filtering out undefined/empty values
+    const orConditions: any[] = [];
+    if (email) orConditions.push({ email });
+    if (username) orConditions.push({ username });
+
+    if (orConditions.length === 0) {
+      throw new UnauthorizedException('Debe proporcionar email o usuario');
+    }
+
     const user = await this.prisma.users.findFirst({
       where: {
-        OR: [
-          { email: email || undefined },
-          { username: username || undefined },
-        ],
+        OR: orConditions,
       },
     });
 
